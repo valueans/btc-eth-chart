@@ -155,7 +155,7 @@ chart.applyOptions({timeScale:{timeVisible:st.tf!=='1D',secondsVisible:false}});
  let endT=lastT+12*grid.step;
  if(st.layers.waves)(a.projection||[]).forEach(q=>{endT=Math.max(endT,snap(q.t)+10*grid.step)});
  (a.proj_zones||[]).forEach(z=>{endT=Math.max(endT,snap(z.t2)+4*grid.step)});
- endT=Math.min(endT,lastT+Math.max(60,b.length)*grid.step);
+ endT=Math.min(endT,lastT+Math.max(60,Math.min(b.length,400))*grid.step);
  const ws=[];for(let t=lastT+grid.step;t<=endT;t+=grid.step)ws.push({time:sec(t)});
  const base={lastValueVisible:false,priceLineVisible:false,crosshairMarkerVisible:false};
  const pad=chart.addLineSeries({...base,color:'rgba(0,0,0,0)',autoscaleInfoProvider:()=>null});pad.setData(ws);extra.push(pad);
@@ -179,9 +179,12 @@ chart.applyOptions({timeScale:{timeVisible:st.tf!=='1D',secondsVisible:false}});
 }
 function fit(){
  const a=A.assets[st.sym],n=grid.n;let e=n+8;
- if(st.layers.waves)(a.projection||[]).forEach(q=>{e=Math.max(e,Math.min(idx(snap(q.t))+5,n*1.6))});
+ if(st.layers.waves)(a.projection||[]).forEach(q=>{e=Math.max(e,Math.min(idx(snap(q.t))+5,n+Math.max(60,n*0.25)))});
+ const cap={'15m':600,'1H':600,'4H':400,'1D':400}[st.tf]||400;
+ const w=a.waves.filter(x=>x.t>=grid.t0).map(x=>idx(x.t));const first=w.length?Math.min(...w)-10:n-cap;
+ const from=Math.max(-1,Math.max(n-cap,first));
  chart.priceScale('right').applyOptions({autoScale:true});
- chart.timeScale().setVisibleLogicalRange({from:-1,to:e});dirty=true;
+ chart.timeScale().setVisibleLogicalRange({from,to:e});dirty=true;
 }
 // Hide labels that would sit on top of each other; the most important level wins.
 function declutter(){
@@ -265,18 +268,37 @@ function renderText(){
 const WS_TF={'1D':'candle1D','4H':'candle4H','1H':'candle1H','15m':'candle15m'};
 let ws=null,wsSub=null,wsPing=null,lastTick={};
 function setFeed(on){$('feed').textContent=on?'live':'snapshot '+(C&&C.fetched?new Date(C.fetched).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):'');$('feed').className=on?'badge live':'badge'}
+// History: the newest 200 candles first, then older pages from history-candles, so you can scroll back months.
+const DEPTH={'15m':2000,'1H':1500,'4H':1100,'1D':1000},deep={};let refit=true;
+const rowsOf=j=>(j&&j.data||[]).map(k=>({t:+k[0],o:+k[1],h:+k[2],l:+k[3],c:+k[4]}));
+async function getJ(u){const r=await fetch(u);return r.json()}
+async function loadDeep(sym,tf){
+ const key=sym+tf;if(deep[key])return;deep[key]=1;
+ const base=`https://api.bitget.com/api/v2/mix/market/`,q=`symbol=${sym}&productType=usdt-futures&granularity=${tf}`;
+ let rows=null;
+ try{
+  rows=rowsOf(await getJ(`${base}candles?${q}&limit=200`));if(!rows.length)throw 0;
+  liveOK=true;setFeed(true);
+  const show=()=>{const cur=live[key]||[];const m=new Map();for(const x of rows)m.set(x.t,x);for(const x of cur)if(x.t>=rows[rows.length-1].t)m.set(x.t,x);
+   live[key]=[...m.values()].sort((x,y)=>x.t-y.t);if(sym===st.sym&&tf===st.tf){render(fin&&refit);if(fin)refit=false}};
+  let fin=false;show();
+  for(let i=0;i<12&&rows.length<DEPTH[tf];i++){
+   const older=rowsOf(await getJ(`${base}history-candles?${q}&limit=200&endTime=${rows[0].t-1}`)).filter(x=>x.t<rows[0].t);
+   if(!older.length)break;rows=[...older,...rows];
+  }
+  fin=true;show();deep[key]=2;
+ }catch(e){deep[key]=0;if(!rows)liveOK=false}
+}
 async function pull(){
  if(liveOK===false)return;
- const sym=st.sym,tf=st.tf;
+ const sym=st.sym,tf=st.tf,key=sym+tf;
+ if(!deep[key]){loadDeep(sym,tf);return}
  try{
-  const r=await fetch(`https://api.bitget.com/api/v2/mix/market/candles?symbol=${sym}&productType=usdt-futures&granularity=${tf}&limit=200`);
-  const j=await r.json();if(!j.data||!j.data.length)throw 0;
-  const old=bars(sym,tf),nb=j.data.map(k=>({t:+k[0],o:+k[1],h:+k[2],l:+k[3],c:+k[4]}));
-  live[sym+tf]=nb;liveOK=true;setFeed(true);pullAuto(false);
-  if(sym===st.sym&&tf===st.tf){
-   if(old.length&&old[0].t===nb[0].t&&old.length===nb.length){const k=nb[nb.length-1];cs.update({time:sec(k.t),open:k.o,high:k.h,low:k.l,close:k.c});$('px').textContent=fmt(lastTick[sym]||k.c,A.assets[sym].dp);dirty=true}
-   else render(false)}
- }catch(e){liveOK=false;if(!ws||ws.readyState!==1)setFeed(false)}
+  const nb=rowsOf(await getJ(`https://api.bitget.com/api/v2/mix/market/candles?symbol=${sym}&productType=usdt-futures&granularity=${tf}&limit=5`));if(!nb.length)throw 0;
+  liveOK=true;setFeed(true);pullAuto(false);
+  let grew=false;for(const k of nb){const b=mergeBar(sym,tf,[k.t,k.o,k.h,k.l,k.c]);if(b&&sym===st.sym&&tf===st.tf&&cs){try{cs.update({time:sec(b.t),open:b.o,high:b.h,low:b.l,close:b.c})}catch(e){grew=true}}}
+  if(sym===st.sym&&tf===st.tf){grid.n=bars(sym,tf).length;if(grew)render(false);showOHLC(null);dirty=true}
+ }catch(e){if(!ws||ws.readyState!==1)setFeed(false)}
 }
 function mergeBar(sym,tf,k){
  const key=sym+tf;if(!live[key])live[key]=bars(sym,tf).map(x=>({...x}));
@@ -306,7 +328,7 @@ function openWS(){
  ws.onclose=()=>{clearInterval(wsPing);wsSub=null;setTimeout(openWS,5000)};
  ws.onerror=()=>{try{ws.close()}catch(e){}};
 }
-const switchTo=()=>{renderText();render(true);pull();subscribe();if(liveOK)pullAuto(true)};
+const switchTo=()=>{refit=true;renderText();render(true);pull();subscribe();if(liveOK)pullAuto(true)};
 $('sym').addEventListener('click',e=>{const v=e.target.dataset&&e.target.dataset.v;if(!v)return;st.sym=v;save();switchTo()});
 $('tf').addEventListener('click',e=>{const v=e.target.dataset&&e.target.dataset.v;if(!v)return;st.tf=v;save();switchTo()});
 $('layers').addEventListener('click',e=>{const l=e.target.dataset&&e.target.dataset.l;if(!l)return;st.layers[l]=!st.layers[l];save();renderText();render(false);chart.priceScale('right').applyOptions({autoScale:true})});
