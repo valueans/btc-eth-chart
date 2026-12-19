@@ -72,11 +72,11 @@ function draw(){
  const ln=[];
  a.levels.forEach(l=>{if((l.kind==='fib'&&st.layers.fib)||(l.kind!=='fib'&&st.layers.levels))ln.push(l)});
  if(st.layers.plan)a.plan_lines.forEach(l=>ln.push(l));
- const sc=st.layers.scalp&&a.scalp;
+ const sc=st.layers.scalp&&a.scalp&&(st.tf==='1H'||st.tf==='15m');
  if(sc){(sc.levels||[]).forEach(l=>ln.push(l));
   for(const z of sc.zones||[]){const t=Math.min(z.from,z.to),u=Math.max(z.from,z.to);if(u<lo||t>hi)continue;
    const y1=Y(Math.min(u,hi)),y2=Y(Math.max(t,lo));ctx.globalAlpha=.16;ctx.fillStyle=z.side==='short'?col.dn:col.up;ctx.fillRect(0,y1,pw,Math.max(2,y2-y1));
-   ctx.globalAlpha=1;ctx.font='11px Inter,sans-serif';ctx.fillStyle=z.side==='short'?col.dn:col.up;ctx.textAlign='left';ctx.fillText(z.label,6,(y1+y2)/2)}}
+   ctx.globalAlpha=1;ctx.font='11px Inter,sans-serif';ctx.textAlign='left';const zw=ctx.measureText(z.label).width+8,zy=(y1+y2)/2;ctx.fillStyle=col.bg;ctx.fillRect(4,zy-7,zw,14);ctx.fillStyle=z.side==='short'?col.dn:col.up;ctx.fillText(z.label,8,zy)}}
  const inside=ln.filter(l=>l.p>lo&&l.p<hi).sort((x,y)=>y.p-x.p);
  inside.forEach(l=>{const y=Math.round(Y(l.p))+.5;ctx.strokeStyle=col[l.kind]||col.mute;ctx.lineWidth=(l.kind==='inv'||l.kind==='stop')?2:1;
   ctx.setLineDash(l.kind==='fib'?[6,4]:(l.kind==='tp'||l.kind==='entry'||l.kind==='liq'||l.kind==='vp'?[2,3]:[]));ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(pw,y);ctx.stroke()});
@@ -109,14 +109,14 @@ function draw(){
  // off-chart levels
  const above=ln.filter(l=>l.p>=hi).sort((x,y)=>x.p-y.p)[0],below=ln.filter(l=>l.p<=lo).sort((x,y)=>y.p-x.p)[0];
  ctx.font='12px Inter,sans-serif';ctx.fillStyle=col.mute;ctx.textAlign='right';
- if(above)ctx.fillText('↑ '+above.label+' '+fmt(above.p,dp),pw-6,padT-34);
+ if(above)ctx.fillText('↑ '+above.label+' '+fmt(above.p,dp),pw-6,padT-14);
  if(below)ctx.fillText('↓ '+below.label+' '+fmt(below.p,dp),pw-6,H-padB-8);
  ctx.textAlign='left';
  // hover read-out
  const hi2=hover>=s&&hover<e?hover:b.length-1,k=b[hi2];
  if(hover>=s&&hover<e){ctx.strokeStyle=col.mute;ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(X(hover),padT-40);ctx.lineTo(X(hover),H-padB);ctx.stroke();ctx.setLineDash([])}
  ctx.font='12px Inter,sans-serif';ctx.fillStyle=col.ink;
- ctx.fillText(`${when(k.t)}  O ${fmt(k.o,dp)} H ${fmt(k.h,dp)} L ${fmt(k.l,dp)} C ${fmt(k.c,dp)}`,W<520?8:150,padT-16>14?(W<520?padT-14:18):14);
+ ctx.fillText(`${when(k.t)}  O ${fmt(k.o,dp)} H ${fmt(k.h,dp)} L ${fmt(k.l,dp)} C ${fmt(k.c,dp)}`,W<520?8:150,W<520?padT-30:14);
  $('px').textContent=fmt(last.c,dp);
 }
 
