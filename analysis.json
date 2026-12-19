@@ -3,6 +3,10 @@
  "updatedNote": "Bitget candles read 13:20 UTC (8:20 AM ET Dec 19). BTC 47,268, ETH 1,562.",
  "changelog": [
   {
+   "t": "2026-12-19T17:35:00Z",
+   "text": "Scalp levels redone after the drop: BTC 46,673.5 (low 46,622.5, just above the 46,621.9 swing low), ETH 1,533 (low 1,530.2). Both are now in the wave (4) area; BTC must hold 46,474 and ETH 1,508.49."
+  },
+  {
    "t": "2026-12-19T16:14:00Z",
    "text": "Added a Scalp layer on both charts: liquidity pools and volume profile levels, bounce and sweep zones, and a scalp plan. BTC 47,214, ETH 1,561."
   },
@@ -282,12 +286,12 @@
     ]
    ],
    "scalp": {
-    "asof": "2026-12-19T16:14:00Z",
+    "asof": "2026-12-19T17:35:00Z",
     "levels": [
      {
       "p": 47458.5,
       "kind": "liq",
-      "label": "Buy stops above day high"
+      "label": "Equal highs (buy stops)"
      },
      {
       "p": 47187.5,
@@ -295,72 +299,82 @@
       "label": "24h HVN"
      },
      {
-      "p": 47005.1,
-      "kind": "liq",
-      "label": "15m swing low"
-     },
-     {
-      "p": 46975,
+      "p": 46937.5,
       "kind": "vp",
-      "label": "24h VAH"
-     },
-     {
-      "p": 46845,
-      "kind": "liq",
-      "label": "Equal lows (sell stops)"
+      "label": "24h POC"
      },
      {
       "p": 46621.9,
       "kind": "liq",
-      "label": "Untaken swing low"
+      "label": "Swing low (tagged, not taken)"
      },
      {
-      "p": 46575,
+      "p": 46505,
       "kind": "vp",
       "label": "LVN (fast zone)"
      },
      {
-      "p": 45737.5,
+      "p": 46112.5,
       "kind": "vp",
-      "label": "24h POC"
+      "label": "24h LVN"
+     },
+     {
+      "p": 46000,
+      "kind": "vp",
+      "label": "4-day VAH"
+     },
+     {
+      "p": 45900,
+      "kind": "vp",
+      "label": "24h VAL"
+     },
+     {
+      "p": 45762.5,
+      "kind": "vp",
+      "label": "24h HVN"
+     },
+     {
+      "p": 45480,
+      "kind": "liq",
+      "label": "Swing lows 45,438–45,523"
      }
     ],
     "zones": [
      {
-      "from": 47460,
-      "to": 47550,
-      "side": "short",
-      "label": "Sweep short zone"
-     },
-     {
-      "from": 46950,
+      "from": 46935,
       "to": 47005,
-      "side": "long",
-      "label": "Bounce long zone"
+      "side": "short",
+      "label": "Retest short zone"
      },
      {
-      "from": 46780,
-      "to": 46855,
+      "from": 46480,
+      "to": 46625,
       "side": "long",
-      "label": "Sweep long zone"
+      "label": "Wave (4) floor long"
+     },
+     {
+      "from": 46000,
+      "to": 46110,
+      "side": "long",
+      "label": "Deep long zone"
      }
     ],
     "plan": [
      [
-      "Long A (bounce)",
-      "46,950–47,005: 24h VAH, HVN 46,962 and the 47,005 swing low. SL 46,790 (below the equal lows). TP1 47,340 (1.6R), TP2 47,450 (2.1R)."
+      "Long A (wave 4 floor)",
+      "46,480–46,625: the 46,621.9 swing low and the (1) top 46,474. Wait for a 15m close back above 46,625. Entry ~46,600, SL 46,420. TP1 46,935 (1.9R), TP2 47,180 (3.2R)."
      ],
      [
-      "Long B (sweep)",
-      "Wick below the 46,833–46,855 equal lows into 46,780–46,800, then a 15m close back above 46,855. Entry ~46,870, SL 46,700. TP 47,190 (1.9R), 47,440 (3.4R)."
+      "Long B (deep)",
+      "46,000–46,110: 4-day VAH 46,000, LVN 46,112, (3) 0.382 at 46,064. Only after a flush with a long lower wick. Entry ~46,060, SL 45,880. TP 46,470 (2.3R), 46,935 (4.9R). Below 46,474 the primary count is broken, so trade it small."
      ],
      [
-      "Short (counter-trend, small)",
-      "Sweep of 47,458.5 into 47,480–47,550, then a 15m close back below 47,440. Entry ~47,420, SL 47,620. TP 47,200 (1.1R), 47,010 (2R). Skip it if a 15m candle closes above 47,560: then 47,800 is next."
+      "Short (retest)",
+      "Bounce into 46,935–47,005 (24h POC, old support) that fails: 15m close back below 46,900. Entry ~46,950, SL 47,080. TP 46,640 (2.4R)."
      ],
      [
-      "Thin zone",
-      "46,490–46,580 is a low-volume gap: price usually moves fast through it, so don't set entries inside it."
+      "Warning",
+      "A 15m close below 46,474 breaks the wave (4) rule. The thin zone at 46,490–46,525 then lets price drop fast to 46,110–46,000."
      ]
     ]
    }
@@ -603,22 +617,17 @@
     ]
    ],
    "scalp": {
-    "asof": "2026-12-19T16:14:00Z",
+    "asof": "2026-12-19T17:35:00Z",
     "levels": [
      {
-      "p": 1589.38,
-      "kind": "liq",
-      "label": "Buy stops above day high"
-     },
-     {
-      "p": 1582,
-      "kind": "vp",
-      "label": "24h VAH"
-     },
-     {
-      "p": 1573.55,
+      "p": 1573.52,
       "kind": "liq",
       "label": "Equal highs"
+     },
+     {
+      "p": 1566.5,
+      "kind": "liq",
+      "label": "Equal highs 1,566–1,568"
      },
      {
       "p": 1563.5,
@@ -626,62 +635,72 @@
       "label": "24h POC"
      },
      {
-      "p": 1556.9,
+      "p": 1541.38,
       "kind": "liq",
-      "label": "Equal lows (sell stops)"
+      "label": "A top (now resistance)"
      },
      {
-      "p": 1547.13,
-      "kind": "liq",
-      "label": "Untaken swing low"
-     },
-     {
-      "p": 1543,
+      "p": 1525,
       "kind": "vp",
-      "label": "LVN (fast zone)"
+      "label": "4-day LVN"
      },
      {
-      "p": 1515,
+      "p": 1523,
       "kind": "vp",
       "label": "24h VAL"
+     },
+     {
+      "p": 1510.5,
+      "kind": "vp",
+      "label": "24h LVN"
+     },
+     {
+      "p": 1491,
+      "kind": "vp",
+      "label": "4-day HVN"
+     },
+     {
+      "p": 1487.3,
+      "kind": "liq",
+      "label": "Swing lows 1,485–1,489 (sell stops)"
      }
     ],
     "zones": [
      {
-      "from": 1590,
-      "to": 1598,
+      "from": 1541,
+      "to": 1547,
       "side": "short",
-      "label": "Sweep short zone"
+      "label": "Retest short zone"
      },
      {
-      "from": 1547,
-      "to": 1552.5,
+      "from": 1522.5,
+      "to": 1526,
       "side": "long",
-      "label": "Bounce long zone"
+      "label": "VAL long zone"
      },
      {
-      "from": 1536,
-      "to": 1541.5,
+      "from": 1509,
+      "to": 1513,
       "side": "long",
-      "label": "Deep long zone"
+      "label": "Last long zone"
      }
     ],
     "plan": [
      [
-      "Long A (sweep)",
-      "Wick below the 1,555.8–1,558 equal lows into 1,547–1,552, then a 15m close back above 1,556. Entry ~1,553, SL 1,542 (below the 1,547.13 swing low). TP1 1,567.5 (1.3R), TP2 1,573.5 (1.9R)."
+      "Long A (value low)",
+      "1,522.5–1,526: 24h VAL 1,523, LVN 1,525, (3) 0.382 at 1,522.5. Wait for a 15m close back above 1,526. Entry ~1,525, SL 1,515. TP1 1,541 (1.6R), TP2 1,552 (2.7R)."
      ],
      [
-      "Long B (deep)",
-      "1,536–1,541.5: the old A top 1,541.38 with a low-volume gap at 1,536.5. Entry ~1,539, SL 1,532. TP 1,563.5 (3.5R)."
+      "Long B (last line)",
+      "1,509–1,513, just above the (1) top 1,508.49. Entry ~1,511, SL 1,503. TP 1,541 (3.7R). Below 1,508.49 the count breaks, so no more longs."
      ],
      [
-      "Short (counter-trend, small)",
-      "Sweep of 1,589.38 into 1,590–1,598, then a 15m close back below 1,589. Entry ~1,586, SL 1,600. TP 1,573.5 (0.9R), 1,563.5 (1.6R). Weak R:R, so only with a clear rejection wick."
+      "Short (retest)",
+      "Bounce into 1,541–1,547 (old A top and broken lows) that fails: 15m close back below 1,540. Entry ~1,543, SL 1,553. TP 1,526 (1.7R), 1,512 (3.1R)."
      ],
      [
-      "Balance",
-      "Price sits on the 24h POC 1,563.5, so expect chop between 1,556 and 1,568 until one side's liquidity is taken."
+      "Warning",
+      "A 15m close below 1,508.49 likely runs the sell stops under 1,489–1,485 next."
      ]
     ]
    }
