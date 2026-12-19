@@ -32,7 +32,7 @@ function barIndex(b,ms){
 }
 function xi(b,ms){const step=b.length>1?b[1].t-b[0].t:1;return (ms-b[0].t)/step}
 function defaultView(b,a){const n=b.length;let e=n+3;
- if(a&&a.projection&&st.tf!=='15m'){for(const q of a.projection){const i=xi(b,q.t);if(i>e-3)e=Math.min(i+4,n*1.6)}}
+ if(a&&a.projection&&st.tf!=='15m'){for(const q of a.projection){const i=xi(b,q.t);if(i>e-8)e=Math.min(i+8,n*1.6)}}
  return{s:0,e}}
 
 const cv=$('cv'),ctx=cv.getContext('2d');
@@ -79,7 +79,7 @@ function draw(){
  if(sc){(sc.levels||[]).forEach(l=>ln.push(l));
   for(const z of sc.zones||[]){const t=Math.min(z.from,z.to),u=Math.max(z.from,z.to);if(u<lo||t>hi)continue;
    const y1=Y(Math.min(u,hi)),y2=Y(Math.max(t,lo));ctx.globalAlpha=.16;ctx.fillStyle=z.side==='short'?col.dn:col.up;ctx.fillRect(0,y1,pw,Math.max(2,y2-y1));
-   ctx.globalAlpha=1;ctx.font='11px Inter,sans-serif';ctx.textAlign='left';const zw=ctx.measureText(z.label).width+8,zy=(y1+y2)/2;ctx.fillStyle=col.bg;ctx.fillRect(4,zy-7,zw,14);ctx.fillStyle=z.side==='short'?col.dn:col.up;ctx.fillText(z.label,8,zy)}}
+   ctx.globalAlpha=1;ctx.font='11px Inter,sans-serif';ctx.textAlign='left';const zw=ctx.measureText(z.label).width+8,zy=(y1+y2)/2;ctx.fillStyle=col.bg;ctx.fillRect(pw-zw-4,zy-7,zw,14);ctx.fillStyle=z.side==='short'?col.dn:col.up;ctx.fillText(z.label,pw-zw,zy)}}
  const inside=ln.filter(l=>l.p>lo&&l.p<hi).sort((x,y)=>y.p-x.p);
  inside.forEach(l=>{const y=Math.round(Y(l.p))+.5;ctx.strokeStyle=col[l.kind]||col.mute;ctx.lineWidth=(l.kind==='inv'||l.kind==='stop')?2:1;
   ctx.setLineDash(l.kind==='fib'?[6,4]:(l.kind==='tp'||l.kind==='entry'||l.kind==='liq'||l.kind==='vp'?[2,3]:[]));ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(pw,y);ctx.stroke()});
@@ -103,14 +103,17 @@ function draw(){
     if(u<lo||t>hi)continue;const y1=Y(Math.min(u,hi)),y2=Y(Math.max(t,lo));
     ctx.globalAlpha=.14;ctx.fillStyle=col.fib;ctx.fillRect(x1,y1,Math.max(2,x2-x1),Math.max(2,y2-y1));ctx.globalAlpha=1;
     ctx.strokeStyle=col.fib;ctx.setLineDash([3,3]);ctx.strokeRect(x1,y1,Math.max(2,x2-x1),Math.max(2,y2-y1));ctx.setLineDash([]);
-    ctx.font='11px Inter,sans-serif';ctx.fillStyle=col.fib;ctx.fillText(z.label,x1+4,y2+12)}
+    ctx.font='11px Inter,sans-serif';ctx.fillStyle=col.fib;ctx.textAlign='left';const zl=ctx.measureText(z.label).width;ctx.fillText(z.label,Math.max(4,Math.min(pw-zl-4,x1+4)),y2+12)}
    const last=pts[pts.length-1];let px=X(last.i),py=Y(last.w.p);
    ctx.strokeStyle=col.acc;ctx.lineWidth=2;ctx.setLineDash([7,5]);ctx.beginPath();ctx.moveTo(px,py);
    const pp=pr.map(q=>({q,x:X(xi(b,q.t)-0.5),y:Y(q.p)}));
    pp.forEach(o=>ctx.lineTo(o.x,o.y));ctx.stroke();ctx.setLineDash([]);ctx.lineWidth=1;
    ctx.textAlign='center';
-   pp.forEach(o=>{const up=o.q.pos!=='below';ctx.font='600 13px "Space Grotesk",Inter,sans-serif';ctx.fillStyle=col.acc;
-    const ty=up?o.y-12:o.y+12;ctx.fillText(o.q.label,o.x,ty);ctx.font='11px Inter,sans-serif';ctx.fillText(o.q.text||fmt(o.q.p,dp),o.x,up?ty-14:ty+14)});
+   pp.forEach(o=>{const up=o.q.pos!=='below',t2=o.q.text||fmt(o.q.p,dp);ctx.font='11px Inter,sans-serif';
+    const half=ctx.measureText(t2).width/2+4,cx=Math.max(half,Math.min(pw-half,o.x));
+    ctx.beginPath();ctx.fillStyle=col.acc;ctx.arc(o.x,o.y,3.5,0,7);ctx.fill();
+    ctx.font='600 13px "Space Grotesk",Inter,sans-serif';const ty=up?o.y-12:o.y+12;ctx.fillText(o.q.label,o.x,ty);
+    ctx.font='11px Inter,sans-serif';ctx.fillStyle=col.bg;ctx.fillRect(cx-half,(up?ty-14:ty+14)-7,half*2,14);ctx.fillStyle=col.acc;ctx.fillText(t2,cx,up?ty-14:ty+14)});
    ctx.textAlign='left';
   }
  }
@@ -120,7 +123,7 @@ function draw(){
  const tags=inside.map(l=>({l,y:Y(l.p)}));
  tags.forEach(t=>{if(t.y-lastY<13)t.y=lastY+13;lastY=t.y});
  tags.forEach(t=>{const c=col[t.l.kind]||col.mute,txt=t.l.label,w=ctx.measureText(txt).width+8;
-  ctx.fillStyle=col.bg;ctx.globalAlpha=.75;ctx.fillRect(pw-w-4,t.y-7,w,14);ctx.globalAlpha=1;ctx.fillStyle=c;ctx.fillText(txt,pw-w,t.y)});
+  ctx.fillStyle=col.bg;ctx.globalAlpha=.8;ctx.fillRect(2,t.y-7,w,14);ctx.globalAlpha=1;ctx.fillStyle=c;ctx.fillText(txt,6,t.y)});
  ctx.restore();
  // axis tags
  tags.forEach(t=>{const c=col[t.l.kind]||col.mute;ctx.fillStyle=c;ctx.fillRect(pw+1,t.y-8,padR-2,16);ctx.fillStyle='#fff';ctx.font='600 11px Inter,sans-serif';ctx.fillText(fmt(t.l.p,dp),pw+5,t.y)});
