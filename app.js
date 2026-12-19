@@ -39,11 +39,66 @@ const snap=ms=>grid.t0+Math.round(idx(ms))*grid.step;
 const floorT=ms=>grid.t0+Math.floor(idx(ms)+1e-9)*grid.step;
 function lineStyle(k){return k==='fib'?2:(k==='tp'||k==='entry'||k==='liq'||k==='vp')?1:0}
 function prio(k){return {inv:0,stop:0,res:1,sup:1,entry:2,tp:2,fib:3,liq:4,vp:5}[k]??6}
+// Live scalp levels: volume profile and liquidity pools computed in the browser from Bitget candles,
+// the same method as tools/scalp_levels.py. Used when the written scalp levels are over 90 minutes old.
+const autoSc={};let autoT=0;
+const nice=x=>{const m=10**Math.floor(Math.log10(x));return [1,2,2.5,5,10].map(k=>k*m).find(v=>v>=x)};
+function vprof(rows,b){
+ const vol=new Map();for(const r of rows){const lo=Math.floor(r.l/b),hi=Math.floor(r.h/b),n=hi-lo+1;for(let k=lo;k<=hi;k++)vol.set(k,(vol.get(k)||0)+r.v/n)}
+ const ks=[...vol.keys()].sort((x,y)=>x-y);if(ks.length<5)return null;const g=k=>vol.get(k)||0;
+ let poc=ks[0];for(const k of ks)if(g(k)>g(poc))poc=k;
+ const total=ks.reduce((s,k)=>s+g(k),0);let acc=g(poc),lo=poc,hi=poc;
+ while(acc<0.7*total){const up=g(hi+1),dn=g(lo-1);if(up>=dn){hi++;acc+=up}else{lo--;acc+=dn}}
+ const mean=total/ks.length,sm=k=>(g(k-1)+g(k)+g(k+1))/3;
+ const thin=(c,f)=>{c.sort(f);const kept=[];for(const k of c)if(kept.every(q=>Math.abs(k-q)>3))kept.push(k);return kept.slice(0,2)};
+ const hvn=thin(ks.slice(1,-1).filter(k=>sm(k)>=sm(k-1)&&sm(k)>=sm(k+1)&&sm(k)>1.25*mean&&Math.abs(k-poc)>2),(x,y)=>sm(y)-sm(x));
+ const lvn=thin(ks.slice(2,-2).filter(k=>sm(k)<=sm(k-1)&&sm(k)<=sm(k+1)&&sm(k)<0.6*mean),(x,y)=>sm(x)-sm(y));
+ const mid=k=>(k+0.5)*b;
+ return{POC:mid(poc),VAH:(hi+1)*b,VAL:lo*b,HVN:hvn.map(mid),LVN:lvn.map(mid)};
+}
+function lpools(rows,tol,w=3){
+ const hs=[],ls=[];
+ for(let i=w;i<rows.length-w;i++){let H=true,L=true;for(let j=i-w;j<=i+w;j++){if(rows[j].h>rows[i].h)H=false;if(rows[j].l<rows[i].l)L=false}
+  if(H)hs.push([i,rows[i].h]);if(L)ls.push([i,rows[i].l])}
+ const out=[];
+ for(const [side,pts] of [['high',hs],['low',ls]])for(const [i,p] of pts){
+  if(rows.slice(i+1).some(r=>side==='high'?r.h>p:r.l<p))continue;
+  out.push({side,p,eq:pts.filter(([j,q])=>j!==i&&Math.abs(q-p)<=tol).length})}
+ return out;
+}
+function buildAuto(sym,h1,m15){
+ const last=m15[m15.length-1].c,b=nice(last*0.001),tol=last*0.00075,near=p=>Math.abs(p-last)/last<=0.03,out=[];
+ const v4=vprof(h1.slice(-96),b),v24=vprof(m15.slice(-96),b/2);
+ if(v24){out.push({p:v24.POC,kind:'vp',label:'24h POC'},{p:v24.VAH,kind:'vp',label:'24h VAH'},{p:v24.VAL,kind:'vp',label:'24h VAL'});
+  v24.HVN.forEach(p=>out.push({p,kind:'vp',label:'24h HVN'}));v24.LVN.forEach(p=>out.push({p,kind:'vp',label:'24h LVN (fast zone)'}))}
+ if(v4){out.push({p:v4.POC,kind:'vp',label:'4-day POC'},{p:v4.VAH,kind:'vp',label:'4-day VAH'},{p:v4.VAL,kind:'vp',label:'4-day VAL'})}
+ const seen=[];const pl=[...lpools(m15,tol),...lpools(h1.slice(-96),tol)].filter(x=>near(x.p)).sort((x,y)=>Math.abs(x.p-last)-Math.abs(y.p-last));
+ let up=0,dn=0;
+ for(const x of pl){if(seen.some(q=>Math.abs(q-x.p)<=tol))continue;if(x.side==='high'?up>=3:dn>=3)continue;seen.push(x.p);x.side==='high'?up++:dn++;
+  out.push({p:x.p,kind:'liq',label:(x.eq?'Equal ':'Swing ')+(x.side==='high'?'highs · buy stops above':'lows · sell stops below')})}
+ autoSc[sym]={levels:out.filter(l=>near(l.p)),asof:Date.now()};
+}
+async function pullAuto(force){
+ if(liveOK===false||(!force&&Date.now()-autoT<5*60e3))return;autoT=Date.now();const sym=st.sym;
+ try{
+  const get=async(tf,n)=>{const r=await fetch(`https://api.bitget.com/api/v2/mix/market/candles?symbol=${sym}&productType=usdt-futures&granularity=${tf}&limit=${n}`);const j=await r.json();
+   return j.data.map(k=>({t:+k[0],o:+k[1],h:+k[2],l:+k[3],c:+k[4],v:+k[5]}))};
+  const [h1,m15]=await Promise.all([get('1H',100),get('15m',100)]);if(h1.length<20||m15.length<20)return;
+  buildAuto(sym,h1,m15);if(sym===st.sym){renderText();if(st.tf==='1H'||st.tf==='15m')render(false)}
+ }catch(e){}
+}
+// The scalp layer to show: written levels while fresh, live levels once they are over 90 minutes old.
+function scalpOf(a,sym){
+ const sc=a.scalp,au=autoSc[sym];
+ const fresh=!/autoscalp/.test(location.search)&&sc&&sc.asof&&Date.now()-new Date(sc.asof).getTime()<90*60e3;
+ if(au&&!fresh)return{levels:au.levels,zones:sc?sc.zones:[],plan:sc?sc.plan:[],asof:sc&&sc.asof,live:au.asof};
+ return sc?{...sc,live:0}:null;
+}
 function activeLines(a){
  const ln=[];
  a.levels.forEach(l=>{if((l.kind==='fib'&&st.layers.fib)||(l.kind!=='fib'&&st.layers.levels))ln.push(l)});
  if(st.layers.plan)(a.plan_lines||[]).forEach(l=>ln.push(l));
- if(st.layers.scalp&&(st.tf==='1H'||st.tf==='15m')&&a.scalp)(a.scalp.levels||[]).forEach(l=>ln.push(l));
+ const sc=scalpOf(a,st.sym);if(st.layers.scalp&&(st.tf==='1H'||st.tf==='15m')&&sc)(sc.levels||[]).forEach(l=>ln.push(l));
  return ln;
 }
 function makeChart(){
@@ -161,8 +216,8 @@ function drawOverlay(W,H){
  const X=ms=>chart.timeScale().logicalToCoordinate(idx(ms)),Y=p=>cs.priceToCoordinate(p);
  c.save();c.beginPath();c.rect(0,0,pw,ph);c.clip();c.textBaseline='middle';
  // scalp zones (1H/15m)
- if(st.layers.scalp&&(st.tf==='1H'||st.tf==='15m')&&a.scalp){
-  for(const z of a.scalp.zones||[]){const y1=Y(Math.max(z.from,z.to)),y2=Y(Math.min(z.from,z.to));if(y1===null||y2===null)continue;
+ const scz=scalpOf(a,st.sym);if(st.layers.scalp&&(st.tf==='1H'||st.tf==='15m')&&scz){
+  for(const z of scz.zones||[]){const y1=Y(Math.max(z.from,z.to)),y2=Y(Math.min(z.from,z.to));if(y1===null||y2===null)continue;
    const cz=z.side==='short'?col.dn:col.up;c.fillStyle=rgba(cz,.14);c.fillRect(0,y1,pw,Math.max(2,y2-y1));
    c.font='11px Inter,sans-serif';c.textAlign='left';const tw=c.measureText(z.label).width;c.fillStyle=rgba(col.bg,.75);c.fillRect(4,(y1+y2)/2-7,tw+8,14);c.fillStyle=cz;c.fillText(z.label,8,(y1+y2)/2)}}
  if(st.layers.waves){
@@ -219,10 +274,10 @@ function renderText(){
  $('lv').innerHTML=[...a.levels].sort((x,y)=>y.p-x.p).map(l=>`<span class="dot" style="background:var(${kc[l.kind]||'--mute'})"></span><span>${esc(l.label)}</span><span class="num">${esc(fmt(l.p,a.dp))}</span>`).join('');
  $('log').innerHTML=A.changelog.map(c=>`<p><time>${esc(when(c.t))}</time>${esc(c.text)}</p>`).join('');
  $('count').innerHTML=(a.count||[]).map(r=>`<tr><td>${esc(r[0])}</td><td><b>${esc(r[1])}</b></td><td>${esc(r[2])}</td></tr>`).join('');
- const sc=a.scalp;
+ const sc=scalpOf(a,st.sym);
  $('scalp').innerHTML=sc?sc.plan.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join(''):'<tr><td>No scalp levels yet.</td></tr>';
  $('slv').innerHTML=sc?[...sc.levels].sort((x,y)=>y.p-x.p).map(l=>`<span class="dot" style="background:var(--${l.kind==='liq'?'liq':'vp'})"></span><span>${esc(l.label)}</span><span class="num">${esc(fmt(l.p,a.dp))}</span>`).join(''):'';
- $('smeth').textContent=(sc&&sc.asof?'Scalp levels as of '+when(sc.asof)+'. ':'')+(A.scalpMethod||'');
+ $('smeth').textContent=(sc&&sc.live?'Levels computed live from Bitget at '+when(sc.live)+'; the zones and plan text are from '+when(sc.asof)+'. ':(sc&&sc.asof?'Scalp levels as of '+when(sc.asof)+'. ':''))+(A.scalpMethod||'');
  $('fund').innerHTML=A.fundamentals.map(f=>`<li>${esc(f)}</li>`).join('');
  $('stamp').textContent='Analysis updated '+when(A.updated);
  document.querySelectorAll('#sym button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v===st.sym)));
@@ -241,7 +296,7 @@ async function pull(){
   const r=await fetch(`https://api.bitget.com/api/v2/mix/market/candles?symbol=${sym}&productType=usdt-futures&granularity=${tf}&limit=200`);
   const j=await r.json();if(!j.data||!j.data.length)throw 0;
   const old=bars(sym,tf),nb=j.data.map(k=>({t:+k[0],o:+k[1],h:+k[2],l:+k[3],c:+k[4]}));
-  live[sym+tf]=nb;liveOK=true;setFeed(true);
+  live[sym+tf]=nb;liveOK=true;setFeed(true);pullAuto(false);
   if(sym===st.sym&&tf===st.tf){
    if(old.length&&old[0].t===nb[0].t&&old.length===nb.length){const k=nb[nb.length-1];cs.update({time:sec(k.t),open:k.o,high:k.h,low:k.l,close:k.c});$('px').textContent=fmt(lastTick[sym]||k.c,A.assets[sym].dp);dirty=true}
    else render(false)}
@@ -275,7 +330,7 @@ function openWS(){
  ws.onclose=()=>{clearInterval(wsPing);wsSub=null;setTimeout(openWS,5000)};
  ws.onerror=()=>{try{ws.close()}catch(e){}};
 }
-const switchTo=()=>{anchor=null;mode=null;setMode(null);renderText();render(true);pull();subscribe()};
+const switchTo=()=>{anchor=null;mode=null;setMode(null);renderText();render(true);pull();subscribe();if(liveOK)pullAuto(true)};
 $('sym').addEventListener('click',e=>{const v=e.target.dataset&&e.target.dataset.v;if(!v)return;st.sym=v;save();switchTo()});
 $('tf').addEventListener('click',e=>{const v=e.target.dataset&&e.target.dataset.v;if(!v)return;st.tf=v;save();switchTo()});
 $('layers').addEventListener('click',e=>{const l=e.target.dataset&&e.target.dataset.l;if(!l)return;st.layers[l]=!st.layers[l];save();renderText();render(false);chart.priceScale('right').applyOptions({autoScale:true})});
