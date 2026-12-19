@@ -30,7 +30,10 @@ function barIndex(b,ms){
  const i=Math.floor((ms-b[0].t)/step);
  return i>=0&&i<b.length?i:-1;
 }
-function defaultView(n){const w=Math.min(n,st.tf==='1D'?60:72);return{s:n-w,e:n+4}}
+function xi(b,ms){const step=b.length>1?b[1].t-b[0].t:1;return (ms-b[0].t)/step}
+function defaultView(b,a){const n=b.length;let e=n+3;
+ if(a&&a.projection&&st.tf!=='15m'){for(const q of a.projection){const i=xi(b,q.t);if(i>e-3)e=Math.min(i+4,n*1.6)}}
+ return{s:0,e}}
 
 const cv=$('cv'),ctx=cv.getContext('2d');
 function draw(){
@@ -42,7 +45,7 @@ function draw(){
  ctx.setTransform(dpr,0,0,dpr,0,0);
  ctx.fillStyle=col.bg;ctx.fillRect(0,0,W,H);
  if(!b.length){ctx.fillStyle=col.mute;ctx.font='14px Inter,sans-serif';ctx.fillText('No candles for this timeframe.',16,30);return}
- if(!view)view=defaultView(b.length);
+ if(!view)view=defaultView(b,a);
  const padR=W<500?66:80,padB=22,padT=52,pw=W-padR,ph=H-padT-padB;
  const s=Math.max(0,Math.floor(view.s)),e=Math.min(b.length,Math.ceil(view.e));
  const vis=b.slice(s,e);
@@ -93,6 +96,23 @@ function draw(){
    const ty=upL?y-12:y+12;ctx.fillText(p.w.label,x,ty);
    ctx.font='11px Inter,sans-serif';ctx.fillStyle=col.mute;ctx.fillText(fmt(p.w.p,dp),x,upL?ty-14:ty+14)});
   ctx.textAlign='left';
+  // projected path: dashed from the last counted wave into the future, with zone boxes
+  const pr=a.projection||[];
+  if(pr.length&&pts.length){
+   for(const z of a.proj_zones||[]){const x1=X(xi(b,z.t1)-0.5),x2=X(xi(b,z.t2)-0.5),t=Math.min(z.from,z.to),u=Math.max(z.from,z.to);
+    if(u<lo||t>hi)continue;const y1=Y(Math.min(u,hi)),y2=Y(Math.max(t,lo));
+    ctx.globalAlpha=.14;ctx.fillStyle=col.fib;ctx.fillRect(x1,y1,Math.max(2,x2-x1),Math.max(2,y2-y1));ctx.globalAlpha=1;
+    ctx.strokeStyle=col.fib;ctx.setLineDash([3,3]);ctx.strokeRect(x1,y1,Math.max(2,x2-x1),Math.max(2,y2-y1));ctx.setLineDash([]);
+    ctx.font='11px Inter,sans-serif';ctx.fillStyle=col.fib;ctx.fillText(z.label,x1+4,y2+12)}
+   const last=pts[pts.length-1];let px=X(last.i),py=Y(last.w.p);
+   ctx.strokeStyle=col.acc;ctx.lineWidth=2;ctx.setLineDash([7,5]);ctx.beginPath();ctx.moveTo(px,py);
+   const pp=pr.map(q=>({q,x:X(xi(b,q.t)-0.5),y:Y(q.p)}));
+   pp.forEach(o=>ctx.lineTo(o.x,o.y));ctx.stroke();ctx.setLineDash([]);ctx.lineWidth=1;
+   ctx.textAlign='center';
+   pp.forEach(o=>{const up=o.q.pos!=='below';ctx.font='600 13px "Space Grotesk",Inter,sans-serif';ctx.fillStyle=col.acc;
+    const ty=up?o.y-12:o.y+12;ctx.fillText(o.q.label,o.x,ty);ctx.font='11px Inter,sans-serif';ctx.fillText(o.q.text||fmt(o.q.p,dp),o.x,up?ty-14:ty+14)});
+   ctx.textAlign='left';
+  }
  }
  // line titles (left of axis)
  ctx.font='11px Inter,sans-serif';
@@ -121,9 +141,17 @@ function draw(){
 }
 
 // panning, zoom and tap read-out
-let drag=null;
-cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,v:{...view},moved:false};cv.setPointerCapture(e.pointerId)});
+let drag=null;const ptrs=new Map();let pinch=null;
+cv.addEventListener('pointerdown',e=>{ptrs.set(e.pointerId,e.clientX);try{cv.setPointerCapture(e.pointerId)}catch(_){}
+ if(ptrs.size===2){const xs=[...ptrs.values()];pinch={d:Math.abs(xs[0]-xs[1])||1,v:{...view}};drag=null}
+ else drag={x:e.clientX,v:{...view},moved:false}});
+cv.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId)||!pinch)return;ptrs.set(e.pointerId,e.clientX);
+ const xs=[...ptrs.values()],d=Math.abs(xs[0]-xs[1])||1,n=bars(st.sym,st.tf).length,c=(pinch.v.s+pinch.v.e)/2;
+ let w=(pinch.v.e-pinch.v.s)*pinch.d/d;w=Math.max(15,Math.min(n*1.7,w));view={s:c-w/2,e:c+w/2};draw()});
+const lift=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null};
+cv.addEventListener('pointerup',lift);cv.addEventListener('pointercancel',lift);
 cv.addEventListener('pointermove',e=>{
+ if(pinch)return;
  const b=bars(st.sym,st.tf),r=cv.getBoundingClientRect(),padR=r.width<500?66:80,bw=(r.width-padR)/(view.e-view.s);
  if(drag){const dx=e.clientX-drag.x;if(Math.abs(dx)>4)drag.moved=true;const sh=dx/bw;
   const w=drag.v.e-drag.v.s;let s=drag.v.s-sh;s=Math.max(-w*0.5,Math.min(b.length-w*0.5,s));view={s,e:s+w}}
@@ -131,14 +159,15 @@ cv.addEventListener('pointermove',e=>{
 });
 cv.addEventListener('pointerup',()=>{drag=null});
 cv.addEventListener('pointerleave',()=>{if(!drag){hover=-1;draw()}});
-function zoom(f){const b=bars(st.sym,st.tf),c=(view.s+view.e)/2;let w=(view.e-view.s)*f;w=Math.max(15,Math.min(b.length+8,w));view={s:c-w/2,e:c+w/2};
- if(view.e>b.length+6){view.e=b.length+6;view.s=view.e-w}draw()}
+function zoom(f){const b=bars(st.sym,st.tf),c=(view.s+view.e)/2;let w=(view.e-view.s)*f;w=Math.max(15,Math.min(b.length*1.7,w));view={s:c-w/2,e:c+w/2};
+ draw()}
 $('zin').addEventListener('click',()=>zoom(0.7));$('zout').addEventListener('click',()=>zoom(1.4));
-$('zfit').addEventListener('click',()=>{const n=bars(st.sym,st.tf).length;view={s:0,e:n+4};draw()});
+$('zfit').addEventListener('click',()=>{view=null;draw()});
 cv.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY>0?1.15:0.87)},{passive:false});
 
 function renderText(){
  const a=A.assets[st.sym];
+ $('sym').innerHTML=Object.keys(A.assets).filter(k=>C&&C[k]).map(k=>`<button data-v="${esc(k)}" aria-pressed="${k===st.sym}">${esc(A.assets[k].name||k)}</button>`).join('');
  $('headline').textContent=a.headline;$('bias').textContent=a.bias;
  $('keys').innerHTML=a.keys.map(k=>`<div><span>${esc(k.label)}</span><b>${esc(k.value)}</b></div>`).join('');
  $('scen').innerHTML=a.scenarios.map(s=>`<div class="sc"><div class="top"><span>${esc(s.name)}</span><span>${esc(s.prob)}%</span></div>
@@ -148,6 +177,7 @@ function renderText(){
  const kc={res:'--res',sup:'--sup',fib:'--fib',inv:'--inv'};
  $('lv').innerHTML=[...a.levels].sort((x,y)=>y.p-x.p).map(l=>`<span class="dot" style="background:var(${kc[l.kind]||'--mute'})"></span><span>${esc(l.label)}</span><span class="num">${esc(fmt(l.p,a.dp))}</span>`).join('');
  $('log').innerHTML=A.changelog.map(c=>`<p><time>${esc(when(c.t))}</time>${esc(c.text)}</p>`).join('');
+ $('count').innerHTML=(a.count||[]).map(r=>`<tr><td>${esc(r[0])}</td><td><b>${esc(r[1])}</b></td><td>${esc(r[2])}</td></tr>`).join('');
  const sc=a.scalp;
  $('scalp').innerHTML=sc?sc.plan.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join(''):'<tr><td>No scalp levels yet.</td></tr>';
  $('slv').innerHTML=sc?[...sc.levels].sort((x,y)=>y.p-x.p).map(l=>`<span class="dot" style="background:var(--${l.kind==='liq'?'liq':'vp'})"></span><span>${esc(l.label)}</span><span class="num">${esc(fmt(l.p,a.dp))}</span>`).join(''):'';
@@ -217,7 +247,7 @@ async function boot(){
   const [a,c]=await Promise.all([fetch('analysis.json',{cache:'no-store'}).then(r=>r.json()),fetch('candles.json',{cache:'no-store'}).then(r=>r.json())]);
   A=a;C=c;
  }catch(e){$('headline').textContent='Could not load the analysis files.';return}
- if(!A.assets[st.sym])st.sym='BTCUSDT';if(!['1D','4H','1H','15m'].includes(st.tf))st.tf='4H';
+ if(!A.assets[st.sym]||!C[st.sym])st.sym=Object.keys(A.assets).find(k=>C[k]);if(!['1D','4H','1H','15m'].includes(st.tf))st.tf='4H';
  colours();renderText();draw();pull();setInterval(pull,15000);if(location.hostname.indexOf('claude')<0)openWS();
  $('foot').innerHTML='Candles: Bitget USDT-M perpetuals, read '+esc(when(C.fetched))+'. Drag the chart to scroll, tap a candle to read it. Probabilities, not certainty; not financial advice. Live charts: <a href="https://www.bitget.com/futures/usdt/BTCUSDT">Bitget</a> · <a href="https://www.tradingview.com/chart/?symbol=BITGET:BTCUSDT.P">TradingView</a>.';
 }

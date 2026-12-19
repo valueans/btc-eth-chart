@@ -3,6 +3,10 @@
  "updatedNote": "Bitget candles read 13:20 UTC (8:20 AM ET Dec 19). BTC 47,268, ETH 1,562.",
  "changelog": [
   {
+   "t": "2026-12-19T17:45:00Z",
+   "text": "Full count drawn on the chart: B, (1), (2), (3), (4) in progress and the projected (5) path with its zone. (3) now looks done at BTC 47,458.5 / ETH 1,589.38; the drop to 46,622.5 / 1,530.2 is wave (4). Chart opens zoomed out on the whole history, with pinch zoom and a Fit button."
+  },
+  {
    "t": "2026-12-19T17:35:00Z",
    "text": "Scalp levels redone after the drop: BTC 46,673.5 (low 46,622.5, just above the 46,621.9 swing low), ETH 1,533 (low 1,530.2). Both are now in the wave (4) area; BTC must hold 46,474 and ETH 1,508.49."
   },
@@ -12,7 +16,7 @@
   },
   {
    "t": "2026-12-19T13:30:00Z",
-   "text": "New highs: BTC 47,458.5, ETH 1,589.38. Dips held 46,621.9 / 1,547.13. Both 4H closes above 46,474 and 1,541.38 happened, so the stops move up: BTC 44,850 (about breakeven), ETH 1,480. (3) is 0.91x (1) on BTC and 0.85x on ETH; the 47,800 / 1,619 targets are close, so a wave (4) dip is the next thing to plan for."
+   "text": "New highs: BTC 47,458.5, ETH 1,589.38. Dips held 46,621.9 / 1,547.13. Both 4H closes above 46,474 and 1,541.38 happened, so the stops move up: BTC 44,850 (about breakeven), ETH 1,480 (3) is 0.91x (1) on BTC and 0.85x on ETH; the 47,800 / 1,619 targets are close, so a wave (4) dip is the next thing to plan for."
   },
   {
    "t": "2026-12-19T03:35:00Z",
@@ -41,7 +45,7 @@
   "BTCUSDT": {
    "name": "BTC",
    "dp": 1,
-   "headline": "BTC made a new (3) high at 47,458.5; 47,800–47,960 is the last leg, then a wave (4) dip",
+   "headline": "BTC is in wave (4): it swept 46,621.9 and must hold 46,474 for (5) to 48,720–48,840",
    "bias": "Bullish while above 46,474. Count dies below 43,807.1.",
    "keys": [
     {
@@ -50,7 +54,7 @@
     },
     {
      "label": "Next target",
-     "value": "47,800–47,960"
+     "value": "48,720–48,840"
     },
     {
      "label": "Main resistance",
@@ -114,8 +118,15 @@
     {
      "t": 1797668100000,
      "p": 47458.5,
-     "label": "(3)?",
+     "label": "(3)",
      "pos": "above",
+     "deg": "mid"
+    },
+    {
+     "t": 1797701400000,
+     "p": 46622.5,
+     "label": "(4)?",
+     "pos": "below",
      "deg": "mid"
     }
    ],
@@ -168,7 +179,7 @@
     {
      "p": 47458.5,
      "kind": "res",
-     "label": "(3) high so far"
+     "label": "(3) top · resistance"
     },
     {
      "p": 46772,
@@ -235,34 +246,34 @@
    ],
    "scenarios": [
     {
-     "name": "Primary: last push of (3), then (4)",
-     "prob": 50,
-     "path": "Wave v of (3) finishes at 47,800–47,960. Wave (4) dips to 46,950–46,620, then (5) to 48,720–48,840 and 50,266.",
-     "targets": "47,800 · 47,963, then 48,838 · 50,266",
+     "name": "Primary: (3) topped, (4) ending now",
+     "prob": 55,
+     "path": "(3) ended at 47,458.5. (4) finishes inside 46,950–46,620, then (5) rallies to 48,720–48,840, maybe 49,700.",
+     "targets": "48,720 · 48,840 · 49,700 (max 50,274)",
      "invalid": "46,474",
      "rule": "Wave (4) can't overlap the top of wave (1) (46,474)."
     },
     {
-     "name": "Alt: (3) already topped at 47,458.5",
-     "prob": 30,
-     "path": "Wave v was short and overlapping. (4) runs now to 46,950–46,620 and must hold 46,474, then (5) to 47,800+.",
-     "targets": "46,950 · 46,620, then 47,800 · 48,720",
-     "invalid": "46,474",
-     "rule": "Same rule: (4) can't trade below the (1) top 46,474. Below it, (2) is being redrawn deeper (45,540–45,130)."
+     "name": "Alt: (3) still has a last push",
+     "prob": 25,
+     "path": "This dip is only minor wave iv. A new high to 47,800–47,960 comes first, then (4).",
+     "targets": "47,800 · 47,963",
+     "invalid": "45,977.9",
+     "rule": "Minor wave iv can't overlap the top of minor wave i (45,977.9)."
     },
     {
      "name": "Bear: C failed",
      "prob": 20,
-     "path": "Break below 43,807.1, then B low 42,482.4 and lower (MCO bear view: 31.5k–26.4k).",
-     "targets": "42,482 · 40,050",
-     "invalid": "48,719.9",
-     "rule": "Bear diagonal dies above the b high 48,719.9."
+     "path": "Break below 46,474, then 43,807.1. Below that, B low 42,482.4 and lower (MCO bear view 31.5k–26.4k).",
+     "targets": "46,000 · 43,807 · 42,482",
+     "invalid": "47,458.5",
+     "rule": "The bear case needs a lower high; a new high above 47,458.5 ends it."
     }
    ],
    "plan": [
     [
      "Stop",
-     "44,850 now: the 4H close above 46,474 happened."
+     "44,850 now: the 4H close above 46,474 happened. About breakeven"
     ],
     [
      "Add",
@@ -377,12 +388,62 @@
       "A 15m close below 46,474 breaks the wave (4) rule. The thin zone at 46,490–46,525 then lets price drop fast to 46,110–46,000."
      ]
     ]
-   }
+   },
+   "projection": [
+    {
+     "t": 1797811200000,
+     "p": 48780,
+     "label": "(5)",
+     "text": "48,720–48,840 · max 50,274",
+     "pos": "above"
+    }
+   ],
+   "proj_zones": [
+    {
+     "from": 46620,
+     "to": 46950,
+     "t1": 1797668100000,
+     "t2": 1797724800000,
+     "label": "(4) zone · must hold 46,474"
+    }
+   ],
+   "count": [
+    [
+     "B",
+     "42,482.4",
+     "Done, Dec 15"
+    ],
+    [
+     "(1)",
+     "46,474",
+     "Done, Dec 16"
+    ],
+    [
+     "(2)",
+     "43,807.1",
+     "Done, Dec 18"
+    ],
+    [
+     "(3)",
+     "47,458.5",
+     "Likely done, Dec 19. It is 0.91x the size of (1)."
+    ],
+    [
+     "(4)",
+     "46,622.5 so far",
+     "In progress. Zone 46,950–46,620; must hold 46,474."
+    ],
+    [
+     "(5)",
+     "48,720–48,840",
+     "Projected, then 49,700. Can't go past 50,274, because wave 3 can't be the shortest."
+    ]
+   ]
   },
   "ETHUSDT": {
    "name": "ETH",
    "dp": 2,
-   "headline": "ETH made a new high at 1,589.38; 1,603–1,619 is the next target, then a wave (4) dip",
+   "headline": "ETH is in wave (4) at 1,523–1,548; holding 1,508.49 keeps (5) to 1,603–1,630 in play",
    "bias": "Bullish while above 1,508.49. Count dies below 1,414.43.",
    "keys": [
     {
@@ -391,7 +452,7 @@
     },
     {
      "label": "Next target",
-     "value": "1,603–1,619"
+     "value": "1,603–1,630"
     },
     {
      "label": "Must hold",
@@ -455,8 +516,15 @@
     {
      "t": 1797668100000,
      "p": 1589.38,
-     "label": "(3)?",
+     "label": "(3)",
      "pos": "above",
+     "deg": "mid"
+    },
+    {
+     "t": 1797701400000,
+     "p": 1530.2,
+     "label": "(4)?",
+     "pos": "below",
      "deg": "mid"
     }
    ],
@@ -489,12 +557,12 @@
     {
      "p": 1589.38,
      "kind": "res",
-     "label": "(3) high so far"
+     "label": "(3) top · resistance"
     },
     {
      "p": 1573.59,
-     "kind": "sup",
-     "label": "Old high (now support)"
+     "kind": "res",
+     "label": "Old high · resistance"
     },
     {
      "p": 1552.18,
@@ -508,8 +576,8 @@
     },
     {
      "p": 1541.38,
-     "kind": "sup",
-     "label": "A top (old res)"
+     "kind": "res",
+     "label": "A top · now resistance"
     },
     {
      "p": 1522.5,
@@ -566,28 +634,28 @@
    ],
    "scenarios": [
     {
-     "name": "Primary: (3) reaches 1,603–1,619",
+     "name": "Primary: (3) topped, (4) ending now",
      "prob": 55,
-     "path": "Holds 1,547 and pushes to 1,603–1,619. Then (4) to 1,548–1,523, then (5) to 1,690–1,746.",
-     "targets": "1,603 · 1,619, then 1,690 · 1,746",
+     "path": "(3) ended at 1,589.38. (4) finishes in 1,548–1,523, then (5) rallies to 1,603–1,630.",
+     "targets": "1,603 · 1,619 · 1,630 (max 1,705)",
      "invalid": "1,508.49",
      "rule": "Wave (4) can't overlap the top of wave (1) (1,508.49)."
     },
     {
-     "name": "Alt: (3) topped at 1,589.38",
-     "prob": 30,
-     "path": "(4) is running now to 1,548–1,523, then (5) to 1,605–1,630.",
-     "targets": "1,548 · 1,523, then 1,605+",
+     "name": "Alt: deeper (4) flat",
+     "prob": 25,
+     "path": "(4) stretches into 1,513–1,509 before (5) starts. Same targets after.",
+     "targets": "1,513 · 1,509, then 1,603+",
      "invalid": "1,508.49",
      "rule": "Same rule: (4) can't trade below 1,508.49."
     },
     {
      "name": "Bear: C failed",
-     "prob": 15,
-     "path": "Break below 1,414.43, then 1,380–1,304.",
-     "targets": "1,380 · 1,304",
+     "prob": 20,
+     "path": "Break below 1,508.49 runs the stops at 1,489–1,485, then 1,414.43.",
+     "targets": "1,489 · 1,414 · 1,304",
      "invalid": "1,589.38",
-     "rule": "Bear case needs a lower high; dies on a new high above 1,589.38."
+     "rule": "The bear case needs a lower high; a new high above 1,589.38 ends it."
     }
    ],
    "plan": [
@@ -605,7 +673,7 @@
     ],
     [
      "Confirmation",
-     "1H higher low above 1,547, then a 1H close above 1,589.38."
+     "1H higher low above 1,523, then a 1H close back above 1,541.38 (A top)."
     ],
     [
      "Cancel buys",
@@ -703,7 +771,57 @@
       "A 15m close below 1,508.49 likely runs the sell stops under 1,489–1,485 next."
      ]
     ]
-   }
+   },
+   "projection": [
+    {
+     "t": 1797811200000,
+     "p": 1616,
+     "label": "(5)",
+     "text": "1,603–1,630 · max 1,705",
+     "pos": "above"
+    }
+   ],
+   "proj_zones": [
+    {
+     "from": 1523,
+     "to": 1548,
+     "t1": 1797668100000,
+     "t2": 1797724800000,
+     "label": "(4) zone · must hold 1,508.49"
+    }
+   ],
+   "count": [
+    [
+     "B",
+     "1,303.65",
+     "Done, Dec 15"
+    ],
+    [
+     "(1)",
+     "1,508.49",
+     "Done, Dec 16"
+    ],
+    [
+     "(2)",
+     "1,414.43",
+     "Done, Dec 18"
+    ],
+    [
+     "(3)",
+     "1,589.38",
+     "Likely done, Dec 19. It is 0.85x the size of (1)."
+    ],
+    [
+     "(4)",
+     "1,530.2 so far",
+     "In progress. Zone 1,548–1,523; must hold 1,508.49."
+    ],
+    [
+     "(5)",
+     "1,603–1,630",
+     "Projected. Can't go past 1,705, because wave 3 can't be the shortest."
+    ]
+   ]
   }
  },
  "scalpMethod": "Scalp levels use the last 24h of 15m candles and the last 4 days of 1H candles from Bitget. Volume profile spreads each candle's volume evenly across its range (an approximation of true tick volume). Liquidity pools are untaken swing highs and lows on 15m and 1H, plus equal highs and lows where stops tend to sit."

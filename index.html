@@ -81,7 +81,7 @@ footer a{color:var(--acc)}
  </header>
  <div class="bar">
   <div class="seg" id="sym" role="group" aria-label="Coin">
-   <button data-v="BTCUSDT" aria-pressed="true">BTC</button><button data-v="ETHUSDT" aria-pressed="false">ETH</button>
+   
   </div>
   <div class="seg" id="tf" role="group" aria-label="Timeframe">
    <button data-v="1D" aria-pressed="false">1D</button><button data-v="4H" aria-pressed="true">4H</button><button data-v="1H" aria-pressed="false">1H</button><button data-v="15m" aria-pressed="false">15m</button>
@@ -96,7 +96,7 @@ footer a{color:var(--acc)}
   <button class="tog" data-l="scalp" aria-pressed="true">Scalp (1H/15m)</button>
  </div>
 </div>
-<div id="chart"><canvas id="cv" aria-label="Price chart with wave counts and levels"></canvas><div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit" aria-label="Show all">All</button></div><span id="probe"></span></div>
+<div id="chart"><canvas id="cv" aria-label="Price chart with wave counts and levels"></canvas><div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit" aria-label="Fit whole chart">Fit</button></div><span id="probe"></span></div>
 <div class="wrap">
  <div class="legend">
   <span><i style="background:var(--res)"></i>Resistance</span><span><i style="background:var(--sup)"></i>Support</span>
@@ -112,7 +112,7 @@ footer a{color:var(--acc)}
 </div></div>
 <div class="wrap">
  <section><div class="grid">
-  <div><h3>Wave counts</h3><div id="scen"></div></div>
+  <div><h3>Wave count</h3><table id="count"></table><h3 style="margin-top:18px">Scenarios</h3><div id="scen"></div></div>
   <div><h3>Trade plan</h3><table id="plan"></table><p class="note">Position size and orders come from your last screenshot and may be out of date.</p></div>
  </div></section>
  <section><h3>Scalp plan</h3><div class="grid"><table id="scalp"></table><div><div class="lv" id="slv"></div><p class="note" id="smeth"></p></div></div></section>
@@ -123,6 +123,6 @@ footer a{color:var(--acc)}
  <footer id="foot">Candles: Bitget USDT-M perpetuals. Probabilities, not certainty.</footer>
 </div>
 
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>
