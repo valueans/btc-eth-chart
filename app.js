@@ -94,6 +94,7 @@ function render(resetView){
  plines.forEach(o=>{try{cs.removePriceLine(o.pl)}catch(e){}});plines=[];
  if(!b.length){cs.setData([]);return}
  grid={t0:b[0].t,step:b.length>1?b[1].t-b[0].t:STEP[st.tf],n:b.length};
+chart.applyOptions({timeScale:{timeVisible:st.tf!=='1D',secondsVisible:false}});
  cs.applyOptions({priceFormat:{type:'price',precision:dp,minMove:1/10**dp}});
  cs.setData(b.map(k=>({time:sec(k.t),open:k.o,high:k.h,low:k.l,close:k.c})));
  const lastT=b[b.length-1].t;
@@ -167,7 +168,7 @@ function drawOverlay(W,H){
   for(const z of a.proj_zones||[]){const x1=X(floorT(z.t1)),x2=X(snap(z.t2)),y1=Y(Math.max(z.from,z.to)),y2=Y(Math.min(z.from,z.to));
    if([x1,x2,y1,y2].some(v=>v===null))continue;c.fillStyle=rgba(col.fib,.12);c.fillRect(x1,y1,Math.max(2,x2-x1),Math.max(2,y2-y1));
    c.strokeStyle=col.fib;c.setLineDash([3,3]);c.strokeRect(x1,y1,Math.max(2,x2-x1),Math.max(2,y2-y1));c.setLineDash([]);
-   c.font='11px Inter,sans-serif';c.textAlign='left';c.fillStyle=col.fib;c.fillText(z.label,Math.max(4,x1+4),y2+11)}
+   c.font='11px Inter,sans-serif';c.textAlign='left';const zw=c.measureText(z.label).width;c.fillStyle=rgba(col.bg,.8);c.fillRect(Math.max(2,x1),y1-17,zw+8,14);c.fillStyle=col.fib;c.fillText(z.label,Math.max(6,x1+4),y1-10)}
   // wave labels
   c.textAlign='center';
   for(const w of a.waves){if(w.t<grid.t0)continue;const x=X(floorT(w.t)),y=Y(w.p);if(x===null||y===null||x<-30||x>pw+30)continue;
