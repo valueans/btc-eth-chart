@@ -72,7 +72,7 @@ function draw(){
  const ln=[];
  a.levels.forEach(l=>{if((l.kind==='fib'&&st.layers.fib)||(l.kind!=='fib'&&st.layers.levels))ln.push(l)});
  if(st.layers.plan)a.plan_lines.forEach(l=>ln.push(l));
- const sc=st.layers.scalp&&a.scalp&&(st.tf==='1H'||st.tf==='15m');
+ const sc=(st.layers.scalp&&(st.tf==='1H'||st.tf==='15m'))?a.scalp:null;
  if(sc){(sc.levels||[]).forEach(l=>ln.push(l));
   for(const z of sc.zones||[]){const t=Math.min(z.from,z.to),u=Math.max(z.from,z.to);if(u<lo||t>hi)continue;
    const y1=Y(Math.min(u,hi)),y2=Y(Math.max(t,lo));ctx.globalAlpha=.16;ctx.fillStyle=z.side==='short'?col.dn:col.up;ctx.fillRect(0,y1,pw,Math.max(2,y2-y1));
