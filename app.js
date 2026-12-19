@@ -31,11 +31,16 @@ function bars(sym,tf){
  return d.c.map((k,i)=>({t:d.t0+i*d.step,o:k[0],h:k[1],l:k[2],c:k[3]}));
 }
 const STEP={'1D':864e5,'4H':144e5,'1H':36e5,'15m':9e5};
-let chart=null,cs=null,extra=[],plines=[],grid={t0:0,step:9e5,n:0},ov=null,octx=null,dirty=true,lastKey='',resetNext=true;
+let chart=null,cs=null,extra=[],plines=[],grid={t0:0,step:9e5,n:0,b:[]},ov=null,octx=null,dirty=true,lastKey='',resetNext=true;
 const sec=ms=>Math.round(ms/1000);
-const idx=ms=>(ms-grid.t0)/grid.step;                     // fractional bar index (logical)
-const snap=ms=>grid.t0+Math.round(idx(ms))*grid.step;
-const floorT=ms=>grid.t0+Math.floor(idx(ms)+1e-9)*grid.step;
+// Time <-> bar index using the real candle times, so gaps in exchange history don't shift labels.
+const tAt=i=>{const b=grid.b,n=b.length;if(!n)return grid.t0+i*grid.step;if(i<0)return b[0].t+i*grid.step;if(i>=n)return b[n-1].t+(i-n+1)*grid.step;return b[i].t};
+function idx(ms){const b=grid.b,n=b.length;if(!n)return(ms-grid.t0)/grid.step;
+ if(ms<=b[0].t)return(ms-b[0].t)/grid.step;if(ms>=b[n-1].t)return n-1+(ms-b[n-1].t)/grid.step;
+ let lo=0,hi=n-1;while(hi-lo>1){const m=(lo+hi)>>1;if(b[m].t<=ms)lo=m;else hi=m}
+ return lo+(ms-b[lo].t)/(b[hi].t-b[lo].t)}
+const snap=ms=>tAt(Math.round(idx(ms)));
+const floorT=ms=>tAt(Math.floor(idx(ms)+1e-9));
 function lineStyle(k){return k==='fib'?2:(k==='tp'||k==='entry'||k==='liq'||k==='vp')?1:0}
 function prio(k){return {inv:0,stop:0,res:1,sup:1,entry:2,tp:2,fib:3,liq:4,vp:5}[k]??6}
 // Live scalp levels: volume profile and liquidity pools computed in the browser from Bitget candles,
@@ -141,12 +146,12 @@ function showOHLC(k){
 function render(resetView){
  if(!A||!C||!chart)return;
  const a=A.assets[st.sym],b=bars(st.sym,st.tf),dp=a.dp;
- let oldRange=null;const oldT0=grid.t0;
- if(!resetView){try{oldRange=chart.timeScale().getVisibleLogicalRange()}catch(e){}}
+ let oldRange=null;const lt=x=>{const f=Math.floor(x);return tAt(f)+(x-f)*grid.step};
+ if(!resetView){try{const r=chart.timeScale().getVisibleLogicalRange();if(r&&grid.b.length)oldRange={from:lt(r.from),to:lt(r.to)}}catch(e){}}
  extra.forEach(s=>{try{chart.removeSeries(s)}catch(e){}});extra=[];
  plines.forEach(o=>{try{cs.removePriceLine(o.pl)}catch(e){}});plines=[];
  if(!b.length){cs.setData([]);return}
- grid={t0:b[0].t,step:b.length>1?b[1].t-b[0].t:STEP[st.tf],n:b.length};
+ grid={t0:b[0].t,step:STEP[st.tf]||(b.length>1?b[1].t-b[0].t:9e5),n:b.length,b};
 chart.applyOptions({timeScale:{timeVisible:st.tf!=='1D',secondsVisible:false}});
  cs.applyOptions({priceFormat:{type:'price',precision:dp,minMove:1/10**dp}});
  cs.setData(b.map(k=>({time:sec(k.t),open:k.o,high:k.h,low:k.l,close:k.c})));
@@ -174,7 +179,7 @@ chart.applyOptions({timeScale:{timeVisible:st.tf!=='1D',secondsVisible:false}});
   const pl=cs.createPriceLine({price:l.p,color:c,lineWidth:(l.kind==='inv'||l.kind==='stop')?2:1,lineStyle:lineStyle(l.kind),axisLabelVisible:true,title:l.label,axisLabelColor:c,axisLabelTextColor:'#fff'});
   plines.push({pl,l,shown:true})}
  if(resetView)fit();
- else if(oldRange){const sh=(oldT0-grid.t0)/grid.step;chart.timeScale().setVisibleLogicalRange({from:oldRange.from+sh,to:oldRange.to+sh})}
+ else if(oldRange){chart.timeScale().setVisibleLogicalRange({from:idx(oldRange.from),to:idx(oldRange.to)})}
  $('px').textContent=fmt(b[b.length-1].c,dp);showOHLC(null);dirty=true;
 }
 function fit(){
