@@ -199,6 +199,7 @@ chart.applyOptions({timeScale:{timeVisible:st.tf!=='1D',secondsVisible:false}});
 function fit(){
  const a=A.assets[st.sym],n=grid.n;let e=n+8;
  if(st.layers.waves)(a.projection||[]).forEach(q=>{e=Math.max(e,Math.min(idx(snap(q.t))+5,n+Math.max(60,n*0.25)))});
+ if(st.tf==='1D')pathsOn(a).forEach(p=>p.pts.forEach(q=>{e=Math.max(e,idx(snap(q.t))+8)}));
  const cap={'15m':600,'1H':600,'4H':400,'1D':520}[st.tf]||400;
  const w=a.waves.filter(x=>x.t>=grid.t0).map(x=>idx(x.t));const first=w.length?Math.min(...w)-10:n-cap;
  const from=Math.max(-1,Math.max(n-cap,first));
