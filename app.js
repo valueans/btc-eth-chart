@@ -8,10 +8,9 @@ try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');if(s&&typeof s==='object
 if(!st.layers||typeof st.layers!=='object')st.layers={waves:true,levels:true,fib:true,plan:false,scalp:true};
 if(st.layers.scalp===undefined)st.layers.scalp=true;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
-let A=null,C=null,live={},liveOK=null,col={},mode=null,anchor=null;
-const DKEY=()=>'wavemap.draw.'+st.sym;
-function loadD(){try{return JSON.parse(localStorage.getItem(DKEY())||'[]')}catch(e){return[]}}
-function saveD(d){try{localStorage.setItem(DKEY(),JSON.stringify(d))}catch(e){}}
+let A=null,C=null,live={},liveOK=null,col={};
+// Drawing tools were removed; clear any drawings saved by earlier versions.
+try{Object.keys(localStorage).filter(k=>k.indexOf('wavemap.draw.')===0).forEach(k=>localStorage.removeItem(k))}catch(e){}
 const fmt=(v,dp)=>Number(v).toLocaleString('en-US',{minimumFractionDigits:dp,maximumFractionDigits:dp});
 const when=t=>new Date(t).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
 
@@ -123,7 +122,6 @@ function makeChart(){
  ov=$('ov');octx=ov.getContext('2d');
  chart.timeScale().subscribeVisibleLogicalRangeChange(()=>{dirty=true});
  chart.subscribeCrosshairMove(p=>{const d=p&&p.seriesData&&p.seriesData.get(cs);showOHLC(d&&d.open!==undefined?d:null)});
- chart.subscribeClick(onTap);
  const loop=()=>{tick();requestAnimationFrame(loop)};requestAnimationFrame(loop);
 }
 // Prices the default view must show: (4)/(5) targets and zones, plus key levels near price.
@@ -175,13 +173,6 @@ chart.applyOptions({timeScale:{timeVisible:st.tf!=='1D',secondsVisible:false}});
  for(const l of activeLines(a)){const c=col[l.kind]||col.mute;
   const pl=cs.createPriceLine({price:l.p,color:c,lineWidth:(l.kind==='inv'||l.kind==='stop')?2:1,lineStyle:lineStyle(l.kind),axisLabelVisible:true,title:l.label,axisLabelColor:c,axisLabelTextColor:'#fff'});
   plines.push({pl,l,shown:true})}
- // your drawings
- for(const d of loadD()){
-  if(d.type==='h'){const pl=cs.createPriceLine({price:d.p,color:col.ink,lineWidth:2,lineStyle:0,axisLabelVisible:true,title:'',axisLabelColor:col.ink,axisLabelTextColor:col.bg});plines.push({pl,l:{p:d.p,kind:'mine'},shown:true,mine:true})}
-  else{let t1=snap(d.t1),t2=snap(d.t2);if(t1===t2)continue;if(t1>t2){[t1,t2]=[t2,t1];[d.p1,d.p2]=[d.p2,d.p1]}
-   if(t1<grid.t0||t2>endT)continue;
-   const s=chart.addLineSeries({...base,color:col.ink,lineWidth:2,autoscaleInfoProvider:()=>null});s.setData([{time:sec(t1),value:d.p1},{time:sec(t2),value:d.p2}]);extra.push(s)}
- }
  if(resetView)fit();
  else if(oldRange){const sh=(oldT0-grid.t0)/grid.step;chart.timeScale().setVisibleLogicalRange({from:oldRange.from+sh,to:oldRange.to+sh})}
  $('px').textContent=fmt(b[b.length-1].c,dp);showOHLC(null);dirty=true;
@@ -196,11 +187,11 @@ function fit(){
 function declutter(){
  // axis tags must not cover the live price tag; titles sit inside the chart, so only titles collide with titles
  const ax=[],ti=[];const b=bars(st.sym,st.tf);if(b.length){const y=cs.priceToCoordinate(b[b.length-1].c);if(y!==null)ax.push(y)}
- const order=[...plines].sort((x,y)=>(x.mine?-1:prio(x.l.kind))-(y.mine?-1:prio(y.l.kind)));
+ const order=[...plines].sort((x,y)=>prio(x.l.kind)-prio(y.l.kind));
  for(const o of order){const y=cs.priceToCoordinate(o.l.p),ok=y!==null;
   const showT=ok&&!ti.some(t=>Math.abs(t-y)<15),showA=ok&&!ax.some(t=>Math.abs(t-y)<15);
   if(showT)ti.push(y);if(showA)ax.push(y);
-  const k=showA+'|'+showT;if(k!==o.k){o.k=k;o.pl.applyOptions({axisLabelVisible:showA,title:showT&&!o.mine?o.l.label:''})}}
+  const k=showA+'|'+showT;if(k!==o.k){o.k=k;o.pl.applyOptions({axisLabelVisible:showA,title:showT?o.l.label:''})}}
 }
 function tick(){
  if(!chart||!A)return;const box=$('chart'),W=box.clientWidth,H=box.clientHeight;
@@ -240,23 +231,8 @@ function drawOverlay(W,H){
    c.fillStyle=rgba(col.bg,.85);c.fillRect(cx-half,yy-7,half*2,14);c.fillStyle=col.acc;c.fillText(t2,cx,yy)}
   c.textAlign='left';
  }
- if(anchor){const x=X(anchor.t),y=Y(anchor.p);if(x!==null&&y!==null){c.fillStyle=col.ink;c.beginPath();c.arc(x,y,4.5,0,7);c.fill()}}
  c.restore();
 }
-// Drawing: tap once for a horizontal line, twice for a trend line.
-function onTap(p){
- if(!mode||!p||!p.point)return;const pr=cs.coordinateToPrice(p.point.y);if(pr===null)return;
- const lg=chart.timeScale().coordinateToLogical(p.point.x);if(lg===null)return;const t=grid.t0+Math.round(lg)*grid.step;
- const d=loadD();
- if(mode==='h'){d.push({type:'h',p:+pr.toFixed(4)});saveD(d);setMode(null);render(false);return}
- if(!anchor){anchor={t,p:pr};dirty=true;return}
- d.push({type:'t',t1:anchor.t,p1:anchor.p,t2:t,p2:pr});saveD(d);anchor=null;setMode(null);render(false);
-}
-function setMode(m){mode=mode===m?null:m;anchor=null;dirty=true;
- $('dh').setAttribute('aria-pressed',String(mode==='h'));$('dt').setAttribute('aria-pressed',String(mode==='t'));
- $('hint').textContent=mode==='h'?'Tap the chart where the line goes.':mode==='t'?'Tap the start, then the end of the trend line.':''}
-$('dh').addEventListener('click',()=>setMode('h'));$('dt').addEventListener('click',()=>setMode('t'));
-$('dundo').addEventListener('click',()=>{const d=loadD();d.pop();saveD(d);anchor=null;render(false)});
 function zoom(f){const ts=chart.timeScale(),r=ts.getVisibleLogicalRange();if(!r)return;const c=(r.from+r.to)/2,w=Math.max(10,Math.min(grid.n*3,(r.to-r.from)*f));ts.setVisibleLogicalRange({from:c-w/2,to:c+w/2})}
 $('zin').addEventListener('click',()=>zoom(0.7));$('zout').addEventListener('click',()=>zoom(1.4));
 $('zfit').addEventListener('click',()=>fit());
@@ -330,7 +306,7 @@ function openWS(){
  ws.onclose=()=>{clearInterval(wsPing);wsSub=null;setTimeout(openWS,5000)};
  ws.onerror=()=>{try{ws.close()}catch(e){}};
 }
-const switchTo=()=>{anchor=null;mode=null;setMode(null);renderText();render(true);pull();subscribe();if(liveOK)pullAuto(true)};
+const switchTo=()=>{renderText();render(true);pull();subscribe();if(liveOK)pullAuto(true)};
 $('sym').addEventListener('click',e=>{const v=e.target.dataset&&e.target.dataset.v;if(!v)return;st.sym=v;save();switchTo()});
 $('tf').addEventListener('click',e=>{const v=e.target.dataset&&e.target.dataset.v;if(!v)return;st.tf=v;save();switchTo()});
 $('layers').addEventListener('click',e=>{const l=e.target.dataset&&e.target.dataset.l;if(!l)return;st.layers[l]=!st.layers[l];save();renderText();render(false);chart.priceScale('right').applyOptions({autoScale:true})});
@@ -348,7 +324,7 @@ async function boot(){
  if(!A.assets[st.sym]||!C[st.sym])st.sym=Object.keys(A.assets).find(k=>C[k]);if(!['1D','4H','1H','15m'].includes(st.tf))st.tf='4H';
  if(!LW){$('headline').textContent='The chart library did not load. Reload the page.';return}
  colours();renderText();makeChart();render(true);pull();setInterval(pull,15000);if(location.hostname.indexOf('claude')<0)openWS();
- $('foot').innerHTML='Candles: Bitget USDT-M perpetuals, read '+esc(when(C.fetched))+'. Charts by <a href="https://www.tradingview.com/">TradingView</a> Lightweight Charts. Drag to scroll; pinch or use + and − to zoom; drag the price scale up or down to stretch it, double-tap it to auto-fit; Fit resets both. Line and Trend draw on the chart and stay saved on this device. Probabilities, not certainty; not financial advice. Live charts: <a href="https://www.bitget.com/futures/usdt/BTCUSDT">Bitget</a> · <a href="https://www.tradingview.com/chart/?symbol=BITGET:BTCUSDT.P">TradingView</a>.';
+ $('foot').innerHTML='Candles: Bitget USDT-M perpetuals, read '+esc(when(C.fetched))+'. Charts by <a href="https://www.tradingview.com/">TradingView</a> Lightweight Charts. Drag to scroll; pinch or use + and − to zoom; drag the price scale up or down to stretch it, double-tap it to auto-fit; Fit resets both. Probabilities, not certainty; not financial advice. Live charts: <a href="https://www.bitget.com/futures/usdt/BTCUSDT">Bitget</a> · <a href="https://www.tradingview.com/chart/?symbol=BITGET:BTCUSDT.P">TradingView</a>.';
 }
 boot();
 }
