@@ -61,9 +61,9 @@ section h3{font-size:22px;margin-bottom:12px}
 .sc p{margin:2px 0;font-size:15px}
 .sc .inv{color:var(--inv)}
 .sc small{color:var(--mute);font-size:13px}
-#count,#plan,#scalp{width:100%;border-collapse:collapse;font-size:15px}
-:is(#count,#plan,#scalp) td{padding:9px 8px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
-:is(#count,#plan,#scalp) td:first-child{color:var(--mute);width:34%}
+#count,#countbig,#plan,#scalp{width:100%;border-collapse:collapse;font-size:15px}
+:is(#count,#countbig,#plan,#scalp) td{padding:9px 8px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+:is(#count,#countbig,#plan,#scalp) td:first-child{color:var(--mute);width:34%}
 .lv{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;font-size:15px;align-items:center}
 .lv .dot{width:10px;height:10px;border-radius:50%}
 .lv .num{font-variant-numeric:tabular-nums;font-weight:600;text-align:right}
@@ -72,7 +72,7 @@ ul.f{margin:0;padding-left:18px;font-size:15px}
 footer{padding:20px 0 40px;font-size:13px;color:var(--mute)}
 footer a{color:var(--acc)}
 .note{font-size:13px;color:var(--mute);margin-top:6px}
-@media(max-width:600px){header h1{font-size:18px}.price b{font-size:22px}:is(#count,#plan,#scalp){font-size:14px}}
+@media(max-width:600px){header h1{font-size:18px}.price b{font-size:22px}:is(#count,#countbig,#plan,#scalp){font-size:14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -116,7 +116,7 @@ footer a{color:var(--acc)}
 </div></div>
 <div class="wrap">
  <section><div class="grid">
-  <div><h3>Wave count</h3><table id="count"></table><h3 style="margin-top:18px">Scenarios</h3><div id="scen"></div></div>
+  <div><h3 id="cbh">Larger count (daily)</h3><table id="countbig"></table><h3 style="margin-top:18px">Wave count (C leg)</h3><table id="count"></table><h3 style="margin-top:18px">Scenarios</h3><div id="scen"></div></div>
   <div><h3>Trade plan</h3><table id="plan"></table><p class="note">Position size and orders come from your last screenshot and may be out of date.</p></div>
  </div></section>
  <section><h3>Scalp plan</h3><div class="grid"><table id="scalp"></table><div><div class="lv" id="slv"></div><p class="note" id="smeth"></p></div></div></section>
@@ -128,6 +128,6 @@ footer a{color:var(--acc)}
 </div>
 
 <script src="lw.js?v=423"></script>
-<script src="app.js?v=15"></script>
+<script src="app.js?v=16"></script>
 </body>
 </html>

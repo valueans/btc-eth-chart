@@ -71,6 +71,55 @@
    ],
    "waves": [
     {
+     "t": 1759809600000,
+     "p": 126173.6,
+     "label": "Top",
+     "pos": "above",
+     "deg": "big"
+    },
+    {
+     "t": 1760155200000,
+     "p": 101668.1,
+     "label": "1",
+     "pos": "below",
+     "deg": "big"
+    },
+    {
+     "t": 1761537600000,
+     "p": 116350.6,
+     "label": "2",
+     "pos": "above",
+     "deg": "big"
+    },
+    {
+     "t": 1770350400000,
+     "p": 59900.5,
+     "label": "3",
+     "pos": "below",
+     "deg": "big"
+    },
+    {
+     "t": 1778040000000,
+     "p": 82799,
+     "label": "a",
+     "pos": "above",
+     "deg": "small"
+    },
+    {
+     "t": 1782878400000,
+     "p": 57770,
+     "label": "b",
+     "pos": "below",
+     "deg": "small"
+    },
+    {
+     "t": 1790049600000,
+     "p": 87373,
+     "label": "4",
+     "pos": "above",
+     "deg": "big"
+    },
+    {
      "t": 1796472000000,
      "p": 40791.6,
      "label": "5",
@@ -456,6 +505,106 @@
      "48,720–48,840",
      "Projected, then 49,700. Can't go past ~50,205, because wave 3 can't be the shortest."
     ]
+   ],
+   "paths": [
+    {
+     "name": "Primary 60%: C runs to 52,766+",
+     "style": "solid",
+     "pts": [
+      {
+       "t": 1797811200000,
+       "p": 48780,
+       "label": "i",
+       "pos": "above"
+      },
+      {
+       "t": 1798329600000,
+       "p": 45600,
+       "label": "ii",
+       "pos": "below"
+      },
+      {
+       "t": 1800576000000,
+       "p": 52766,
+       "label": "C",
+       "text": "C = A 52,766 · 1.618 A 59,122",
+       "pos": "above"
+      }
+     ]
+    },
+    {
+     "name": "Alt 40%: C ends early",
+     "style": "dashed",
+     "pts": [
+      {
+       "t": 1797897600000,
+       "p": 49500,
+       "label": "C?",
+       "text": "C ends 48,720–50,205",
+       "pos": "above"
+      },
+      {
+       "t": 1799539200000,
+       "p": 44000,
+       "text": "then lower",
+       "pos": "below"
+      }
+     ]
+    }
+   ],
+   "big_zones": [
+    {
+     "from": 55000,
+     "to": 56000,
+     "label": "Bear view: C top 55–56k"
+    }
+   ],
+   "count_big": [
+    [
+     "Top",
+     "126,173.6",
+     "Oct 6–7, 2025: cycle high"
+    ],
+    [
+     "1",
+     "101,668.1",
+     "Oct 10, 2025 crash low"
+    ],
+    [
+     "2",
+     "116,350.6",
+     "Oct 27, 2025"
+    ],
+    [
+     "3",
+     "59,900.5",
+     "Feb 5–6, 2026"
+    ],
+    [
+     "4",
+     "87,373",
+     "Sep 21–22, 2026. Expanded flat: a 82,799 (May), b 57,770 (Jul), c 87,373"
+    ],
+    [
+     "5",
+     "40,791.6",
+     "Dec 4–5, 2026: end of the decline"
+    ],
+    [
+     "A",
+     "51,075.5",
+     "Dec 9"
+    ],
+    [
+     "B",
+     "42,482.4",
+     "Dec 16 (a 45,625 · b 48,719.9)"
+    ],
+    [
+     "C",
+     "Running",
+     "60%: the (1)–(5) below is only wave i of C, so C reaches C = A 52,766, maybe 1.618 A 59,122. 40%: C ends early at 48,720–50,205. Bear view: C tops at 55–56k at most."
+    ]
    ]
   },
   "ETHUSDT": {
@@ -482,6 +631,55 @@
     }
    ],
    "waves": [
+    {
+     "t": 1756094400000,
+     "p": 4956.31,
+     "label": "Top",
+     "pos": "above",
+     "deg": "big"
+    },
+    {
+     "t": 1760155200000,
+     "p": 3405.79,
+     "label": "1",
+     "pos": "below",
+     "deg": "big"
+    },
+    {
+     "t": 1760414400000,
+     "p": 4289.22,
+     "label": "2",
+     "pos": "above",
+     "deg": "big"
+    },
+    {
+     "t": 1770350400000,
+     "p": 1737.6,
+     "label": "3",
+     "pos": "below",
+     "deg": "big"
+    },
+    {
+     "t": 1776484800000,
+     "p": 2463,
+     "label": "a",
+     "pos": "above",
+     "deg": "small"
+    },
+    {
+     "t": 1780718400000,
+     "p": 1504.11,
+     "label": "b",
+     "pos": "below",
+     "deg": "small"
+    },
+    {
+     "t": 1790049600000,
+     "p": 2806.73,
+     "label": "4",
+     "pos": "above",
+     "deg": "big"
+    },
     {
      "t": 1796472000000,
      "p": 1242.12,
@@ -857,6 +1055,106 @@
      "(5)",
      "1,603–1,630",
      "Projected. Can't go past 1,705, because wave 3 can't be the shortest."
+    ]
+   ],
+   "paths": [
+    {
+     "name": "Primary 60%: C runs to 1,788",
+     "style": "solid",
+     "pts": [
+      {
+       "t": 1797811200000,
+       "p": 1616,
+       "label": "i",
+       "pos": "above"
+      },
+      {
+       "t": 1798329600000,
+       "p": 1460,
+       "label": "ii",
+       "pos": "below"
+      },
+      {
+       "t": 1800576000000,
+       "p": 1788,
+       "label": "C",
+       "text": "C = 1.618 A 1,788 (C = A 1,603)",
+       "pos": "above"
+      }
+     ]
+    },
+    {
+     "name": "Alt 40%: C ends early",
+     "style": "dashed",
+     "pts": [
+      {
+       "t": 1797897600000,
+       "p": 1650,
+       "label": "C?",
+       "text": "C ends 1,603–1,705",
+       "pos": "above"
+      },
+      {
+       "t": 1799539200000,
+       "p": 1400,
+       "text": "then lower",
+       "pos": "below"
+      }
+     ]
+    }
+   ],
+   "big_zones": [
+    {
+     "from": 1718,
+     "to": 1752,
+     "label": "Bear view: C top 1,720–1,750"
+    }
+   ],
+   "count_big": [
+    [
+     "Top",
+     "4,956.31",
+     "Aug 24–25, 2025: cycle high"
+    ],
+    [
+     "1",
+     "3,405.79",
+     "Oct 10, 2025 crash low"
+    ],
+    [
+     "2",
+     "4,289.22",
+     "Oct 13–14, 2025"
+    ],
+    [
+     "3",
+     "1,737.6",
+     "Feb 5–6, 2026"
+    ],
+    [
+     "4",
+     "2,806.73",
+     "Sep 21–22, 2026. Expanded flat: a 2,463 (Apr), b 1,504.11 (Jun), c 2,806.73"
+    ],
+    [
+     "5",
+     "1,242.12",
+     "Dec 4–5, 2026: end of the decline"
+    ],
+    [
+     "A",
+     "1,541.38",
+     "Dec 9"
+    ],
+    [
+     "B",
+     "1,303.65",
+     "Dec 16 (a 1,410.62 · b 1,497.42)"
+    ],
+    [
+     "C",
+     "Running",
+     "60%: the (1)–(5) below is only wave i of C, so C reaches 1.618 A 1,788 (C = A 1,603 is already close). 40%: C ends early at 1,603–1,705. Bear view: C tops at 1,720–1,750 at most."
     ]
    ]
   }

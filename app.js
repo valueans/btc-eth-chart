@@ -31,7 +31,7 @@ function bars(sym,tf){
  return d.c.map((k,i)=>({t:d.t0+i*d.step,o:k[0],h:k[1],l:k[2],c:k[3]}));
 }
 const STEP={'1D':864e5,'4H':144e5,'1H':36e5,'15m':9e5};
-let chart=null,cs=null,extra=[],plines=[],grid={t0:0,step:9e5,n:0,b:[]},ov=null,octx=null,dirty=true,lastKey='',resetNext=true;
+let wavePos=[],pathPos=[],chart=null,cs=null,extra=[],plines=[],grid={t0:0,step:9e5,n:0,b:[]},ov=null,octx=null,dirty=true,lastKey='',resetNext=true;
 const sec=ms=>Math.round(ms/1000);
 // Time <-> bar index using the real candle times, so gaps in exchange history don't shift labels.
 const tAt=i=>{const b=grid.b,n=b.length;if(!n)return grid.t0+i*grid.step;if(i<0)return b[0].t+i*grid.step;if(i>=n)return b[n-1].t+(i-n+1)*grid.step;return b[i].t};
@@ -98,6 +98,7 @@ function scalpOf(a,sym){
  if(au&&!fresh)return{levels:au.levels,zones:sc?sc.zones:[],plan:sc?sc.plan:[],asof:sc&&sc.asof,live:au.asof};
  return sc?{...sc,live:0}:null;
 }
+const pathsOn=a=>st.layers.waves?(a.paths||[]).filter(p=>(p.tfs||['1D','4H']).includes(st.tf)):[];
 function activeLines(a){
  const ln=[];
  a.levels.forEach(l=>{if((l.kind==='fib'&&st.layers.fib)||(l.kind!=='fib'&&st.layers.levels))ln.push(l)});
@@ -135,6 +136,8 @@ function keyPrices(){
  const last=b[b.length-1].c,band=(st.tf==='1H'||st.tf==='15m')?0.08:0.15,out=[];
  if(st.layers.waves){(a.projection||[]).forEach(q=>out.push(q.p));(a.proj_zones||[]).forEach(z=>{out.push(z.from,z.to)})}
  activeLines(a).forEach(l=>{if(Math.abs(l.p/last-1)<=band)out.push(l.p)});
+ pathsOn(a).forEach(p=>p.pts.forEach(q=>out.push(q.p)));
+ if(st.layers.levels&&(st.tf==='1D'||st.tf==='4H'))(a.big_zones||[]).forEach(z=>out.push(z.from,z.to));
  return out;
 }
 function showOHLC(k){
@@ -160,19 +163,30 @@ chart.applyOptions({timeScale:{timeVisible:st.tf!=='1D',secondsVisible:false}});
  let endT=lastT+12*grid.step;
  if(st.layers.waves)(a.projection||[]).forEach(q=>{endT=Math.max(endT,snap(q.t)+10*grid.step)});
  (a.proj_zones||[]).forEach(z=>{endT=Math.max(endT,snap(z.t2)+4*grid.step)});
+ for(const p of pathsOn(a))for(const q of p.pts)endT=Math.max(endT,snap(q.t)+6*grid.step);
  endT=Math.min(endT,lastT+Math.max(60,Math.min(b.length,400))*grid.step);
  const ws=[];for(let t=lastT+grid.step;t<=endT;t+=grid.step)ws.push({time:sec(t)});
  const base={lastValueVisible:false,priceLineVisible:false,crosshairMarkerVisible:false};
  const pad=chart.addLineSeries({...base,color:'rgba(0,0,0,0)',autoscaleInfoProvider:()=>null});pad.setData(ws);extra.push(pad);
- // wave zigzag
+ // wave zigzag: every wave (thin dashed) plus the larger degree on its own (solid)
+ wavePos=[];pathPos=[];
  if(st.layers.waves){
   const pts=[];for(const w of a.waves){if(w.t<grid.t0||w.t>lastT+grid.step)continue;let t=floorT(w.t);
-   if(pts.length&&t<=pts[pts.length-1].t)t=pts[pts.length-1].t+grid.step;pts.push({t,p:w.p})}
+   if(pts.length&&t<=pts[pts.length-1].t)t=pts[pts.length-1].t+grid.step;pts.push({t,p:w.p,w})}
+  wavePos=pts;
   if(pts.length>1){const s=chart.addLineSeries({...base,color:col.fib,lineWidth:2,lineStyle:2});s.setData(pts.map(x=>({time:sec(x.t),value:x.p})));extra.push(s)}
+  const big=pts.filter(x=>x.w.deg==='big');
+  if(big.length>1){const s=chart.addLineSeries({...base,color:rgba(col.ink,.38),lineWidth:3,lineStyle:0,autoscaleInfoProvider:()=>null});s.setData(big.map(x=>({time:sec(x.t),value:x.p})));extra.push(s)}
   const pr=a.projection||[];
   if(pr.length&&pts.length){const q=[pts[pts.length-1]];
    for(const o of pr){let t=snap(o.t);if(t<=q[q.length-1].t)t=q[q.length-1].t+grid.step;q.push({t,p:o.p})}
    const s=chart.addLineSeries({...base,color:col.acc,lineWidth:2,lineStyle:2});s.setData(q.map(x=>({time:sec(x.t),value:x.p})));extra.push(s)}
+  // larger-degree C paths (1D/4H): primary solid, alternate dashed
+  for(const p of pathsOn(a)){if(!pts.length)break;const q=[{t:pts[pts.length-1].t,p:pts[pts.length-1].p}];
+   for(const o of p.pts){let t=snap(o.t);if(t<=q[q.length-1].t)t=q[q.length-1].t+grid.step;q.push({t,p:o.p,o})}
+   const c=p.style==='dashed'?col.dn:col.up;
+   const s=chart.addLineSeries({...base,color:c,lineWidth:p.style==='dashed'?2:3,lineStyle:p.style==='dashed'?2:0});s.setData(q.map(x=>({time:sec(x.t),value:x.p})));extra.push(s);
+   pathPos.push({p,q,c})}
  }
  // levels as price lines (labels on the right axis, like TradingView)
  for(const l of activeLines(a)){const c=col[l.kind]||col.mute;
@@ -185,7 +199,7 @@ chart.applyOptions({timeScale:{timeVisible:st.tf!=='1D',secondsVisible:false}});
 function fit(){
  const a=A.assets[st.sym],n=grid.n;let e=n+8;
  if(st.layers.waves)(a.projection||[]).forEach(q=>{e=Math.max(e,Math.min(idx(snap(q.t))+5,n+Math.max(60,n*0.25)))});
- const cap={'15m':600,'1H':600,'4H':400,'1D':400}[st.tf]||400;
+ const cap={'15m':600,'1H':600,'4H':400,'1D':520}[st.tf]||400;
  const w=a.waves.filter(x=>x.t>=grid.t0).map(x=>idx(x.t));const first=w.length?Math.min(...w)-10:n-cap;
  const from=Math.max(-1,Math.max(n-cap,first));
  chart.priceScale('right').applyOptions({autoScale:true});
@@ -219,18 +233,32 @@ function drawOverlay(W,H){
   for(const z of scz.zones||[]){const y1=Y(Math.max(z.from,z.to)),y2=Y(Math.min(z.from,z.to));if(y1===null||y2===null)continue;
    const cz=z.side==='short'?col.dn:col.up;c.fillStyle=rgba(cz,.14);c.fillRect(0,y1,pw,Math.max(2,y2-y1));
    c.font='11px Inter,sans-serif';c.textAlign='left';const tw=c.measureText(z.label).width;c.fillStyle=rgba(col.bg,.75);c.fillRect(4,(y1+y2)/2-7,tw+8,14);c.fillStyle=cz;c.fillText(z.label,8,(y1+y2)/2)}}
+ if(st.layers.levels)for(const z of a.big_zones||[]){const y1=Y(Math.max(z.from,z.to)),y2=Y(Math.min(z.from,z.to));if(y1===null||y2===null)continue;
+  c.fillStyle=rgba(col.dn,.10);c.fillRect(0,y1,pw,Math.max(2,y2-y1));c.strokeStyle=rgba(col.dn,.5);c.setLineDash([4,4]);c.strokeRect(-1,y1,pw+2,Math.max(2,y2-y1));c.setLineDash([]);
+  c.font='600 11px Inter,sans-serif';c.textAlign='left';const tw=c.measureText(z.label).width;c.fillStyle=rgba(col.bg,.8);c.fillRect(4,(y1+y2)/2-7,tw+8,14);c.fillStyle=col.dn;c.fillText(z.label,8,(y1+y2)/2)}
  if(st.layers.waves){
   // projected zones
   for(const z of a.proj_zones||[]){const x1=X(floorT(z.t1)),x2=X(snap(z.t2)),y1=Y(Math.max(z.from,z.to)),y2=Y(Math.min(z.from,z.to));
    if([x1,x2,y1,y2].some(v=>v===null))continue;c.fillStyle=rgba(col.fib,.12);c.fillRect(x1,y1,Math.max(2,x2-x1),Math.max(2,y2-y1));
    c.strokeStyle=col.fib;c.setLineDash([3,3]);c.strokeRect(x1,y1,Math.max(2,x2-x1),Math.max(2,y2-y1));c.setLineDash([]);
    c.font='11px Inter,sans-serif';c.textAlign='left';const zw=c.measureText(z.label).width;c.fillStyle=rgba(col.bg,.8);c.fillRect(Math.max(2,x1),y1-17,zw+8,14);c.fillStyle=col.fib;c.fillText(z.label,Math.max(6,x1+4),y1-10)}
-  // wave labels
+  // wave labels, placed on the same candles as the zigzag
   c.textAlign='center';
-  for(const w of a.waves){if(w.t<grid.t0)continue;const x=X(floorT(w.t)),y=Y(w.p);if(x===null||y===null||x<-30||x>pw+30)continue;
+  for(const {t,w} of wavePos){const x=X(t),y=Y(w.p);if(x===null||y===null||x<-30||x>pw+30)continue;
    const up=w.pos==='above',big=w.deg==='big';
-   c.font=(big?'600 15px':w.deg==='mid'?'600 13px':'12px')+' "Space Grotesk",Inter,sans-serif';c.fillStyle=w.deg==='small'?col.mute:col.ink;
-   const ty=up?y-12:y+12;c.fillText(w.label,x,ty);c.font='11px Inter,sans-serif';c.fillStyle=col.mute;c.fillText(fmt(w.p,dp),x,up?ty-14:ty+14)}
+   c.font=(big?'700 16px':w.deg==='mid'?'600 13px':'12px')+' "Space Grotesk",Inter,sans-serif';c.fillStyle=w.deg==='small'?col.mute:col.ink;
+   const ty=up?y-12:y+12;
+   if(big){const tw=c.measureText(w.label).width+10;c.strokeStyle=rgba(col.ink,.6);c.lineWidth=1.2;c.beginPath();c.arc(x,ty,Math.max(9,tw/2),0,7);c.stroke()}
+   c.fillText(w.label,x,ty);c.font='11px Inter,sans-serif';c.fillStyle=col.mute;c.fillText(fmt(w.p,dp),x,up?ty-(big?19:14):ty+(big?19:14))}
+  // larger-degree C paths: labels at each point, scenario name at the end
+  for(const {p,q,c:pc} of pathPos){
+   q.forEach((o,i)=>{if(!i||!o.o)return;const x=X(o.t),y=Y(o.p);if(x===null||y===null)return;const up=o.o.pos!=='below';
+    c.fillStyle=pc;c.beginPath();c.arc(x,y,3.5,0,7);c.fill();
+    c.font='600 13px "Space Grotesk",Inter,sans-serif';const ty=up?y-12:y+12;if(o.o.label)c.fillText(o.o.label,x,ty);
+    const t2=o.o.text;if(t2){c.font='11px Inter,sans-serif';const half=c.measureText(t2).width/2+4,cx=Math.max(half,Math.min(pw-half,x)),yy=up?ty-14:ty+14;
+     c.fillStyle=rgba(col.bg,.85);c.fillRect(cx-half,yy-7,half*2,14);c.fillStyle=pc;c.fillText(t2,cx,yy)}});
+   const e=q[q.length-1],x=X(e.t),y=Y(e.p);if(x!==null&&y!==null&&p.name){c.font='600 11px Inter,sans-serif';const tw=c.measureText(p.name).width+8,cx=Math.max(tw/2,Math.min(pw-tw/2,x)),yy=y+(e.o&&e.o.pos==='below'?-30:30);
+    c.fillStyle=rgba(col.bg,.85);c.fillRect(cx-tw/2,yy-8,tw,16);c.fillStyle=pc;c.fillText(p.name,cx,yy)}}
   // projection points
   for(const q of a.projection||[]){const x=X(snap(q.t)),y=Y(q.p);if(x===null||y===null)continue;const up=q.pos!=='below',t2=q.text||fmt(q.p,dp);
    c.fillStyle=col.acc;c.beginPath();c.arc(x,y,3.5,0,7);c.fill();
@@ -257,6 +285,7 @@ function renderText(){
  const kc={res:'--res',sup:'--sup',fib:'--fib',inv:'--inv'};
  $('lv').innerHTML=[...a.levels].sort((x,y)=>y.p-x.p).map(l=>`<span class="dot" style="background:var(${kc[l.kind]||'--mute'})"></span><span>${esc(l.label)}</span><span class="num">${esc(fmt(l.p,a.dp))}</span>`).join('');
  $('log').innerHTML=A.changelog.map(c=>`<p><time>${esc(when(c.t))}</time>${esc(c.text)}</p>`).join('');
+ $('countbig').innerHTML=(a.count_big||[]).map(r=>`<tr><td>${esc(r[0])}</td><td><b>${esc(r[1])}</b></td><td>${esc(r[2])}</td></tr>`).join('');$('cbh').style.display=(a.count_big||[]).length?'':'none';
  $('count').innerHTML=(a.count||[]).map(r=>`<tr><td>${esc(r[0])}</td><td><b>${esc(r[1])}</b></td><td>${esc(r[2])}</td></tr>`).join('');
  const sc=scalpOf(a,st.sym);
  $('scalp').innerHTML=sc?sc.plan.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join(''):'<tr><td>No scalp levels yet.</td></tr>';
