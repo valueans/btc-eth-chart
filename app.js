@@ -51,7 +51,7 @@ function makeChart(){
  chart=LW.createChart(box,{autoSize:true,
   layout:{background:{type:'solid',color:col.bg},textColor:col.mute,fontFamily:'Inter,system-ui,sans-serif',fontSize:12},
   grid:{vertLines:{color:rgba(col.line,.6)},horzLines:{color:rgba(col.line,.6)}},
-  rightPriceScale:{borderColor:col.line,scaleMargins:{top:.06,bottom:.06},minimumWidth:72},
+  rightPriceScale:{borderColor:col.line,scaleMargins:{top:.13,bottom:.06},minimumWidth:72},
   timeScale:{borderColor:col.line,rightOffset:6,barSpacing:7,minBarSpacing:.5,
    tickMarkFormatter:(t,type)=>{const d=new Date(t*1000);
     if(type<=1)return d.toLocaleDateString([], {month:'short',year:type===0?'numeric':undefined});
@@ -139,11 +139,13 @@ function fit(){
 }
 // Hide labels that would sit on top of each other; the most important level wins.
 function declutter(){
- const taken=[];const b=bars(st.sym,st.tf);if(b.length){const y=cs.priceToCoordinate(b[b.length-1].c);if(y!==null)taken.push(y)}
+ // axis tags must not cover the live price tag; titles sit inside the chart, so only titles collide with titles
+ const ax=[],ti=[];const b=bars(st.sym,st.tf);if(b.length){const y=cs.priceToCoordinate(b[b.length-1].c);if(y!==null)ax.push(y)}
  const order=[...plines].sort((x,y)=>(x.mine?-1:prio(x.l.kind))-(y.mine?-1:prio(y.l.kind)));
- for(const o of order){const y=cs.priceToCoordinate(o.l.p);let show=y!==null;
-  if(show&&taken.some(t=>Math.abs(t-y)<16))show=false;if(show)taken.push(y);
-  if(show!==o.shown){o.shown=show;o.pl.applyOptions({axisLabelVisible:show,title:show&&!o.mine?o.l.label:''})}}
+ for(const o of order){const y=cs.priceToCoordinate(o.l.p),ok=y!==null;
+  const showT=ok&&!ti.some(t=>Math.abs(t-y)<15),showA=ok&&!ax.some(t=>Math.abs(t-y)<15);
+  if(showT)ti.push(y);if(showA)ax.push(y);
+  const k=showA+'|'+showT;if(k!==o.k){o.k=k;o.pl.applyOptions({axisLabelVisible:showA,title:showT&&!o.mine?o.l.label:''})}}
 }
 function tick(){
  if(!chart||!A)return;const box=$('chart'),W=box.clientWidth,H=box.clientHeight;
