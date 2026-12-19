@@ -2187,15 +2187,7 @@
     }
    ],
    "plan_lines": [],
-   "projection": [
-    {
-     "t": 1799539200000,
-     "p": 3380,
-     "label": "(5)",
-     "text": "3,410–3,349 · floor 3,134.5",
-     "pos": "below"
-    }
-   ],
+   "projection": [],
    "proj_zones": [],
    "fit_from": "(1)",
    "scenarios": [
