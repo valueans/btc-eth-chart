@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BTC & ETH wave map</title>
-<meta name="claude:search" content="A trading dashboard for BTC and ETH perpetual futures. You switch coin and timeframe and see candlesticks with Elliott wave labels, support and resistance, Fibonacci targets, invalidation prices and a trade plan. Dark charting look like TradingView, with scenario probabilities and a changelog of updates.">
+<title>Wave map: BTC, ETH, SOL, XRP and gold</title>
+<meta name="claude:search" content="A trading dashboard for BTC, ETH, SOL, XRP and gold perpetual futures. You switch coin and timeframe and see candlesticks with Elliott wave labels, support and resistance, Fibonacci targets, invalidation prices and a trade plan. Dark charting look like TradingView, with scenario probabilities and a changelog of updates.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
 <style>
@@ -79,7 +79,7 @@ footer a{color:var(--acc)}
 <body>
 <div class="wrap">
  <header>
-  <h1>BTC & ETH wave map</h1>
+  <h1>Wave map</h1>
   <span class="stamp" id="stamp">Loading analysis…</span>
  </header>
  <div class="bar">
@@ -87,7 +87,6 @@ footer a{color:var(--acc)}
    
   </div>
   <div class="seg" id="tf" role="group" aria-label="Timeframe">
-   <button data-v="1D" aria-pressed="false">1D</button><button data-v="4H" aria-pressed="true">4H</button><button data-v="1H" aria-pressed="false">1H</button><button data-v="15m" aria-pressed="false">15m</button>
   </div>
   <div class="price"><b id="px">–</b><span class="badge" id="feed">snapshot</span></div>
  </div>
@@ -116,10 +115,10 @@ footer a{color:var(--acc)}
 </div></div>
 <div class="wrap">
  <section><div class="grid">
-  <div><h3 id="cbh">Larger count (daily)</h3><table id="countbig"></table><h3 style="margin-top:18px">Wave count (C leg)</h3><table id="count"></table><h3 style="margin-top:18px">Scenarios</h3><div id="scen"></div></div>
+  <div><h3 id="cbh">Larger count (daily)</h3><table id="countbig"></table><h3 style="margin-top:18px" id="ch2">Wave count (C leg)</h3><table id="count"></table><h3 style="margin-top:18px">Scenarios</h3><div id="scen"></div></div>
   <div><h3>Trade plan</h3><table id="plan"></table><p class="note">Position size and orders come from your last screenshot and may be out of date.</p></div>
  </div></section>
- <section><h3>Scalp plan</h3><div class="grid"><table id="scalp"></table><div><div class="lv" id="slv"></div><p class="note" id="smeth"></p></div></div></section>
+ <section id="scalpsec"><h3>Scalp plan</h3><div class="grid"><table id="scalp"></table><div><div class="lv" id="slv"></div><p class="note" id="smeth"></p></div></div></section>
  <section><div class="grid">
   <div><h3>Key levels</h3><div class="lv" id="lv"></div></div>
   <div><h3>What changed</h3><div class="log" id="log"></div><h3 style="margin-top:18px">Fundamentals</h3><ul class="f" id="fund"></ul></div>
@@ -128,6 +127,6 @@ footer a{color:var(--acc)}
 </div>
 
 <script src="lw.js?v=423"></script>
-<script src="app.js?v=18"></script>
+<script src="app.js?v=19"></script>
 </body>
 </html>

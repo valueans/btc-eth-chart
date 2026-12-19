@@ -1,4 +1,4 @@
-// BTC & ETH wave map. Candles and axes: TradingView Lightweight Charts (lw.js, Apache-2.0).
+// Wave map for crypto and gold. Candles and axes: TradingView Lightweight Charts (lw.js, Apache-2.0).
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -30,9 +30,12 @@ function bars(sym,tf){
  const d=C&&C[sym]&&C[sym][tf];if(!d)return[];
  return d.c.map((k,i)=>({t:d.t0+i*d.step,o:k[0],h:k[1],l:k[2],c:k[3]}));
 }
-const STEP={'1D':864e5,'4H':144e5,'1H':36e5,'15m':9e5};
+const STEP={'1W':6048e5,'1D':864e5,'4H':144e5,'1H':36e5,'15m':9e5};
 let wavePos=[],pathPos=[],chart=null,cs=null,extra=[],plines=[],grid={t0:0,step:9e5,n:0,b:[]},ov=null,octx=null,dirty=true,lastKey='',resetNext=true;
 const sec=ms=>Math.round(ms/1000);
+const ALLTF=['1W','1D','4H','1H','15m'];
+const tfsOf=a=>(a&&a.tfs)||['1D','4H','1H','15m'];
+const hiTF=()=>st.tf==='1W'||st.tf==='1D';
 // Time <-> bar index using the real candle times, so gaps in exchange history don't shift labels.
 const tAt=i=>{const b=grid.b,n=b.length;if(!n)return grid.t0+i*grid.step;if(i<0)return b[0].t+i*grid.step;if(i>=n)return b[n-1].t+(i-n+1)*grid.step;return b[i].t};
 function idx(ms){const b=grid.b,n=b.length;if(!n)return(ms-grid.t0)/grid.step;
@@ -98,7 +101,7 @@ function scalpOf(a,sym){
  if(au&&!fresh)return{levels:au.levels,zones:sc?sc.zones:[],plan:sc?sc.plan:[],asof:sc&&sc.asof,live:au.asof};
  return sc?{...sc,live:0}:null;
 }
-const pathsOn=a=>st.layers.waves?(a.paths||[]).filter(p=>(p.tfs||['1D','4H']).includes(st.tf)):[];
+const pathsOn=a=>st.layers.waves?(a.paths||[]).filter(p=>(p.tfs||['1W','1D','4H']).includes(st.tf)):[];
 function activeLines(a){
  const ln=[];
  a.levels.forEach(l=>{if((l.kind==='fib'&&st.layers.fib)||(l.kind!=='fib'&&st.layers.levels))ln.push(l)});
@@ -137,7 +140,7 @@ function keyPrices(){
  if(st.layers.waves){(a.projection||[]).forEach(q=>out.push(q.p));(a.proj_zones||[]).forEach(z=>{out.push(z.from,z.to)})}
  activeLines(a).forEach(l=>{if(Math.abs(l.p/last-1)<=band)out.push(l.p)});
  pathsOn(a).forEach(p=>p.pts.forEach(q=>out.push(q.p)));
- if(st.layers.levels&&(st.tf==='1D'||st.tf==='4H'))(a.big_zones||[]).forEach(z=>out.push(z.from,z.to));
+ if(st.layers.levels&&(hiTF()||st.tf==='4H'))(a.big_zones||[]).forEach(z=>out.push(z.from,z.to));
  return out;
 }
 function showOHLC(k){
@@ -155,7 +158,7 @@ function render(resetView){
  plines.forEach(o=>{try{cs.removePriceLine(o.pl)}catch(e){}});plines=[];
  if(!b.length){cs.setData([]);return}
  grid={t0:b[0].t,step:STEP[st.tf]||(b.length>1?b[1].t-b[0].t:9e5),n:b.length,b};
-chart.applyOptions({timeScale:{timeVisible:st.tf!=='1D',secondsVisible:false}});
+chart.applyOptions({timeScale:{timeVisible:!hiTF(),secondsVisible:false}});
  cs.applyOptions({priceFormat:{type:'price',precision:dp,minMove:1/10**dp}});
  cs.setData(b.map(k=>({time:sec(k.t),open:k.o,high:k.h,low:k.l,close:k.c})));
  const lastT=b[b.length-1].t;
@@ -184,7 +187,7 @@ chart.applyOptions({timeScale:{timeVisible:st.tf!=='1D',secondsVisible:false}});
   // larger-degree C paths (1D/4H): primary solid, alternate dashed
   for(const p of pathsOn(a)){if(!pts.length)break;const q=[{t:pts[pts.length-1].t,p:pts[pts.length-1].p}];
    for(const o of p.pts){let t=snap(o.t);if(t<=q[q.length-1].t)t=q[q.length-1].t+grid.step;q.push({t,p:o.p,o})}
-   const c=p.style==='dashed'?col.dn:col.up;
+   const c=p.color&&col[p.color]?col[p.color]:p.style==='dashed'?col.dn:col.up;
    const s=chart.addLineSeries({...base,color:c,lineWidth:p.style==='dashed'?2:3,lineStyle:p.style==='dashed'?2:0});s.setData(q.map(x=>({time:sec(x.t),value:x.p})));extra.push(s);
    pathPos.push({p,q,c})}
  }
@@ -199,9 +202,9 @@ chart.applyOptions({timeScale:{timeVisible:st.tf!=='1D',secondsVisible:false}});
 function fit(){
  const a=A.assets[st.sym],n=grid.n;let e=n+8;
  if(st.layers.waves)(a.projection||[]).forEach(q=>{e=Math.max(e,Math.min(idx(snap(q.t))+5,n+Math.max(60,n*0.25)))});
- if(st.tf==='1D')pathsOn(a).forEach(p=>p.pts.forEach(q=>{e=Math.max(e,idx(snap(q.t))+8)}));
- const cap={'15m':600,'1H':600,'4H':400,'1D':520}[st.tf]||400;
- const i5=st.tf==='1D'?-1:a.waves.map(x=>x.label).lastIndexOf('5');
+ if(hiTF())pathsOn(a).forEach(p=>p.pts.forEach(q=>{e=Math.max(e,idx(snap(q.t))+8)}));
+ const cap={'15m':600,'1H':600,'4H':400,'1D':520,'1W':400}[st.tf]||400;
+ const i5=hiTF()?-1:(a.fit_from||'5')==='all'?-1:a.waves.map(x=>x.label).lastIndexOf(a.fit_from||'5');
  const w=a.waves.filter((x,i)=>x.t>=grid.t0&&i>=i5).map(x=>idx(x.t));const first=w.length?Math.min(...w)-10:n-cap;
  const from=Math.max(-1,Math.max(n-cap,first));
  chart.priceScale('right').applyOptions({autoScale:true});
@@ -245,9 +248,12 @@ function drawOverlay(W,H){
    c.strokeStyle=col.fib;c.setLineDash([3,3]);c.strokeRect(x1,y1,Math.max(2,x2-x1),Math.max(2,y2-y1));c.setLineDash([]);
    c.font='11px Inter,sans-serif';c.textAlign='left';const zw=c.measureText(z.label).width;c.fillStyle=rgba(col.bg,.8);c.fillRect(Math.max(2,x1),y1-17,zw+8,14);c.fillStyle=col.fib;c.fillText(z.label,Math.max(6,x1+4),y1-10)}
   // wave labels, placed on the same candles as the zigzag
-  c.textAlign='center';
-  for(const {t,w} of wavePos){const x=X(t),y=Y(w.p);if(x===null||y===null||x<-30||x>pw+30)continue;
+  c.textAlign='center';const boxes=[],rk={big:0,mid:1,small:2};
+  const lab=[...wavePos].filter(o=>!(hiTF()&&o.w.deg==='small')).sort((p,q)=>(rk[p.w.deg]??1)-(rk[q.w.deg]??1));
+  for(const {t,w} of lab){const x=X(t),y=Y(w.p);if(x===null||y===null||x<-30||x>pw+30)continue;
    const up=w.pos==='above',big=w.deg==='big';
+   const bx={x1:x-18,x2:x+18,y1:up?y-(big?38:32):y+2,y2:up?y-2:y+(big?38:32)};
+   if(boxes.some(o=>o.x1<bx.x2&&bx.x1<o.x2&&o.y1<bx.y2&&bx.y1<o.y2))continue;boxes.push(bx);
    c.font=(big?'700 16px':w.deg==='mid'?'600 13px':'12px')+' "Space Grotesk",Inter,sans-serif';c.fillStyle=w.deg==='small'?col.mute:col.ink;
    const ty=up?y-12:y+12;
    if(big){const tw=c.measureText(w.label).width+10;c.strokeStyle=rgba(col.ink,.6);c.lineWidth=1.2;c.beginPath();c.arc(x,ty,Math.max(9,tw/2),0,7);c.stroke()}
@@ -278,6 +284,10 @@ $('zfit').addEventListener('click',()=>fit());
 function renderText(){
  const a=A.assets[st.sym];
  $('sym').innerHTML=Object.keys(A.assets).filter(k=>C&&C[k]).map(k=>`<button data-v="${esc(k)}" aria-pressed="${k===st.sym}">${esc(A.assets[k].name||k)}</button>`).join('');
+ $('tf').innerHTML=tfsOf(a).map(t=>`<button data-v="${esc(t)}" aria-pressed="${t===st.tf}">${esc(t)}</button>`).join('');
+ const sc0=(a.tfs||[]).includes('1H')||!a.tfs;$('scalpsec').style.display=sc0?'':'none';document.querySelector('#layers [data-l=scalp]').style.display=sc0?'':'none';
+ $('cbh').textContent=a.count_big_title||'Larger count (daily)';$('ch2').textContent=a.count_title||'Wave count (C leg)';
+ const tv=a.tv||('BITGET:'+st.sym+'.P');const L=$('links');if(L)L.innerHTML=`<a href="https://www.bitget.com/futures/usdt/${encodeURIComponent(st.sym)}">Bitget</a> · <a href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(tv)}">TradingView</a>`;
  $('headline').textContent=a.headline;$('bias').textContent=a.bias;
  $('keys').innerHTML=a.keys.map(k=>`<div><span>${esc(k.label)}</span><b>${esc(k.value)}</b></div>`).join('');
  $('scen').innerHTML=a.scenarios.map(s=>`<div class="sc"><div class="top"><span>${esc(s.name)}</span><span>${esc(s.prob)}%</span></div>
@@ -293,7 +303,7 @@ function renderText(){
  $('scalp').innerHTML=sc?sc.plan.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join(''):'<tr><td>No scalp levels yet.</td></tr>';
  $('slv').innerHTML=sc?[...sc.levels].sort((x,y)=>y.p-x.p).map(l=>`<span class="dot" style="background:var(--${l.kind==='liq'?'liq':'vp'})"></span><span>${esc(l.label)}</span><span class="num">${esc(fmt(l.p,a.dp))}</span>`).join(''):'';
  $('smeth').textContent=(sc&&sc.live?'Levels computed live from Bitget at '+when(sc.live)+'; the zones and plan text are from '+when(sc.asof)+'. ':(sc&&sc.asof?'Scalp levels as of '+when(sc.asof)+'. ':''))+(A.scalpMethod||'');
- $('fund').innerHTML=A.fundamentals.map(f=>`<li>${esc(f)}</li>`).join('');
+ $('fund').innerHTML=(a.fundamentals||A.fundamentals).map(f=>`<li>${esc(f)}</li>`).join('');
  $('stamp').textContent='Analysis updated '+when(A.updated);
  document.querySelectorAll('#sym button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v===st.sym)));
  document.querySelectorAll('#tf button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v===st.tf)));
@@ -301,11 +311,11 @@ function renderText(){
 }
 // Live data. REST fills recent history; the Bitget public WebSocket streams the ticker and the open candle.
 // Both are blocked on claude.ai (the page then keeps its snapshot) and work where the page is hosted openly.
-const WS_TF={'1D':'candle1D','4H':'candle4H','1H':'candle1H','15m':'candle15m'};
+const WS_TF={'1W':'candle1W','1D':'candle1D','4H':'candle4H','1H':'candle1H','15m':'candle15m'};
 let ws=null,wsSub=null,wsPing=null,lastTick={};
 function setFeed(on){$('feed').textContent=on?'live':'snapshot '+(C&&C.fetched?new Date(C.fetched).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):'');$('feed').className=on?'badge live':'badge'}
 // History: the newest 200 candles first, then older pages from history-candles, so you can scroll back months.
-const DEPTH={'15m':2000,'1H':1500,'4H':1100,'1D':1000},deep={};let refit=true;
+const DEPTH={'15m':2000,'1H':1500,'4H':1100,'1D':1000,'1W':400},deep={};let refit=true;
 const rowsOf=j=>(j&&j.data||[]).map(k=>({t:+k[0],o:+k[1],h:+k[2],l:+k[3],c:+k[4]}));
 async function getJ(u){const r=await fetch(u);return r.json()}
 async function loadDeep(sym,tf){
@@ -318,7 +328,7 @@ async function loadDeep(sym,tf){
   const show=()=>{const cur=live[key]||[];const m=new Map();for(const x of rows)m.set(x.t,x);for(const x of cur)if(x.t>=rows[rows.length-1].t)m.set(x.t,x);
    live[key]=[...m.values()].sort((x,y)=>x.t-y.t);if(sym===st.sym&&tf===st.tf){render(fin&&refit);if(fin)refit=false}};
   let fin=false;show();
-  for(let i=0;i<12&&rows.length<DEPTH[tf];i++){
+  for(let i=0;i<12&&rows.length<(DEPTH[tf]||500);i++){
    const older=rowsOf(await getJ(`${base}history-candles?${q}&limit=200&endTime=${rows[0].t-1}`)).filter(x=>x.t<rows[0].t);
    if(!older.length)break;rows=[...older,...rows];
   }
@@ -365,10 +375,11 @@ function openWS(){
  ws.onerror=()=>{try{ws.close()}catch(e){}};
 }
 const switchTo=()=>{refit=true;renderText();render(true);pull();subscribe();if(liveOK)pullAuto(true)};
-$('sym').addEventListener('click',e=>{const v=e.target.dataset&&e.target.dataset.v;if(!v)return;st.sym=v;save();switchTo()});
+$('sym').addEventListener('click',e=>{const v=e.target.dataset&&e.target.dataset.v;if(!v)return;st.sym=v;fixTF();save();switchTo()});
+function fixTF(){const a=A.assets[st.sym],t=tfsOf(a);if(!t.includes(st.tf))st.tf=a.tf0&&t.includes(a.tf0)?a.tf0:t.includes('4H')?'4H':t[0]}
 $('tf').addEventListener('click',e=>{const v=e.target.dataset&&e.target.dataset.v;if(!v)return;st.tf=v;save();switchTo()});
 $('layers').addEventListener('click',e=>{const l=e.target.dataset&&e.target.dataset.l;if(!l)return;st.layers[l]=!st.layers[l];save();renderText();render(false);chart.priceScale('right').applyOptions({autoScale:true})});
-addEventListener('keydown',e=>{const tfs=['1D','4H','1H','15m'];if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+addEventListener('keydown',e=>{const tfs=tfsOf(A&&A.assets[st.sym]);if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
  const i=tfs.indexOf(st.tf)+(e.key==='ArrowRight'?1:-1);if(tfs[i]){st.tf=tfs[i];save();switchTo()}});
 const re=()=>{colours();if(chart){chart.remove();chart=null;makeChart();render(true)}};
 new MutationObserver(re).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
@@ -379,10 +390,10 @@ async function boot(){
   const [a,c]=await Promise.all([fetch('analysis.json',{cache:'no-store'}).then(r=>r.json()),fetch('candles.json',{cache:'no-store'}).then(r=>r.json())]);
   A=a;C=c;
  }catch(e){$('headline').textContent='Could not load the analysis files.';return}
- if(!A.assets[st.sym]||!C[st.sym])st.sym=Object.keys(A.assets).find(k=>C[k]);if(!['1D','4H','1H','15m'].includes(st.tf))st.tf='4H';
+ if(!A.assets[st.sym]||!C[st.sym])st.sym=Object.keys(A.assets).find(k=>C[k]);fixTF();
  if(!LW){$('headline').textContent='The chart library did not load. Reload the page.';return}
  colours();renderText();makeChart();render(true);pull();setInterval(pull,15000);if(location.hostname.indexOf('claude')<0)openWS();
- $('foot').innerHTML='Candles: Bitget USDT-M perpetuals, read '+esc(when(C.fetched))+'. Charts by <a href="https://www.tradingview.com/">TradingView</a> Lightweight Charts. Drag to scroll; pinch or use + and − to zoom; drag the price scale up or down to stretch it, double-tap it to auto-fit; Fit resets both. Probabilities, not certainty; not financial advice. Live charts: <a href="https://www.bitget.com/futures/usdt/BTCUSDT">Bitget</a> · <a href="https://www.tradingview.com/chart/?symbol=BITGET:BTCUSDT.P">TradingView</a>.';
+ $('foot').innerHTML='Candles: Bitget USDT-M perpetuals, read '+esc(when(C.fetched))+'. Charts by <a href="https://www.tradingview.com/">TradingView</a> Lightweight Charts. Drag to scroll; pinch or use + and − to zoom; drag the price scale up or down to stretch it, double-tap it to auto-fit; Fit resets both. Probabilities, not certainty; not financial advice. Live charts: <span id="links"></span>.';renderText();
 }
 boot();
 }

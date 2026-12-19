@@ -3,6 +3,10 @@
  "updatedNote": "Bitget candles read 18:20 UTC (1:20 PM ET Dec 19). BTC 46,704, ETH 1,538.",
  "changelog": [
   {
+   "t": "2026-12-19T20:40:00Z",
+   "text": "Added SOL, XRP and gold with their full counts. SOL and XRP move with BTC: wave 5 low Dec 4–5, A top Dec 8–9, B low Dec 16, C up now. Gold: last leg (5) of C down to 3,410–3,349 is the primary (50%); above 3,855.87 the bull alternate takes over. Weekly timeframe added for every coin."
+  },
+  {
    "t": "2026-12-19T18:20:00Z",
    "text": "BTC swept the 46,621.9 low to 46,554 and closed back above it; (4) low is now 46,554 and the (5) cap is ~50,205. Count unchanged: (4) must hold 46,474. ETH rejected 1,547.83 and still holds 1,530.2. Scalp levels rebuilt."
   },
@@ -605,6 +609,13 @@
      "Running",
      "60%: the (1)–(5) below is only wave i of C, so C reaches C = A 52,766, maybe 1.618 A 59,122. 40%: C ends early at 48,720–50,205. Bear view: C tops at 55–56k at most."
     ]
+   ],
+   "tfs": [
+    "1W",
+    "1D",
+    "4H",
+    "1H",
+    "15m"
    ]
   },
   "ETHUSDT": {
@@ -1156,6 +1167,1174 @@
      "Running",
      "60%: the (1)–(5) below is only wave i of C, so C reaches 1.618 A 1,788 (C = A 1,603 is already close). 40%: C ends early at 1,603–1,705. Bear view: C tops at 1,720–1,750 at most."
     ]
+   ],
+   "tfs": [
+    "1W",
+    "1D",
+    "4H",
+    "1H",
+    "15m"
+   ]
+  },
+  "SOLUSDT": {
+   "name": "SOL",
+   "dp": 3,
+   "tfs": [
+    "1W",
+    "1D",
+    "4H",
+    "1H",
+    "15m"
+   ],
+   "headline": "SOL is in wave C up from 52.936; wave (3) of C is running toward 61.9–63.9 while 54.636 holds",
+   "bias": "Bullish while above 54.636. Below 52.936 the bounce has failed and 51.749 is next.",
+   "keys": [
+    {
+     "label": "Count dies below",
+     "value": "54.636"
+    },
+    {
+     "label": "Next target",
+     "value": "61.9–63.9"
+    },
+    {
+     "label": "Main resistance",
+     "value": "63.23 (A top)"
+    },
+    {
+     "label": "C = A",
+     "value": "64.42"
+    }
+   ],
+   "waves": [
+    {
+     "t": 1758254400000,
+     "p": 253.429,
+     "label": "Top",
+     "pos": "above",
+     "deg": "big"
+    },
+    {
+     "t": 1760155200000,
+     "p": 142.8,
+     "label": "1",
+     "pos": "below",
+     "deg": "big"
+    },
+    {
+     "t": 1760414400000,
+     "p": 211.303,
+     "label": "2",
+     "pos": "above",
+     "deg": "big"
+    },
+    {
+     "t": 1770350400000,
+     "p": 67.287,
+     "label": "3",
+     "pos": "below",
+     "deg": "big"
+    },
+    {
+     "t": 1778558400000,
+     "p": 98.344,
+     "label": "a",
+     "pos": "above",
+     "deg": "small"
+    },
+    {
+     "t": 1780372800000,
+     "p": 60.039,
+     "label": "b",
+     "pos": "below",
+     "deg": "small"
+    },
+    {
+     "t": 1790481600000,
+     "p": 124.933,
+     "label": "4",
+     "pos": "above",
+     "deg": "big"
+    },
+    {
+     "t": 1796443200000,
+     "p": 51.749,
+     "label": "5",
+     "pos": "below",
+     "deg": "big"
+    },
+    {
+     "t": 1796788800000,
+     "p": 63.23,
+     "label": "A",
+     "pos": "above",
+     "deg": "big"
+    },
+    {
+     "t": 1796961600000,
+     "p": 55.938,
+     "label": "a",
+     "pos": "below",
+     "deg": "small"
+    },
+    {
+     "t": 1797134400000,
+     "p": 58.682,
+     "label": "b",
+     "pos": "above",
+     "deg": "small"
+    },
+    {
+     "t": 1797480000000,
+     "p": 52.936,
+     "label": "B",
+     "pos": "below",
+     "deg": "big"
+    },
+    {
+     "t": 1797523200000,
+     "p": 58.633,
+     "label": "(1)",
+     "pos": "above",
+     "deg": "mid"
+    },
+    {
+     "t": 1797595200000,
+     "p": 54.636,
+     "label": "(2)",
+     "pos": "below",
+     "deg": "mid"
+    },
+    {
+     "t": 1797681600000,
+     "p": 60.653,
+     "label": "(3)?",
+     "pos": "above",
+     "deg": "mid"
+    }
+   ],
+   "levels": [
+    {
+     "p": 71.512,
+     "kind": "fib",
+     "label": "C = 1.618 A"
+    },
+    {
+     "p": 69.02,
+     "kind": "res",
+     "label": "5-wave 0.236 retrace"
+    },
+    {
+     "p": 64.417,
+     "kind": "fib",
+     "label": "C = A"
+    },
+    {
+     "p": 63.854,
+     "kind": "fib",
+     "label": "(3) = 1.618 (1)"
+    },
+    {
+     "p": 63.23,
+     "kind": "res",
+     "label": "A top · resistance"
+    },
+    {
+     "p": 60.653,
+     "kind": "res",
+     "label": "(3) high so far"
+    },
+    {
+     "p": 58.633,
+     "kind": "sup",
+     "label": "(1) top · support"
+    },
+    {
+     "p": 57.645,
+     "kind": "fib",
+     "label": "(3) 0.5 retrace"
+    },
+    {
+     "p": 54.636,
+     "kind": "inv",
+     "label": "Count dies ((2) low)"
+    },
+    {
+     "p": 52.936,
+     "kind": "inv",
+     "label": "Hard inval (B)"
+    },
+    {
+     "p": 51.749,
+     "kind": "sup",
+     "label": "Wave 5 low"
+    }
+   ],
+   "plan_lines": [],
+   "projection": [
+    {
+     "t": 1797897600000,
+     "p": 62.9,
+     "label": "(3)",
+     "text": "61.9–63.9 · A top 63.23",
+     "pos": "above"
+    }
+   ],
+   "proj_zones": [],
+   "fit_from": "5",
+   "scenarios": [
+    {
+     "name": "Primary: (3) of C still running",
+     "prob": 55,
+     "path": "The rally from 54.636 is wave (3) of C. It runs to 61.9–63.9, dips in (4), then (5) takes out the A top 63.23 toward C = A 64.42.",
+     "targets": "61.9 · 63.85 · 64.42 (stretch 71.5)",
+     "invalid": "54.636",
+     "rule": "Wave (2) can't go below the start of wave (1) at 52.936; below 54.636 this (1)-(2) labelling is wrong."
+    },
+    {
+     "name": "Alt: (3) already topped at 60.653",
+     "prob": 30,
+     "path": "(3) ended at 60.653, 1.06x of (1). A (4) dip to 58.6–57.6 comes first, then (5) to 62–63.2.",
+     "targets": "58.6 dip, then 62 · 63.2",
+     "invalid": "58.633",
+     "rule": "Wave (4) can't overlap the top of wave (1) at 58.633."
+    },
+    {
+     "name": "Bear: C failed",
+     "prob": 15,
+     "path": "A break of 54.636 and then 52.936 means the bounce is over; 51.749 breaks and wave 5 extends lower.",
+     "targets": "54.6 · 52.9 · 51.7, then ~47",
+     "invalid": "63.23",
+     "rule": "The bear case needs price to stay under the A top; a new high above 63.23 ends it."
+    }
+   ],
+   "plan": [
+    [
+     "Long idea",
+     "Buy the dip at 58.7–59.1 (retest of the (1) top 58.633) after a 1H higher low and a 1H close back above 59.6. Entry ~58.9, SL 58.2."
+    ],
+    [
+     "Take profit",
+     "TP1 62.9 (under the A top, 5.7R). TP2 64.4 (C = A, 7.9R). The stop is tight on purpose; size for it."
+    ],
+    [
+     "Cancel",
+     "On a 1H close below 58.2."
+    ],
+    [
+     "Short?",
+     "No. Only after a tag of 63.2–64.4 and a 4H close back below 62."
+    ]
+   ],
+   "scalp": {
+    "asof": null,
+    "levels": [],
+    "zones": [
+     {
+      "from": 58.633,
+      "to": 59.1,
+      "side": "long",
+      "label": "(1) top retest long"
+     },
+     {
+      "from": 63.0,
+      "to": 63.5,
+      "side": "short",
+      "label": "A top sweep short"
+     }
+    ],
+    "plan": [
+     [
+      "Long A ((1) top retest)",
+      "58.65–59.10. 15m close back above 59.2. Entry ~59.0, SL 58.45. TP1 60.1 (2.0R), TP2 60.65 (3.0R)."
+     ],
+     [
+      "Short (sweep of 63.23)",
+      "Spike into 63.0–63.5 that closes back below 63.0 on 15m. Entry ~63.0, SL 63.7. TP1 61.9 (1.6R), TP2 60.7 (3.3R)."
+     ],
+     [
+      "Warning",
+      "A 15m close below 58.63 breaks the alt count's (4) rule and slows the trend; the primary count only dies below 54.636."
+     ]
+    ]
+   },
+   "count_big_title": "Larger count (daily)",
+   "count_title": "Wave count (C leg)",
+   "count_big": [
+    [
+     "Top",
+     "253.429",
+     "Sep 18, 2025: lower high after the 295.64 high of Jan 2025"
+    ],
+    [
+     "1",
+     "142.8",
+     "Oct 10, 2025 crash low"
+    ],
+    [
+     "2",
+     "211.303",
+     "Oct 13, 2025"
+    ],
+    [
+     "3",
+     "67.287",
+     "Feb 5–6, 2026"
+    ],
+    [
+     "4",
+     "124.933",
+     "Sep 26, 2026. Expanded flat: a 98.344 (May), b 60.039 (Jun), c 124.933"
+    ],
+    [
+     "5",
+     "51.749",
+     "Dec 4–5, 2026: end of the decline"
+    ],
+    [
+     "A",
+     "63.23",
+     "Dec 8–9"
+    ],
+    [
+     "B",
+     "52.936",
+     "Dec 16 (a 55.938 · b 58.682). 0.90 of A"
+    ],
+    [
+     "C",
+     "Running",
+     "60%: C reaches C = A 64.42, maybe 1.618 A 71.51. 40%: C ends early at the A top 62–63.2, then lower. Bear view: C tops at 64–69 at most."
+    ]
+   ],
+   "count": [
+    [
+     "B",
+     "52.936",
+     "Done, Dec 16"
+    ],
+    [
+     "(1)",
+     "58.633",
+     "Done, Dec 17"
+    ],
+    [
+     "(2)",
+     "54.636",
+     "Done, Dec 18 (0.70 of (1))"
+    ],
+    [
+     "(3)",
+     "60.653 so far",
+     "Running. (3) = (1) at 60.33 is already passed; 1.618 x (1) is 63.85."
+    ],
+    [
+     "(4)",
+     "Next",
+     "Dip to about 59–57.6. Can't go below 58.633."
+    ],
+    [
+     "(5)",
+     "63.2–64.4",
+     "Projected: over the A top to C = A."
+    ]
+   ],
+   "paths": [
+    {
+     "name": "Primary 60%: C runs to 64.4+",
+     "style": "solid",
+     "pts": [
+      {
+       "t": 1797897600000,
+       "p": 62.9,
+       "label": "(3)",
+       "pos": "above"
+      },
+      {
+       "t": 1798156800000,
+       "p": 59.6,
+       "label": "(4)",
+       "pos": "below"
+      },
+      {
+       "t": 1798934400000,
+       "p": 64.417,
+       "label": "C",
+       "pos": "above",
+       "text": "C = A 64.42 · 1.618 A 71.51"
+      }
+     ]
+    },
+    {
+     "name": "Alt 40%: C ends early",
+     "style": "dashed",
+     "pts": [
+      {
+       "t": 1797984000000,
+       "p": 62.6,
+       "label": "C?",
+       "pos": "above",
+       "text": "C ends 62–63.2"
+      },
+      {
+       "t": 1799539200000,
+       "p": 54.0,
+       "label": "",
+       "pos": "below",
+       "text": "then lower"
+      }
+     ]
+    }
+   ],
+   "big_zones": [
+    {
+     "from": 64.4,
+     "to": 69.0,
+     "label": "Bear view: C top 64–69"
+    }
+   ],
+   "fundamentals": [
+    "Headline only, not read: Tradingnews says SOL held about 57 as an issuance cut went live and SOL ETFs had about $14.8M of outflows.",
+    "SOL follows BTC tick for tick this month: same Dec 4–5 low, Dec 8–9 A top and Dec 16 B low.",
+    "Bitget 4H candles: the Dec 19 push over 58.633 came on about twice the volume of the bars before it."
+   ]
+  },
+  "XRPUSDT": {
+   "name": "XRP",
+   "dp": 4,
+   "tfs": [
+    "1W",
+    "1D",
+    "4H",
+    "1H",
+    "15m"
+   ],
+   "headline": "XRP is in wave C up from 0.7147; wave (3) of C is running toward 0.8254–0.8341 while 0.7479 holds",
+   "bias": "Bullish while above 0.7479. Below 0.7147 the bounce has failed and 0.6453 is next.",
+   "keys": [
+    {
+     "label": "Count dies below",
+     "value": "0.7479"
+    },
+    {
+     "label": "Next target",
+     "value": "0.8254–0.8341"
+    },
+    {
+     "label": "Main resistance",
+     "value": "0.8341 (A top)"
+    },
+    {
+     "label": "C = A",
+     "value": "0.9035"
+    }
+   ],
+   "waves": [
+    {
+     "t": 1752811200000,
+     "p": 3.6655,
+     "label": "Top",
+     "pos": "above",
+     "deg": "big"
+    },
+    {
+     "t": 1754193600000,
+     "p": 2.7267,
+     "label": "1",
+     "pos": "below",
+     "deg": "big"
+    },
+    {
+     "t": 1754625600000,
+     "p": 3.3818,
+     "label": "2",
+     "pos": "above",
+     "deg": "big"
+    },
+    {
+     "t": 1770350400000,
+     "p": 1.1172,
+     "label": "3",
+     "pos": "below",
+     "deg": "big"
+    },
+    {
+     "t": 1771128000000,
+     "p": 1.6695,
+     "label": "a",
+     "pos": "above",
+     "deg": "small"
+    },
+    {
+     "t": 1786766400000,
+     "p": 0.9836,
+     "label": "b",
+     "pos": "below",
+     "deg": "small"
+    },
+    {
+     "t": 1787371200000,
+     "p": 1.7007,
+     "label": "4",
+     "pos": "above",
+     "deg": "big"
+    },
+    {
+     "t": 1796443200000,
+     "p": 0.6453,
+     "label": "5",
+     "pos": "below",
+     "deg": "big"
+    },
+    {
+     "t": 1796788800000,
+     "p": 0.8341,
+     "label": "A",
+     "pos": "above",
+     "deg": "big"
+    },
+    {
+     "t": 1796961600000,
+     "p": 0.7599,
+     "label": "a",
+     "pos": "below",
+     "deg": "small"
+    },
+    {
+     "t": 1797134400000,
+     "p": 0.7947,
+     "label": "b",
+     "pos": "above",
+     "deg": "small"
+    },
+    {
+     "t": 1797480000000,
+     "p": 0.7147,
+     "label": "B",
+     "pos": "below",
+     "deg": "big"
+    },
+    {
+     "t": 1797537600000,
+     "p": 0.7922,
+     "label": "(1)",
+     "pos": "above",
+     "deg": "mid"
+    },
+    {
+     "t": 1797595200000,
+     "p": 0.7479,
+     "label": "(2)",
+     "pos": "below",
+     "deg": "mid"
+    },
+    {
+     "t": 1797667200000,
+     "p": 0.8025,
+     "label": "(3)?",
+     "pos": "above",
+     "deg": "mid"
+    }
+   ],
+   "levels": [
+    {
+     "p": 1.0202,
+     "kind": "fib",
+     "label": "C = 1.618 A"
+    },
+    {
+     "p": 0.9035,
+     "kind": "fib",
+     "label": "C = A"
+    },
+    {
+     "p": 0.8944,
+     "kind": "res",
+     "label": "5-wave 0.236 retrace"
+    },
+    {
+     "p": 0.8593,
+     "kind": "res",
+     "label": "Nov 20 low · now resistance"
+    },
+    {
+     "p": 0.8341,
+     "kind": "res",
+     "label": "A top · resistance"
+    },
+    {
+     "p": 0.8254,
+     "kind": "fib",
+     "label": "(3) = (1)"
+    },
+    {
+     "p": 0.8025,
+     "kind": "res",
+     "label": "(3) high so far"
+    },
+    {
+     "p": 0.7922,
+     "kind": "sup",
+     "label": "(1) top · support"
+    },
+    {
+     "p": 0.7479,
+     "kind": "inv",
+     "label": "Count dies ((2) low)"
+    },
+    {
+     "p": 0.7147,
+     "kind": "inv",
+     "label": "Hard inval (B)"
+    },
+    {
+     "p": 0.6453,
+     "kind": "sup",
+     "label": "Wave 5 low"
+    }
+   ],
+   "plan_lines": [],
+   "projection": [
+    {
+     "t": 1797897600000,
+     "p": 0.83,
+     "label": "(3)",
+     "text": "0.8254–0.8341 · A top",
+     "pos": "above"
+    }
+   ],
+   "proj_zones": [],
+   "fit_from": "5",
+   "scenarios": [
+    {
+     "name": "Primary: (3) of C still running",
+     "prob": 55,
+     "path": "The rally from 0.7479 is wave (3) of C. It reaches (3) = (1) at 0.8254 and the A top 0.8341, dips in (4), then (5) heads for C = A 0.9035.",
+     "targets": "0.8254 · 0.8341 · 0.9035 (stretch 1.02)",
+     "invalid": "0.7479",
+     "rule": "Wave (2) can't go below the start of wave (1) at 0.7147; below 0.7479 this (1)-(2) labelling is wrong."
+    },
+    {
+     "name": "Alt: B is not finished",
+     "prob": 25,
+     "path": "The bounce stalls under the A top 0.8341 and drops back to 0.72–0.70 to finish B as a flat, then C starts from there.",
+     "targets": "0.72 · 0.70",
+     "invalid": "0.8341",
+     "rule": "A 4H close above the A top 0.8341 means C is running and B is done."
+    },
+    {
+     "name": "Bear: C failed",
+     "prob": 20,
+     "path": "A break of 0.7147 means the bounce is over; 0.6453 breaks and wave 5 extends lower.",
+     "targets": "0.7479 · 0.7147 · 0.6453, then ~0.60",
+     "invalid": "0.8341",
+     "rule": "The bear case needs price to stay under the A top; a new high above 0.8341 ends it."
+    }
+   ],
+   "plan": [
+    [
+     "Long idea",
+     "Buy 0.7925–0.7860 (retest of the (1) top 0.7922) after a 1H higher low and a 1H close back above 0.8000. Entry ~0.789, SL 0.779."
+    ],
+    [
+     "Take profit",
+     "TP1 0.833 (under the A top, 4.4R). TP2 0.900 (C = A, 11R)."
+    ],
+    [
+     "Cancel",
+     "On a 1H close below 0.779."
+    ],
+    [
+     "Short?",
+     "Only on a rejection at 0.834 that closes the 4H back below 0.820; target 0.79, stop 0.846."
+    ]
+   ],
+   "scalp": {
+    "asof": null,
+    "levels": [],
+    "zones": [
+     {
+      "from": 0.786,
+      "to": 0.7925,
+      "side": "long",
+      "label": "(1) top retest long"
+     },
+     {
+      "from": 0.832,
+      "to": 0.838,
+      "side": "short",
+      "label": "A top sweep short"
+     }
+    ],
+    "plan": [
+     [
+      "Long A ((1) top retest)",
+      "0.7860–0.7925. 15m close back above 0.7930. Entry ~0.790, SL 0.7835. TP1 0.8025 (1.9R), TP2 0.8150 (3.8R)."
+     ],
+     [
+      "Short (sweep of 0.8341)",
+      "Spike into 0.832–0.838 that closes back below 0.832 on 15m. Entry ~0.831, SL 0.840. TP1 0.815 (1.8R), TP2 0.803 (3.1R)."
+     ],
+     [
+      "Warning",
+      "A 15m close below 0.7834 (today's low) loses the (1) top; the primary count only dies below 0.7479."
+     ]
+    ]
+   },
+   "count_big_title": "Larger count (daily)",
+   "count_title": "Wave count (C leg)",
+   "count_big": [
+    [
+     "Top",
+     "3.6655",
+     "Jul 17–18, 2025: cycle high"
+    ],
+    [
+     "1",
+     "2.7267",
+     "Aug 2–3, 2025"
+    ],
+    [
+     "2",
+     "3.3818",
+     "Aug 7–8, 2025"
+    ],
+    [
+     "3",
+     "1.1172",
+     "Feb 5–6, 2026 (the Oct 10 crash wick 1.1849 sits inside 3)"
+    ],
+    [
+     "4",
+     "1.7007",
+     "Aug 21, 2026. Expanded flat: a 1.6695 (Feb), b 0.9836 (Aug), c 1.7007"
+    ],
+    [
+     "5",
+     "0.6453",
+     "Dec 4–5, 2026: end of the decline"
+    ],
+    [
+     "A",
+     "0.8341",
+     "Dec 8–9"
+    ],
+    [
+     "B",
+     "0.7147",
+     "Dec 16 (a 0.7599 · b 0.7947). 0.63 of A"
+    ],
+    [
+     "C",
+     "Running",
+     "60%: C reaches C = A 0.9035, maybe 1.618 A 1.0202. 40%: C ends early at the A top 0.83–0.85, then lower. Bear view: C tops at 0.89–0.90 at most."
+    ]
+   ],
+   "count": [
+    [
+     "B",
+     "0.7147",
+     "Done, Dec 16"
+    ],
+    [
+     "(1)",
+     "0.7922",
+     "Done, Dec 17"
+    ],
+    [
+     "(2)",
+     "0.7479",
+     "Done, Dec 18 (0.57 of (1))"
+    ],
+    [
+     "(3)",
+     "0.8025 so far",
+     "Running. (3) = (1) is 0.8254; 1.618 x (1) is 0.8733."
+    ],
+    [
+     "(4)",
+     "Next",
+     "Dip after (3). Can't go below 0.7922."
+    ],
+    [
+     "(5)",
+     "0.83–0.90",
+     "Projected: over the A top toward C = A."
+    ]
+   ],
+   "paths": [
+    {
+     "name": "Primary 60%: C runs to 0.90+",
+     "style": "solid",
+     "pts": [
+      {
+       "t": 1797897600000,
+       "p": 0.83,
+       "label": "(3)",
+       "pos": "above"
+      },
+      {
+       "t": 1798156800000,
+       "p": 0.8,
+       "label": "(4)",
+       "pos": "below"
+      },
+      {
+       "t": 1798934400000,
+       "p": 0.9035,
+       "label": "C",
+       "pos": "above",
+       "text": "C = A 0.9035 · 1.618 A 1.0202"
+      }
+     ]
+    },
+    {
+     "name": "Alt 40%: C ends early",
+     "style": "dashed",
+     "pts": [
+      {
+       "t": 1797984000000,
+       "p": 0.84,
+       "label": "C?",
+       "pos": "above",
+       "text": "C ends 0.83–0.85"
+      },
+      {
+       "t": 1799539200000,
+       "p": 0.7,
+       "label": "",
+       "pos": "below",
+       "text": "then lower"
+      }
+     ]
+    }
+   ],
+   "big_zones": [
+    {
+     "from": 0.885,
+     "to": 0.905,
+     "label": "Bear view: C top 0.89–0.90"
+    }
+   ],
+   "fundamentals": [
+    "Headline only, not read: Tradingnews says spot XRP ETFs are holding near their December lows with flat flows.",
+    "XRP follows BTC tick for tick this month: same Dec 4–5 low, Dec 8–9 A top and Dec 16 B low.",
+    "The Aug 21 spike to 1.7007 came on over 10x normal daily volume, and price gave it all back by November (Bitget daily candles)."
+   ]
+  },
+  "XAUUSDT": {
+   "name": "Gold",
+   "dp": 2,
+   "tfs": [
+    "1W",
+    "1D",
+    "4H"
+   ],
+   "tf0": "1D",
+   "tv": "BITGET:XAUUSDT.P",
+   "headline": "Gold is in the last leg (5) of C down from 4,700.72; targets 3,410–3,349 while 3,855.87 caps it",
+   "bias": "Bearish while below 3,855.87. Above it, the bull alternate (C ended at 3,433.58) takes over.",
+   "keys": [
+    {
+     "label": "Bear count dies above",
+     "value": "3,855.87"
+    },
+    {
+     "label": "Next target",
+     "value": "3,410–3,349"
+    },
+    {
+     "label": "Must break",
+     "value": "3,433.58"
+    },
+    {
+     "label": "Floor for (5)",
+     "value": "3,134.5"
+    }
+   ],
+   "waves": [
+    {
+     "t": 1769659200000,
+     "p": 5617.02,
+     "label": "Top",
+     "pos": "above",
+     "deg": "big"
+    },
+    {
+     "t": 1782792000000,
+     "p": 3950.28,
+     "label": "A",
+     "pos": "below",
+     "deg": "big"
+    },
+    {
+     "t": 1787630400000,
+     "p": 4700.72,
+     "label": "B",
+     "pos": "above",
+     "deg": "big"
+    },
+    {
+     "t": 1793419200000,
+     "p": 3880.67,
+     "label": "(1)",
+     "pos": "below",
+     "deg": "mid"
+    },
+    {
+     "t": 1794283200000,
+     "p": 4154.98,
+     "label": "(2)",
+     "pos": "above",
+     "deg": "mid"
+    },
+    {
+     "t": 1795579200000,
+     "p": 3433.58,
+     "label": "(3)",
+     "pos": "below",
+     "deg": "mid"
+    },
+    {
+     "t": 1796875200000,
+     "p": 3855.87,
+     "label": "(4)",
+     "pos": "above",
+     "deg": "mid"
+    },
+    {
+     "t": 1796961600000,
+     "p": 3644.94,
+     "label": "i",
+     "pos": "below",
+     "deg": "small"
+    },
+    {
+     "t": 1797206400000,
+     "p": 3751.39,
+     "label": "ii",
+     "pos": "above",
+     "deg": "small"
+    },
+    {
+     "t": 1797480000000,
+     "p": 3618.53,
+     "label": "iii?",
+     "pos": "below",
+     "deg": "small"
+    }
+   ],
+   "levels": [
+    {
+     "p": 4154.98,
+     "kind": "res",
+     "label": "(2) high"
+    },
+    {
+     "p": 3880.67,
+     "kind": "res",
+     "label": "(1) low · (4) can't reach it"
+    },
+    {
+     "p": 3855.87,
+     "kind": "inv",
+     "label": "Bear count dies ((4) high)"
+    },
+    {
+     "p": 3751.39,
+     "kind": "res",
+     "label": "ii high · short zone"
+    },
+    {
+     "p": 3724.14,
+     "kind": "res",
+     "label": "Dec 17 bounce high"
+    },
+    {
+     "p": 3618.53,
+     "kind": "sup",
+     "label": "Dec 16 low"
+    },
+    {
+     "p": 3593.81,
+     "kind": "sup",
+     "label": "Dec 2–3 lows · alt (2) zone"
+    },
+    {
+     "p": 3507.17,
+     "kind": "sup",
+     "label": "Nov 20 low"
+    },
+    {
+     "p": 3433.58,
+     "kind": "sup",
+     "label": "(3) low"
+    },
+    {
+     "p": 3410.0,
+     "kind": "fib",
+     "label": "(5) = 0.618 (3)"
+    },
+    {
+     "p": 3349.0,
+     "kind": "fib",
+     "label": "(5) = 0.618 (1)"
+    },
+    {
+     "p": 3134.5,
+     "kind": "fib",
+     "label": "(5) floor: can't be longer than (3)"
+    }
+   ],
+   "plan_lines": [],
+   "projection": [
+    {
+     "t": 1799539200000,
+     "p": 3380,
+     "label": "(5)",
+     "text": "3,410–3,349 · floor 3,134.5",
+     "pos": "below"
+    }
+   ],
+   "proj_zones": [],
+   "fit_from": "(1)",
+   "scenarios": [
+    {
+     "name": "Primary: (5) of C down is running",
+     "prob": 50,
+     "path": "C from 4,700.72 needs one more low. (5) from 3,855.87 breaks 3,433.58 and reaches 3,410–3,349. That would end the whole fall from 5,617.",
+     "targets": "3,433.6 · 3,410 · 3,349 (floor 3,134.5)",
+     "invalid": "3,855.87",
+     "rule": "(5) can't start above (4); a move over 3,855.87 means (4) or the whole C is over. (5) also can't be longer than (3), so 3,134.5 is the floor."
+    },
+    {
+     "name": "Alt: C already ended at 3,433.58",
+     "prob": 30,
+     "path": "C finished at 3,433.58 and a new rise began: (1) 3,855.87, (2) now at 3,595–3,620. A daily close over 3,855.87 confirms it; then 4,041 and 4,302.",
+     "targets": "3,855.9 · 4,041 · 4,302",
+     "invalid": "3,433.58",
+     "rule": "Wave (2) can't go below the start of wave (1) at 3,433.58."
+    },
+    {
+     "name": "Range: sideways 3,433–3,856",
+     "prob": 20,
+     "path": "A triangle or flat inside 3,433–3,856 for weeks before the next trend.",
+     "targets": "3,600 ↔ 3,750",
+     "invalid": "3,433.58 / 3,855.87",
+     "rule": "A break of either edge ends the range."
+    }
+   ],
+   "plan": [
+    [
+     "Short idea",
+     "Sell 3,720–3,750 (Dec 17 high and the ii high) after a 4H close back below 3,720. Entry ~3,735, SL 3,862."
+    ],
+    [
+     "Take profit",
+     "TP1 3,440 (2.3R). TP2 3,410 (2.6R). Runner 3,350 (3.0R)."
+    ],
+    [
+     "Long?",
+     "Only after a daily close above 3,855.87: buy the retest of 3,856–3,880, SL 3,700, targets 4,041 / 4,302."
+    ],
+    [
+     "Weekend",
+     "The Bitget gold perp trades on weekends on thin volume; the weekend candles are flat and moves there are less reliable."
+    ]
+   ],
+   "count_big_title": "Larger count (weekly)",
+   "count_title": "Wave count (C of the fall from 5,617)",
+   "count_big": [
+    [
+     "Top",
+     "5,617.02",
+     "Jan 28–29, 2026: all-time high"
+    ],
+    [
+     "A",
+     "3,950.28",
+     "Jun 29–30, 2026"
+    ],
+    [
+     "B",
+     "4,700.72",
+     "Aug 24–25, 2026"
+    ],
+    [
+     "C",
+     "Running",
+     "50%: one more leg down to 3,410–3,349. 30%: C already ended at 3,433.58. C = A would be 3,034, but this C can only reach 3,134.5."
+    ]
+   ],
+   "count": [
+    [
+     "(1)",
+     "3,880.67",
+     "Oct 28, 2026"
+    ],
+    [
+     "(2)",
+     "4,154.98",
+     "Nov 9"
+    ],
+    [
+     "(3)",
+     "3,433.58",
+     "Nov 24"
+    ],
+    [
+     "(4)",
+     "3,855.87",
+     "Dec 9. Didn't reach the (1) low 3,880.67, so the rule holds."
+    ],
+    [
+     "(5)",
+     "Running",
+     "i 3,644.94 (Dec 10), ii 3,751.39 (Dec 14), low so far 3,618.53 (Dec 16). Targets 3,410–3,349; floor 3,134.5."
+    ]
+   ],
+   "paths": [
+    {
+     "name": "Primary 50%: one more low",
+     "style": "solid",
+     "color": "dn",
+     "pts": [
+      {
+       "t": 1799539200000,
+       "p": 3380,
+       "label": "(5)",
+       "pos": "below",
+       "text": "3,410–3,349"
+      }
+     ]
+    },
+    {
+     "name": "Alt 30%: C ended at 3,433.58",
+     "style": "dashed",
+     "color": "up",
+     "pts": [
+      {
+       "t": 1798329600000,
+       "p": 3880,
+       "label": "(1) top broken",
+       "pos": "above"
+      },
+      {
+       "t": 1800576000000,
+       "p": 4041,
+       "label": "(3)",
+       "pos": "above",
+       "text": "4,041 · 4,302"
+      }
+     ]
+    }
+   ],
+   "big_zones": [],
+   "fundamentals": [
+    "Headline only, not read: CNBC on Dec 16, 2026 says gold fell to a two-week low as the dollar and yields rose and Fed hike worries grew.",
+    "Headline only, not read: Nation Thailand says the dollar hit a 21-month high on Dec 16, and gold fell another 1% on Dec 18 as yields rose.",
+    "Headline only, not read: Centrino Capital says the Bank of Japan raised rates to 1.50% on Dec 18.",
+    "A strong dollar and rising yields favour the bear count. A turn in the dollar is the main risk to it."
    ]
   }
  },
