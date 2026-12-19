@@ -302,7 +302,7 @@ function renderText(){
  const sc=scalpOf(a,st.sym);
  $('scalp').innerHTML=sc?sc.plan.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join(''):'<tr><td>No scalp levels yet.</td></tr>';
  $('slv').innerHTML=sc?[...sc.levels].sort((x,y)=>y.p-x.p).map(l=>`<span class="dot" style="background:var(--${l.kind==='liq'?'liq':'vp'})"></span><span>${esc(l.label)}</span><span class="num">${esc(fmt(l.p,a.dp))}</span>`).join(''):'';
- $('smeth').textContent=(sc&&sc.live?'Levels computed live from Bitget at '+when(sc.live)+'; the zones and plan text are from '+when(sc.asof)+'. ':(sc&&sc.asof?'Scalp levels as of '+when(sc.asof)+'. ':''))+(A.scalpMethod||'');
+ $('smeth').textContent=(sc&&sc.live?'Levels computed live from Bitget at '+when(sc.live)+(sc.asof?'; the zones and plan text are from '+when(sc.asof):'')+'. ':(sc&&sc.asof?'Scalp levels as of '+when(sc.asof)+'. ':''))+(A.scalpMethod||'');
  $('fund').innerHTML=(a.fundamentals||A.fundamentals).map(f=>`<li>${esc(f)}</li>`).join('');
  $('stamp').textContent='Analysis updated '+when(A.updated);
  document.querySelectorAll('#sym button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v===st.sym)));
