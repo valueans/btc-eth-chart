@@ -1,0 +1,225 @@
+// BTC & ETH wave map: self-contained canvas chart (no external libraries).
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='wavemap.v1';
+let st={sym:'BTCUSDT',tf:'4H',layers:{waves:true,levels:true,fib:true,plan:false}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');if(s&&typeof s==='object')Object.assign(st,s)}catch(e){}
+if(!st.layers||typeof st.layers!=='object')st.layers={waves:true,levels:true,fib:true,plan:false,scalp:true};
+if(st.layers.scalp===undefined)st.layers.scalp=true;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+let A=null,C=null,live={},liveOK=null,view=null,hover=-1,col={};
+const fmt=(v,dp)=>Number(v).toLocaleString('en-US',{minimumFractionDigits:dp,maximumFractionDigits:dp});
+const when=t=>new Date(t).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+
+// Resolve CSS colours (light-dark() etc.) to plain rgb for the canvas.
+function colours(){
+ const p=$('probe'),out={};
+ for(const n of ['bg','ink','mute','line','panel','acc','up','dn','res','sup','fib','inv','stop','tp','entry','liq','vp']){
+  p.style.color=`var(--${n})`;out[n]=getComputedStyle(p).color||'#888';
+ }
+ col=out;
+}
+function bars(sym,tf){
+ if(live[sym+tf])return live[sym+tf];
+ const d=C&&C[sym]&&C[sym][tf];if(!d)return[];
+ return d.c.map((k,i)=>({t:d.t0+i*d.step,o:k[0],h:k[1],l:k[2],c:k[3]}));
+}
+function barIndex(b,ms){
+ if(!b.length)return -1;const step=b.length>1?b[1].t-b[0].t:1;
+ const i=Math.floor((ms-b[0].t)/step);
+ return i>=0&&i<b.length?i:-1;
+}
+function defaultView(n){const w=Math.min(n,st.tf==='1D'?60:72);return{s:n-w,e:n+4}}
+
+const cv=$('cv'),ctx=cv.getContext('2d');
+function draw(){
+ if(!A||!C)return;
+ const a=A.assets[st.sym],b=bars(st.sym,st.tf),dp=a.dp;
+ const r=cv.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
+ const W=Math.max(300,r.width||cv.parentNode.clientWidth||360),H=Math.max(300,r.height||cv.parentNode.clientHeight||360);
+ cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ ctx.fillStyle=col.bg;ctx.fillRect(0,0,W,H);
+ if(!b.length){ctx.fillStyle=col.mute;ctx.font='14px Inter,sans-serif';ctx.fillText('No candles for this timeframe.',16,30);return}
+ if(!view)view=defaultView(b.length);
+ const padR=W<500?66:80,padB=22,padT=52,pw=W-padR,ph=H-padT-padB;
+ const s=Math.max(0,Math.floor(view.s)),e=Math.min(b.length,Math.ceil(view.e));
+ const vis=b.slice(s,e);
+ let lo=Math.min(...vis.map(x=>x.l)),hi=Math.max(...vis.map(x=>x.h));
+ const pad=(hi-lo)*0.08||hi*0.01;lo-=pad;hi+=pad;
+ const span=view.e-view.s,bw=pw/span;
+ const X=i=>(i-view.s+0.5)*bw, Y=p=>padT+(hi-p)/(hi-lo)*ph;
+ ctx.font='12px Inter,sans-serif';ctx.textBaseline='middle';
+ // grid + price axis
+ const raw=(hi-lo)/5,mag=10**Math.floor(Math.log10(raw)),stepP=[1,2,2.5,5,10].map(m=>m*mag).find(v=>v>=raw);
+ ctx.strokeStyle=col.line;ctx.lineWidth=1;ctx.fillStyle=col.mute;
+ for(let p=Math.ceil(lo/stepP)*stepP;p<hi;p+=stepP){const y=Math.round(Y(p))+.5;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(pw,y);ctx.stroke();ctx.fillText(fmt(p,stepP<1?2:0),pw+6,y)}
+ // time axis
+ const ticks=Math.max(2,Math.floor(pw/90)),every=Math.max(1,Math.round(span/ticks));
+ ctx.textAlign='center';
+ for(let i=s;i<e;i++){if((i-s)%every)continue;const d=new Date(b[i].t);
+  const txt=st.tf==='1D'?d.toLocaleDateString([], {month:'short',day:'numeric'}):(st.tf==='4H'?d.toLocaleDateString([], {month:'short',day:'numeric'})+' '+d.getHours()+'h':d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}));
+  ctx.fillText(txt,X(i),H-padB/2)}
+ ctx.textAlign='left';
+ ctx.save();ctx.beginPath();ctx.rect(0,padT-40,pw,ph+40);ctx.clip();
+ // candles
+ const cw=Math.max(1,bw*0.65);
+ for(let i=s;i<e;i++){const k=b[i],x=X(i),up=k.c>=k.o;ctx.strokeStyle=ctx.fillStyle=up?col.up:col.dn;
+  ctx.beginPath();ctx.moveTo(Math.round(x)+.5,Y(k.h));ctx.lineTo(Math.round(x)+.5,Y(k.l));ctx.stroke();
+  const y1=Y(Math.max(k.o,k.c)),y2=Y(Math.min(k.o,k.c));ctx.fillRect(x-cw/2,y1,cw,Math.max(1,y2-y1))}
+ // price lines
+ const ln=[];
+ a.levels.forEach(l=>{if((l.kind==='fib'&&st.layers.fib)||(l.kind!=='fib'&&st.layers.levels))ln.push(l)});
+ if(st.layers.plan)a.plan_lines.forEach(l=>ln.push(l));
+ const sc=st.layers.scalp&&a.scalp;
+ if(sc){(sc.levels||[]).forEach(l=>ln.push(l));
+  for(const z of sc.zones||[]){const t=Math.min(z.from,z.to),u=Math.max(z.from,z.to);if(u<lo||t>hi)continue;
+   const y1=Y(Math.min(u,hi)),y2=Y(Math.max(t,lo));ctx.globalAlpha=.16;ctx.fillStyle=z.side==='short'?col.dn:col.up;ctx.fillRect(0,y1,pw,Math.max(2,y2-y1));
+   ctx.globalAlpha=1;ctx.font='11px Inter,sans-serif';ctx.fillStyle=z.side==='short'?col.dn:col.up;ctx.textAlign='left';ctx.fillText(z.label,6,(y1+y2)/2)}}
+ const inside=ln.filter(l=>l.p>lo&&l.p<hi).sort((x,y)=>y.p-x.p);
+ inside.forEach(l=>{const y=Math.round(Y(l.p))+.5;ctx.strokeStyle=col[l.kind]||col.mute;ctx.lineWidth=(l.kind==='inv'||l.kind==='stop')?2:1;
+  ctx.setLineDash(l.kind==='fib'?[6,4]:(l.kind==='tp'||l.kind==='entry'||l.kind==='liq'||l.kind==='vp'?[2,3]:[]));ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(pw,y);ctx.stroke()});
+ ctx.setLineDash([]);ctx.lineWidth=1;
+ // wave zigzag + labels
+ if(st.layers.waves){
+  const pts=a.waves.map(w=>({w,i:barIndex(b,w.t)})).filter(p=>p.i>=0);
+  ctx.strokeStyle=col.fib;ctx.lineWidth=1.5;ctx.setLineDash([5,4]);ctx.beginPath();
+  pts.forEach((p,j)=>{const x=X(p.i),y=Y(p.w.p);j?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();ctx.setLineDash([]);ctx.lineWidth=1;
+  ctx.textAlign='center';
+  pts.forEach(p=>{const x=X(p.i),y=Y(p.w.p),upL=p.w.pos==='above',big=p.w.deg==='big';
+   ctx.font=(big?'600 15px':p.w.deg==='mid'?'600 13px':'12px')+' "Space Grotesk",Inter,sans-serif';
+   ctx.fillStyle=p.w.deg==='small'?col.mute:col.ink;
+   const ty=upL?y-12:y+12;ctx.fillText(p.w.label,x,ty);
+   ctx.font='11px Inter,sans-serif';ctx.fillStyle=col.mute;ctx.fillText(fmt(p.w.p,dp),x,upL?ty-14:ty+14)});
+  ctx.textAlign='left';
+ }
+ // line titles (left of axis)
+ ctx.font='11px Inter,sans-serif';
+ let lastY=-99;
+ const tags=inside.map(l=>({l,y:Y(l.p)}));
+ tags.forEach(t=>{if(t.y-lastY<13)t.y=lastY+13;lastY=t.y});
+ tags.forEach(t=>{const c=col[t.l.kind]||col.mute,txt=t.l.label,w=ctx.measureText(txt).width+8;
+  ctx.fillStyle=col.bg;ctx.globalAlpha=.75;ctx.fillRect(pw-w-4,t.y-7,w,14);ctx.globalAlpha=1;ctx.fillStyle=c;ctx.fillText(txt,pw-w,t.y)});
+ ctx.restore();
+ // axis tags
+ tags.forEach(t=>{const c=col[t.l.kind]||col.mute;ctx.fillStyle=c;ctx.fillRect(pw+1,t.y-8,padR-2,16);ctx.fillStyle='#fff';ctx.font='600 11px Inter,sans-serif';ctx.fillText(fmt(t.l.p,dp),pw+5,t.y)});
+ const last=b[b.length-1];
+ if(last.c>lo&&last.c<hi){const y=Y(last.c);ctx.fillStyle=last.c>=last.o?col.up:col.dn;ctx.fillRect(pw+1,y-9,padR-2,18);ctx.fillStyle='#fff';ctx.font='600 12px Inter,sans-serif';ctx.fillText(fmt(last.c,dp),pw+5,y)}
+ // off-chart levels
+ const above=ln.filter(l=>l.p>=hi).sort((x,y)=>x.p-y.p)[0],below=ln.filter(l=>l.p<=lo).sort((x,y)=>y.p-x.p)[0];
+ ctx.font='12px Inter,sans-serif';ctx.fillStyle=col.mute;ctx.textAlign='right';
+ if(above)ctx.fillText('↑ '+above.label+' '+fmt(above.p,dp),pw-6,padT-34);
+ if(below)ctx.fillText('↓ '+below.label+' '+fmt(below.p,dp),pw-6,H-padB-8);
+ ctx.textAlign='left';
+ // hover read-out
+ const hi2=hover>=s&&hover<e?hover:b.length-1,k=b[hi2];
+ if(hover>=s&&hover<e){ctx.strokeStyle=col.mute;ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(X(hover),padT-40);ctx.lineTo(X(hover),H-padB);ctx.stroke();ctx.setLineDash([])}
+ ctx.font='12px Inter,sans-serif';ctx.fillStyle=col.ink;
+ ctx.fillText(`${when(k.t)}  O ${fmt(k.o,dp)} H ${fmt(k.h,dp)} L ${fmt(k.l,dp)} C ${fmt(k.c,dp)}`,W<520?8:150,padT-16>14?(W<520?padT-14:18):14);
+ $('px').textContent=fmt(last.c,dp);
+}
+
+// panning, zoom and tap read-out
+let drag=null;
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,v:{...view},moved:false};cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{
+ const b=bars(st.sym,st.tf),r=cv.getBoundingClientRect(),padR=r.width<500?66:80,bw=(r.width-padR)/(view.e-view.s);
+ if(drag){const dx=e.clientX-drag.x;if(Math.abs(dx)>4)drag.moved=true;const sh=dx/bw;
+  const w=drag.v.e-drag.v.s;let s=drag.v.s-sh;s=Math.max(-w*0.5,Math.min(b.length-w*0.5,s));view={s,e:s+w}}
+ hover=Math.floor(view.s+(e.clientX-r.left)/bw);draw();
+});
+cv.addEventListener('pointerup',()=>{drag=null});
+cv.addEventListener('pointerleave',()=>{if(!drag){hover=-1;draw()}});
+function zoom(f){const b=bars(st.sym,st.tf),c=(view.s+view.e)/2;let w=(view.e-view.s)*f;w=Math.max(15,Math.min(b.length+8,w));view={s:c-w/2,e:c+w/2};
+ if(view.e>b.length+6){view.e=b.length+6;view.s=view.e-w}draw()}
+$('zin').addEventListener('click',()=>zoom(0.7));$('zout').addEventListener('click',()=>zoom(1.4));
+$('zfit').addEventListener('click',()=>{const n=bars(st.sym,st.tf).length;view={s:0,e:n+4};draw()});
+cv.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY>0?1.15:0.87)},{passive:false});
+
+function renderText(){
+ const a=A.assets[st.sym];
+ $('headline').textContent=a.headline;$('bias').textContent=a.bias;
+ $('keys').innerHTML=a.keys.map(k=>`<div><span>${esc(k.label)}</span><b>${esc(k.value)}</b></div>`).join('');
+ $('scen').innerHTML=a.scenarios.map(s=>`<div class="sc"><div class="top"><span>${esc(s.name)}</span><span>${esc(s.prob)}%</span></div>
+  <div class="meter"><i style="width:${Number(s.prob)||0}%"></i></div><p>${esc(s.path)}</p><p><small>Targets</small> ${esc(s.targets)}</p>
+  <p class="inv"><b>Invalidation ${esc(s.invalid)}</b></p><p><small>${esc(s.rule)}</small></p></div>`).join('');
+ $('plan').innerHTML=a.plan.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('');
+ const kc={res:'--res',sup:'--sup',fib:'--fib',inv:'--inv'};
+ $('lv').innerHTML=[...a.levels].sort((x,y)=>y.p-x.p).map(l=>`<span class="dot" style="background:var(${kc[l.kind]||'--mute'})"></span><span>${esc(l.label)}</span><span class="num">${esc(fmt(l.p,a.dp))}</span>`).join('');
+ $('log').innerHTML=A.changelog.map(c=>`<p><time>${esc(when(c.t))}</time>${esc(c.text)}</p>`).join('');
+ const sc=a.scalp;
+ $('scalp').innerHTML=sc?sc.plan.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join(''):'<tr><td>No scalp levels yet.</td></tr>';
+ $('slv').innerHTML=sc?[...sc.levels].sort((x,y)=>y.p-x.p).map(l=>`<span class="dot" style="background:var(--${l.kind==='liq'?'liq':'vp'})"></span><span>${esc(l.label)}</span><span class="num">${esc(fmt(l.p,a.dp))}</span>`).join(''):'';
+ $('smeth').textContent=(sc&&sc.asof?'Scalp levels as of '+when(sc.asof)+'. ':'')+(A.scalpMethod||'');
+ $('fund').innerHTML=A.fundamentals.map(f=>`<li>${esc(f)}</li>`).join('');
+ $('stamp').textContent='Analysis updated '+when(A.updated);
+ document.querySelectorAll('#sym button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v===st.sym)));
+ document.querySelectorAll('#tf button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v===st.tf)));
+ document.querySelectorAll('#layers button').forEach(x=>x.setAttribute('aria-pressed',String(!!st.layers[x.dataset.l])));
+}
+// Live data. REST fills recent history; the Bitget public WebSocket streams the ticker and the open candle.
+// Both are blocked on claude.ai (the page then keeps its snapshot) and work where the page is hosted openly.
+const WS_TF={'1D':'candle1D','4H':'candle4H','1H':'candle1H','15m':'candle15m'};
+let ws=null,wsSub=null,wsPing=null,lastTick={};
+function setFeed(on){$('feed').textContent=on?'live':'snapshot '+(C&&C.fetched?new Date(C.fetched).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):'');$('feed').className=on?'badge live':'badge'}
+async function pull(){
+ if(liveOK===false)return;
+ const sym=st.sym,tf=st.tf;
+ try{
+  const r=await fetch(`https://api.bitget.com/api/v2/mix/market/candles?symbol=${sym}&productType=usdt-futures&granularity=${tf}&limit=200`);
+  const j=await r.json();if(!j.data||!j.data.length)throw 0;
+  const had=bars(sym,tf).length;
+  live[sym+tf]=j.data.map(k=>({t:+k[0],o:+k[1],h:+k[2],l:+k[3],c:+k[4]}));
+  liveOK=true;setFeed(true);
+  if(sym===st.sym&&tf===st.tf){const d=live[sym+tf].length-had;if(view&&d){view.s+=d;view.e+=d}draw()}
+ }catch(e){liveOK=false;if(!ws||ws.readyState!==1)setFeed(false)}
+}
+function mergeBar(sym,tf,k){
+ const key=sym+tf;if(!live[key])live[key]=bars(sym,tf).map(x=>({...x}));
+ const arr=live[key],b={t:+k[0],o:+k[1],h:+k[2],l:+k[3],c:+k[4]},last=arr[arr.length-1];
+ if(!last||b.t>last.t){arr.push(b);if(view&&sym===st.sym&&tf===st.tf&&view.e>=arr.length-2){view.s++;view.e++}}
+ else if(b.t===last.t)arr[arr.length-1]=b;
+}
+function subscribe(){
+ if(!ws||ws.readyState!==1)return;
+ const args=[{instType:'USDT-FUTURES',channel:WS_TF[st.tf],instId:st.sym},{instType:'USDT-FUTURES',channel:'ticker',instId:st.sym}];
+ if(wsSub)ws.send(JSON.stringify({op:'unsubscribe',args:wsSub}));
+ ws.send(JSON.stringify({op:'subscribe',args}));wsSub=args;
+}
+function openWS(){
+ try{ws=new WebSocket('wss://ws.bitget.com/v2/ws/public')}catch(e){ws=null;return}
+ ws.onopen=()=>{subscribe();clearInterval(wsPing);wsPing=setInterval(()=>{try{ws.send('ping')}catch(e){}},25000)};
+ ws.onmessage=ev=>{
+  if(ev.data==='pong')return;let m;try{m=JSON.parse(ev.data)}catch(e){return}
+  if(!m.arg||!m.data)return;const sym=m.arg.instId,ch=m.arg.channel;
+  if(ch==='ticker'){const p=+(m.data[0]&&m.data[0].lastPr);if(p&&sym===st.sym){lastTick[sym]=p;$('px').textContent=fmt(p,A.assets[sym].dp)}setFeed(true);return}
+  const tf=Object.keys(WS_TF).find(k=>WS_TF[k]===ch);if(!tf)return;
+  m.data.forEach(k=>mergeBar(sym,tf,k));setFeed(true);
+  if(sym===st.sym&&tf===st.tf)draw();
+ };
+ ws.onclose=()=>{clearInterval(wsPing);wsSub=null;setTimeout(openWS,5000)};
+ ws.onerror=()=>{try{ws.close()}catch(e){}};
+}
+const reset=()=>{view=null;hover=-1};
+$('sym').addEventListener('click',e=>{const v=e.target.dataset&&e.target.dataset.v;if(!v)return;st.sym=v;save();reset();renderText();draw();pull();subscribe()});
+$('tf').addEventListener('click',e=>{const v=e.target.dataset&&e.target.dataset.v;if(!v)return;st.tf=v;save();reset();renderText();draw();pull();subscribe()});
+$('layers').addEventListener('click',e=>{const l=e.target.dataset&&e.target.dataset.l;if(!l)return;st.layers[l]=!st.layers[l];save();renderText();draw()});
+addEventListener('keydown',e=>{const tfs=['1D','4H','1H','15m'];if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+ const i=tfs.indexOf(st.tf)+(e.key==='ArrowRight'?1:-1);if(tfs[i]){st.tf=tfs[i];save();reset();renderText();draw();pull();subscribe()}});
+const re=()=>{colours();draw()};
+new MutationObserver(re).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',re)}catch(e){}
+const ro=new ResizeObserver(()=>draw());ro.observe($('chart'));
+
+async function boot(){
+ try{
+  const [a,c]=await Promise.all([fetch('analysis.json',{cache:'no-store'}).then(r=>r.json()),fetch('candles.json',{cache:'no-store'}).then(r=>r.json())]);
+  A=a;C=c;
+ }catch(e){$('headline').textContent='Could not load the analysis files.';return}
+ if(!A.assets[st.sym])st.sym='BTCUSDT';if(!['1D','4H','1H','15m'].includes(st.tf))st.tf='4H';
+ colours();renderText();draw();pull();setInterval(pull,15000);if(location.hostname.indexOf('claude')<0)openWS();
+ $('foot').innerHTML='Candles: Bitget USDT-M perpetuals, read '+esc(when(C.fetched))+'. Drag the chart to scroll, tap a candle to read it. Probabilities, not certainty; not financial advice. Live charts: <a href="https://www.bitget.com/futures/usdt/BTCUSDT">Bitget</a> · <a href="https://www.tradingview.com/chart/?symbol=BITGET:BTCUSDT.P">TradingView</a>.';
+}
+boot();
+}

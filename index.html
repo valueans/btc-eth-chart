@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BTC & ETH wave map</title>
+<meta name="claude:search" content="A trading dashboard for BTC and ETH perpetual futures. You switch coin and timeframe and see candlesticks with Elliott wave labels, support and resistance, Fibonacci targets, invalidation prices and a trade plan. Dark charting look like TradingView, with scenario probabilities and a changelog of updates.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b0f0d);--ink:light-dark(#0b0b10,#e6ebe8);--mute:light-dark(#5b6360,#93a09a);
+--line:light-dark(#e3e7e5,#1f2925);--panel:light-dark(#f4f7f5,#121915);
+--acc:#00a862;--accbg:light-dark(#eafaf2,#07261a);
+--up:light-dark(#0a9a5c,#26c281);--dn:light-dark(#d63b3b,#f0605d);
+--res:light-dark(#d63b3b,#f0605d);--sup:light-dark(#0a9a5c,#26c281);--fib:light-dark(#2f6fe0,#6ea3ff);--inv:light-dark(#b8860b,#f2c94c);
+--stop:light-dark(#c03bd6,#d77bf0);--liq:light-dark(#d9730d,#ff9f43);--vp:light-dark(#7048e8,#a78bfa);--tp:light-dark(#0e8a8a,#3fd0d0);--entry:light-dark(#2f6fe0,#6ea3ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:500;line-height:1.1;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header{padding:14px 0 10px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+header h1{font-size:20px}
+.stamp{font-size:13px;color:var(--mute)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-bottom:10px}
+.seg{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:3px}
+.seg button,.tog{font:600 15px Inter,sans-serif;border:0;background:none;color:var(--mute);min-height:40px;min-width:44px;padding:0 12px;border-radius:8px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--acc);color:#fff}
+.tog{border:1px solid var(--line);background:var(--panel)}
+.tog[aria-pressed=true]{color:var(--ink);border-color:var(--acc)}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.price{display:flex;align-items:baseline;gap:10px;margin-left:auto}
+.price b{font:600 26px "Space Grotesk",sans-serif}
+.badge{font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
+.badge.live{border-color:var(--acc);color:var(--acc)}
+#chart{position:relative;height:58vh;min-height:340px;max-height:640px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);touch-action:pan-y}
+#cv{display:block;width:100%;height:100%}
+#probe{position:absolute;width:0;height:0;overflow:hidden}
+.zoom{position:absolute;left:8px;top:8px;display:flex;gap:6px}.zoom button{min-width:40px;min-height:36px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;font:600 16px Inter,sans-serif}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);padding:8px 0}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.hero{background:var(--accbg);padding:22px 0;margin-top:8px}
+.hero h2{font-size:clamp(24px,4.2vw,40px);max-width:24ch}
+.hero p{margin:8px 0 0;color:var(--mute)}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:18px}
+.keys div{border-top:2px solid var(--acc);padding-top:8px}
+.keys span{display:block;font-size:13px;color:var(--mute)}
+.keys b{font:600 22px "Space Grotesk",sans-serif}
+section{padding:26px 0;border-bottom:1px solid var(--line)}
+section h3{font-size:22px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px}
+.sc{padding:12px 0;border-bottom:1px solid var(--line)}
+.sc:last-child{border:0}
+.sc .top{display:flex;justify-content:space-between;gap:10px;font-weight:600}
+.meter{height:8px;background:var(--panel);border-radius:4px;margin:6px 0 8px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--acc)}
+.sc p{margin:2px 0;font-size:15px}
+.sc .inv{color:var(--inv)}
+.sc small{color:var(--mute);font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{padding:9px 8px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{color:var(--mute);width:34%}
+.lv{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;font-size:15px;align-items:center}
+.lv .dot{width:10px;height:10px;border-radius:50%}
+.lv .num{font-variant-numeric:tabular-nums;font-weight:600;text-align:right}
+.log p{margin:0 0 10px;font-size:15px}.log time{display:block;font-size:13px;color:var(--mute)}
+ul.f{margin:0;padding-left:18px;font-size:15px}
+footer{padding:20px 0 40px;font-size:13px;color:var(--mute)}
+footer a{color:var(--acc)}
+.note{font-size:13px;color:var(--mute);margin-top:6px}
+@media(max-width:600px){header h1{font-size:18px}.price b{font-size:22px}table{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header>
+  <h1>BTC & ETH wave map</h1>
+  <span class="stamp" id="stamp">Loading analysis…</span>
+ </header>
+ <div class="bar">
+  <div class="seg" id="sym" role="group" aria-label="Coin">
+   <button data-v="BTCUSDT" aria-pressed="true">BTC</button><button data-v="ETHUSDT" aria-pressed="false">ETH</button>
+  </div>
+  <div class="seg" id="tf" role="group" aria-label="Timeframe">
+   <button data-v="1D" aria-pressed="false">1D</button><button data-v="4H" aria-pressed="true">4H</button><button data-v="1H" aria-pressed="false">1H</button><button data-v="15m" aria-pressed="false">15m</button>
+  </div>
+  <div class="price"><b id="px">–</b><span class="badge" id="feed">snapshot</span></div>
+ </div>
+ <div class="bar" id="layers">
+  <button class="tog" data-l="waves" aria-pressed="true">Waves</button>
+  <button class="tog" data-l="levels" aria-pressed="true">S/R + invalidation</button>
+  <button class="tog" data-l="fib" aria-pressed="true">Fib targets</button>
+  <button class="tog" data-l="plan" aria-pressed="false">My plan</button>
+  <button class="tog" data-l="scalp" aria-pressed="true">Scalp</button>
+ </div>
+</div>
+<div id="chart"><canvas id="cv" aria-label="Price chart with wave counts and levels"></canvas><div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit" aria-label="Show all">All</button></div><span id="probe"></span></div>
+<div class="wrap">
+ <div class="legend">
+  <span><i style="background:var(--res)"></i>Resistance</span><span><i style="background:var(--sup)"></i>Support</span>
+  <span><i style="background:var(--fib)"></i>Fib target</span><span><i style="background:var(--inv)"></i>Invalidation</span>
+  <span><i style="background:var(--stop)"></i>Stop</span><span><i style="background:var(--tp)"></i>Take profit</span>
+  <span><i style="background:var(--liq)"></i>Liquidity</span><span><i style="background:var(--vp)"></i>Volume profile</span>
+ </div>
+</div>
+<div class="hero"><div class="wrap">
+ <h2 id="headline">Loading…</h2>
+ <p id="bias"></p>
+ <div class="keys" id="keys"></div>
+</div></div>
+<div class="wrap">
+ <section><div class="grid">
+  <div><h3>Wave counts</h3><div id="scen"></div></div>
+  <div><h3>Trade plan</h3><table id="plan"></table><p class="note">Position size and orders come from your last screenshot and may be out of date.</p></div>
+ </div></section>
+ <section><h3>Scalp plan</h3><div class="grid"><table id="scalp"></table><div><div class="lv" id="slv"></div><p class="note" id="smeth"></p></div></div></section>
+ <section><div class="grid">
+  <div><h3>Key levels</h3><div class="lv" id="lv"></div></div>
+  <div><h3>What changed</h3><div class="log" id="log"></div><h3 style="margin-top:18px">Fundamentals</h3><ul class="f" id="fund"></ul></div>
+ </div></section>
+ <footer id="foot">Candles: Bitget USDT-M perpetuals. Probabilities, not certainty.</footer>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
