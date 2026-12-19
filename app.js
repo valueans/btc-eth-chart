@@ -8,7 +8,10 @@ try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');if(s&&typeof s==='object
 if(!st.layers||typeof st.layers!=='object')st.layers={waves:true,levels:true,fib:true,plan:false,scalp:true};
 if(st.layers.scalp===undefined)st.layers.scalp=true;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
-let A=null,C=null,live={},liveOK=null,view=null,hover=-1,col={};
+let A=null,C=null,live={},liveOK=null,view=null,hover=-1,hoverY=-1,col={},G=null,mode=null,anchor=null;
+const DKEY=()=>'wavemap.draw.'+st.sym;
+function loadD(){try{return JSON.parse(localStorage.getItem(DKEY())||'[]')}catch(e){return[]}}
+function saveD(d){try{localStorage.setItem(DKEY(),JSON.stringify(d))}catch(e){}}
 const fmt=(v,dp)=>Number(v).toLocaleString('en-US',{minimumFractionDigits:dp,maximumFractionDigits:dp});
 const when=t=>new Date(t).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
 
@@ -53,6 +56,7 @@ function draw(){
  const pad=(hi-lo)*0.08||hi*0.01;lo-=pad;hi+=pad;
  const span=view.e-view.s,bw=pw/span;
  const X=i=>(i-view.s+0.5)*bw, Y=p=>padT+(hi-p)/(hi-lo)*ph;
+ G={padT,ph,lo,hi,pw,bw,s0:view.s,t0:b[0].t,step:b.length>1?b[1].t-b[0].t:1,H,padB};
  ctx.font='12px Inter,sans-serif';ctx.textBaseline='middle';
  // grid + price axis
  const raw=(hi-lo)/5,mag=10**Math.floor(Math.log10(raw)),stepP=[1,2,2.5,5,10].map(m=>m*mag).find(v=>v>=raw);
@@ -68,9 +72,11 @@ function draw(){
  ctx.save();ctx.beginPath();ctx.rect(0,padT-40,pw,ph+40);ctx.clip();
  // candles
  const cw=Math.max(1,bw*0.65);
+ ctx.lineWidth=Math.max(1,Math.min(2,bw*0.18));
  for(let i=s;i<e;i++){const k=b[i],x=X(i),up=k.c>=k.o;ctx.strokeStyle=ctx.fillStyle=up?col.up:col.dn;
   ctx.beginPath();ctx.moveTo(Math.round(x)+.5,Y(k.h));ctx.lineTo(Math.round(x)+.5,Y(k.l));ctx.stroke();
   const y1=Y(Math.max(k.o,k.c)),y2=Y(Math.min(k.o,k.c));ctx.fillRect(x-cw/2,y1,cw,Math.max(1,y2-y1))}
+ ctx.lineWidth=1;
  // price lines
  const ln=[];
  a.levels.forEach(l=>{if((l.kind==='fib'&&st.layers.fib)||(l.kind!=='fib'&&st.layers.levels))ln.push(l)});
@@ -135,11 +141,23 @@ function draw(){
  if(above)ctx.fillText('↑ '+above.label+' '+fmt(above.p,dp),pw-6,padT-14);
  if(below)ctx.fillText('↓ '+below.label+' '+fmt(below.p,dp),pw-6,H-padB-8);
  ctx.textAlign='left';
+ // your drawings (saved in this browser)
+ const Xt=t=>((t-b[0].t)/G.step-view.s+0.5)*bw;
+ ctx.save();ctx.beginPath();ctx.rect(0,padT-40,pw,ph+40);ctx.clip();
+ ctx.strokeStyle=col.ink;ctx.lineWidth=1.5;
+ for(const d of loadD()){ctx.beginPath();if(d.type==='h'){const y=Y(d.p);ctx.moveTo(0,y);ctx.lineTo(pw,y)}else{ctx.moveTo(Xt(d.t1),Y(d.p1));ctx.lineTo(Xt(d.t2),Y(d.p2))}ctx.stroke()}
+ if(anchor){ctx.fillStyle=col.ink;ctx.beginPath();ctx.arc(Xt(anchor.t),Y(anchor.p),4,0,7);ctx.fill()}
+ ctx.restore();ctx.lineWidth=1;
+ for(const d of loadD())if(d.type==='h'&&d.p>lo&&d.p<hi){const y=Y(d.p);ctx.fillStyle=col.ink;ctx.fillRect(pw+1,y-8,padR-2,16);ctx.fillStyle=col.bg;ctx.font='600 11px Inter,sans-serif';ctx.fillText(fmt(d.p,dp),pw+5,y)}
+ // crosshair
+ if(hoverY>padT-40&&hoverY<H-padB&&hover>=s&&hover<e){const pc=hi-(hoverY-padT)/ph*(hi-lo);
+  ctx.strokeStyle=col.mute;ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(0,hoverY);ctx.lineTo(pw,hoverY);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle=col.ink;ctx.fillRect(pw+1,hoverY-9,padR-2,18);ctx.fillStyle=col.bg;ctx.font='600 12px Inter,sans-serif';ctx.fillText(fmt(pc,dp),pw+5,hoverY)}
  // hover read-out
  const hi2=hover>=s&&hover<e?hover:b.length-1,k=b[hi2];
  if(hover>=s&&hover<e){ctx.strokeStyle=col.mute;ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(X(hover),padT-40);ctx.lineTo(X(hover),H-padB);ctx.stroke();ctx.setLineDash([])}
  ctx.font='12px Inter,sans-serif';ctx.fillStyle=col.ink;
- ctx.fillText(`${when(k.t)}  O ${fmt(k.o,dp)} H ${fmt(k.h,dp)} L ${fmt(k.l,dp)} C ${fmt(k.c,dp)}`,W<520?8:150,W<520?padT-30:14);
+ ctx.fillText(`${when(k.t)}  O ${fmt(k.o,dp)} H ${fmt(k.h,dp)} L ${fmt(k.l,dp)} C ${fmt(k.c,dp)}`,8,W<520?padT-30:14);
  $('px').textContent=fmt(last.c,dp);
 }
 
@@ -158,10 +176,23 @@ cv.addEventListener('pointermove',e=>{
  const b=bars(st.sym,st.tf),r=cv.getBoundingClientRect(),padR=r.width<500?66:80,bw=(r.width-padR)/(view.e-view.s);
  if(drag){const dx=e.clientX-drag.x;if(Math.abs(dx)>4)drag.moved=true;const sh=dx/bw;
   const w=drag.v.e-drag.v.s;let s=drag.v.s-sh;s=Math.max(-w*0.5,Math.min(b.length-w*0.5,s));view={s,e:s+w}}
- hover=Math.floor(view.s+(e.clientX-r.left)/bw);draw();
+ hover=Math.floor(view.s+(e.clientX-r.left)/bw);hoverY=e.clientY-r.top;draw();
 });
-cv.addEventListener('pointerup',()=>{drag=null});
-cv.addEventListener('pointerleave',()=>{if(!drag){hover=-1;draw()}});
+cv.addEventListener('pointerup',e=>{const tap=drag&&!drag.moved;drag=null;
+ const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+ if(G){hover=Math.floor(G.s0+x/G.bw);hoverY=y}
+ if(tap&&mode&&G&&x<G.pw&&y>G.padT-40&&y<G.H-G.padB){
+  const p=+(G.hi-(y-G.padT)/G.ph*(G.hi-G.lo)).toFixed(A.assets[st.sym].dp),t=G.t0+(G.s0+x/G.bw-0.5)*G.step,d=loadD();
+  if(mode==='h'){d.push({type:'h',p});saveD(d)}
+  else if(!anchor){anchor={t,p}}
+  else{d.push({type:'t',t1:anchor.t,p1:anchor.p,t2:t,p2:p});saveD(d);anchor=null}
+ }
+ draw()});
+cv.addEventListener('pointerleave',e=>{if(!drag&&e.pointerType==='mouse'){hover=-1;hoverY=-1;draw()}});
+function setMode(m){mode=mode===m?null:m;anchor=null;
+ for(const[id,v]of[['dh','h'],['dt','t']])$(id).setAttribute('aria-pressed',String(mode===v));draw()}
+$('dh').addEventListener('click',()=>setMode('h'));$('dt').addEventListener('click',()=>setMode('t'));
+$('dundo').addEventListener('click',()=>{const d=loadD();d.pop();saveD(d);anchor=null;draw()});
 function zoom(f){const b=bars(st.sym,st.tf),c=(view.s+view.e)/2;let w=(view.e-view.s)*f;w=Math.max(15,Math.min(b.length*1.7,w));view={s:c-w/2,e:c+w/2};
  draw()}
 $('zin').addEventListener('click',()=>zoom(0.7));$('zout').addEventListener('click',()=>zoom(1.4));
@@ -234,7 +265,7 @@ function openWS(){
  ws.onclose=()=>{clearInterval(wsPing);wsSub=null;setTimeout(openWS,5000)};
  ws.onerror=()=>{try{ws.close()}catch(e){}};
 }
-const reset=()=>{view=null;hover=-1};
+const reset=()=>{view=null;hover=-1;hoverY=-1;anchor=null};
 $('sym').addEventListener('click',e=>{const v=e.target.dataset&&e.target.dataset.v;if(!v)return;st.sym=v;save();reset();renderText();draw();pull();subscribe()});
 $('tf').addEventListener('click',e=>{const v=e.target.dataset&&e.target.dataset.v;if(!v)return;st.tf=v;save();reset();renderText();draw();pull();subscribe()});
 $('layers').addEventListener('click',e=>{const l=e.target.dataset&&e.target.dataset.l;if(!l)return;st.layers[l]=!st.layers[l];save();renderText();draw()});
@@ -252,7 +283,7 @@ async function boot(){
  }catch(e){$('headline').textContent='Could not load the analysis files.';return}
  if(!A.assets[st.sym]||!C[st.sym])st.sym=Object.keys(A.assets).find(k=>C[k]);if(!['1D','4H','1H','15m'].includes(st.tf))st.tf='4H';
  colours();renderText();draw();pull();setInterval(pull,15000);if(location.hostname.indexOf('claude')<0)openWS();
- $('foot').innerHTML='Candles: Bitget USDT-M perpetuals, read '+esc(when(C.fetched))+'. Drag the chart to scroll, tap a candle to read it. Probabilities, not certainty; not financial advice. Live charts: <a href="https://www.bitget.com/futures/usdt/BTCUSDT">Bitget</a> · <a href="https://www.tradingview.com/chart/?symbol=BITGET:BTCUSDT.P">TradingView</a>.';
+ $('foot').innerHTML='Candles: Bitget USDT-M perpetuals, read '+esc(when(C.fetched))+'. Drag to scroll, pinch or use + and − to zoom, tap for the crosshair. Line and Trend draw on the chart and stay saved on this device. Probabilities, not certainty; not financial advice. Live charts: <a href="https://www.bitget.com/futures/usdt/BTCUSDT">Bitget</a> · <a href="https://www.tradingview.com/chart/?symbol=BITGET:BTCUSDT.P">TradingView</a>.';
 }
 boot();
 }
