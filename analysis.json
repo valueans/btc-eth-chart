@@ -1,7 +1,87 @@
 {
- "updated": "2026-12-19T18:20:00Z",
- "updatedNote": "Bitget candles read 18:20 UTC (1:20 PM ET Dec 19). BTC 46,704, ETH 1,538.",
+ "updated": "2026-12-20T23:15:00Z",
+ "updatedNote": "Bitget candles read 23:12 UTC Dec 20 (6:12 PM ET). BTC 46,269, ETH 1,536.8.",
  "changelog": [
+  {
+   "t": "2026-12-20T23:15:00Z",
+   "text": "BTC broke the 45,852.4 wave 2 low at 22:30 UTC (low 45,683.5 at 22:45). Wave 2 of (3) is still running, now labelled w 45,852.4, x 46,987.9, y in progress; zone 45,630–45,133. Odds: primary 40, diagonal 20 (dies < 44,791.6), bear 40. Count dies < 43,807.1. ETH retested 1,514.57 (double bottom with 1,514.01) and bounced to 1,537;"
+  },
+  {
+   "t": "2026-12-20T22:20:00Z",
+   "text": "BTC 21:00 UTC 1H closed 46,376.8, under 46,474: wave 2 of (3) is likely still running. 21:30 UTC flush to 46,118.5 swept the 46,120.1 low, held 45,852.4. Primary 40, bear 35. Add only at 45,550–45,700 on a reclaim, or a 1H close back above 46,680. ETH lost the 1,541 range low (low 1,525.62), still above 1,514.01; fade TP1 1,532 hit. SOL, XRP, gold: no count level broken."
+  },
+  {
+   "t": "2026-12-20T21:20:00Z",
+   "text": "BTC lost the 46,680 pivot: the 20:00 UTC 1H closed 46,564.4 (low 46,518.6), so the 46,680 retest add failed and the wave 2 done signal is weaker. Still above 46,474 and the 45,852.4 wave 2 low; count unchanged, primary cut to 45%. ETH back to 1,546 in its 1,541–1,558 range; fade from 1,552 running. SOL, XRP, gold: no level broken."
+  },
+  {
+   "t": "2026-12-20T20:20:00Z",
+   "text": "Quiet hour. BTC held 46,805–46,940 under the 46,987.9 high. ETH poked 1,558.52 above the 1,557.5 range top but no 1H close above it (19:00 UTC closed 1,554.66); fade SL 1,563 not hit, Long D TP1 1,557 hit. No count level broken on any asset."
+  },
+  {
+   "t": "2026-12-20T19:20:00Z",
+   "text": "Long E/G TP1 46,950 hit. ETH popped to 1,556.91 and the 18:45 UTC 15m closed 1,552.19, triggering the range-top fade (~1,552, SL 1,563). No count level broken on any asset."
+  },
+  {
+   "t": "2026-12-20T18:20:00Z",
+   "text": "BTC retested the 46,680 pivot (low 46,646.5 at 17:45 UTC) and held; Long H triggered at the 18:00 UTC close. Price 46,754. ETH capped at 1,552.51, price 1,544.6. No count level broken on any asset."
+  },
+  {
+   "t": "2026-12-20T17:20:00Z",
+   "text": "BTC 1H closed 46,732.6 above the 46,680 pivot at 17:00 UTC (high 46,865.9). That is the signal set for wave 2 of (3) being done at 45,852.4 (expanded flat). 3 of (3) is now the working view; it confirms on a 1H close above 47,458.5. The planned add on a 1H close above 46,680 triggered (~46,730). ETH 1,548, still under 1,557.5; no count level broken."
+  },
+  {
+   "t": "2026-12-20T14:20:00Z",
+   "text": "The 13:00 UTC breakout failed. BTC topped at 47,422.3, just under 47,458.5, then one 15m bar at 14:00 UTC (4,640 BTC) dropped to 45,852.4, taking the 46,120.1 wave 2 low, and closed back at 46,491; price 46,520. Wave 2 of (3) was not done: it reads as an expanded flat (a 46,120.1, b 47,422.3, c 45,852.4 so far), still above the 45,630–45,200 zone and far above 43,807.1. ETH did the same: 1,583.7, then 1,514.01, taking the 1,530.2 (4) low but holding the 1,508.49 rule; price 1,541. XRP tagged its 0.766–0.776 long zone (0.773). No count-invalidation level broken."
+  },
+  {
+   "t": "2026-12-20T13:20:00Z",
+   "text": "BTC broke 46,680 at 13:00 UTC on heavy volume (3,078 BTC in one 15m bar), high 47,422.3, just under the 47,458.5 wave 1 top; price 47,067. Wave 2 of (3) most likely ended at 46,120.1 and 3 of (3) has started. Long R hit both TPs (46,800 / 47,056). ETH jumped to 1,583.7: (4) likely done at 1,530.2, (5) under way; SOL new high 61.341, XRP 0.7986. No invalidation levels broken."
+  },
+  {
+   "t": "2026-12-20T12:20:00Z",
+   "text": "BTC 1H closed 46,480.6 above 46,474 at 11:00 UTC and a 15m closed 46,536.5 at 11:30 UTC, triggering the Long R re-entry (~46,490, SL 46,200). High 46,546.1 is still under 46,680, so wave 2 is not confirmed done; price 46,470. ETH 1,551.5 in its range; SOL 59.88, XRP 0.7828. No count levels broken."
+  },
+  {
+   "t": "2026-12-20T11:20:00Z",
+   "text": "BTC swept the 46,260 higher low to 46,227.7 at 10:15 UTC, but the 15m closed back above (46,346); price 46,400. Wave 2 low 46,120.1 holds; count unchanged. ETH dipped to 1,543.39, just under the 1,544.46 low, and sits at 1,547.3 inside its range. No count levels broken."
+  },
+  {
+   "t": "2026-12-20T10:20:00Z",
+   "text": "BTC bounced to 46,637 at 09:30 UTC but stayed under 46,680, then slid to 46,240.6 at 10:15 UTC, under the 46,260 higher low (15m not closed yet). Wave 2 low 46,120.1 still holds; a 15m close under 46,260 points to the Long A sweep zone 46,000–46,120. ETH range 1,544–1,557; both ETH scalps open. No count levels broken."
+  },
+  {
+   "t": "2026-12-20T09:20:00Z",
+   "text": "BTC's 08:00 UTC 1H closed 46,570 (third close above 46,474), but 46,680 never broke; at 09:00 UTC price dropped to 46,314.8 and sits at 46,411, back under 46,474. Wave 2 low 46,120.1 and the 46,260 higher low hold. ETH still ranging 1,544–1,554; both ETH scalps open. No count levels broken."
+  },
+  {
+   "t": "2026-12-20T07:20:00Z",
+   "text": "BTC's 06:00 UTC 1H bar closed 46,511.4, above 46,474 (first sign wave 2 is done), but price faded to 46,388 at 07:00 UTC and sits at 46,438, right on the line. Long R (entry ~46,520) is still open; ETH short from 1,553 retest triggered at 06:45 UTC (~1,550, SL 1,559), low since 1,541.46. No count levels broken."
+  },
+  {
+   "t": "2026-12-20T06:20:00Z",
+   "text": "BTC popped to 46,678.9 at 06:00 UTC and the 15m closed back above 46,474 (46,625.6). Wave 2 low stays 46,120.1; a 1H close above 46,474 is the first sign wave 2 is done. ETH tagged 1,553.85 in the short zone but no 15m close back below 1,550 yet. No count levels broken."
+  },
+  {
+   "t": "2026-12-20T05:20:00Z",
+   "text": "Quiet hour. BTC retested 46,520.2 at 04:15 UTC and was rejected again under 46,474 (short still open, SL 46,600); low since 46,275.7. No count levels broken; counts unchanged."
+  },
+  {
+   "t": "2026-12-20T04:20:00Z",
+   "text": "Quiet hour. BTC bounced to 46,499.6 and was rejected under the broken 46,474 level; the retest short triggered at ~46,440 (SL 46,600). ETH closed back above its 24h VAL, so ETH Long A triggered at ~1,546 (SL 1,533). No new lows; counts unchanged."
+  },
+  {
+   "t": "2026-12-20T03:21:00Z",
+   "text": "BTC broke below the (1) top 46,474 at 03:00 UTC (low 46,120.1, heaviest 15m volume of the day), so the (4)-(5) count is dead. New primary: 47,458.5 was wave 1 of an extending (3); wave 2 dips to 45,630–45,200, then 3 of (3). Count still dies below 43,807.1. XRP also lost its (1) top 0.7922 (low 0.7763): same relabel, must hold 0.7479. ETH low 1,534.05; 1,530.2 and 1,508.49 hold."
+  },
+  {
+   "t": "2026-12-20T02:20:00Z",
+   "text": "BTC lost the 46,781 sweep low and dipped to 46,672 at 02:15 UTC; Count unchanged: (4) low 46,554 still holds, 46,474 must hold. ETH low 1,553.67, just above the 1,553 equal lows."
+  },
+  {
+   "t": "2026-12-20T00:21:00Z",
+   "text": "BTC dipped to 46,781.2 at 00:00 UTC, sweeping the ~46,805 equal lows, and the 15m closed back above at 46,909.8. Count unchanged: (4) low 46,554 holds, 46,474 must hold. ETH held 1,553 (above the 1,530.2 low)."
+  },
   {
    "t": "2026-12-19T20:00:00Z",
    "text": "Added SOL, XRP and gold with their full counts. SOL and XRP move with BTC: wave 5 low Dec 4–5, A top Dec 8–9, B low Dec 16, C up now. Gold: last leg (5) of C down to 3,410–3,349 is the primary (50%); above 3,855.87 the bull alternate takes over. Weekly timeframe added for every coin."
@@ -24,7 +104,7 @@
   },
   {
    "t": "2026-12-19T13:30:00Z",
-   "text": "New highs: BTC 47,458.5, ETH 1,589.38. Dips held 46,621.9 / 1,547.13. Both 4H closes above 46,474 and 1,541.38 happened, so the stops move up: BTC 44,850 (about breakeven), ETH 1,480 (3) is 0.91x (1) on BTC and 0.85x on ETH; the 47,800 / 1,619 targets are close, so a wave (4) dip is the next thing to plan for."
+   "text": "New highs: BTC 47,458.5, ETH 1,589.38. Dips held 46,621.9 / 1,547.13. the 47,800 / 1,619 targets are close, so a wave (4) dip is the next thing to plan for."
   },
   {
    "t": "2026-12-19T03:35:00Z",
@@ -53,24 +133,24 @@
   "BTCUSDT": {
    "name": "BTC",
    "dp": 1,
-   "headline": "BTC is in wave (4): it swept 46,621.9 to 46,554 and reclaimed it; must hold 46,474 for (5) to 48,720–48,840",
-   "bias": "Bullish while above 46,474. Count dies below 43,807.1.",
+   "headline": "BTC wave 2 of (3) is still running: it broke 45,852.4 (low 45,683.5); zone 45,630–45,133, count dies below 43,807.1",
+   "bias": "Bullish while above 43,807.1. Wave 2 broke the 45,852.4 low at 22:30 UTC Dec 20 and can run to 45,630–45,133. First sign it is done: a 15m close above 46,120; then a 1H close above 46,680. Diagonal alt dies below 44,791.6.",
    "keys": [
     {
      "label": "Count dies below",
      "value": "43,807.1"
     },
     {
-     "label": "Next target",
-     "value": "48,720–48,840"
+     "label": "Wave 2 zone",
+     "value": "45,630–45,133"
     },
     {
-     "label": "Main resistance",
-     "value": "48,280–48,840"
+     "label": "Add trigger",
+     "value": "15m close > 46,120"
     },
     {
-     "label": "Swing stop",
-     "value": "44,850"
+     "label": "Targets",
+     "value": "49,250 · 51,500"
     }
    ],
    "waves": [
@@ -175,16 +255,30 @@
     {
      "t": 1797668100000,
      "p": 47458.5,
-     "label": "(3)",
+     "label": "1",
      "pos": "above",
-     "deg": "mid"
+     "deg": "small"
     },
     {
-     "t": 1797701400000,
-     "p": 46554,
-     "label": "(4)?",
+     "t": 1797775200000,
+     "p": 45852.4,
+     "label": "w",
      "pos": "below",
-     "deg": "mid"
+     "deg": "small"
+    },
+    {
+     "t": 1797792300000,
+     "p": 46987.9,
+     "label": "x",
+     "pos": "above",
+     "deg": "small"
+    },
+    {
+     "t": 1797806700000,
+     "p": 45683.5,
+     "label": "2?",
+     "pos": "below",
+     "deg": "small"
     }
    ],
    "levels": [
@@ -199,19 +293,19 @@
      "label": "C = A"
     },
     {
+     "p": 51500,
+     "kind": "fib",
+     "label": "3 of (3) = 1.618 × 1"
+    },
+    {
      "p": 51075.5,
      "kind": "res",
      "label": "A top"
     },
     {
-     "p": 50266,
+     "p": 49250,
      "kind": "fib",
-     "label": "(5) target / (3) 1.618"
-    },
-    {
-     "p": 48838,
-     "kind": "fib",
-     "label": "C = 0.618 A"
+     "label": "3 of (3) = 1"
     },
     {
      "p": 48720,
@@ -224,44 +318,54 @@
      "label": "Dec 9 daily high"
     },
     {
-     "p": 47963,
-     "kind": "fib",
-     "label": "v = 0.618 i"
-    },
-    {
-     "p": 47800,
-     "kind": "fib",
-     "label": "(3) = (1)"
-    },
-    {
      "p": 47458.5,
      "kind": "res",
-     "label": "(3) top · resistance"
+     "label": "Wave 1 of (3) top · resistance"
     },
     {
-     "p": 46621.9,
-     "kind": "sup",
-     "label": "Old iv low (swept, reclaimed)"
-    },
-    {
-     "p": 46554,
-     "kind": "sup",
-     "label": "(4) low so far · sell stops below"
+     "p": 47422.3,
+     "kind": "res",
+     "label": "Lower high 13:00 UTC"
     },
     {
      "p": 46474,
-     "kind": "inv",
-     "label": "(4) can't go below ((1) top)"
+     "kind": "res",
+     "label": "(1) top: lost on 21:00 UTC 1H close (46,376.8)"
+    },
+    {
+     "p": 46120,
+     "kind": "res",
+     "label": "Add trigger: 15m close above"
     },
     {
      "p": 46064,
-     "kind": "sup",
-     "label": "(3) 0.382 retrace"
+     "kind": "fib",
+     "label": "Wave 2 = 0.382"
     },
     {
-     "p": 45540,
-     "kind": "sup",
-     "label": "Alt dip zone"
+     "p": 45852.4,
+     "kind": "res",
+     "label": "Old wave 2 low · broken 22:30 UTC"
+    },
+    {
+     "p": 45632.8,
+     "kind": "fib",
+     "label": "Wave 2 = 0.5 · zone top"
+    },
+    {
+     "p": 45201.9,
+     "kind": "fib",
+     "label": "Wave 2 = 0.618"
+    },
+    {
+     "p": 45133,
+     "kind": "fib",
+     "label": "Wave 2 zone low (MCO)"
+    },
+    {
+     "p": 44791.6,
+     "kind": "inv",
+     "label": "Diagonal alt dies"
     },
     {
      "p": 43807.1,
@@ -274,208 +378,224 @@
      "label": "Hard inval (B)"
     }
    ],
-   "plan_lines": [
-    {
-     "p": 46600,
-     "kind": "entry",
-     "label": "Add 0.25 on (4)"
-    },
-    {
-     "p": 47800,
-     "kind": "tp",
-     "label": "TP1 trim"
-    },
-    {
-     "p": 48700,
-     "kind": "tp",
-     "label": "TP2 trim"
-    },
-    {
-     "p": 50200,
-     "kind": "tp",
-     "label": "Runner"
-    },
-    {
-     "p": 44850,
-     "kind": "stop",
-     "label": "Stop (now)"
-    }
-   ],
+   "plan_lines": [],
    "scenarios": [
     {
-     "name": "Primary: (3) topped, (4) ending now",
-     "prob": 55,
-     "path": "(3) ended at 47,458.5. (4) finishes inside 46,950–46,554, then (5) rallies to 48,720–48,840, maybe 49,700.",
-     "targets": "48,720 · 48,840 · 49,700 (max 50,205)",
-     "invalid": "46,474",
-     "rule": "Wave (4) can't overlap the top of wave (1) (46,474)."
+     "name": "Primary: wave 2 of (3) still running",
+     "prob": 40,
+     "path": "47,458.5 was wave 1 of (3). Wave 2 is a double three: w 45,852.4, x 46,987.9, y now (45,683.5 so far). It ends in 45,630–45,133, then 3 of (3) runs to 49,250 and 51,500.",
+     "targets": "45,630–45,133, then 49,250 · 51,500",
+     "invalid": "43,807.1",
+     "rule": "Wave 2 can't go below the start of wave 1 at 43,807.1."
     },
     {
-     "name": "Alt: (3) still has a last push",
-     "prob": 25,
-     "path": "This dip is only minor wave iv. A new high to 47,800–47,960 comes first, then (4).",
-     "targets": "47,800 · 47,963",
-     "invalid": "45,977.9",
-     "rule": "Minor wave iv can't overlap the top of minor wave i (45,977.9)."
-    },
-    {
-     "name": "Bear: C failed",
+     "name": "Alt: C opens with a leading diagonal",
      "prob": 20,
-     "path": "Break below 46,474, then 43,807.1. Below that, B low 42,482.4 and lower (MCO bear view 31.5k–26.4k).",
-     "targets": "46,000 · 43,807 · 42,482",
+     "path": "The rise from 42,482.4 is a leading diagonal. (4) is this drop, now 45,683.5. (5) makes a marginal new high 47,500–48,200 before a bigger pullback.",
+     "targets": "47,500 · 48,200",
+     "invalid": "44,791.6",
+     "rule": "The diagonal count dies on a break below 44,791.6."
+    },
+    {
+     "name": "Bear: C failed at 47,458.5",
+     "prob": 40,
+     "path": "The lower high 47,422.3 and the break of 45,852.4 fit a failed C. A 4H close under 45,133 opens 44,790, then 43,807.1 and 42,482.4 (MCO bear view 31.5k–26.4k).",
+     "targets": "45,133 · 44,790 · 43,807 · 42,482",
      "invalid": "47,458.5",
-     "rule": "The bear case needs a lower high; a new high above 47,458.5 ends it."
+     "rule": "The bear case needs lower highs; a 1H close above 47,458.5 ends it."
     }
    ],
    "plan": [
     [
-     "Stop",
-     "44,850 now: the 4H close above 46,474 happened. About breakeven"
-    ],
-    [
      "Add",
-     "0.25 @ 46,600–46,650 in the (4) dip. Price traded to 46,554 at 17:30 UTC, so an order there would have filled (unchecked). Keep the old 46,450 order raised; it only fills if the count breaks."
+     "Not into 47,000–47,450."
     ],
     [
      "Take profit",
-     "Trim 47,800 and 48,700. Runner to ~50,200. From the add at 46,600, TP2 is 1.2R to the 44,850 stop."
+     "For the adds: 49,250 then 51,500. from 45,170 it is 5.3R and 8.2R."
     ],
     [
      "Confirmation",
-     "For the add: 1H higher low inside 46,950–46,620, then a 1H close back above 47,100."
-    ],
-    [
-     "Cancel the add",
-     "On a 1H close below 46,474."
+     "Wave 2 done: 15m close above 46,120, then a 1H close above 46,680. 3 of (3): 1H close above 47,458.5."
     ],
     [
      "Short?",
-     "No. Only after a tag of 48,500–48,720 and a 4H close back below 47,350."
+     "Not yet. Only on a 4H close below 45,133 with a lower high under 47,422.3, or below 43,807.1."
     ]
    ],
    "scalp": {
-    "asof": "2026-12-19T19:20:00Z",
+    "asof": "2026-12-20T22:20:00Z",
     "levels": [
      {
       "p": 47458.5,
       "kind": "liq",
-      "label": "(3) top, equal highs (buy stops)"
+      "label": "Wave 1 top 47,458.5 (buy stops above; 47,440 equal highs)"
      },
      {
-      "p": 47475,
-      "kind": "vp",
-      "label": "24h VAH"
-     },
-     {
-      "p": 47187.5,
-      "kind": "vp",
-      "label": "24h HVN"
-     },
-     {
-      "p": 47056.4,
+      "p": 47422.3,
       "kind": "liq",
-      "label": "Bounce high 19:15 UTC"
+      "label": "Lower high 13:00 UTC (buy stops above)"
      },
      {
-      "p": 46937.5,
+      "p": 47025,
       "kind": "vp",
-      "label": "24h POC"
+      "label": "4-day HVN 46,975; 4-day VAH 46,850, 24h VAH 46,925"
      },
      {
-      "p": 46669.7,
+      "p": 46987.9,
       "kind": "liq",
-      "label": "Higher low 18:15 UTC"
+      "label": "18:45 UTC high (buy stops above; 47,000 round)"
      },
      {
-      "p": 46554,
+      "p": 46865.9,
       "kind": "liq",
-      "label": "(4) low so far (sell stops below)"
+      "label": "17:00 UTC high: swept 18:45 UTC (high 46,987.9)"
      },
      {
-      "p": 46487.5,
+      "p": 46712.5,
       "kind": "vp",
-      "label": "24h LVN (fast zone)"
+      "label": "24h HVN (now resistance)"
      },
      {
-      "p": 46200,
+      "p": 46678.9,
+      "kind": "liq",
+      "label": "46,680 pivot: lost again, 20:00 UTC 1H closed 46,564.4"
+     },
+     {
+      "p": 46646.5,
+      "kind": "liq",
+      "label": "17:45 UTC retest low: swept 20:30 UTC"
+     },
+     {
+      "p": 46518.6,
+      "kind": "liq",
+      "label": "20:45 UTC low: swept 21:30 UTC"
+     },
+     {
+      "p": 46474,
+      "kind": "liq",
+      "label": "(1) top 46,474: lost, 21:00 UTC 1H closed 46,376.8 (now resistance)"
+     },
+     {
+      "p": 46412.5,
       "kind": "vp",
-      "label": "24h VAL"
+      "label": "24h POC (price sits on it)"
      },
      {
-      "p": 46112.5,
+      "p": 46225,
+      "kind": "vp",
+      "label": "24h VAL: swept 21:30 UTC"
+     },
+     {
+      "p": 46120.1,
+      "kind": "liq",
+      "label": "03:00 UTC low: swept again 21:30 UTC (46,118.5)"
+     },
+     {
+      "p": 46118.5,
+      "kind": "liq",
+      "label": "21:30 UTC flush low (sell stops below)"
+     },
+     {
+      "p": 45987.5,
       "kind": "vp",
       "label": "24h LVN"
      },
      {
-      "p": 46000,
-      "kind": "vp",
-      "label": "4-day VAH"
+      "p": 45945.3,
+      "kind": "liq",
+      "label": "14:45 UTC higher low"
      },
      {
-      "p": 45480,
+      "p": 45852.4,
       "kind": "liq",
-      "label": "Swing lows 45,438–45,523"
+      "label": "Wave 2 low 14:00 UTC (sell stops below)"
+     },
+     {
+      "p": 45825,
+      "kind": "vp",
+      "label": "4-day HVN"
+     },
+     {
+      "p": 45575,
+      "kind": "vp",
+      "label": "4-day HVN"
+     },
+     {
+      "p": 45175,
+      "kind": "vp",
+      "label": "4-day POC"
      }
     ],
     "zones": [
      {
-      "from": 47380,
-      "to": 47475,
+      "from": 46430,
+      "to": 46520,
       "side": "short",
-      "label": "Sweep short zone (above 47,458.5)"
+      "label": "46,474 lost-level retest fade"
      },
      {
-      "from": 46900,
-      "to": 46950,
+      "from": 45830,
+      "to": 45900,
       "side": "long",
-      "label": "POC retest long"
+      "label": "45,852 sweep & reclaim long"
      },
      {
-      "from": 46480,
-      "to": 46555,
+      "from": 45550,
+      "to": 45700,
       "side": "long",
-      "label": "Sweep long zone"
+      "label": "Wave 2 = 0.5 add zone long"
+     },
+     {
+      "from": 47420,
+      "to": 47500,
+      "side": "short",
+      "label": "47,458 sweep fade"
      }
     ],
     "plan": [
      [
       "Status",
-      "Last run's retest short triggered at 18:30 UTC (high 47,034.7, close 46,845) but missed TP1 46,720 (low 46,845). Price is back at 47,055, near its 47,080 stop: treat it as dead on a 15m close above 47,080."
+      "21:30 UTC 15m flushed to 46,118.5 (swept 46,120.1 and the 24h VAL) and the 21:00 UTC 1H closed 46,376.8, under 46,474. Price 46,400 on the 24h POC. The 46,474 hold long failed (SL 46,400 hit). The 46,680 fade did not trigger (high 46,678.3)."
      ],
      [
-      "Long A (POC retest)",
-      "46,900–46,950 (24h POC 46,937.5). Wait for a 15m close back above 46,960 after the dip. Entry ~46,940, SL 46,820. TP1 47,185 (2.0R), TP2 47,440 (4.2R)."
+      "Fade (46,474 retest)",
+      "If price rallies into 46,430–46,520 and a 15m closes back below 46,430: entry ~46,420, SL 46,600. TP1 46,130 (1.6R), TP2 45,900 (2.9R). Skip on a 1H close above 46,520."
      ],
      [
-      "Long B (sweep of 46,554)",
-      "46,480–46,555: stops under 46,554. 15m close back above 46,560. Entry ~46,540, SL 46,420. TP1 46,935 (3.3R), TP2 47,185 (5.4R)."
+      "Long (45,852 sweep)",
+      "Only if price drops through 45,852.4 and a 15m closes back above 45,900. Entry ~45,910, SL 45,600. TP1 46,400 (1.6R), TP2 46,680 (2.5R)."
      ],
      [
-      "Short (sweep of 47,458.5)",
-      "Spike over the equal highs into 47,380–47,475 that closes back below 47,400 on 15m. Entry ~47,400, SL 47,560. TP1 47,190 (1.3R), TP2 46,940 (2.9R). Skip it if price holds above 47,475: that is wave (5) starting."
+      "Long (45,550–45,700 wave 2 zone)",
+      "On a tag and a 15m close back above 45,720: entry ~45,730, SL 45,450. TP1 46,120 (1.4R), TP2 46,470 (2.6R)."
+     ],
+     [
+      "Fade (47,458 sweep)",
+      "Only on a spike into 47,420–47,500 with a 15m close back below 47,400. Entry ~47,390, SL 47,620. TP1 46,900 (2.1R), TP2 46,720 (2.9R)."
      ],
      [
       "Warning",
-      "A 15m close below 46,474 breaks the wave (4) rule; the thin zone at 46,490 then lets price drop fast to 46,110–46,000."
+      "A 4H close below 45,850 favors the bear case; below 45,200 the wave 2 read is stretched."
      ]
     ]
    },
    "projection": [
     {
-     "t": 1797811200000,
-     "p": 48780,
-     "label": "(5)",
-     "text": "48,720–48,840 · max 50,205",
+     "t": 1798156800000,
+     "p": 49250,
+     "label": "3 of (3)",
+     "text": "after wave 2: 49,250 · 1.618: 51,500",
      "pos": "above"
     }
    ],
    "proj_zones": [
     {
-     "from": 46550,
-     "to": 46950,
-     "t1": 1797668100000,
-     "t2": 1797724800000,
-     "label": "(4) zone · must hold 46,474"
+     "from": 45133,
+     "to": 45632.8,
+     "t1": 1797735600000,
+     "t2": 1797854400000,
+     "label": "Wave 2 zone 45,630–45,133 · count dies < 43,807.1"
     }
    ],
    "count": [
@@ -496,35 +616,35 @@
     ],
     [
      "(3)",
-     "47,458.5",
-     "Likely done, Dec 19. It is 0.91x the size of (1)."
+     "Running",
+     "Extending. Wave 1 of (3) = 47,458.5 (Dec 19)."
     ],
     [
-     "(4)",
-     "46,554 so far",
-     "In progress. Swept 46,621.9 at 17:30 UTC and closed back above. Must hold 46,474."
+     "2 of (3)",
+     "45,683.5 so far",
+     "Still running. It broke 45,852.4 at 22:30 UTC and hit 45,683.5 at 22:45 UTC. Reads as a double three: w 45,852.4 (14:00 UTC), x 46,987.9 (18:45 UTC), y now. Zone 45,630–45,133 (0.5 retrace 45,632.8; MCO 45,563 / 45,133)."
     ],
     [
-     "(5)",
-     "48,720–48,840",
-     "Projected, then 49,700. Can't go past ~50,205, because wave 3 can't be the shortest."
+     "3 of (3)",
+     "Not started",
+     "Starts after wave 2. Confirms on a 1H close above 47,458.5. Targets 49,250 (= wave 1) and 51,500 (1.618)."
     ]
    ],
    "paths": [
     {
-     "name": "Primary 60%: C runs to 52,766+",
+     "name": "Primary 40%: wave 2 ends, (3) extends, C runs past A",
      "style": "solid",
      "pts": [
       {
-       "t": 1797811200000,
-       "p": 48780,
-       "label": "i",
+       "t": 1798156800000,
+       "p": 49250,
+       "label": "3",
        "pos": "above"
       },
       {
-       "t": 1798329600000,
-       "p": 45600,
-       "label": "ii",
+       "t": 1798416000000,
+       "p": 47800,
+       "label": "4",
        "pos": "below"
       },
       {
@@ -537,20 +657,13 @@
      ]
     },
     {
-     "name": "Alt 40%: C ends early",
+     "name": "Bear 40%: C failed",
      "style": "dashed",
      "pts": [
       {
-       "t": 1797897600000,
-       "p": 49500,
-       "label": "C?",
-       "text": "C ends 48,720–50,205",
-       "pos": "above"
-      },
-      {
-       "t": 1799539200000,
-       "p": 44000,
-       "text": "then lower",
+       "t": 1797984000000,
+       "p": 43807,
+       "text": "43,807, then 42,482",
        "pos": "below"
       }
      ]
@@ -607,7 +720,7 @@
     [
      "C",
      "Running",
-     "60%: the (1)–(5) below is only wave i of C, so C reaches C = A 52,766, maybe 1.618 A 59,122. 40%: C ends early at 48,720–50,205. Bear view: C tops at 55–56k at most."
+     "Running. 45%: wave (3) of C is extending (47,458.5 = wave 1 of (3)), so C reaches C = A 52,766, maybe 1.618 A 59,122. 30%: leading diagonal, a deeper pullback after 47,500–48,200. 25%: C already failed at 47,458.5. Bear view: C tops at 55–56k at most."
     ]
    ],
    "tfs": [
@@ -621,7 +734,7 @@
   "ETHUSDT": {
    "name": "ETH",
    "dp": 2,
-   "headline": "ETH is in wave (4) at 1,523–1,548; holding 1,508.49 keeps (5) to 1,603–1,630 in play",
+   "headline": "ETH double bottom at 1,514.01 / 1,514.57 held the 1,508.49 rule; wave (4) still in place, (5) needs 1,589.38",
    "bias": "Bullish while above 1,508.49. Count dies below 1,414.43.",
    "keys": [
     {
@@ -629,16 +742,12 @@
      "value": "1,414.43"
     },
     {
-     "label": "Next target",
-     "value": "1,603–1,630"
-    },
-    {
      "label": "Must hold",
      "value": "1,508.49"
     },
     {
-     "label": "Swing stop",
-     "value": "1,480"
+     "label": "(4) low so far",
+     "value": "1,514.01 · 1,514.57"
     }
    ],
    "waves": [
@@ -748,8 +857,8 @@
      "deg": "mid"
     },
     {
-     "t": 1797701400000,
-     "p": 1530.2,
+     "t": 1797775200000,
+     "p": 1514.01,
      "label": "(4)?",
      "pos": "below",
      "deg": "mid"
@@ -787,19 +896,19 @@
      "label": "(3) top · resistance"
     },
     {
+     "p": 1583.7,
+     "kind": "res",
+     "label": "Lower high 13:00 UTC"
+    },
+    {
      "p": 1573.59,
      "kind": "res",
      "label": "Old high · resistance"
     },
     {
-     "p": 1552.18,
-     "kind": "sup",
-     "label": "Today's low"
-    },
-    {
-     "p": 1547.13,
-     "kind": "sup",
-     "label": "Wave iv low"
+     "p": 1557.54,
+     "kind": "res",
+     "label": "Range top · lost 14:00 UTC"
     },
     {
      "p": 1541.38,
@@ -807,19 +916,24 @@
      "label": "A top · now resistance"
     },
     {
+     "p": 1530.2,
+     "kind": "sup",
+     "label": "(4) a low: swept 14:00 UTC"
+    },
+    {
      "p": 1522.5,
      "kind": "fib",
      "label": "(3) 0.382 retrace"
     },
     {
+     "p": 1514.01,
+     "kind": "sup",
+     "label": "(4) low 14:00 UTC · retested 1,514.57 at 22:45 UTC"
+    },
+    {
      "p": 1508.49,
      "kind": "inv",
      "label": "(4) must hold ((1) top)"
-    },
-    {
-     "p": 1480,
-     "kind": "sup",
-     "label": "Stop / cancel buys"
     },
     {
      "p": 1414.43,
@@ -832,54 +946,28 @@
      "label": "Hard inval (B)"
     }
    ],
-   "plan_lines": [
-    {
-     "p": 1530,
-     "kind": "entry",
-     "label": "Buy 1.25 on (4)"
-    },
-    {
-     "p": 1605,
-     "kind": "tp",
-     "label": "TP1"
-    },
-    {
-     "p": 1630,
-     "kind": "tp",
-     "label": "TP2"
-    },
-    {
-     "p": 1745,
-     "kind": "tp",
-     "label": "Runner"
-    },
-    {
-     "p": 1480,
-     "kind": "stop",
-     "label": "Stop"
-    }
-   ],
+   "plan_lines": [],
    "scenarios": [
     {
-     "name": "Primary: (3) topped, (4) ending now",
-     "prob": 55,
-     "path": "(3) ended at 1,589.38. (4) finishes in 1,548–1,523, then (5) rallies to 1,603–1,630.",
+     "name": "Primary: (4) is an expanded flat, near done",
+     "prob": 50,
+     "path": "(3) ended 1,589.38. (4) = a 1,530.2, b 1,583.7, c 1,514.01 (14:00 UTC). Then (5) to 1,603–1,630.",
      "targets": "1,603 · 1,619 · 1,630 (max 1,705)",
      "invalid": "1,508.49",
-     "rule": "Wave (4) can't overlap the top of wave (1) (1,508.49)."
+     "rule": "Wave (4) can't overlap the (1) top 1,508.49."
     },
     {
-     "name": "Alt: deeper (4) flat",
-     "prob": 25,
-     "path": "(4) stretches into 1,513–1,509 before (5) starts. Same targets after.",
-     "targets": "1,513 · 1,509, then 1,603+",
+     "name": "Alt: (3) is still extending (MCO path)",
+     "prob": 20,
+     "path": "1,589 was 3 of (3); 1,514 is 4 of (3), then 5 of (3) ~1,611 and a later (4).",
+     "targets": "1,611, then (5) 1,694–1,747",
      "invalid": "1,508.49",
-     "rule": "Same rule: (4) can't trade below 1,508.49."
+     "rule": "Wave 4 can't overlap wave 1 of the same degree."
     },
     {
      "name": "Bear: C failed",
-     "prob": 20,
-     "path": "Break below 1,508.49 runs the stops at 1,489–1,485, then 1,414.43.",
+     "prob": 30,
+     "path": "1,583.7 is a lower high under 1,589.38 and the 14:00 UTC drop was the biggest volume bar of the day.",
      "targets": "1,489 · 1,414 · 1,304",
      "invalid": "1,589.38",
      "rule": "The bear case needs a lower high; a new high above 1,589.38 ends it."
@@ -887,24 +975,16 @@
    ],
    "plan": [
     [
-     "Stop",
-     "Trail to 1,480 now: the 4H close above 1,541.38 happened."
-    ],
-    [
      "Add",
-     "1.25 @ 1,525–1,535 in the (4) dip, instead of 1,512. Gets you closer to the 10 ETH you want."
+     "None. Full size if the 1,542 add filled."
     ],
     [
      "Take profit",
-     "1,605 and 1,630; runner to 1,745. From 1,530, TP2 is 2.0R to the 1,480 stop."
+     "1,605 and 1,630; runner to 1,745. the runner is the payoff."
     ],
     [
      "Confirmation",
-     "1H higher low above 1,523, then a 1H close back above 1,541.38 (A top)."
-    ],
-    [
-     "Cancel buys",
-     "On a 4H close below 1,508.49."
+     "(4) done: 1H close above 1,557.5. (5): 1H close above 1,589.38."
     ],
     [
      "Short?",
@@ -912,7 +992,7 @@
     ]
    ],
    "scalp": {
-    "asof": "2026-12-19T19:20:00Z",
+    "asof": "2026-12-20T22:20:00Z",
     "levels": [
      {
       "p": 1589.38,
@@ -920,101 +1000,126 @@
       "label": "(3) top (buy stops)"
      },
      {
-      "p": 1574,
+      "p": 1583.7,
+      "kind": "liq",
+      "label": "Lower high 13:00 UTC"
+     },
+     {
+      "p": 1580,
       "kind": "vp",
-      "label": "24h VAH"
+      "label": "4-day VAH"
      },
      {
-      "p": 1573.52,
-      "kind": "liq",
-      "label": "Equal highs"
-     },
-     {
-      "p": 1566.5,
-      "kind": "liq",
-      "label": "Equal highs 1,565.6–1,567.6"
-     },
-     {
-      "p": 1563.5,
+      "p": 1563,
       "kind": "vp",
-      "label": "24h POC"
+      "label": "24h VAH 1,565 (4-day POC 1,563)"
      },
      {
-      "p": 1551.73,
+      "p": 1557.54,
       "kind": "liq",
-      "label": "Bounce high 19:15 UTC"
+      "label": "Range top: poked to 1,558.52 at 20:00 UTC and rejected"
      },
      {
-      "p": 1543.5,
+      "p": 1552.51,
+      "kind": "liq",
+      "label": "Equal highs 17:15–17:30 UTC: swept 18:45 UTC"
+     },
+     {
+      "p": 1549,
       "kind": "vp",
-      "label": "24h HVN"
+      "label": "4-day HVN (24h POC 1,547.5)"
      },
      {
-      "p": 1534.33,
+      "p": 1541.02,
       "kind": "liq",
-      "label": "Higher low 18:00 UTC"
+      "label": "18:30 UTC low: lost 21:30 UTC (now resistance)"
+     },
+     {
+      "p": 1538,
+      "kind": "vp",
+      "label": "24h VAL 1,534; 24h HVN 1,538.5"
      },
      {
       "p": 1530.2,
       "kind": "liq",
-      "label": "(4) low so far (sell stops below)"
+      "label": "(4) a low: swept again 21:30 UTC"
      },
      {
-      "p": 1525,
-      "kind": "vp",
-      "label": "4-day LVN"
+      "p": 1525.62,
+      "kind": "liq",
+      "label": "21:30 UTC low (sell stops below)"
      },
      {
-      "p": 1511.5,
+      "p": 1519.5,
       "kind": "vp",
       "label": "24h LVN"
+     },
+     {
+      "p": 1517.68,
+      "kind": "liq",
+      "label": "14:45 UTC higher low"
+     },
+     {
+      "p": 1514.01,
+      "kind": "liq",
+      "label": "14:00 UTC flush low (sell stops below); 14:45 retest held at 1,517.68"
+     },
+     {
+      "p": 1508.49,
+      "kind": "liq",
+      "label": "(1) top: count rule"
      },
      {
       "p": 1491,
       "kind": "vp",
       "label": "4-day HVN"
+     },
+     {
+      "p": 1489.31,
+      "kind": "liq",
+      "label": "15m swing low"
      }
     ],
     "zones": [
      {
-      "from": 1563,
-      "to": 1567.6,
-      "side": "short",
-      "label": "POC / equal highs short zone"
+      "from": 1524,
+      "to": 1534,
+      "side": "long",
+      "label": "1,525–1,530 sweep long (triggered)"
      },
      {
       "from": 1541,
-      "to": 1544,
-      "side": "long",
-      "label": "HVN retest long"
+      "to": 1549,
+      "side": "short",
+      "label": "Lost range-low retest fade"
      },
      {
-      "from": 1522.5,
-      "to": 1530,
+      "from": 1510,
+      "to": 1517,
       "side": "long",
-      "label": "Sweep long zone"
+      "label": "1,514 sweep & reclaim long"
      }
     ],
     "plan": [
      [
       "Status",
-      "Last run's short (entry ~1,543, SL 1,553) is still open but missed TP1 1,526 (low 1,534.33). Price 1,550.5 is close to its stop; it dies on a 15m close above 1,553."
+      "ETH broke 1,541 at 21:30 UTC, low 1,525.62, price 1,538.2. Fade from ~1,552: TP1 1,532 hit; trail SL to 1,546. Long D triggered on the 22:00 UTC 15m close 1,538.95."
      ],
      [
-      "Long A (HVN retest)",
-      "1,541–1,544 (24h HVN 1,543.5, old A top 1,541.38). 15m close back above 1,545. Entry ~1,543, SL 1,533. TP1 1,563 (2.0R), TP2 1,573 (3.0R)."
+      "Long D (1,525–1,530 sweep, running)",
+      "Entry ~1,538, SL 1,512. TP1 1,549 (0.4R), TP2 1,557 (0.7R). Weak R:R; half size or skip."
      ],
      [
-      "Long B (sweep of 1,530.2)",
-      "1,522.5–1,530: stops under 1,530.2. 15m close back above 1,530. Entry ~1,526, SL 1,515. TP1 1,547 (1.9R), TP2 1,563 (3.4R)."
+      "Fade (lost 1,541 retest)",
+      "Into 1,541–1,549 with a 15m close back below 1,540: entry ~1,539, SL 1,552. TP1 1,526 (1.0R), TP2 1,515 (1.8R)."
      ],
      [
-      "Short (equal highs)",
-      "1,563–1,567.6 (24h POC 1,563.5 and equal highs). Needs a sweep of 1,567.6 and a 15m close back below 1,563. Entry ~1,563, SL 1,572. TP1 1,544 (2.1R), TP2 1,531 (3.6R)."
+      "Long (1,514 sweep)",
+      "Through 1,514.01 with a 15m close back above 1,517: entry ~1,518, SL 1,505. TP1 1,538 (1.5R), TP2 1,549 (2.4R)."
      ],
      [
       "Warning",
-      "A 15m close below 1,508.49 breaks the count and likely runs the sell stops under 1,489–1,485."
+      "A 15m close below 1,508.49 breaks the count rule;"
      ]
     ]
    },
@@ -1029,10 +1134,10 @@
    ],
    "proj_zones": [
     {
-     "from": 1523,
-     "to": 1548,
+     "from": 1509,
+     "to": 1531,
      "t1": 1797668100000,
-     "t2": 1797724800000,
+     "t2": 1797811200000,
      "label": "(4) zone · must hold 1,508.49"
     }
    ],
@@ -1055,17 +1160,17 @@
     [
      "(3)",
      "1,589.38",
-     "Likely done, Dec 19. It is 0.85x the size of (1)."
+     "Done, Dec 19. It is 0.85x the size of (1)."
     ],
     [
      "(4)",
-     "1,530.2 so far",
-     "In progress. Zone 1,548–1,523; must hold 1,508.49."
+     "1,514.01 so far",
+     "Expanded flat: a 1,530.2, b 1,583.7 (13:00 UTC Dec 20), c 1,514.01 (14:00 UTC). Retested at 22:45 UTC: 1,514.57, a double bottom. Must hold 1,508.49."
     ],
     [
      "(5)",
-     "1,603–1,630",
-     "Projected. Can't go past 1,705, because wave 3 can't be the shortest."
+     "Not started",
+     "Needs a 1H close above 1,589.38. Targets 1,603–1,630; can't go past 1,705."
     ]
    ],
    "paths": [
@@ -1385,7 +1490,7 @@
    "scenarios": [
     {
      "name": "Primary: (3) of C still running",
-     "prob": 55,
+     "prob": 45,
      "path": "The rally from 54.636 is wave (3) of C. It runs to 61.9–63.9, dips in (4), then (5) takes out the A top 63.23 toward C = A 64.42.",
      "targets": "61.9 · 63.85 · 64.42 (stretch 71.5)",
      "invalid": "54.636",
@@ -1393,7 +1498,7 @@
     },
     {
      "name": "Alt: (3) already topped at 60.653",
-     "prob": 30,
+     "prob": 40,
      "path": "(3) ended at 60.653, 1.06x of (1). A (4) dip to 58.6–57.6 comes first, then (5) to 62–63.2.",
      "targets": "58.6 dip, then 62 · 63.2",
      "invalid": "58.633",
@@ -1415,11 +1520,7 @@
     ],
     [
      "Take profit",
-     "TP1 62.9 (under the A top, 5.7R). TP2 64.4 (C = A, 7.9R). The stop is tight on purpose; size for it."
-    ],
-    [
-     "Cancel",
-     "On a 1H close below 58.2."
+     "TP1 62.9 (under the A top, 5.7R). TP2 64.4 (C = A, 7.9R). size for it."
     ],
     [
      "Short?",
@@ -1444,6 +1545,10 @@
      }
     ],
     "plan": [
+     [
+      "Status",
+      "Price 59.51 at 22:20 UTC; low 59.191 since 20:00 UTC. Long A (58.65–59.10) not tagged yet. No 15m data here."
+     ],
      [
       "Long A ((1) top retest)",
       "58.65–59.10. 15m close back above 59.2. Entry ~59.0, SL 58.45. TP1 60.1 (2.0R), TP2 60.65 (3.0R)."
@@ -1525,13 +1630,13 @@
     ],
     [
      "(3)",
-     "60.653 so far",
-     "Running. (3) = (1) at 60.33 is already passed; 1.618 x (1) is 63.85."
+     "61.581 so far",
+     "Running. New high 13:00 UTC Dec 20; (3) = (1) at 60.33 passed; 1.618 x (1) is 63.85."
     ],
     [
      "(4)",
      "Next",
-     "Dip to about 59–57.6. Can't go below 58.633."
+     "The 58.85 dip at 03:00 UTC Dec 20 was a small 4 inside (3). Can’t go below 58.633."
     ],
     [
      "(5)",
@@ -1609,7 +1714,7 @@
     "1H",
     "15m"
    ],
-   "headline": "XRP is in wave C up from 0.7147; wave (3) of C is running toward 0.8254–0.8341 while 0.7479 holds",
+   "headline": "XRP lost its (1) top 0.7922 (low 0.7763); 0.8025 now reads as wave 1 of (3), and 0.7479 must hold",
    "bias": "Bullish while above 0.7479. Below 0.7147 the bounce has failed and 0.6453 is next.",
    "keys": [
     {
@@ -1807,16 +1912,16 @@
    "fit_from": "5",
    "scenarios": [
     {
-     "name": "Primary: (3) of C still running",
-     "prob": 55,
-     "path": "The rally from 0.7479 is wave (3) of C. It reaches (3) = (1) at 0.8254 and the A top 0.8341, dips in (4), then (5) heads for C = A 0.9035.",
-     "targets": "0.8254 · 0.8341 · 0.9035 (stretch 1.02)",
+     "name": "Primary: (3) is extending, wave 2 of (3) now",
+     "prob": 40,
+     "path": "0.8025 was wave 1 of (3). Wave 2 ends in 0.775–0.760 (0.5–0.786), then 3 of (3) runs to the A top 0.8341 and C = A 0.9035.",
+     "targets": "0.8025 · 0.8341 · 0.9035",
      "invalid": "0.7479",
      "rule": "Wave (2) can't go below the start of wave (1) at 0.7147; below 0.7479 this (1)-(2) labelling is wrong."
     },
     {
      "name": "Alt: B is not finished",
-     "prob": 25,
+     "prob": 35,
      "path": "The bounce stalls under the A top 0.8341 and drops back to 0.72–0.70 to finish B as a flat, then C starts from there.",
      "targets": "0.72 · 0.70",
      "invalid": "0.8341",
@@ -1824,7 +1929,7 @@
     },
     {
      "name": "Bear: C failed",
-     "prob": 20,
+     "prob": 25,
      "path": "A break of 0.7147 means the bounce is over; 0.6453 breaks and wave 5 extends lower.",
      "targets": "0.7479 · 0.7147 · 0.6453, then ~0.60",
      "invalid": "0.8341",
@@ -1834,19 +1939,15 @@
    "plan": [
     [
      "Long idea",
-     "Buy 0.7925–0.7860 (retest of the (1) top 0.7922) after a 1H higher low and a 1H close back above 0.8000. Entry ~0.789, SL 0.779."
+     "Old 0.789 idea is off (price under its 0.779 cancel line). New: 0.766–0.776 (wave 2 = 0.5–0.618) after a 1H higher low and a 1H close back above 0.7835. Entry ~0.771, SL 0.7465."
     ],
     [
      "Take profit",
-     "TP1 0.833 (under the A top, 4.4R). TP2 0.900 (C = A, 11R)."
-    ],
-    [
-     "Cancel",
-     "On a 1H close below 0.779."
+     "TP1 0.8025 (1.3R). TP2 0.833 (under the A top, 2.5R)."
     ],
     [
      "Short?",
-     "Only on a rejection at 0.834 that closes the 4H back below 0.820; target 0.79, stop 0.846."
+     "Only on a rejection at 0.834 that closes the 4H back below 0.820;"
     ]
    ],
    "scalp": {
@@ -1854,10 +1955,10 @@
     "levels": [],
     "zones": [
      {
-      "from": 0.786,
-      "to": 0.7925,
+      "from": 0.766,
+      "to": 0.776,
       "side": "long",
-      "label": "(1) top retest long"
+      "label": "Wave 2 = 0.5–0.618 long"
      },
      {
       "from": 0.832,
@@ -1868,8 +1969,12 @@
     ],
     "plan": [
      [
-      "Long A ((1) top retest)",
-      "0.7860–0.7925. 15m close back above 0.7930. Entry ~0.790, SL 0.7835. TP1 0.8025 (1.9R), TP2 0.8150 (3.8R)."
+      "Status",
+      "Price 0.7793 at 22:20 UTC after a 0.7742 low since 20:00 UTC, inside the 0.766–0.776 long zone. Back above 0.7765, so Long A can trigger. No 15m data here."
+     ],
+     [
+      "Long A (wave 2 zone)",
+      "0.766–0.776. 15m close back above 0.7765 after a tag. Entry ~0.771, SL 0.7600. TP1 0.7835 (1.1R), TP2 0.7925 (2.0R)."
      ],
      [
       "Short (sweep of 0.8341)",
@@ -1877,7 +1982,7 @@
      ],
      [
       "Warning",
-      "A 15m close below 0.7834 (today's low) loses the (1) top; the primary count only dies below 0.7479."
+      "A 15m close below 0.7479 kills the count; below 0.7147 the bounce has failed."
      ]
     ]
    },
@@ -1948,13 +2053,13 @@
     ],
     [
      "(3)",
-     "0.8025 so far",
-     "Running. (3) = (1) is 0.8254; 1.618 x (1) is 0.8733."
+     "Running",
+     "Extending. Wave 1 of (3) = 0.8025."
     ],
     [
-     "(4)",
-     "Next",
-     "Dip after (3). Can't go below 0.7922."
+     "2 of (3)",
+     "0.7763",
+     "Likely done, Dec 20. 13:00 UTC Dec 20 bounce to 0.7986. Must hold 0.7479."
     ],
     [
      "(5)",
