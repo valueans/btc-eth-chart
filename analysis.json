@@ -4,7 +4,7 @@
  "changelog": [
   {
    "t": "2026-12-20T23:15:00Z",
-   "text": "BTC broke the 45,852.4 wave 2 low at 22:30 UTC (low 45,683.5 at 22:45). Wave 2 of (3) is still running, now labelled w 45,852.4, x 46,987.9, y in progress; zone 45,630–45,133. Odds: primary 40, diagonal 20 (dies < 44,791.6), bear 40. Count dies < 43,807.1. ETH retested 1,514.57 (double bottom with 1,514.01) and bounced to 1,537;"
+   "text": "BTC broke the 45,852.4 wave 2 low at 22:30 UTC (low 45,683.5 at 22:45). Wave 2 of (3) is still running, now labelled w 45,852.4, x 46,987.9, y in progress; zone 45,630–45,133. Odds: primary 40, diagonal 20 (dies < 44,791.6), bear 40. Count dies < 43,807.1. Add on a 15m close > 46,120 or at 45,200–45,133, stop 44,400."
   },
   {
    "t": "2026-12-20T22:20:00Z",
@@ -20,7 +20,7 @@
   },
   {
    "t": "2026-12-20T19:20:00Z",
-   "text": "Long E/G TP1 46,950 hit. ETH popped to 1,556.91 and the 18:45 UTC 15m closed 1,552.19, triggering the range-top fade (~1,552, SL 1,563). No count level broken on any asset."
+   "text": "BTC took the 46,865.9 buy stops at 18:45 UTC (high 46,987.9, under 47,000) and holds 46,892; Long E/G TP1 46,950 hit. ETH popped to 1,556.91 and the 18:45 UTC 15m closed 1,552.19, triggering the range-top fade (~1,552, SL 1,563). No count level broken on any asset."
   },
   {
    "t": "2026-12-20T18:20:00Z",
@@ -36,7 +36,7 @@
   },
   {
    "t": "2026-12-20T13:20:00Z",
-   "text": "BTC broke 46,680 at 13:00 UTC on heavy volume (3,078 BTC in one 15m bar), high 47,422.3, just under the 47,458.5 wave 1 top; price 47,067. Wave 2 of (3) most likely ended at 46,120.1 and 3 of (3) has started. Long R hit both TPs (46,800 / 47,056). ETH jumped to 1,583.7: (4) likely done at 1,530.2, (5) under way; SOL new high 61.341, XRP 0.7986. No invalidation levels broken."
+   "text": "BTC broke 46,680 at 13:00 UTC on heavy volume (3,078 BTC in one 15m bar), high 47,422.3, just under the 47,458.5 wave 1 top; price 47,067. Wave 2 of (3) most likely ended at 46,120.1 and 3 of (3) has started. Long R hit both TPs (46,800 / 47,056). ETH jumped to 1,583.7: (4) likely done at 1,530.2, (5) under way; the 1,553 retest short was stopped at 1,559. SOL new high 61.341, XRP 0.7986. No invalidation levels broken."
   },
   {
    "t": "2026-12-20T12:20:00Z",
@@ -52,19 +52,19 @@
   },
   {
    "t": "2026-12-20T09:20:00Z",
-   "text": "BTC's 08:00 UTC 1H closed 46,570 (third close above 46,474), but 46,680 never broke; at 09:00 UTC price dropped to 46,314.8 and sits at 46,411, back under 46,474. Wave 2 low 46,120.1 and the 46,260 higher low hold. ETH still ranging 1,544–1,554; both ETH scalps open. No count levels broken."
+   "text": "BTC's 08:00 UTC 1H closed 46,570 (third close above 46,474), but 46,680 never broke; at 09:00 UTC price dropped to 46,314.8 and sits at 46,411, back under 46,474. Long R was stopped at 46,380 (-1R). Wave 2 low 46,120.1 and the 46,260 higher low hold. ETH still ranging 1,544–1,554; both ETH scalps open. No count levels broken."
   },
   {
    "t": "2026-12-20T07:20:00Z",
-   "text": "BTC's 06:00 UTC 1H bar closed 46,511.4, above 46,474 (first sign wave 2 is done), but price faded to 46,388 at 07:00 UTC and sits at 46,438, right on the line. Long R (entry ~46,520) is still open; ETH short from 1,553 retest triggered at 06:45 UTC (~1,550, SL 1,559), low since 1,541.46. No count levels broken."
+   "text": "BTC's 06:00 UTC 1H bar closed 46,511.4, above 46,474 (first sign wave 2 is done), but price faded to 46,388 at 07:00 UTC and sits at 46,438, right on the line. Long R (entry ~46,520) is still open; its 46,380 stop was missed by 8 points. ETH short from 1,553 retest triggered at 06:45 UTC (~1,550, SL 1,559), low since 1,541.46. No count levels broken."
   },
   {
    "t": "2026-12-20T06:20:00Z",
-   "text": "BTC popped to 46,678.9 at 06:00 UTC and the 15m closed back above 46,474 (46,625.6). Wave 2 low stays 46,120.1; a 1H close above 46,474 is the first sign wave 2 is done. ETH tagged 1,553.85 in the short zone but no 15m close back below 1,550 yet. No count levels broken."
+   "text": "BTC popped to 46,678.9 at 06:00 UTC and the 15m closed back above 46,474 (46,625.6). The 46,474 retest short was stopped at 46,600. Wave 2 low stays 46,120.1; a 1H close above 46,474 is the first sign wave 2 is done. ETH tagged 1,553.85 in the short zone but no 15m close back below 1,550 yet. No count levels broken."
   },
   {
    "t": "2026-12-20T05:20:00Z",
-   "text": "Quiet hour. BTC retested 46,520.2 at 04:15 UTC and was rejected again under 46,474 (short still open, SL 46,600); low since 46,275.7. No count levels broken; counts unchanged."
+   "text": "Quiet hour. BTC retested 46,520.2 at 04:15 UTC and was rejected again under 46,474 (short still open, SL 46,600); low since 46,275.7. ETH drifted to 1,540.6, Long A still open above its 1,533 stop. No count levels broken; counts unchanged."
   },
   {
    "t": "2026-12-20T04:20:00Z",
@@ -76,11 +76,11 @@
   },
   {
    "t": "2026-12-20T02:20:00Z",
-   "text": "BTC lost the 46,781 sweep low and dipped to 46,672 at 02:15 UTC; Count unchanged: (4) low 46,554 still holds, 46,474 must hold. ETH low 1,553.67, just above the 1,553 equal lows."
+   "text": "BTC lost the 46,781 sweep low and dipped to 46,672 at 02:15 UTC; the reclaim long stopped at 46,770. Count unchanged: (4) low 46,554 still holds, 46,474 must hold. ETH low 1,553.67, just above the 1,553 equal lows."
   },
   {
    "t": "2026-12-20T00:21:00Z",
-   "text": "BTC dipped to 46,781.2 at 00:00 UTC, sweeping the ~46,805 equal lows, and the 15m closed back above at 46,909.8. Count unchanged: (4) low 46,554 holds, 46,474 must hold. ETH held 1,553 (above the 1,530.2 low)."
+   "text": "BTC dipped to 46,781.2 at 00:00 UTC, sweeping the ~46,805 equal lows, and the 15m closed back above at 46,909.8. Scalp long A hit its 46,940 stop after TP1. Count unchanged: (4) low 46,554 holds, 46,474 must hold. ETH held 1,553 (above the 1,530.2 low)."
   },
   {
    "t": "2026-12-19T20:00:00Z",
@@ -104,7 +104,7 @@
   },
   {
    "t": "2026-12-19T13:30:00Z",
-   "text": "New highs: BTC 47,458.5, ETH 1,589.38. Dips held 46,621.9 / 1,547.13. the 47,800 / 1,619 targets are close, so a wave (4) dip is the next thing to plan for."
+   "text": "New highs: BTC 47,458.5, ETH 1,589.38. Dips held 46,621.9 / 1,547.13."
   },
   {
    "t": "2026-12-19T03:35:00Z",
@@ -348,6 +348,11 @@
      "label": "Old wave 2 low · broken 22:30 UTC"
     },
     {
+     "p": 45683.5,
+     "kind": "sup",
+     "label": "Wave 2 low so far (sell stops below)"
+    },
+    {
      "p": 45632.8,
      "kind": "fib",
      "label": "Wave 2 = 0.5 · zone top"
@@ -408,11 +413,11 @@
    "plan": [
     [
      "Add",
-     "Not into 47,000–47,450."
+     "0.25 on a 15m close above 46,120 (stop 44,400), or 0.25 at 45,200–45,133 (stop 44,400). Not into 47,000–47,450."
     ],
     [
      "Take profit",
-     "For the adds: 49,250 then 51,500. from 45,170 it is 5.3R and 8.2R."
+     "For the adds: 49,250 then 51,500. From 46,150 with a 44,400 stop that is 1.8R and 3.1R; from 45,170 it is 5.3R and 8.2R."
     ],
     [
      "Confirmation",
@@ -967,7 +972,7 @@
     {
      "name": "Bear: C failed",
      "prob": 30,
-     "path": "1,583.7 is a lower high under 1,589.38 and the 14:00 UTC drop was the biggest volume bar of the day.",
+     "path": "1,583.7 is a lower high under 1,589.38 and the 14:00 UTC drop was the biggest volume bar of the day. Below 1,508.49: stops at 1,500 and 1,489–1,485, then 1,414.43.",
      "targets": "1,489 · 1,414 · 1,304",
      "invalid": "1,589.38",
      "rule": "The bear case needs a lower high; a new high above 1,589.38 ends it."
@@ -976,11 +981,11 @@
    "plan": [
     [
      "Add",
-     "None. Full size if the 1,542 add filled."
+     "None."
     ],
     [
      "Take profit",
-     "1,605 and 1,630; runner to 1,745. the runner is the payoff."
+     "1,605 and 1,630; runner to 1,745."
     ],
     [
      "Confirmation",
@@ -1116,10 +1121,6 @@
      [
       "Long (1,514 sweep)",
       "Through 1,514.01 with a 15m close back above 1,517: entry ~1,518, SL 1,505. TP1 1,538 (1.5R), TP2 1,549 (2.4R)."
-     ],
-     [
-      "Warning",
-      "A 15m close below 1,508.49 breaks the count rule;"
      ]
     ]
    },
@@ -1520,7 +1521,7 @@
     ],
     [
      "Take profit",
-     "TP1 62.9 (under the A top, 5.7R). TP2 64.4 (C = A, 7.9R). size for it."
+     "TP1 62.9 (under the A top, 5.7R). TP2 64.4 (C = A, 7.9R). The stop is tight on purpose; size for it."
     ],
     [
      "Short?",
@@ -1947,7 +1948,7 @@
     ],
     [
      "Short?",
-     "Only on a rejection at 0.834 that closes the 4H back below 0.820;"
+     "Only on a rejection at 0.834 that closes the 4H back below 0.820; target 0.79, stop 0.846."
     ]
    ],
    "scalp": {

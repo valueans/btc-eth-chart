@@ -4,18 +4,22 @@ that speaks of his own stop, position or orders. Usage: python3 -I public_copy.p
 import json, re, sys
 a = json.load(open(sys.argv[1]))
 pnl = re.compile(r'\s*\(?(?:about breakeven|locks? about|about)?\s*[+\u2212-]?\$[\d,.]+[^.;)]*\)?\.?', re.I)
-own = re.compile(r'\b(your|his|you)\b|stop|position|order|base position', re.I)
+own = re.compile(r'\b(your|his|you)\b|position|order|filled|full size|under water', re.I)
+mine = set()  # his own stop prices, taken from the keys before they are dropped
 def clean(s):
     s = pnl.sub('', s).strip()
-    parts = re.split(r'(?<=[.;])\s+', s)
-    return ' '.join(p for p in parts if not own.search(p)).strip()
+    parts = re.split(r'(?<=\.)\s+', s)
+    return ' '.join(p for p in parts if not own.search(p) and not any(m in p for m in mine)).strip()
+for v in a['assets'].values():
+    mine.update(k.get('value', '') for k in v.get('keys', []) if 'stop' in k.get('label', '').lower())
+mine.discard('')
 for v in a['assets'].values():
     v['plan_lines'] = []
     v['plan'] = [[r[0], clean(r[1])] for r in v.get('plan', [])
                  if not re.match(r'(position|stop|cut|cancel)', r[0], re.I)]
     v['plan'] = [r for r in v['plan'] if r[1]]
     v['keys'] = [k for k in v.get('keys', []) if 'stop' not in k.get('label', '').lower()]
-    v['levels'] = [l for l in v.get('levels', []) if not own.search(l.get('label', ''))]
+    v['levels'] = [l for l in v.get('levels', []) if not own.search(l.get('label', '')) and 'stop /' not in l.get('label', '').lower()]
     sc = v.get('scalp')
     if sc: sc['plan'] = [r for r in ([r[0], clean(r[1])] for r in sc.get('plan', [])) if r[1]]
     for f in ('bias', 'headline'):
