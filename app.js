@@ -88,8 +88,7 @@ function buildAuto(sym,h1,m15){
 async function pullAuto(force){
  if(liveOK===false||(!force&&Date.now()-autoT<5*60e3))return;autoT=Date.now();const sym=st.sym;
  try{
-  const get=async(tf,n)=>{const r=await fetch(`https://api.bitget.com/api/v2/mix/market/candles?symbol=${sym}&productType=usdt-futures&granularity=${tf}&limit=${n}`);const j=await r.json();
-   return j.data.map(k=>({t:+k[0],o:+k[1],h:+k[2],l:+k[3],c:+k[4],v:+k[5]}))};
+  const get=(tf,n)=>getRows(sym,tf,n);
   const [h1,m15]=await Promise.all([get('1H',100),get('15m',100)]);if(h1.length<20||m15.length<20)return;
   buildAuto(sym,h1,m15);if(sym===st.sym){renderText();if(st.tf==='1H'||st.tf==='15m')render(false)}
  }catch(e){}
@@ -310,41 +309,72 @@ function renderText(){
  document.querySelectorAll('#layers button').forEach(x=>x.setAttribute('aria-pressed',String(!!st.layers[x.dataset.l])));
 }
 // Live data. REST fills recent history; the Bitget public WebSocket streams the ticker and the open candle.
-// Both are blocked on claude.ai (the page then keeps its snapshot) and work where the page is hosted openly.
+// If Bitget can't be reached from this browser (some networks, regions and content blockers stop it),
+// the page falls back to OKX's USDT perpetual candles, polled every few seconds. If neither answers,
+// the badge says how old the prices are instead of looking frozen. Fetches are blocked inside claude.ai.
 const WS_TF={'1W':'candle1W','1D':'candle1D','4H':'candle4H','1H':'candle1H','15m':'candle15m'};
-let ws=null,wsSub=null,wsPing=null,lastTick={};
-function setFeed(on){$('feed').textContent=on?'live':'snapshot '+(C&&C.fetched?new Date(C.fetched).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):'');$('feed').className=on?'badge live':'badge'}
-// History: the newest 200 candles first, then older pages from history-candles, so you can scroll back months.
-const DEPTH={'15m':2000,'1H':1500,'4H':1100,'1D':1000,'1W':400},deep={};let refit=true;
-const rowsOf=j=>(j&&j.data||[]).map(k=>({t:+k[0],o:+k[1],h:+k[2],l:+k[3],c:+k[4]}));
-async function getJ(u){const r=await fetch(u);return r.json()}
+let ws=null,wsSub=null,wsPing=null,lastTick={},wsAt=0,src=null,lastErr='';
+const BG='https://api.bitget.com/api/v2/mix/market/';
+const okxInst=sym=>sym.replace(/USDT$/,'-USDT-SWAP');
+const SRC=[
+ {id:'Bitget',
+  url:(sym,tf,n,end)=>end?`${BG}history-candles?symbol=${sym}&productType=usdt-futures&granularity=${tf}&limit=200&endTime=${end}`
+                         :`${BG}candles?symbol=${sym}&productType=usdt-futures&granularity=${tf}&limit=${n}`,
+  rows:j=>{if(!j||j.code!=='00000')throw 0;return (j.data||[]).map(k=>({t:+k[0],o:+k[1],h:+k[2],l:+k[3],c:+k[4],v:+k[5]}))}},
+ {id:'OKX',
+  url:(sym,tf,n,end)=>end?`https://www.okx.com/api/v5/market/history-candles?instId=${okxInst(sym)}&bar=${tf}&limit=100&after=${end+1}`
+                         :`https://www.okx.com/api/v5/market/candles?instId=${okxInst(sym)}&bar=${tf}&limit=${Math.min(n,300)}`,
+  rows:j=>{if(!j||j.code!=='0')throw 0;return (j.data||[]).map(k=>({t:+k[0],o:+k[1],h:+k[2],l:+k[3],c:+k[4],v:+k[5]})).reverse()}}
+];
+const sameHost=location.hostname.indexOf('claude')>=0;
+// ?feed=okx or ?feed=none forces a source, for testing the fallback.
+const forced=(/[?&]feed=(\w+)/.exec(location.search)||[])[1];
+async function getJ(u){const ac=typeof AbortController!=='undefined'?new AbortController():null;const tm=setTimeout(()=>{try{ac&&ac.abort()}catch(e){}},8000);
+ try{const r=await fetch(u,ac?{signal:ac.signal}:{});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(tm)}}
+// Candles oldest first, from the source that worked last, then the others in order.
+async function getRows(sym,tf,n,end){
+ if(sameHost)throw 0;
+ const pool=forced?SRC.filter(x=>x.id.toLowerCase()===forced.toLowerCase()):SRC;const order=src?[src,...pool.filter(x=>x!==src)]:pool;let err='';
+ for(const S of order){try{const r=S.rows(await getJ(S.url(sym,tf,n,end)));if(!r.length&&!end)throw new Error('empty');src=S;return r}catch(e){err+=S.id+': '+(e&&e.message||'blocked')+'. '}}
+ lastErr=err;throw new Error(err);
+}
+function setFeed(on){const f=$('feed');
+ if(on){f.textContent=src&&src.id!=='Bitget'&&!(ws&&ws.readyState===1&&Date.now()-wsAt<15000)?'live · '+src.id:'live';f.className='badge live';
+  f.title=src&&src.id!=='Bitget'?'Bitget did not answer from this browser, so prices come from OKX USDT perpetuals (they track Bitget within a few dollars).':'Live Bitget USDT-M perpetual prices.'}
+ else{const t=C&&C.fetched?when(C.fetched):'';f.textContent=t?'prices as of '+t:'snapshot';f.className='badge stale';
+  f.title=(sameHost?'Live prices are blocked inside claude.ai; this page shows the candles saved at the last hourly refresh.':'Could not reach Bitget or OKX from this browser. '+lastErr)+' Tap to retry.'}}
+// History: the newest candles first, then older pages, so you can scroll back months.
+const DEPTH={'15m':2000,'1H':1500,'4H':1100,'1D':1000,'1W':400},deep={};let refit=true,fails=0,lastPull=0;
 async function loadDeep(sym,tf){
  const key=sym+tf;if(deep[key])return;deep[key]=1;
- const base=`https://api.bitget.com/api/v2/mix/market/`,q=`symbol=${sym}&productType=usdt-futures&granularity=${tf}`;
  let rows=null;
  try{
-  rows=rowsOf(await getJ(`${base}candles?${q}&limit=200`));if(!rows.length)throw 0;
-  liveOK=true;setFeed(true);
+  rows=await getRows(sym,tf,200);
+  liveOK=true;fails=0;setFeed(true);
   const show=()=>{const cur=live[key]||[];const m=new Map();for(const x of rows)m.set(x.t,x);for(const x of cur)if(x.t>=rows[rows.length-1].t)m.set(x.t,x);
    live[key]=[...m.values()].sort((x,y)=>x.t-y.t);if(sym===st.sym&&tf===st.tf){render(fin&&refit);if(fin)refit=false}};
   let fin=false;show();
-  for(let i=0;i<12&&rows.length<(DEPTH[tf]||500);i++){
-   const older=rowsOf(await getJ(`${base}history-candles?${q}&limit=200&endTime=${rows[0].t-1}`)).filter(x=>x.t<rows[0].t);
+  for(let i=0;i<20&&rows.length<(DEPTH[tf]||500);i++){
+   const older=(await getRows(sym,tf,200,rows[0].t-1)).filter(x=>x.t<rows[0].t);
    if(!older.length)break;rows=[...older,...rows];
   }
   fin=true;show();deep[key]=2;
- }catch(e){deep[key]=0;if(!rows)liveOK=false}
+ }catch(e){deep[key]=0;if(!rows){liveOK=false;fails++;setFeed(false)}}
 }
-async function pull(){
- if(liveOK===false)return;
+async function pull(force){
+ // Retry a failed feed every 30 s (backing off to 2 min), so a dropped connection recovers by itself.
+ if(liveOK===false&&!force&&Date.now()-lastPull<Math.min(30000*fails,120000))return;
+ const wsLive=ws&&ws.readyState===1&&Date.now()-wsAt<10000;
+ if(!force&&wsLive&&Date.now()-lastPull<15000)return;
+ lastPull=Date.now();
  const sym=st.sym,tf=st.tf,key=sym+tf;
  if(!deep[key]){loadDeep(sym,tf);return}
  try{
-  const nb=rowsOf(await getJ(`https://api.bitget.com/api/v2/mix/market/candles?symbol=${sym}&productType=usdt-futures&granularity=${tf}&limit=5`));if(!nb.length)throw 0;
-  liveOK=true;setFeed(true);pullAuto(false);
-  let grew=false;for(const k of nb){const b=mergeBar(sym,tf,[k.t,k.o,k.h,k.l,k.c]);if(b&&sym===st.sym&&tf===st.tf&&cs){try{cs.update({time:sec(b.t),open:b.o,high:b.h,low:b.l,close:b.c})}catch(e){grew=true}}}
-  if(sym===st.sym&&tf===st.tf){grid.n=bars(sym,tf).length;if(grew)render(false);showOHLC(null);dirty=true}
- }catch(e){if(!ws||ws.readyState!==1)setFeed(false)}
+  const nb=(await getRows(sym,tf,5)).slice(-5);if(!nb.length)throw 0;
+  liveOK=true;fails=0;setFeed(true);pullAuto(false);
+  let grew=false,last=null;for(const k of nb){const b=mergeBar(sym,tf,[k.t,k.o,k.h,k.l,k.c]);if(b)last=b;if(b&&sym===st.sym&&tf===st.tf&&cs){try{cs.update({time:sec(b.t),open:b.o,high:b.h,low:b.l,close:b.c})}catch(e){grew=true}}}
+  if(sym===st.sym&&tf===st.tf){grid.n=bars(sym,tf).length;if(grew)render(false);if(last&&!wsLive)$('px').textContent=fmt(last.c,A.assets[sym].dp);showOHLC(null);dirty=true}
+ }catch(e){if(!wsLive){liveOK=false;fails++;setFeed(false)}}
 }
 function mergeBar(sym,tf,k){
  const key=sym+tf;if(!live[key])live[key]=bars(sym,tf).map(x=>({...x}));
@@ -358,11 +388,12 @@ function subscribe(){
  if(wsSub)ws.send(JSON.stringify({op:'unsubscribe',args:wsSub}));
  ws.send(JSON.stringify({op:'subscribe',args}));wsSub=args;
 }
+let wsFails=0;
 function openWS(){
  try{ws=new WebSocket('wss://ws.bitget.com/v2/ws/public')}catch(e){ws=null;return}
- ws.onopen=()=>{subscribe();clearInterval(wsPing);wsPing=setInterval(()=>{try{ws.send('ping')}catch(e){}},25000)};
+ ws.onopen=()=>{wsFails=0;subscribe();clearInterval(wsPing);wsPing=setInterval(()=>{try{ws.send('ping')}catch(e){}},25000)};
  ws.onmessage=ev=>{
-  if(ev.data==='pong')return;let m;try{m=JSON.parse(ev.data)}catch(e){return}
+  wsAt=Date.now();if(ev.data==='pong')return;let m;try{m=JSON.parse(ev.data)}catch(e){return}
   if(!m.arg||!m.data)return;const sym=m.arg.instId,ch=m.arg.channel;
   if(ch==='ticker'){const p=+(m.data[0]&&m.data[0].lastPr);if(p&&sym===st.sym){lastTick[sym]=p;$('px').textContent=fmt(p,A.assets[sym].dp)}setFeed(true);return}
   const tf=Object.keys(WS_TF).find(k=>WS_TF[k]===ch);if(!tf)return;
@@ -371,10 +402,10 @@ function openWS(){
    if(b&&sym===st.sym&&tf===st.tf&&cs){try{cs.update({time:sec(b.t),open:b.o,high:b.h,low:b.l,close:b.c})}catch(e){}if(grid.n)grid.n=bars(sym,tf).length;dirty=true}}
   if(sym===st.sym&&tf===st.tf)showOHLC(null);
  };
- ws.onclose=()=>{clearInterval(wsPing);wsSub=null;setTimeout(openWS,5000)};
+ ws.onclose=()=>{clearInterval(wsPing);wsSub=null;setTimeout(openWS,wsFails++<5?5000:60000)};
  ws.onerror=()=>{try{ws.close()}catch(e){}};
 }
-const switchTo=()=>{refit=true;renderText();render(true);pull();subscribe();if(liveOK)pullAuto(true)};
+const switchTo=()=>{refit=true;renderText();render(true);pull(true);subscribe();if(liveOK)pullAuto(true)};
 $('sym').addEventListener('click',e=>{const v=e.target.dataset&&e.target.dataset.v;if(!v)return;st.sym=v;fixTF();save();switchTo()});
 function fixTF(){const a=A.assets[st.sym],t=tfsOf(a);if(!t.includes(st.tf))st.tf=a.tf0&&t.includes(a.tf0)?a.tf0:t.includes('4H')?'4H':t[0]}
 $('tf').addEventListener('click',e=>{const v=e.target.dataset&&e.target.dataset.v;if(!v)return;st.tf=v;save();switchTo()});
@@ -392,8 +423,10 @@ async function boot(){
  }catch(e){$('headline').textContent='Could not load the analysis files.';return}
  if(!A.assets[st.sym]||!C[st.sym])st.sym=Object.keys(A.assets).find(k=>C[k]);fixTF();
  if(!LW){$('headline').textContent='The chart library did not load. Reload the page.';return}
- colours();renderText();makeChart();render(true);pull();setInterval(pull,15000);if(location.hostname.indexOf('claude')<0)openWS();
- $('foot').innerHTML='Candles: Bitget USDT-M perpetuals, read '+esc(when(C.fetched))+'. Charts by <a href="https://www.tradingview.com/">TradingView</a> Lightweight Charts. Drag to scroll; pinch or use + and − to zoom; drag the price scale up or down to stretch it, double-tap it to auto-fit; Fit resets both. Probabilities, not certainty; not financial advice. Live charts: <span id="links"></span>.';renderText();
+ colours();renderText();makeChart();render(true);setFeed(false);pull(true);setInterval(()=>pull(false),5000);if(!sameHost&&!forced)openWS();
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){pull(true);if(!sameHost&&(!ws||ws.readyState>1))openWS()}});
+ $('feed').addEventListener('click',()=>{if(!sameHost){fails=0;pull(true)}});
+ $('foot').innerHTML='Candles: Bitget USDT-M perpetuals (OKX perpetuals if Bitget is unreachable). Saved snapshot read '+esc(when(C.fetched))+'. Charts by <a href="https://www.tradingview.com/">TradingView</a> Lightweight Charts. Drag to scroll; pinch or use + and − to zoom; drag the price scale up or down to stretch it, double-tap it to auto-fit; Fit resets both. Probabilities, not certainty; not financial advice. Live charts: <span id="links"></span>.';renderText();
 }
 boot();
 }

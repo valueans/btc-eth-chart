@@ -34,6 +34,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .price b{font:600 26px "Space Grotesk",sans-serif}
 .badge{font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
 .badge.live{border-color:var(--acc);color:var(--acc)}
+.badge.stale{border-color:var(--inv);color:var(--inv);cursor:pointer}
 #chart{position:relative;height:62vh;min-height:360px;max-height:720px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 #lw{position:absolute;inset:0}
 #ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
@@ -116,7 +117,7 @@ footer a{color:var(--acc)}
 <div class="wrap">
  <section><div class="grid">
   <div><h3 id="cbh">Larger count (daily)</h3><table id="countbig"></table><h3 style="margin-top:18px" id="ch2">Wave count (C leg)</h3><table id="count"></table><h3 style="margin-top:18px">Scenarios</h3><div id="scen"></div></div>
-  <div><h3>Trade plan</h3><table id="plan"></table><p class="note">Position size and orders come from your last screenshot and may be out of date.</p></div>
+  <div><h3>Trade plan</h3><table id="plan"></table></div>
  </div></section>
  <section id="scalpsec"><h3>Scalp plan</h3><div class="grid"><table id="scalp"></table><div><div class="lv" id="slv"></div><p class="note" id="smeth"></p></div></div></section>
  <section><div class="grid">
@@ -127,6 +128,6 @@ footer a{color:var(--acc)}
 </div>
 
 <script src="lw.js?v=423"></script>
-<script src="app.js?v=20"></script>
+<script src="app.js?v=21"></script>
 </body>
 </html>

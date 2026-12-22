@@ -4,7 +4,7 @@ that speaks of his own stop, position or orders. Usage: python3 -I public_copy.p
 import json, re, sys
 a = json.load(open(sys.argv[1]))
 pnl = re.compile(r'\s*\(?(?:about breakeven|locks? about|about)?\s*[+\u2212-]?\$[\d,.]+[^.;)]*\)?\.?', re.I)
-own = re.compile(r'\b(your|his|you)\b|position|order|filled|full size|under water', re.I)
+own = re.compile(r'\b(your|his|you)\b|position|order|filled|full size|under water|stops move|\b44,850\b', re.I)
 mine = set()  # his own stop prices, taken from the keys before they are dropped
 def clean(s):
     s = pnl.sub('', s).strip()
@@ -22,6 +22,10 @@ for v in a['assets'].values():
     v['levels'] = [l for l in v.get('levels', []) if not own.search(l.get('label', '')) and 'stop /' not in l.get('label', '').lower()]
     sc = v.get('scalp')
     if sc: sc['plan'] = [r for r in ([r[0], clean(r[1])] for r in sc.get('plan', [])) if r[1]]
+    if sc:
+        for l in sc.get('levels', []):
+            if own.search(l.get('label', '')):
+                l['label'] = '; '.join(x for x in l['label'].split('; ') if not own.search(x)) or 'Liquidity'
     for f in ('bias', 'headline'):
         if f in v: v[f] = clean(v[f]) or v[f].split('.')[0]
     for s in v.get('scenarios', []):
