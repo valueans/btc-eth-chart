@@ -255,7 +255,8 @@ function drawOverlay(W,H){
  c.save();c.beginPath();c.rect(0,0,pw,ph);c.clip();c.textBaseline='middle';
  // scalp zones (1H/15m)
  const scz=scalpOf(a,st.sym);if(st.layers.scalp&&(st.tf==='1H'||st.tf==='15m')&&scz){
-  for(const z of scz.zones||[]){const y1=Y(Math.max(z.from,z.to)),y2=Y(Math.min(z.from,z.to));if(y1===null||y2===null)continue;
+  // finished setups (stopped, cancelled, never triggered...) are history: keep them off the chart
+  for(const z of (scz.zones||[]).filter(z=>!/cancel|never trigger|stopped|replaced|failed|closed|TPs? hit|TP1 hit|took TP|void/i.test(z.label||''))){const y1=Y(Math.max(z.from,z.to)),y2=Y(Math.min(z.from,z.to));if(y1===null||y2===null)continue;
    const cz=z.side==='short'?col.dn:col.up;c.fillStyle=rgba(cz,.14);c.fillRect(0,y1,pw,Math.max(2,y2-y1));
    c.font='11px Inter,sans-serif';c.textAlign='left';const tw=c.measureText(z.label).width;c.fillStyle=rgba(col.bg,.75);c.fillRect(4,(y1+y2)/2-7,tw+8,14);c.fillStyle=cz;c.fillText(z.label,8,(y1+y2)/2)}}
  if(st.layers.levels)for(const z of a.big_zones||[]){const y1=Y(Math.max(z.from,z.to)),y2=Y(Math.min(z.from,z.to));if(y1===null||y2===null)continue;
