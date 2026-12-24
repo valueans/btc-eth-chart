@@ -8,6 +8,7 @@ try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');if(s&&typeof s==='object
 if(!st.layers||typeof st.layers!=='object')st.layers={waves:true,levels:true,fib:true,plan:false,scalp:true};
 if(st.layers.scalp===undefined)st.layers.scalp=true;
 if(st.layers.inv===undefined)st.layers.inv=true;
+st.layers.plan=false; // the My plan layer was removed (paper trades live on the Trades tab)
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 let A=null,C=null,live={},liveOK=null,col={};
 // Drawing tools were removed; clear any drawings saved by earlier versions.
@@ -190,8 +191,12 @@ chart.applyOptions({timeScale:{timeVisible:!hiTF(),secondsVisible:false}});
  // wave zigzag: every wave (thin dashed) plus the larger degree on its own (solid)
  wavePos=[];pathPos=[];
  if(st.layers.waves){
-  const pts=[];for(const w of a.waves){if(w.t<grid.t0||w.t>lastT+grid.step)continue;let t=floorT(w.t);
-   if(pts.length&&t<=pts[pts.length-1].t)t=pts[pts.length-1].t+grid.step;pts.push({t,p:w.p,w})}
+  // On 1W/1D small-degree waves are left out; two waves in one candle keep only the larger degree,
+  // so labels never pile up or get pushed into later candles while history loads.
+  const RK={big:3,mid:2,small:1},b0=b.length?b[0].t:grid.t0;
+  const pts=[];for(const w of a.waves){if(w.t<b0||w.t>lastT+grid.step)continue;if(hiTF()&&w.deg==='small')continue;let t=floorT(w.t);
+   const pv=pts[pts.length-1];if(pv&&t<=pv.t){if((RK[w.deg]||2)>(RK[pv.w.deg]||2))pts[pts.length-1]={t:pv.t,p:w.p,w};continue}
+   pts.push({t,p:w.p,w})}
   wavePos=pts;
   if(pts.length>1){const s=chart.addLineSeries({...base,color:col.fib,lineWidth:2,lineStyle:2});s.setData(pts.map(x=>({time:sec(x.t),value:x.p})));extra.push(s)}
   const big=pts.filter(x=>x.w.deg==='big');
