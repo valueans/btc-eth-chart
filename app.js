@@ -45,6 +45,19 @@ function idx(ms){const b=grid.b,n=b.length;if(!n)return(ms-grid.t0)/grid.step;
 const snap=ms=>tAt(Math.round(idx(ms)));
 const floorT=ms=>tAt(Math.floor(idx(ms)+1e-9));
 function lineStyle(k){return k==='fib'?2:(k==='tp'||k==='entry'||k==='liq'||k==='vp')?1:0}
+// Support/resistance: colour follows the last CLOSED candle of the timeframe on screen. A level above that
+// close is resistance (red), below it support (green); a wick through that closes back changes nothing.
+const TFMS={'15m':9e5,'1H':36e5,'4H':144e5,'1D':864e5,'1W':6048e5};
+function refClose(){const b=bars(st.sym,st.tf);if(!b.length)return null;const step=TFMS[st.tf]||9e5,now=Date.now();
+ for(let i=b.length-1;i>=0;i--)if(b[i].t+step<=now)return b[i].c;return b[b.length-1].c}
+const isSR=k=>k==='res'||k==='sup';
+const srKind=(l,rc)=>!isSR(l.kind)||rc==null?l.kind:(l.p>=rc?'res':'sup');
+// Labels without the old "broken / taken / now support" notes, which go stale as price moves.
+function srLabel(s){s=String(s).replace(/\s*\([^)]*UTC[^)]*\)/g,'');s=s.split(/:\s|\s·\s/)[0];
+ return s.replace(/\bMain res\b/i,'Main level').replace(/,?\s*now (support|resistance)\b/i,'').trim()}
+// Only major levels: when the analysis marks levels major, the rest are hidden. Dead lines (a count already invalidated) are hidden.
+function mainLevels(a){const L=a.levels||[];const flagged=L.some(l=>l.major===true);
+ return L.filter(l=>!l.dead&&!(l.kind==='inv'&&/\bdied\b|\bdead\b/i.test(l.label))&&(!isSR(l.kind)||!flagged||l.major===true))}
 function prio(k){return {inv:0,stop:0,res:1,sup:1,entry:2,tp:2,fib:3,liq:4,vp:5}[k]??6}
 // Live scalp levels: volume profile and liquidity pools computed in the browser from Bitget candles,
 // the same method as tools/scalp_levels.py. Used when the written scalp levels are over 90 minutes old.
@@ -103,7 +116,8 @@ function scalpOf(a,sym){
 const pathsOn=a=>st.layers.waves?(a.paths||[]).filter(p=>(p.tfs||['1W','1D','4H']).includes(st.tf)):[];
 function activeLines(a){
  const ln=[];
- a.levels.forEach(l=>{if((l.kind==='fib'&&st.layers.fib)||(l.kind!=='fib'&&st.layers.levels))ln.push(l)});
+ // invalidation lines belong to the wave count; S/R to the S/R layer
+ mainLevels(a).forEach(l=>{if((l.kind==='fib'&&st.layers.fib)||(l.kind==='inv'&&st.layers.waves)||(l.kind!=='fib'&&l.kind!=='inv'&&st.layers.levels))ln.push(l)});
  if(st.layers.plan)(a.plan_lines||[]).forEach(l=>ln.push(l));
  const sc=scalpOf(a,st.sym);if(st.layers.scalp&&(st.tf==='1H'||st.tf==='15m')&&sc)(sc.levels||[]).forEach(l=>ln.push(l));
  return ln;
@@ -191,9 +205,10 @@ chart.applyOptions({timeScale:{timeVisible:!hiTF(),secondsVisible:false}});
    pathPos.push({p,q,c})}
  }
  // levels as price lines (labels on the right axis, like TradingView)
- for(const l of activeLines(a)){const c=col[l.kind]||col.mute;
+ const rc=refClose();srRef=rc;
+ for(const l0 of activeLines(a)){const l=isSR(l0.kind)?{...l0,label:srLabel(l0.label)}:l0;const k=srKind(l,rc),c=col[k]||col.mute;
   const pl=cs.createPriceLine({price:l.p,color:c,lineWidth:(l.kind==='inv'||l.kind==='stop')?2:1,lineStyle:lineStyle(l.kind),axisLabelVisible:true,title:l.label,axisLabelColor:c,axisLabelTextColor:'#fff'});
-  plines.push({pl,l,shown:true})}
+  plines.push({pl,l,shown:true,sk:k})}
  if(resetView)fit();
  else if(oldRange){chart.timeScale().setVisibleLogicalRange({from:idx(oldRange.from),to:idx(oldRange.to)})}
  $('px').textContent=fmt(b[b.length-1].c,dp);showOHLC(null);dirty=true;
@@ -219,8 +234,13 @@ function declutter(){
   if(showT)ti.push(y);if(showA)ax.push(y);
   const k=showA+'|'+showT;if(k!==o.k){o.k=k;o.pl.applyOptions({axisLabelVisible:showA,title:showT?o.l.label:''})}}
 }
+let srRef=null;
+// Recolour support/resistance when a candle closes through a level (not on a live wick).
+function srRecolour(){const rc=refClose();if(rc===srRef)return;srRef=rc;let ch=false;
+ for(const o of plines){if(!isSR(o.l.kind))continue;const k=srKind(o.l,rc);if(k!==o.sk){o.sk=k;ch=true;const c=col[k]||col.mute;o.pl.applyOptions({color:c,axisLabelColor:c})}}
+ if(ch)renderLevels()}
 function tick(){
- if(!chart||!A)return;const box=$('chart'),W=box.clientWidth,H=box.clientHeight;
+ if(!chart||!A)return;srRecolour();const box=$('chart'),W=box.clientWidth,H=box.clientHeight;
  const r=chart.timeScale().getVisibleLogicalRange();
  const key=[W,H,r&&r.from.toFixed(2),r&&r.to.toFixed(2),cs.priceToCoordinate(1000),cs.priceToCoordinate(2000),st.sym,st.tf].join('|');
  if(!dirty&&key===lastKey)return;dirty=false;lastKey=key;declutter();drawOverlay(W,H);
@@ -280,6 +300,11 @@ function zoom(f){const ts=chart.timeScale(),r=ts.getVisibleLogicalRange();if(!r)
 $('zin').addEventListener('click',()=>zoom(0.7));$('zout').addEventListener('click',()=>zoom(1.4));
 $('zfit').addEventListener('click',()=>fit());
 
+function renderLevels(){
+ const a=A.assets[st.sym],rc=refClose(),kc={res:'--res',sup:'--sup',fib:'--fib',inv:'--inv'};
+ $('lv').innerHTML=[...mainLevels(a)].sort((x,y)=>y.p-x.p).map(l=>{const k=srKind(l,rc),t=isSR(l.kind)?(k==='res'?'Resistance':'Support')+': '+srLabel(l.label):l.label;
+  return `<span class="dot" style="background:var(${kc[k]||'--mute'})"></span><span>${esc(t)}</span><span class="num">${esc(fmt(l.p,a.dp))}</span>`}).join('');
+}
 function renderText(){
  const a=A.assets[st.sym];
  $('sym').innerHTML=Object.keys(A.assets).filter(k=>C&&C[k]).map(k=>`<button data-v="${esc(k)}" aria-pressed="${k===st.sym}">${esc(A.assets[k].name||k)}</button>`).join('');
@@ -293,8 +318,7 @@ function renderText(){
   <div class="meter"><i style="width:${Number(s.prob)||0}%"></i></div><p>${esc(s.path)}</p><p><small>Targets</small> ${esc(s.targets)}</p>
   <p class="inv"><b>Invalidation ${esc(s.invalid)}</b></p><p><small>${esc(s.rule)}</small></p></div>`).join('');
  $('plan').innerHTML=a.plan.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('');
- const kc={res:'--res',sup:'--sup',fib:'--fib',inv:'--inv'};
- $('lv').innerHTML=[...a.levels].sort((x,y)=>y.p-x.p).map(l=>`<span class="dot" style="background:var(${kc[l.kind]||'--mute'})"></span><span>${esc(l.label)}</span><span class="num">${esc(fmt(l.p,a.dp))}</span>`).join('');
+ renderLevels();
  $('log').innerHTML=A.changelog.map(c=>`<p><time>${esc(when(c.t))}</time>${esc(c.text)}</p>`).join('');
  $('countbig').innerHTML=(a.count_big||[]).map(r=>`<tr><td>${esc(r[0])}</td><td><b>${esc(r[1])}</b></td><td>${esc(r[2])}</td></tr>`).join('');$('cbh').style.display=(a.count_big||[]).length?'':'none';
  $('count').innerHTML=(a.count||[]).map(r=>`<tr><td>${esc(r[0])}</td><td><b>${esc(r[1])}</b></td><td>${esc(r[2])}</td></tr>`).join('');
