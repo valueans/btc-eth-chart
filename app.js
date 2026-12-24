@@ -7,6 +7,7 @@ let st={sym:'BTCUSDT',tf:'4H',layers:{waves:true,levels:true,fib:true,plan:false
 try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');if(s&&typeof s==='object')Object.assign(st,s)}catch(e){}
 if(!st.layers||typeof st.layers!=='object')st.layers={waves:true,levels:true,fib:true,plan:false,scalp:true};
 if(st.layers.scalp===undefined)st.layers.scalp=true;
+if(st.layers.inv===undefined)st.layers.inv=true;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 let A=null,C=null,live={},liveOK=null,col={};
 // Drawing tools were removed; clear any drawings saved by earlier versions.
@@ -117,7 +118,7 @@ const pathsOn=a=>st.layers.waves?(a.paths||[]).filter(p=>(p.tfs||['1W','1D','4H'
 function activeLines(a){
  const ln=[];
  // invalidation lines belong to the wave count; S/R to the S/R layer
- mainLevels(a).forEach(l=>{if((l.kind==='fib'&&st.layers.fib)||(l.kind==='inv'&&st.layers.waves)||(l.kind!=='fib'&&l.kind!=='inv'&&st.layers.levels))ln.push(l)});
+ mainLevels(a).forEach(l=>{if((l.kind==='fib'&&st.layers.fib)||(l.kind==='inv'&&st.layers.waves&&st.layers.inv!==false)||(l.kind!=='fib'&&l.kind!=='inv'&&st.layers.levels))ln.push(l)});
  if(st.layers.plan)(a.plan_lines||[]).forEach(l=>ln.push(l));
  const sc=scalpOf(a,st.sym);if(st.layers.scalp&&(st.tf==='1H'||st.tf==='15m')&&sc)(sc.levels||[]).forEach(l=>ln.push(l));
  return ln;
