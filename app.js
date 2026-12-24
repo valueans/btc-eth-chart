@@ -114,6 +114,8 @@ function scalpOf(a,sym){
  if(au&&!fresh)return{levels:au.levels,zones:sc?sc.zones:[],plan:sc?sc.plan:[],asof:sc&&sc.asof,live:au.asof};
  return sc?{...sc,live:0}:null;
 }
+// Boxes of finished waves (labels that say held/done) stay off the chart.
+const liveZones=a=>(a.proj_zones||[]).filter(z=>!/\bheld\b|\bdone\b|\bfinished\b/i.test(z.label||''));
 const pathsOn=a=>st.layers.waves?(a.paths||[]).filter(p=>(p.tfs||['1W','1D','4H']).includes(st.tf)):[];
 function activeLines(a){
  const ln=[];
@@ -151,7 +153,7 @@ function makeChart(){
 function keyPrices(){
  if(!A)return[];const a=A.assets[st.sym],b=bars(st.sym,st.tf);if(!b.length)return[];
  const last=b[b.length-1].c,band=(st.tf==='1H'||st.tf==='15m')?0.08:0.15,out=[];
- if(st.layers.waves){(a.projection||[]).forEach(q=>out.push(q.p));(a.proj_zones||[]).forEach(z=>{out.push(z.from,z.to)})}
+ if(st.layers.waves){(a.projection||[]).forEach(q=>out.push(q.p));liveZones(a).forEach(z=>{out.push(z.from,z.to)})}
  activeLines(a).forEach(l=>{if(Math.abs(l.p/last-1)<=band)out.push(l.p)});
  pathsOn(a).forEach(p=>p.pts.forEach(q=>out.push(q.p)));
  if(st.layers.levels&&(hiTF()||st.tf==='4H'))(a.big_zones||[]).forEach(z=>out.push(z.from,z.to));
@@ -179,7 +181,7 @@ chart.applyOptions({timeScale:{timeVisible:!hiTF(),secondsVisible:false}});
  // future whitespace so projections and drawings have room to the right
  let endT=lastT+12*grid.step;
  if(st.layers.waves)(a.projection||[]).forEach(q=>{endT=Math.max(endT,snap(q.t)+10*grid.step)});
- (a.proj_zones||[]).forEach(z=>{endT=Math.max(endT,snap(z.t2)+4*grid.step)});
+ liveZones(a).forEach(z=>{endT=Math.max(endT,snap(z.t2)+4*grid.step)});
  for(const p of pathsOn(a))for(const q of p.pts)endT=Math.max(endT,snap(q.t)+6*grid.step);
  endT=Math.min(endT,lastT+Math.max(60,Math.min(b.length,400))*grid.step);
  const ws=[];for(let t=lastT+grid.step;t<=endT;t+=grid.step)ws.push({time:sec(t)});
@@ -264,7 +266,7 @@ function drawOverlay(W,H){
   c.font='600 11px Inter,sans-serif';c.textAlign='left';const tw=c.measureText(z.label).width;c.fillStyle=rgba(col.bg,.8);c.fillRect(4,(y1+y2)/2-7,tw+8,14);c.fillStyle=col.dn;c.fillText(z.label,8,(y1+y2)/2)}
  if(st.layers.waves){
   // projected zones
-  for(const z of a.proj_zones||[]){const x1=X(floorT(z.t1)),x2=X(snap(z.t2)),y1=Y(Math.max(z.from,z.to)),y2=Y(Math.min(z.from,z.to));
+  for(const z of liveZones(a)){const x1=X(floorT(z.t1)),x2=X(snap(z.t2)),y1=Y(Math.max(z.from,z.to)),y2=Y(Math.min(z.from,z.to));
    if([x1,x2,y1,y2].some(v=>v===null))continue;c.fillStyle=rgba(col.fib,.12);c.fillRect(x1,y1,Math.max(2,x2-x1),Math.max(2,y2-y1));
    c.strokeStyle=col.fib;c.setLineDash([3,3]);c.strokeRect(x1,y1,Math.max(2,x2-x1),Math.max(2,y2-y1));c.setLineDash([]);
    c.font='11px Inter,sans-serif';c.textAlign='left';const zw=c.measureText(z.label).width;c.fillStyle=rgba(col.bg,.8);c.fillRect(Math.max(2,x1),y1-17,zw+8,14);c.fillStyle=col.fib;c.fillText(z.label,Math.max(6,x1+4),y1-10)}
