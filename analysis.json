@@ -529,7 +529,7 @@
     {
      "t": 1798038900000,
      "p": 46103.3,
-     "label": "2? (running)",
+     "label": "2",
      "pos": "below",
      "deg": "mid"
     }
@@ -1285,7 +1285,7 @@
      "t": 1798156800000,
      "p": 51500,
      "label": "3",
-     "text": "after wave 2: 51,075.5 · 52,766",
+     "text": "wave 3 underway: 51,075.5 · 52,766",
      "pos": "above"
     }
    ],
@@ -1295,7 +1295,7 @@
      "to": 46399,
      "t1": 1797987600000,
      "t2": 1798070400000,
-     "label": "Wave 2 deep zone 46,399–45,533 (low 46,103.3) · wrong < 44,430 · bear leads"
+     "label": "Wave 2 zone 46,399–45,533 · low 46,103.3 held"
     }
    ],
    "count": [
@@ -1584,7 +1584,7 @@
     {
      "t": 1798038900000,
      "p": 1482.37,
-     "label": "(ii)? (running)",
+     "label": "(ii)",
      "pos": "below",
      "deg": "small"
     }
@@ -2200,7 +2200,7 @@
      "to": 1498.2,
      "t1": 1797987600000,
      "t2": 1798070400000,
-     "label": "Deep (ii) zone 1,498–1,475 (low 1,482.37) · wrong < 1,445.01 · bear leads"
+     "label": "(ii) zone 1,498–1,475 · low 1,482.37 held"
     }
    ],
    "count": [
@@ -2496,7 +2496,7 @@
     {
      "t": 1797969600000,
      "p": 62.464,
-     "label": "3 (running)",
+     "label": "3",
      "pos": "above",
      "deg": "small"
     }
