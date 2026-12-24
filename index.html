@@ -73,6 +73,19 @@ ul.f{margin:0;padding-left:18px;font-size:15px}
 footer{padding:20px 0 40px;font-size:13px;color:var(--mute)}
 footer a{color:var(--acc)}
 .note{font-size:13px;color:var(--mute);margin-top:6px}
+#view button{min-height:36px}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px}
+table.tr{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.tr th{position:sticky;top:0;background:var(--panel);color:var(--mute);font-weight:600;text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);font-size:12px;text-transform:uppercase;letter-spacing:.03em}
+table.tr td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+table.tr tr:last-child td{border-bottom:0}
+table.tr td.n,table.tr th.n{text-align:right}
+table.tr td.wrapc{white-space:normal;min-width:180px;max-width:300px}
+table.tr small{display:block;color:var(--mute);font-size:12px}
+.up{color:var(--up)}.dn{color:var(--dn)}.mut{color:var(--mute)}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:99px;border:1px solid currentColor}
+.hit{text-decoration:line-through;opacity:.6}
+.tv-top .keys b.up{color:var(--up)}.tv-top .keys b.dn{color:var(--dn)}
 @media(max-width:600px){header h1{font-size:18px}.price b{font-size:22px}:is(#count,#countbig,#plan,#scalp){font-size:14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -81,8 +94,12 @@ footer a{color:var(--acc)}
 <div class="wrap">
  <header>
   <h1>Wave map</h1>
+  <div class="seg" id="view" role="tablist" aria-label="View"><button role="tab" data-view="map" aria-pressed="true" aria-selected="true">Map</button><button role="tab" data-view="trades" aria-pressed="false" aria-selected="false">Trades</button></div>
   <span class="stamp" id="stamp">Loading analysis…</span>
  </header>
+</div>
+<div id="mapview">
+<div class="wrap">
  <div class="bar">
   <div class="seg" id="sym" role="group" aria-label="Coin">
    
@@ -124,10 +141,21 @@ footer a{color:var(--acc)}
   <div><h3>Key levels</h3><div class="lv" id="lv"></div></div>
   <div><h3>What changed</h3><div class="log" id="log"></div><h3 style="margin-top:18px">Fundamentals</h3><ul class="f" id="fund"></ul></div>
  </div></section>
+ </div>
+</div>
+<div id="tradesview" hidden><div class="wrap">
+ <section class="tv-top"><h3>Paper trades</h3><p class="note" id="tr-asof">Loading…</p><div class="keys" id="tr-keys"></div></section>
+ <section><h3>Open trades</h3><div class="tscroll"><table class="tr" id="tr-open"></table></div></section>
+ <section><h3>Waiting for trigger</h3><div class="tscroll"><table class="tr" id="tr-pend"></table></div></section>
+ <section><h3>Closed trades</h3><div class="tscroll"><table class="tr" id="tr-closed"></table></div><p class="note" id="tr-cancel"></p></section>
+ <section><div class="grid"><div><h3>Rules</h3><ol class="f" id="tr-rules"></ol></div><div><h3>Assumptions</h3><ul class="f" id="tr-assume"></ul></div></div></section>
+</div></div>
+<div class="wrap">
  <footer id="foot">Candles: Bitget USDT-M perpetuals. Probabilities, not certainty.</footer>
 </div>
 
 <script src="lw.js?v=423"></script>
 <script src="app.js?v=21"></script>
+<script src="trades.js?v=2"></script>
 </body>
 </html>

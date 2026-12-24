@@ -9,3 +9,8 @@ Static page with BTC and ETH perp charts (Bitget USDT-M): Elliott wave labels, s
 - `tools/scalp_levels.py`: rebuilds the volume profile and liquidity levels from `candles.json`.
 
 Probabilities, not certainty. Not financial advice.
+
+## Trades tab
+- `trades.json`: paper-trade log (10,000 USDT paper account, 100 USDT risk per trade). Paper trades only, not anyone's real positions.
+- `trades.js`: the Trades tab. Open trades are marked live from Bitget (OKX if Bitget is unreachable).
+- `tools/trades.py`: the engine. The candle workflow runs `update` every 30 minutes, which triggers, stops and takes profit on logged setups. New setups come from the wave map and are pushed by hand.
