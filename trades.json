@@ -20,15 +20,15 @@
   "The stop moves only when the map publishes a move, and the move is logged. A pending setup is cancelled when the map replaces it, when its cancel rule prints, or when it expires.",
   "One position per setup. Several setups on one coin can be open at once, each with its own 100 USDT risk."
  ],
- "asof": "2026-12-24T06:06Z",
+ "asof": "2026-12-24T06:20Z",
  "marks": {
   "BTCUSDT": {
-   "p": 47691.7,
-   "t": "2026-12-24T06:06Z"
+   "p": 47825,
+   "t": "2026-12-24T06:20Z"
   },
   "ETHUSDT": {
-   "p": 1542.6,
-   "t": "2026-12-24T06:06Z"
+   "p": 1546.92,
+   "t": "2026-12-24T06:20Z"
   }
  },
  "trades": [
@@ -158,7 +158,7 @@
    "cancel": null,
    "expires": null,
    "status": "open",
-   "checked": "2026-12-24T06:00Z",
+   "checked": "2026-12-24T06:15Z",
    "touched_t": "2026-12-23T17:15Z",
    "entry": 46833.3,
    "entry_t": "2026-12-23T17:15Z",
@@ -212,7 +212,7 @@
    },
    "expires": null,
    "status": "open",
-   "checked": "2026-12-24T06:00Z",
+   "checked": "2026-12-24T06:15Z",
    "touched_t": "2026-12-23T18:30Z",
    "entry": 1512.3,
    "entry_t": "2026-12-23T18:30Z",
@@ -256,7 +256,7 @@
    "cancel": null,
    "expires": null,
    "status": "pending",
-   "checked": "2026-12-24T06:00Z"
+   "checked": "2026-12-24T06:15Z"
   },
   {
    "id": "T6",
@@ -283,7 +283,7 @@
    "cancel": null,
    "expires": null,
    "status": "pending",
-   "checked": "2026-12-24T06:00Z"
+   "checked": "2026-12-24T06:15Z"
   },
   {
    "coin": "ETHUSDT",
@@ -306,7 +306,44 @@
    "cancel": null,
    "id": "T7",
    "status": "pending",
-   "checked": "2026-12-24T06:00Z"
+   "checked": "2026-12-24T06:15Z"
+  },
+  {
+   "coin": "BTCUSDT",
+   "side": "long",
+   "setup": "47,458 retest long (wave 3 confirmed)",
+   "published": "2026-12-24T06:20Z",
+   "stop": 46000,
+   "targets": [
+    48720,
+    49584,
+    51075
+   ],
+   "trigger": {
+    "text": "Dip into 47,350–47,458.5, then a 15m close back above 47,550",
+    "tf": "15m",
+    "op": ">",
+    "level": 47550,
+    "touch": [
+     47350,
+     47458.5
+    ]
+   },
+   "close_rule": {
+    "text": "1H close under 47,000",
+    "tf": "1H",
+    "op": "<",
+    "level": 47000
+   },
+   "cancel": {
+    "text": "1H close under 46,680",
+    "tf": "1H",
+    "op": "<",
+    "level": 46680
+   },
+   "expires": null,
+   "id": "T8",
+   "status": "pending"
   }
  ]
 }
