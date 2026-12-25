@@ -5,7 +5,7 @@ Usage: python3 -I tools/fetch_candles.py candles.json"""
 import json, sys, time, urllib.request
 STEP = {'1W': 604800000, '1D': 86400000, '4H': 14400000, '1H': 3600000, '15m': 900000}
 WANT = {'BTCUSDT': {'1D': 60, '4H': 90, '1H': 200, '15m': 480}, 'ETHUSDT': {'1D': 60, '4H': 90, '1H': 200, '15m': 480},
-        'SOLUSDT': {'1D': 64, '4H': 74}, 'XRPUSDT': {'1D': 64, '4H': 74}, 'XAUUSDT': {'1W': 15, '1D': 63, '4H': 73}}
+        'SOLUSDT': {'1D': 64, '4H': 120, '1H': 200, '15m': 300}, 'XRPUSDT': {'1D': 64, '4H': 120, '1H': 200, '15m': 300}, 'XAUUSDT': {'1W': 30, '1D': 90, '4H': 120}}
 def get(url):
     req = urllib.request.Request(url, headers={'User-Agent': 'wave-map-snapshot'})
     with urllib.request.urlopen(req, timeout=20) as r:

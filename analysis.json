@@ -4,7 +4,7 @@
  "changelog": [
   {
    "t": "2026-12-25T22:40:00Z",
-   "text": "Full wave count on every chart: BTC and ETH now label 1, 2, 3 (done at 50,666.5 / 1,624.76) and 4 (running), with the wave 4 zone, the projected wave 5 and its invalidation. Old sub-wave labels hidden; SOL, XRP and gold points matched to their count tables."
+   "text": "Full wave count on every chart. BTC: 1, 2, 3 (50,666.5) done; wave 4 likely ended at 49,084.7 and wave 5 is running (55%, confirms on a 1H close above 50,255); alt wave 4 c-leg to 48,920–48,385 on a 15m close under 49,620 (30%); top in on a 1H close under 48,175.6 (15%). ETH: 1, 2, 3 (1,624.76) done; wave 4 still running, c-leg to 1,516–1,490 (50%), then wave 5 to 1,667–1,705. Old sub-wave labels hidden; SOL, XRP and gold points matched to their count tables."
   },
   {
    "t": "2026-12-25T22:20:00Z",
@@ -469,16 +469,16 @@
   "BTCUSDT": {
    "name": "BTC",
    "dp": 1,
-   "headline": "BTC wave 4 held 49,084.7 and price is back at 50,100 (22:00 UTC 1H high 50,286.6). A 1H close above 50,255 confirms wave 5 toward 50,700–51,075; the read dies on a 1H close under 48,175.6.",
-   "bias": "Bullish. Wave 3 of (3) is running from the 46,103.3 wave 2 low. 1H closes above 47,458.5 (05:00 UTC) and 48,720 (14:00 UTC, 49,030.2) confirmed it, and 49,900.2 (15:00 UTC) took out the 49,584.1 wave 1 top, which ends the old bear case. The 16:00 UTC Dec 24 1H closed 49,768.7 above it (high 49,948). Under 48,278.6 on 1H the breakout is in doubt; the count dies under 44,430.",
+   "headline": "BTC: wave 4 likely ended at 49,084.7 and wave 5 is running toward 50,700–51,075.5 (55%). It confirms on a 1H close above 50,255.",
+   "bias": "Wave 5 of (3) running from 49,084.7, not confirmed yet: it needs a 1H close above 50,255 (high 50,286.6 so far). A 15m close under 49,620 means wave 4 is still running, with a c-leg to 48,920–48,385 (30%). A 1H close under 48,175.6 means the top is in at 50,666.5 (15%).",
    "keys": [
     {
      "label": "Now",
-     "value": "49,300; 14:00 UTC 1H closed 49,449.9 under 49,584.1; low 49,084.7 (15:00 UTC, equal lows swept); high 50,666.5"
+     "value": "50,100 at 22:25 UTC Dec 25; wave 4 low 49,084.7; 22:00 UTC 1H high 50,286.6"
     },
     {
      "label": "Bias",
-     "value": "Wave 4 then 5 of (3) 45 / C/B top done at 50,666.5 40 / (2) flat 15"
+     "value": "Wave 5 running 55 / wave 4 c-leg 30 / top in at 50,666.5 15"
     },
     {
      "label": "Bull holds above",
@@ -535,13 +535,6 @@
      "label": "b",
      "pos": "below",
      "deg": "small"
-    },
-    {
-     "t": 1796472000000,
-     "p": 40791.6,
-     "label": "5",
-     "pos": "below",
-     "deg": "big"
     },
     {
      "t": 1796832000000,
@@ -648,8 +641,15 @@
     {
      "t": 1798210800000,
      "p": 49084.7,
-     "label": "4 (running)",
+     "label": "4?",
      "pos": "below",
+     "deg": "mid"
+    },
+    {
+     "t": 1798236000000,
+     "p": 50286.6,
+     "label": "5? (running)",
+     "pos": "above",
      "deg": "mid"
     }
    ],
@@ -932,7 +932,7 @@
     {
      "p": 48175.6,
      "kind": "inv",
-     "label": "Wave 5 read dies on a 1H close below"
+     "label": "Top in at 50,666.5 on a 1H close below"
     },
     {
      "p": 48923,
@@ -948,33 +948,38 @@
      "p": 50700,
      "kind": "fib",
      "label": "Wave 5 target (low end)"
+    },
+    {
+     "p": 49620,
+     "kind": "inv",
+     "label": "Wave 5 in doubt on a 15m close below (wave 4 c-leg)"
     }
    ],
    "plan_lines": [],
    "scenarios": [
     {
-     "name": "Primary now: wave 4 of 3 of (3), then wave 5",
+     "name": "Primary: wave 5 of (3) running from 49,084.7",
      "prob": 55,
-     "path": "44,430–49,584.1 is wave 1 of (3); wave 2 ended at 46,103.3 (15:15 UTC Dec 23), past 0.618 (46,399). Step one: 16:00 UTC 1H close 46,735.8 above 46,680. Step two: 05:00 UTC Dec 24 1H close 47,778.2 above 47,458.5, on about 3x volume (the 14:00 UTC Dec 24 1H then closed 49,030.2 above 48,720, and the 15:00 UTC 15m made 49,900.2 on 5,289 BTC, above the 49,584.1 wave 1 top). Step three: 16:00 UTC Dec 24 1H close 49,768.7 above 49,584.1 (high 49,948). Wave 3 = 1.618 × wave 1 from 46,103.3 is about 54,440; 48,720 and 49,584.1 taken; next 51,075.5 and 52,766. Must hold 46,103.3 to stay clean; dies under 44,430. 17:00 UTC Dec 24 1H closed 49,568.6 back under 49,584.1, and the 18:00 UTC 1H closed 48,660 under 48,720 (low 48,288). Read as minor wave 4: 0.382 = 48,480, 0.5 = 48,026; a 1H close under 48,026 overlaps the minor 1 high area and weakens this read. 19:00 UTC 1H closed 48,335.2; wave 4 low so far 48,175.6 (20:15 UTC), inside the zone. 20:00 UTC 1H closed 48,567.7, back above 48,480. 21:00 UTC 1H closed 48,570.5; the 22:00 UTC 1H closed 49,030.8 back above 48,720, which marks wave 4 done at 48,175.6; then the 05:00 UTC Dec 25 1H closed 49,656.7 back above 49,584.1 (high 49,832), so 49,584.1 is support again and wave (v) of 3 is running toward 49,948 and 51,075.5. The 07:45 UTC Dec 25 15m made a new high 50,255, above 49,948 (07:00 UTC 1H closed 49,798.6). 08:00 UTC Dec 25 1H closed 50,030.1 (high 50,091.2), under the 50,255 wave 3 high. 09:00 UTC Dec 25 1H closed 50,343.9 above 50,255; high 50,555 so far (09:45 UTC). 10:00 UTC Dec 25 1H closed 50,387.2; new high 50,666.5 (10:30 UTC), pullback low 50,073.5 (11:00 UTC) held above 50,000. 13:00 UTC Dec 25: 15m flush to 49,414.8 on 2,445 BTC, under 50,000 and a wick under 49,584.1 (1H not closed). Read as wave 4 of 3 (0.5 retrace of 48,175.6–50,666.5 = 49,421; 0.618 = 49,127; 0.382 of wave 3 = 48,923). Must hold 48,175.6 to keep wave 5 to 51,075.5+. Wave 3 likely topped at 50,666.5; wave 4 zone 48,920–48,385 (0.382–0.5 of 46,103.3–50,666.5). Wave 5 to 50,700–51,075 while no 1H close under 48,175.6. 13:00 UTC Dec 25 1H closed 49,743.9, back above 49,584.1 (low 49,382.1 at 13:15 UTC), so the warning close did not come. Wave 4 may be shallow (low 49,382.1 near the 0.5 at 49,421) or still reach 48,920–48,385. 14:00 UTC Dec 25 1H closed 49,449.9 under 49,584.1 (the warning close came); 15:00 UTC swept the equal lows to 49,084.7, past the 0.618 at 49,127 and just above the 48,920–48,385 zone. Still wave 4 while no 1H close under 48,175.6; a 1H close back above 49,584.1 would repair it. 22:20 UTC Dec 25: wave 4 held 49,084.7; 21:00 UTC 1H closed 49,796.5 (higher low 49,250), 22:00 UTC 1H high 50,286.6 so far. A 1H close above 50,255 confirms wave 5 to 50,700–51,075.",
-     "targets": "51,075 · 52,766 · 54,440",
-     "invalid": "44,430",
-     "rule": "Wave 2 can't go below the start of wave 1 at 44,430."
+     "path": "Wave 4 ended at 49,084.7 (15:00 UTC Dec 25). Wave 5 is running (high 50,286.6 so far) and confirms on a 1H close above 50,255. It can dip under the wave 1 top 49,584.1 without breaking this read.",
+     "targets": "50,700 · 51,075.5",
+     "invalid": "48,175.6",
+     "rule": "A 1H close under 48,175.6 ends the wave 5 read."
     },
     {
-     "name": "Alt (bear): B top forming under the A top 51,075.5",
+     "name": "Alt: wave 4 still running (b-wave up)",
      "prob": 30,
-     "path": "The old bear case (C/B topped at 49,584.1) ended when price traded 49,900.2 at 15:00 UTC Dec 24. A B-wave top can still form between 49,948 and 51,075.5. It needs a rejection there, then 1H closes back under 49,584.1, 48,720 and 47,458.5. Then 46,680 and 46,103.3. Done so far: 1H closes back under 49,584.1 (17:00 UTC Dec 24) and 48,720 (18:00 UTC, 48,660). Still needed: a 1H close under 48,278.6, then 47,458.5. The 22:00 UTC Dec 24 1H closed 49,030.8 back above 48,720, which sets this case back. The 05:00 UTC Dec 25 1H closed 49,656.7 back above 49,584.1, which sets it back again. 07:45 UTC Dec 25 high 50,255 sits inside the 49,948–51,075.5 top zone; this case still needs a rejection and 1H closes back under 49,584.1. New high 50,666.5 (10:30 UTC Dec 25), still under 51,075.5; no rejection signal yet (11:00 UTC low 50,073.5 held 50,000). 13:00 UTC Dec 25: rejection from 50,666.5, flush to 49,414.8 on 2,445 BTC. This case gains if the 1H closes under 49,584.1, then under 48,720 and 48,278.6. The 13:00 UTC 1H overlapped the 49,584.1 wave 1 top, a warning for the bull read; odds raised to 35. 13:00 UTC 1H closed 49,743.9 above 49,584.1; this case still needs a 1H close under 49,584.1, then 48,720. 14:00 UTC Dec 25: 1H closed 49,449.9 back under 49,584.1 after the rejection at 50,666.5 (under 51,075.5), so this case gains. Next steps: 1H closes under 48,720 and 48,175.6; a 1H close under 48,175.6 is the swing-short trigger (retest 48,720–49,000, SL 50,750).",
-     "targets": "48,720 · 47,458 · 46,680 · 46,103",
-     "invalid": "51,075.5",
-     "rule": "A move above the A top 51,075.5 means C is running, so B is not topping here."
+     "path": "The rise from 49,084.7 is a b-wave. A 15m close under 49,620 starts the c-leg to 48,920–48,385 (0.382–0.5 of wave 3), then wave 5.",
+     "targets": "48,920 · 48,385",
+     "invalid": "50,666.5",
+     "rule": "A move above the 50,666.5 wave 3 top means wave 5 is already under way."
     },
     {
-     "name": "Alt: (2) expanded flat, not done",
+     "name": "Alt: top in at 50,666.5",
      "prob": 15,
-     "path": "a 43,807.1, b now 49,948 (expanded further), c still due to 43,000–42,600 above B. Needs 49,584.1, 48,720 and 47,458.5 to fail fast.",
-     "targets": "43,807 · 43,000–42,600, then 49,250+",
-     "invalid": "42,482.4",
-     "rule": "Wave (2) can't go below the start of (1) at 42,482.4."
+     "path": "Wave 3 (or the C/B top) ended at 50,666.5. A 1H close under 48,175.6 confirms it; then 47,458.5 and 46,103.3.",
+     "targets": "48,175.6 · 47,458.5 · 46,103.3",
+     "invalid": "51,075.5",
+     "rule": "A move above the A top 51,075.5 ends this case."
     }
    ],
    "plan": [
@@ -1771,24 +1776,24 @@
      "t": 1798290000000,
      "p": 51075.5,
      "label": "5",
-     "text": "wave 5 target 50,700–51,075.5",
+     "text": "wave 5 target 50,700–51,075.5 · confirms on a 1H close > 50,255",
      "pos": "above"
     }
    ],
    "proj_zones": [
-    {
-     "from": 48385,
-     "to": 48920,
-     "t1": 1798194600000,
-     "t2": 1798290000000,
-     "label": "Wave 4 zone 48,920–48,385"
-    },
     {
      "from": 50700,
      "to": 51075.5,
      "t1": 1798236000000,
      "t2": 1798300000000,
      "label": "Wave 5 target 50,700–51,075.5"
+    },
+    {
+     "from": 48385,
+     "to": 48920,
+     "t1": 1798210800000,
+     "t2": 1798290000000,
+     "label": "Alt 30%: wave 4 c-leg to 48,920–48,385 (if a 15m closes < 49,620)"
     }
    ],
    "count": [
@@ -1825,60 +1830,41 @@
     [
      "3 of (3)",
      "Done, 50,666.5",
-     "From 46,103.3; high 49,948 so far (16:15 UTC Dec 24). Pullback: the 17:00 UTC 1H closed back under 49,584.1, the 18:00 UTC 1H closed 48,660 under 48,720; low 48,288 (19:00 UTC). Minor wave 4: 0.382 = 48,480, 0.5 = 48,026; it should hold 48,026 (minor 1 high area ~48,040). 1.618 × wave 1 ≈ 54,440; next 51,075.5. Minor wave 4 done at 48,175.6: the 22:00 UTC 1H closed 49,030.8 back above 48,720. Wave (v) of 3 high 49,743.6 so far (05:00 UTC Dec 25, 1H not closed yet; wicks above 49,584.1, 1H closes still under); targets 49,948, then 51,075–51,260. New high 50,255 (07:45 UTC Dec 25 15m, 2,653 BTC) took out 49,948; 07:00 UTC 1H closed 49,798.6. Next 51,075–51,260; 49,584.1 must hold on 1H closes. 09:00 UTC Dec 25 1H closed 50,343.9 above 50,255; new high 50,555 (09:45 UTC 15m). 50,000–50,255 now support; next 51,075–51,260. New high 50,666.5 (10:30 UTC Dec 25); 10:00 UTC 1H closed 50,387.2. Pullback 13:00 UTC Dec 25: 15m flush to 49,414.8 (2,445 BTC), under 50,000 and 49,584.1 (1H not closed). Fibs of 48,175.6–50,666.5: 0.5 = 49,421 (hit), 0.618 = 49,127; of 46,103.3–50,666.5: 0.382 = 48,923. Read as wave 4 of 3 while 48,175.6 holds. 14:00 UTC Dec 25 1H closed 49,449.9 under 49,584.1; 15:00 UTC low 49,084.7 swept the 49,161/49,157 equal lows, under the 0.618 (49,127), just above 48,923."
+     "Top 50,666.5 (10:30 UTC Dec 25)."
     ],
     [
      "4 of (3)",
-     "Running, 49,084.7 so far",
-     "Low 49,084.7 (15:00 UTC Dec 25). Zone 48,920–48,385 (0.382–0.5 of wave 3). It dipped under the wave 1 top 49,584.1, so a diagonal or a finished top stays possible. The wave 5 read dies on a 1H close under 48,175.6."
+     "Done?, 49,084.7",
+     "Likely done at 49,084.7 (15:00 UTC Dec 25), just above the 48,920–48,385 zone. If a 15m closes under 49,620, wave 4 is still running and the rise from 49,084.7 is its b-wave; the c-leg then targets 48,920–48,385."
     ],
     [
      "5 of (3)",
-     "Next",
-     "Targets 50,700–51,075.5 (A top). Bear alt: the C/B top is already in at 50,666.5."
+     "Running (unconfirmed)",
+     "From 49,084.7; high 50,286.6 so far (22:00 UTC Dec 25). Confirms on a 1H close above 50,255. Targets 50,700–51,075.5 (A top). Top is in at 50,666.5 if a 1H closes under 48,175.6."
     ]
    ],
    "paths": [
     {
-     "name": "Primary 60%: C runs to 52,766+",
-     "style": "solid",
+     "name": "Top in 15%: 1H close < 48,175.6, then 46,103",
+     "style": "dashed",
+     "tfs": [
+      "1W",
+      "1D",
+      "4H",
+      "1H",
+      "15m"
+     ],
      "pts": [
       {
-       "t": 1797811200000,
-       "p": 48780,
-       "label": "i",
-       "pos": "above"
-      },
-      {
-       "t": 1798329600000,
-       "p": 45600,
-       "label": "ii",
+       "t": 1798254000000,
+       "p": 48175.6,
+       "label": "",
        "pos": "below"
       },
       {
-       "t": 1800576000000,
-       "p": 52766,
-       "label": "C",
-       "text": "C = A 52,766 · 1.618 A 59,122",
-       "pos": "above"
-      }
-     ]
-    },
-    {
-     "name": "Alt 40%: C ends early",
-     "style": "dashed",
-     "pts": [
-      {
-       "t": 1797897600000,
-       "p": 49500,
-       "label": "C?",
-       "text": "C ends 48,720–50,205",
-       "pos": "above"
-      },
-      {
-       "t": 1799539200000,
-       "p": 44000,
-       "text": "then lower",
+       "t": 1798290000000,
+       "p": 46103.3,
+       "label": "",
        "pos": "below"
       }
      ]
@@ -1950,16 +1936,16 @@
   "ETHUSDT": {
    "name": "ETH",
    "dp": 2,
-   "headline": "ETH lost 1,589.38 on the 14:00 UTC Dec 25 1H close (1,575); low 1,562.18, near the 0.5 at 1,561. Bull read holds while 1,552 holds on 1H.",
-   "bias": "Bullish. 1H has held above 1,507 since 17:00 UTC Dec 23; 1,552 held as support. 15:00 UTC Dec 24 hit 1,603.65, above 1,589.38, which ends the old bear case. A 1H close above 1,589.38 is still to come. Back under 1,552 on 1H puts the move in doubt.",
+   "headline": "ETH: wave 4 is still running; the bounce to 1,604 reads as a b-wave, with a c-leg to 1,516–1,490 next (50%). A move above 1,624.76 means wave 5 is under way.",
+   "bias": "Wave 4 c-leg to 1,516–1,490 50 / wave 4 done at 1,562.18, wave 5 to 1,667–1,705 35 / chop 15. Wave 4 must hold 1,445.01; count dies under 1,414.43.",
    "keys": [
     {
      "label": "Bias",
-     "value": "Wave 3 45 / bear top 30 / diagonal 25"
+     "value": "Wave 4 c-leg 50 / wave 4 done 35 / chop 15"
     },
     {
      "label": "Now",
-     "value": "1,569; 14:00 UTC 1H closed 1,575 under 1,589.38; low 1,563.21; high 1,624.76"
+     "value": "1,598 at 22:10 UTC Dec 25; wave 4 low 1,562.18; high since 1,604.04"
     },
     {
      "label": "Paper",
@@ -2323,33 +2309,38 @@
      "p": 1513.7,
      "kind": "fib",
      "label": "Wave 4 = 0.618 of wave 3"
+    },
+    {
+     "p": 1624.76,
+     "kind": "inv",
+     "label": "Wave 4 over (wave 5 running) above"
     }
    ],
    "plan_lines": [],
    "scenarios": [
     {
-     "name": "Primary now: wave 3 of (3), deeper (ii)",
-     "prob": 45,
-     "path": "Wave 2 of (3) 1,445.01; (i) 1,584.32; (ii) ended deep at 1,482.37. Repair steps done (1H closes > 1,507 and > 1,531). 1,538.67 and 1,552 taken; 1,589.38 traded: high 1,603.65 (15:00 UTC Dec 24), tagging C = A 1,602.9. Next 1,619.3, then 1,667 and 1,747. Must hold 1,482.37 for this label (count line 1,445.01). 18:00 UTC Dec 24 1H closed 1,545.43 under 1,552 (low 1,535); the 0.618 retrace 1,528.7 and 1,507 should hold. 19:00 UTC 1H closed 1,533.04, still above 1,531; low so far 1,525.2 (20:00 UTC), just under the 0.618 (1,528.7). 20:00 UTC 1H closed 1,546.92, still under 1,552. 21:00 UTC 1H closed 1,547.99; 22:00 UTC 1H closed 1,556.5 back above 1,552 (high 1,567.73). 08:00 UTC Dec 25 1H closed 1,592.31 above 1,589.38 (high 1,595.28); 1,589.38 is support now, next 1,603.65 and 1,619.3. 10:00 UTC Dec 25 1H closed 1,610.35 above 1,603.65; wave 3 high 1,624.76 (10:30 UTC), above (3) = (1) 1,619.3. 1,603.65 now support. 13:00 UTC Dec 25: drop from 1,607.5 to 1,581.29 on 39k ETH, under 1,603.65 and 1,589.38 (1H not closed). Read as a pullback in wave 3 while 1,552 holds; 0.382 of 1,497.16–1,624.76 = 1,576, 0.5 = 1,561. 13:00 UTC 1H closed 1,588.33, 1 under 1,589.38 (low 1,579.79, above the 0.382 at 1,576); 14:00 UTC is back at 1,590.6. 1,576–1,561 is the pullback zone. 14:00 UTC Dec 25 1H closed 1,575 under 1,589.38 (break confirmed); 15:00 UTC low 1,563.21, near the 0.5 at 1,561. 1,552 must hold on 1H closes.",
-     "targets": "1,603 · 1,619 · 1,667 · 1,747",
+     "name": "Primary: wave 4 c-leg to 1,516–1,490",
+     "prob": 50,
+     "path": "Wave 3 topped at 1,624.76. The drop to 1,562.18 was a, the bounce to 1,604 is b, and c goes to 1,516–1,490 (MCO 1,516–1,453). Then wave 5 to 1,667–1,705.",
+     "targets": "1,562 · 1,516 · 1,490",
+     "invalid": "1,624.76",
+     "rule": "A move above 1,624.76 means wave 4 is over and wave 5 is running."
+    },
+    {
+     "name": "Alt: wave 4 done at 1,562.18",
+     "prob": 35,
+     "path": "Wave 4 ended at 1,562.18 and wave 5 is starting toward 1,667–1,705.",
+     "targets": "1,624.76 · 1,667 · 1,705",
+     "invalid": "1,562.18",
+     "rule": "A break under 1,562.18 means wave 4 is still running."
+    },
+    {
+     "name": "Alt: chop",
+     "prob": 15,
+     "path": "Range 1,562–1,625 for a while before wave 5.",
+     "targets": "1,562–1,625",
      "invalid": "1,445.01",
-     "rule": "Wave 3 can't drop below its own start, the wave 2 low 1,445.01. A 1H close back under 1,507 puts it in doubt again."
-    },
-    {
-     "name": "Alt (bear): C/B topping at 1,603–1,620",
-     "prob": 30,
-     "path": "The old bear case (C ended at 1,589.38) ended when price traded 1,603.65 at 15:00 UTC Dec 24. A top here still fits C = A (1,602.9) and (3) = (1) (1,619.3). It needs a rejection under 1,620, then a 1H close back under 1,552. Then 1,531 and 1,507. Step one done: 18:00 UTC Dec 24 1H closed 1,545.43 under 1,552. Next 1H closes under 1,531 and 1,507. The 22:00 UTC Dec 24 1H closed 1,556.5 back above 1,552, which sets this case back. 10:30 UTC Dec 25 wick to 1,624.76 went above 1,620, but the 10:00 UTC 1H closed 1,610.35, so the 1H-close rule still holds. A 1H close above 1,620 ends this case. 13:00 UTC Dec 25: no 1H close above 1,620 came; price rejected from 1,624.76 and dropped to 1,581.29. This case gains on 1H closes under 1,589.38 and 1,552. 13:00 UTC 1H closed 1,588.33, just under 1,589.38 (marginal); the next step is a 1H close under 1,552. 14:00 UTC Dec 25 1H closed 1,575, under 1,589.38 (step confirmed). Next: a 1H close under 1,552.",
-     "targets": "1,552 · 1,531 · 1,507",
-     "invalid": "1,620",
-     "rule": "A 1H close above 1,620 means the move is extending past both C = A and (3) = (1), so no top here."
-    },
-    {
-     "name": "Alt: expanding diagonal, (5) under way",
-     "prob": 25,
-     "path": "(4) ended at 1,445.01, longer than (2), which an expanding diagonal allows. (5) runs above 1,589.38 toward 1,603–1,705 and then reverses hard. (5) is now above 1,589.38 (high 1,603.65), inside that zone.",
-     "targets": "1,603–1,705, then a sharp drop",
-     "invalid": "1,414.43",
-     "rule": "Wave (4) can't go below the (2) low 1,414.43."
+     "rule": "Wave 4 can't go below the wave 2 low 1,445.01."
     }
    ],
    "plan": [
@@ -2927,7 +2918,14 @@
    },
    "projection": [
     {
-     "t": 1798290000000,
+     "t": 1798262000000,
+     "p": 1503,
+     "label": "c of 4",
+     "text": "1,516–1,490",
+     "pos": "below"
+    },
+    {
+     "t": 1798300000000,
      "p": 1705,
      "label": "5",
      "text": "wave 5 target 1,667–1,705",
@@ -2936,11 +2934,11 @@
    ],
    "proj_zones": [
     {
-     "from": 1514,
-     "to": 1556,
-     "t1": 1798194600000,
+     "from": 1490,
+     "to": 1516,
+     "t1": 1798213500000,
      "t2": 1798290000000,
-     "label": "Wave 4 zone 1,556–1,514 · deeper 1,490"
+     "label": "Wave 4 c-leg target 1,516–1,490"
     },
     {
      "from": 1667,
@@ -2984,60 +2982,15 @@
     [
      "4 of (3)",
      "Running, 1,562.18 so far",
-     "Low 1,562.18 (15:45 UTC Dec 25). Zone 1,556–1,514 (0.382–0.618 of wave 3); MCO sees 1,516–1,453. It dipped under the wave 1 top 1,589.38, so a diagonal stays possible. Wave 4 must stay above 1,445.01; count dies under 1,414.43."
+     "Low 1,562.18 (15:45 UTC Dec 25), bounce to 1,604. Primary (50%): the bounce is a b-wave and the c-leg goes to 1,516–1,490 (MCO 1,516–1,453). Alt (35%): wave 4 already ended at 1,562.18. Wave 4 must stay above 1,445.01; count dies under 1,414.43."
     ],
     [
      "5 of (3)",
      "Next",
-     "Targets 1,667–1,705 after wave 4."
+     "Targets 1,667–1,705 after wave 4. Starts early if price breaks above 1,624.76."
     ]
    ],
-   "paths": [
-    {
-     "name": "Primary 60%: C runs to 1,788",
-     "style": "solid",
-     "pts": [
-      {
-       "t": 1797811200000,
-       "p": 1616,
-       "label": "i",
-       "pos": "above"
-      },
-      {
-       "t": 1798329600000,
-       "p": 1460,
-       "label": "ii",
-       "pos": "below"
-      },
-      {
-       "t": 1800576000000,
-       "p": 1788,
-       "label": "C",
-       "text": "C = 1.618 A 1,788 (C = A 1,603)",
-       "pos": "above"
-      }
-     ]
-    },
-    {
-     "name": "Alt 40%: C ends early",
-     "style": "dashed",
-     "pts": [
-      {
-       "t": 1797897600000,
-       "p": 1650,
-       "label": "C?",
-       "text": "C ends 1,603–1,705",
-       "pos": "above"
-      },
-      {
-       "t": 1799539200000,
-       "p": 1400,
-       "text": "then lower",
-       "pos": "below"
-      }
-     ]
-    }
-   ],
+   "paths": [],
    "big_zones": [
     {
      "from": 1718,
