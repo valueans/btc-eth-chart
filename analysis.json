@@ -482,11 +482,11 @@
     },
     {
      "label": "Bull holds above",
-     "value": "48,720, 48,175.6 (wave 4 low; wave 5 read dies on a 1H close under it), 46,103.3 (wave 2 low), count line 44,430. 49,584.1 lost on the 14:00 UTC Dec 25 1H close"
+     "value": "48,175.6 (wave 5 read, 1H close), 46,103.3 (wave 2 low), 44,430 (count line)"
     },
     {
      "label": "Bull targets",
-     "value": "49,948 · 51,075.5 · 52,766 · 54,440"
+     "value": "50,700 · 51,075.5, then 52,766"
     },
     {
      "label": "Paper",
@@ -1013,15 +1013,15 @@
     ],
     [
      "Take profit",
-     "49,584.1 reclaimed on the 05:00 UTC Dec 25 1H close (49,656.7). 49,948 swept high next, then 51,075.5, 52,766 and 54,440."
+     "Wave 5 targets 50,700, then 51,075.5 (A top); above that 52,766."
     ],
     [
      "Confirmation",
-     "Done: wave 4 ended at 48,175.6; 1H closed above 49,584.1 (05:00 UTC Dec 25) and 50,255 (09:00 UTC). Warning close came: 1H under 49,584.1 at 14:00 UTC Dec 25. Bull repair: a 1H close back above 49,584.1, then 50,255. Bear steps: 1H closes under 48,720, then 48,175.6."
+     "Wave 5 confirms on a 1H close above 50,255. Wave 4 c-leg starts on a 15m close under 49,620. Top in at 50,666.5 on a 1H close under 48,175.6."
     ],
     [
      "Invalidation",
-     "Wave 3 read wrong under 46,103.3; bull count wrong under 44,430. The bear alt needs a rejection under 51,075.5 and 1H closes back under 49,584.1 and 48,720; it is wrong above 51,075.5."
+     "Wave 5 read wrong on a 1H close under 48,175.6; wave 3 count wrong under 46,103.3; whole count wrong under 44,430."
     ]
    ],
    "scalp": {
@@ -1815,17 +1815,17 @@
     [
      "(3)",
      "Running",
-     "Extending. Wave 1 of (3) = 47,458.5 (Dec 19), wave 2 = 44,430 (Dec 21), wave 3 running."
+     "Running from 43,807.1. Inside it: 0 at 44,430, then waves 1 to 5 below."
     ],
     [
-     "2 of (3) (old)",
-     "44,430",
-     "Was wave 2 of (3); after the 01:00 UTC Dec 23 overlap it is the start of the new wave 1. Still the count line."
-    ],
-    [
-     "1 of (3) (relabel)",
+     "1 of (3)",
      "49,584.1",
-     "44,430 to 49,584.1 (20:15 UTC to 22:15 UTC Dec 22). Wave 2 ended 46,103.3 (15:15 UTC Dec 23). Wave 3 confirmed by the 05:00 UTC Dec 24 1H close 47,778.2 above 47,458.5; high 48,748.2 so far. Wrong under 44,430."
+     "44,430 to 49,584.1 (20:15 UTC Dec 21 to 22:15 UTC Dec 22)."
+    ],
+    [
+     "2 of (3)",
+     "46,103.3",
+     "Done, 15:15 UTC Dec 23."
     ],
     [
      "3 of (3)",
@@ -2354,7 +2354,7 @@
     ],
     [
      "Short (bear)",
-     "None yet. The bear alt (top at 1,624.76 under 1,620 close) needs 1H closes under 1,589.38 and 1,552; a short only after a 1H close under 1,531, targeting 1,507 and 1,482, stop 1,560, cancel on a 1H close back above 1,552."
+     "Wave 4 c-leg short: 1,603–1,620 on a 15m close under 1,598, SL 1,628, TP 1,562 / 1,516 / 1,490. Skip it if BTC closes a 1H above 50,255."
     ],
     [
      "Long (1,552 retest)",
@@ -2362,11 +2362,11 @@
     ],
     [
      "Confirmation",
-     "Bull: a 15m close back above 1,552, then a 1H close above 1,589.38. Bear: 1H closes under 1,531 and 1,507."
+     "Wave 4 c-leg: a 15m close under 1,562.18. Wave 5: a move above 1,624.76."
     ],
     [
      "Invalidation",
-     "Wave 3 count wrong under 1,445.01. Old bear case ended above 1,589.38; the new bear alt is wrong on a 1H close above 1,620."
+     "Wave 4 must stay above 1,445.01; count dies under 1,414.43."
     ]
    ],
    "scalp": {
@@ -2967,7 +2967,7 @@
     [
      "(3)",
      "Running",
-     "Extending. Wave 1 of (3) = 1,589.38 (Dec 19). The 1,492.25 low ruled out the diagonal ((4) can't be longer than (2))."
+     "Running from 1,414.43. Wave 1 of (3) = 1,589.38 (Dec 19), wave 2 = 1,445.01 (Dec 22), wave 3 = 1,624.76 (Dec 25), wave 4 running."
     ],
     [
      "2 of (3)",
@@ -2977,7 +2977,7 @@
     [
      "3 of (3)",
      "Done, 1,624.76",
-     "Started 20:15 UTC Dec 22. (i) 1,584.32; (ii) ended deep at 1,482.37 (15:15 UTC Dec 23). (iii) high 1,603.65 (15:00 UTC Dec 24). Pullback: the 18:00 UTC 1H closed 1,545.43 under 1,552; low 1,535 (0.56 of the move from 1,482.37). Must hold 1,482.37 for this label; count line 1,445.01. Low so far 1,525.2 (20:00 UTC); 22:00 UTC 1H closed 1,556.5 back above 1,552 (high 1,567.73); (iv) read as done at 1,525.2. 10:00 UTC Dec 25 1H closed 1,610.35 above 1,603.65; new high 1,624.76 (10:30 UTC)."
+     "From 1,445.01; top 1,624.76 (10:30 UTC Dec 25)."
     ],
     [
      "4 of (3)",
@@ -3081,7 +3081,7 @@
     },
     {
      "label": "Support",
-     "value": "61.581 (wave 1 top)"
+     "value": "60.552 (Dec 25 low), 59.55, 57.884 ((ii) low)"
     },
     {
      "label": "C = A",
@@ -3356,11 +3356,11 @@
    "plan": [
     [
      "Long idea",
-     "Likely triggered on the 20:00 UTC 4H (from ~58.7); TP1 59.5 and TP2 60.6 traded. Keep the stop at 58.7 (entry). The 61.3–61.6 hold failed (4H closed 60.384); a fresh long only on a 4H close back above 61.6, SL 59.9."
+     "Buy a 4H close above 63.23 (A top), or a dip to 59.6–60.0 that holds on 1H. SL 57.7 (past the 57.884 (ii) low)."
     ],
     [
      "Take profit",
-     "TP1 61.5 hit. TP2 63.2 (A top, 1.7R from 58.7). TP3 64.4 (C = A, 2.2R)."
+     "TP1 63.23, TP2 64.42 (C = A), TP3 67.6."
     ],
     [
      "Short?",
@@ -3548,15 +3548,11 @@
     },
     {
      "label": "Bull count dies below",
-     "value": "0.7147 (low 0.7349 held)"
-    },
-    {
-     "label": "Bull trigger",
-     "value": "4H close > 0.770: done (0.7792, 20:00 UTC Dec 22)"
+     "value": "0.8013 for wave v; 0.7349 for (3); 0.7147 hard"
     },
     {
      "label": "Main resistance",
-     "value": "0.8025, then 0.8341 (A top)"
+     "value": "0.8341 (A top)"
     },
     {
      "label": "C = A",
@@ -3846,11 +3842,11 @@
    "plan": [
     [
      "Long idea",
-     "Trigger done: the 20:00 UTC 4H closed 0.7792 above 0.770. Entry ~0.771, SL 0.7440; move it to 0.760 now. Or buy a 1H hold of 0.770–0.775 (now 0.7752), SL 0.7600."
+     "Buy a 1H hold of 0.8052–0.8100, or a 4H close above 0.8341. SL 0.7990 (past the 0.8013 i top)."
     ],
     [
      "Take profit",
-     "From 0.771: TP1 0.8025 (1.2R), TP2 0.833 (2.3R). From 0.778: TP1 0.8025 (1.4R), TP2 0.833 (3.1R)."
+     "TP1 0.8341 (A top), TP2 0.8716 (v = i), TP3 0.9035 (C = A)."
     ],
     [
      "Short?",
@@ -3968,6 +3964,11 @@
      "(3)",
      "Running",
      "From 0.7349: i 0.8013 (22:00 UTC Dec 22), ii 0.7528 (14:00 UTC Dec 23), iii 0.8326 (12:00 UTC Dec 25), iv likely done at 0.8052 (15:00 UTC). v targets 0.8341, 0.8716 (v = i), 0.9035 (C = A). iv must stay above 0.8013."
+    ],
+    [
+     "(4)",
+     "Next",
+     "Comes after (3)."
     ],
     [
      "(5)",
