@@ -2889,12 +2889,6 @@
       "label": "1,507 retest long: triggered (~1,512); TP1 1,531 and TP2 1,552 hit (07:30 UTC); closed"
      },
      {
-      "from": 1552,
-      "to": 1557.5,
-      "side": "long",
-      "label": "1,552 retest long: 15m close back above 1,562, SL 1,537"
-     },
-     {
       "from": 1603,
       "to": 1620,
       "side": "short",
@@ -3260,21 +3254,22 @@
      "major": true
     },
     {
-     "p": 60.653,
+     "p": 62.649,
      "kind": "res",
-     "label": "(3) high so far",
+     "label": "(iii) high so far (Dec 25)",
      "major": true
     },
     {
      "p": 60.329,
      "kind": "res",
      "label": "3 of (3) high so far (20:00 UTC 4H Dec 22)",
-     "major": false
+     "major": false,
+     "dead": true
     },
     {
      "p": 58.633,
      "kind": "sup",
-     "label": "(1) top · reclaimed 20:00 UTC 4H Dec 22 (support)",
+     "label": "(1) top · support",
      "major": true
     },
     {
@@ -3372,12 +3367,6 @@
     "levels": [],
     "zones": [
      {
-      "from": 56.3,
-      "to": 57.8,
-      "side": "long",
-      "label": "Wave 2 = 0.5–0.786 long (likely triggered 20:00 UTC 4H, TP1 59.5 and TP2 60.6 hit)"
-     },
-     {
       "from": 63.0,
       "to": 63.5,
       "side": "short",
@@ -3387,11 +3376,7 @@
     "plan": [
      [
       "Status",
-      "Price 61.738 at 15:20 UTC Dec 24. The 12:00 UTC 4H is running (high 62.238), above 61.581; the 08:00 UTC 4H closed 60.466. Next 62.464, then 63.23 (A top). 54.636 is the count line. No 15m data here."
-     ],
-     [
-      "Long A (wave 2 zone)",
-      "Done if triggered: entry ~58.7, TP1 59.5 (0.4R) and TP2 60.6 (0.8R) hit. Closed."
+      "Price 61.45 at 22:00 UTC Dec 25. (iii) high 62.649 (10:00 UTC), dip low 60.552 (15:00 UTC). Next 63.23 (A top). A 4H close under 59.55 is the first warning; (iii) read dies under 57.884."
      ],
      [
       "Short (sweep of 63.23)",
@@ -3399,7 +3384,7 @@
      ],
      [
       "Warning",
-      "The 58.633 rule for the old alt broke; the primary count only dies below 54.636, hard line 52.936."
+      "Under 57.884 the (iii) read is off; the count dies under 54.636."
      ]
     ]
    },
@@ -3735,16 +3720,17 @@
     {
      "p": 0.8254,
      "kind": "fib",
-     "label": "(3) = (1)"
+     "label": "(3) = (1)",
+     "dead": true
     },
     {
-     "p": 0.8025,
+     "p": 0.8326,
      "kind": "res",
-     "label": "(3) high so far",
+     "label": "iii high so far (Dec 25)",
      "major": true
     },
     {
-     "p": 0.7922,
+     "p": 0.8025,
      "kind": "sup",
      "label": "(1) top · support",
      "major": true
@@ -3759,7 +3745,8 @@
      "p": 0.77,
      "kind": "res",
      "label": "Bull trigger: 4H close above",
-     "major": true
+     "major": true,
+     "dead": true
     },
     {
      "p": 0.7479,
@@ -3850,7 +3837,7 @@
     ],
     [
      "Short?",
-     "Not here, price is near support. Only on a rejection at 0.834 that closes the 4H back below 0.820; target 0.79, stop 0.846."
+     "Not here. Only on a rejection at 0.8341 that closes the 4H back under 0.8013; target 0.7528, stop 0.846."
     ]
    ],
    "scalp": {
@@ -3858,32 +3845,16 @@
     "levels": [],
     "zones": [
      {
-      "from": 0.748,
-      "to": 0.76,
-      "side": "long",
-      "label": "Deep wave 2 zone: broken (0.7479 lost)"
-     },
-     {
       "from": 0.832,
       "to": 0.838,
       "side": "short",
       "label": "A top sweep short"
-     },
-     {
-      "from": 0.7,
-      "to": 0.72,
-      "side": "long",
-      "label": "B low zone 0.72–0.70 (4H reversal)"
      }
     ],
     "plan": [
      [
       "Status",
-      "Price 0.8163 at 15:20 UTC Dec 24. The 12:00 UTC 4H is running (high 0.8258), through 0.8025; the 08:00 UTC 4H closed 0.7884. Needs a 4H close above 0.8025; next 0.8341 (A top). 0.7147 is the line down. No 15m data here."
-     ],
-     [
-      "Long A (0.770 reclaim)",
-      "Triggered on the 20:00 UTC 4H (close 0.7792). Entry ~0.770, TP1 0.7835 hit; the rest's stop at entry 0.770 traded (low 0.7585). Closed."
+      "Price 0.8176 at 22:00 UTC Dec 25. iii high 0.8326 (12:00 UTC), iv low 0.8052 (15:00 UTC). Next 0.8341 (A top). iv read dies on a 4H close under 0.8013."
      ],
      [
       "Short (sweep of 0.8341)",
@@ -3891,7 +3862,7 @@
      ],
      [
       "Warning",
-      "0.7479 broke; the old count is void. Below 0.7147 the bounce has failed."
+      "A 4H close under 0.8013 ends the iv read; under 0.7349 the (3) count is off; under 0.7147 the bounce has failed."
      ]
     ]
    },
