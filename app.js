@@ -8,6 +8,8 @@ try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');if(s&&typeof s==='object
 if(!st.layers||typeof st.layers!=='object')st.layers={waves:true,levels:true,fib:true,plan:false,scalp:true};
 if(st.layers.scalp===undefined)st.layers.scalp=true;
 if(st.layers.inv===undefined)st.layers.inv=true;
+// ?sym=ETHUSDT&tf=15m opens that chart (handy for links).
+try{const q=new URLSearchParams(location.search);if(q.get('sym'))st.sym=q.get('sym').toUpperCase();if(q.get('tf'))st.tf=q.get('tf')}catch(e){}
 st.layers.plan=false; // the My plan layer was removed (paper trades live on the Trades tab)
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 let A=null,C=null,live={},liveOK=null,col={};
