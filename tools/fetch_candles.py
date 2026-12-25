@@ -4,7 +4,7 @@ Keeps the existing layout: C[sym][tf] = {t0, step, c: [[o, h, l, c, v], ...]} wi
 Usage: python3 -I tools/fetch_candles.py candles.json"""
 import json, sys, time, urllib.request
 STEP = {'1W': 604800000, '1D': 86400000, '4H': 14400000, '1H': 3600000, '15m': 900000}
-WANT = {'BTCUSDT': {'1D': 60, '4H': 90, '1H': 96, '15m': 128}, 'ETHUSDT': {'1D': 60, '4H': 90, '1H': 96, '15m': 128},
+WANT = {'BTCUSDT': {'1D': 60, '4H': 90, '1H': 200, '15m': 480}, 'ETHUSDT': {'1D': 60, '4H': 90, '1H': 200, '15m': 480},
         'SOLUSDT': {'1D': 64, '4H': 74}, 'XRPUSDT': {'1D': 64, '4H': 74}, 'XAUUSDT': {'1W': 15, '1D': 63, '4H': 73}}
 def get(url):
     req = urllib.request.Request(url, headers={'User-Agent': 'wave-map-snapshot'})
@@ -35,7 +35,7 @@ for sym, tfs in WANT.items():
         rows = None
         for name, f in (('Bitget', bitget), ('OKX', okx)):
             try:
-                rows = f(sym, tf, n + 5); used.add(name); break
+                rows = f(sym, tf, min(n + 5, 1000) if f is bitget else n + 5); used.add(name); break
             except Exception as e:
                 errors.append(f'{name} {sym} {tf}: {e}')
         if not rows: continue

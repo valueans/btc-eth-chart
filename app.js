@@ -278,7 +278,7 @@ function drawOverlay(W,H){
   // wave labels, placed on the same candles as the zigzag
   c.textAlign='center';const boxes=[],rk={big:0,mid:1,small:2};
   const lab=[...wavePos].filter(o=>!(hiTF()&&o.w.deg==='small')).sort((p,q)=>(rk[p.w.deg]??1)-(rk[q.w.deg]??1));
-  for(const {t,w} of lab){const x=X(t),y=Y(w.p);if(x===null||y===null||x<-30||x>pw+30)continue;
+  for(const {t,w} of lab){if(w.hide)continue;const x=X(t),y=Y(w.p);if(x===null||y===null||x<-30||x>pw+30)continue;
    const up=w.pos==='above',big=w.deg==='big';
    const bx={x1:x-18,x2:x+18,y1:up?y-(big?38:32):y+2,y2:up?y-2:y+(big?38:32)};
    if(boxes.some(o=>o.x1<bx.x2&&bx.x1<o.x2&&o.y1<bx.y2&&bx.y1<o.y2))continue;boxes.push(bx);
