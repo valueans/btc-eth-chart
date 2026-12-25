@@ -285,7 +285,10 @@ function drawOverlay(W,H){
    c.font=(big?'700 16px':w.deg==='mid'?'600 13px':'12px')+' "Space Grotesk",Inter,sans-serif';c.fillStyle=w.deg==='small'?col.mute:col.ink;
    const ty=up?y-12:y+12;
    if(big){const tw=c.measureText(w.label).width+10;c.strokeStyle=rgba(col.ink,.6);c.lineWidth=1.2;c.beginPath();c.arc(x,ty,Math.max(9,tw/2),0,7);c.stroke()}
-   c.fillText(w.label,x,ty);c.font='11px Inter,sans-serif';c.fillStyle=col.mute;c.fillText(fmt(w.p,dp),x,up?ty-(big?19:14):ty+(big?19:14))}
+   const lw=c.measureText(w.label).width+8,py=up?ty-(big?19:14):ty+(big?19:14);
+   if(!big){const sty=c.fillStyle;c.fillStyle=rgba(col.bg,.95);c.fillRect(x-lw/2,ty-9,lw,18);c.fillStyle=sty}
+   c.fillText(w.label,x,ty);c.font='11px Inter,sans-serif';const pw2=c.measureText(fmt(w.p,dp)).width+6;
+   c.fillStyle=rgba(col.bg,.95);c.fillRect(x-pw2/2,py-7,pw2,14);c.fillStyle=col.mute;c.fillText(fmt(w.p,dp),x,py)}
   // larger-degree C paths: labels at each point, scenario name at the end
   for(const {p,q,c:pc} of pathPos){
    q.forEach((o,i)=>{if(!i||!o.o)return;const x=X(o.t),y=Y(o.p);if(x===null||y===null)return;const up=o.o.pos!=='below';
