@@ -20,15 +20,15 @@
   "The stop moves only when the map publishes a move, and the move is logged. A pending setup is cancelled when the map replaces it, when its cancel rule prints, or when it expires.",
   "One position per setup. Several setups on one coin can be open at once, each with its own 100 USDT risk."
  ],
- "asof": "2026-12-25T08:54Z",
+ "asof": "2026-12-25T16:28Z",
  "marks": {
   "BTCUSDT": {
-   "p": 49992.3,
-   "t": "2026-12-25T08:54Z"
+   "p": 49375.9,
+   "t": "2026-12-25T16:28Z"
   },
   "ETHUSDT": {
-   "p": 1591.96,
-   "t": "2026-12-25T08:54Z"
+   "p": 1575.2,
+   "t": "2026-12-25T16:28Z"
   }
  },
  "trades": [
@@ -270,7 +270,7 @@
    "cancel": null,
    "expires": null,
    "status": "pending",
-   "checked": "2026-12-25T08:45Z"
+   "checked": "2026-12-25T16:15Z"
   },
   {
    "id": "T6",
@@ -297,7 +297,7 @@
    "cancel": null,
    "expires": null,
    "status": "pending",
-   "checked": "2026-12-25T08:45Z"
+   "checked": "2026-12-25T16:15Z"
   },
   {
    "coin": "ETHUSDT",
@@ -320,7 +320,7 @@
    "cancel": null,
    "id": "T7",
    "status": "pending",
-   "checked": "2026-12-25T08:45Z"
+   "checked": "2026-12-25T16:15Z"
   },
   {
    "coin": "BTCUSDT",
@@ -358,7 +358,7 @@
    "expires": null,
    "id": "T8",
    "status": "pending",
-   "checked": "2026-12-25T08:45Z"
+   "checked": "2026-12-25T16:15Z"
   }
  ]
 }
