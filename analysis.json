@@ -4,7 +4,7 @@
  "changelog": [
   {
    "t": "2026-12-25T22:40:00Z",
-   "text": "Full wave count on every chart. BTC: 1, 2, 3 (50,666.5) done; wave 4 likely ended at 49,084.7 and wave 5 is running (55%, confirms on a 1H close above 50,255); alt wave 4 c-leg to 48,920–48,385 on a 15m close under 49,620 (30%); top in on a 1H close under 48,175.6 (15%). ETH: 1, 2, 3 (1,624.76) done; wave 4 still running, c-leg to 1,516–1,490 (50%), then wave 5 to 1,667–1,705. Old sub-wave labels hidden; SOL, XRP and gold points matched to their count tables."
+   "text": "Full wave count on every chart. BTC: 1, 2, 3 (50,666.5) done; wave 4 likely ended at 49,084.7 and wave 5 is running (55%, confirms on a 1H close above 50,255); alt wave 4 c-leg to 48,920–48,385 on a 15m close under 49,620 (30%); top in on a 1H close under 48,175.6 (15%). ETH: 1, 2, 3 (1,624.76) done; wave 4 still running, c-leg to 1,516–1,490 (50%), then wave 5 to 1,667–1,705. Old sub-wave labels hidden; SOL, XRP and gold points matched to their count tables. SOL: (i) 62.464, (ii) 57.884, (iii) running (dies < 57.884). XRP: (3) i-ii-iii done, iv likely done at 0.8052, v to 0.8341–0.8716 (dies < 0.8013). Gold: (5) i-ii-iii done, iv 3,667 likely done, v to 3,410–3,349 (wrong > 3,751.39)."
   },
   {
    "t": "2026-12-25T22:20:00Z",
@@ -3064,20 +3064,20 @@
     "1H",
     "15m"
    ],
-   "headline": "SOL 3 of (3) running: 60.95 after a high of 62.649 (under the 63.23 A top); 4H low 60.552, support 59.55; 54.636 must hold",
-   "bias": "Bullish while above 54.636. The 20:00 UTC 4H ran 57.931 to 62.464 but closed 60.384, back under the 61.581 wave 1 top; the 12:00 UTC 4H closed 58.464 (low 57.884), now 58.617 after the 00:00 UTC 4H closed 58.348 (low 58.022). Next the A top 63.23; a 4H close above it means C is running. Below 56.45 the wave 2 read is wrong; below 52.936 the bounce has failed.",
+   "headline": "SOL: 3 of (3) running as (i) 62.464, (ii) 57.884, (iii) underway (high 62.649); a 4H close above the 63.23 A top confirms it. Dies below 57.884.",
+   "bias": "Primary (50%): (iii) of 3 runs to 63.23, 64.42 and 67.6. Alt (30%): C tops under the A top 63.23; a 4H close under 59.55, then 57.884, confirms it. Chop or diagonal (20%). Count dies below 54.636.",
    "keys": [
     {
      "label": "Now",
-     "value": "59.96 (high 62.238 at 13:00 UTC Dec 24)"
+     "value": "61.39 at 22:00 UTC Dec 25; high 62.649 (10:00 UTC), low 60.552 (15:00 UTC)"
     },
     {
      "label": "Count dies below",
-     "value": "54.636 (wave 2 low 56.45)"
+     "value": "57.884 for (iii); 54.636 for the whole count"
     },
     {
      "label": "Next target",
-     "value": "63.23, then 63.85"
+     "value": "63.23 (A top), then 64.42 and 67.6"
     },
     {
      "label": "Support",
@@ -3210,9 +3210,23 @@
      "deg": "mid"
     },
     {
-     "t": 1798185600000,
+     "t": 1797976800000,
+     "p": 62.464,
+     "label": "(i)",
+     "pos": "above",
+     "deg": "mid"
+    },
+    {
+     "t": 1798038000000,
+     "p": 57.884,
+     "label": "(ii)",
+     "pos": "below",
+     "deg": "mid"
+    },
+    {
+     "t": 1798192800000,
      "p": 62.649,
-     "label": "3 (running)",
+     "label": "(iii)? (running)",
      "pos": "above",
      "deg": "mid"
     }
@@ -3289,15 +3303,25 @@
      "kind": "sup",
      "label": "Wave 5 low",
      "major": true
+    },
+    {
+     "p": 57.884,
+     "kind": "inv",
+     "label": "(iii) read dies below the (ii) low"
+    },
+    {
+     "p": 59.55,
+     "kind": "inv",
+     "label": "First warning: 4H close below"
     }
    ],
    "plan_lines": [],
    "projection": [
     {
-     "t": 1797897600000,
-     "p": 62.9,
-     "label": "(3)",
-     "text": "61.9–63.9 · A top 63.23",
+     "t": 1798300000000,
+     "p": 64.42,
+     "label": "(iii)",
+     "text": "63.23 A top · 64.42 (C = A) · 67.6",
      "pos": "above"
     }
    ],
@@ -3305,28 +3329,28 @@
    "fit_from": "5",
    "scenarios": [
     {
-     "name": "Primary: (3) of C still running",
-     "prob": 55,
-     "path": "The rally from 54.636 is wave (3) of C. 61.581 was wave 1 of (3); wave 2 ended at 56.45 (0.74), and 3 of (3) started at 20:00 UTC Dec 22 (57.931 to 62.464, over 61.581). It runs to 63.85, and (5) takes out the A top 63.23 toward C = A 64.42.",
-     "targets": "63.23 · 63.85 · 64.42 (stretch 71.5)",
-     "invalid": "54.636",
-     "rule": "Wave (2) can't go below the start of wave (1) at 52.936; below 54.636 this (1)-(2) labelling is wrong."
+     "name": "Primary: (iii) of 3 of (3) running",
+     "prob": 50,
+     "path": "(i) 62.464, (ii) 57.884, (iii) underway (high 62.649). A 4H close above 63.23 confirms it.",
+     "targets": "63.23 · 64.42 · 67.6",
+     "invalid": "57.884",
+     "rule": "(iii) can't start below the (ii) low 57.884."
     },
     {
-     "name": "Alt: C is a leading diagonal",
-     "prob": 25,
-     "path": "The overlap of the 58.633 (1) top fits a diagonal: (3) 61.581, (4) now 56.45 can go to 56–55.5, then (5) to 62–63.2.",
-     "targets": "56–55.5 dip, then 62 · 63.2",
-     "invalid": "54.636",
-     "rule": "Wave (4) can't go below the end of (2) at 54.636."
-    },
-    {
-     "name": "Bear: C failed",
-     "prob": 20,
-     "path": "Lower highs from 61.581 and the 58.633 break fit a failed C. A break of 54.636 and then 52.936 ends the bounce; 51.749 breaks and wave 5 extends lower.",
-     "targets": "54.6 · 52.9 · 51.7, then ~47",
+     "name": "Alt: C tops under the A top",
+     "prob": 30,
+     "path": "The rally stalls under 63.23. A 4H close under 59.55, then 57.884, turns it down toward 54.6.",
+     "targets": "59.55 · 57.884 · 54.636",
      "invalid": "63.23",
-     "rule": "The bear case needs price to stay under the A top; a new high above 63.23 ends it."
+     "rule": "A 4H close above the A top 63.23 ends this case."
+    },
+    {
+     "name": "Alt: chop / leading diagonal",
+     "prob": 20,
+     "path": "Range 57.9–63.2 for a while, then (3) resumes.",
+     "targets": "57.9–63.2",
+     "invalid": "54.636",
+     "rule": "(2) low 54.636 must hold."
     }
    ],
    "plan": [
@@ -3450,59 +3474,44 @@
      "Extending. Wave 1 of (3) = 61.581 (13:00 UTC Dec 20). Wave 2 of (3) done at 56.45 (04:00 UTC 4H Dec 22), 0.74 of wave 1. 3 of (3) running: 62.464 at 20:00 UTC 4H Dec 22, over 61.581."
     ],
     [
+     "3 of (3)",
+     "Running",
+     "From 56.45: (i) 62.464 (22:00 UTC Dec 22), (ii) 57.884 (15:00 UTC Dec 23), (iii) underway, high 62.649 (10:00 UTC Dec 25), dip 60.552. A 4H close above 63.23 confirms (iii). Dies below 57.884."
+    ],
+    [
      "(4)",
      "Next",
-     "Comes after (3). The drop under 58.633 is wave 2 inside (3), not (4)."
+     "Comes after (3)."
     ],
     [
      "(5)",
-     "63.2–64.4",
-     "Projected: over the A top to C = A."
+     "63.2–64.4+",
+     "Projected: over the A top to C = A 64.42."
     ]
    ],
    "paths": [
     {
-     "name": "Primary 60%: C runs to 64.4+",
-     "style": "solid",
+     "name": "Bear 30%: top under the A top, 4H close < 59.55",
+     "style": "dashed",
+     "tfs": [
+      "1W",
+      "1D",
+      "4H",
+      "1H",
+      "15m"
+     ],
      "pts": [
       {
-       "t": 1797897600000,
-       "p": 62.9,
-       "label": "(3)",
-       "pos": "above"
-      },
-      {
-       "t": 1798156800000,
-       "p": 59.6,
-       "label": "(4)",
+       "t": 1798250000000,
+       "p": 59.55,
+       "label": "",
        "pos": "below"
       },
       {
-       "t": 1798934400000,
-       "p": 64.417,
-       "label": "C",
-       "pos": "above",
-       "text": "C = A 64.42 · 1.618 A 71.51"
-      }
-     ]
-    },
-    {
-     "name": "Alt 40%: C ends early",
-     "style": "dashed",
-     "pts": [
-      {
-       "t": 1797984000000,
-       "p": 62.6,
-       "label": "C?",
-       "pos": "above",
-       "text": "C ends 62–63.2"
-      },
-      {
-       "t": 1799539200000,
-       "p": 54.0,
+       "t": 1798290000000,
+       "p": 57.884,
        "label": "",
-       "pos": "below",
-       "text": "then lower"
+       "pos": "below"
       }
      ]
     }
@@ -3530,12 +3539,12 @@
     "1H",
     "15m"
    ],
-   "headline": "XRP 0.8097 after a high of 0.8326, just under 0.8341 (A top); support 0.8025. Wrong below 0.7147",
-   "bias": "Improving. The 20:00 UTC 4H Dec 22 closed 0.7792 (high 0.8013), above the 0.770 trigger, so the bull relabel leads. The 00:00 UTC 4H closed 0.7623 (low 0.7585), back under 0.770; the 12:00 UTC 4H dipped to 0.7528 and closed 0.7617, now 0.7623: a hold of 0.770–0.775 keeps (3) on track toward 0.8025 and 0.8341. Below 0.7147 the bounce has failed.",
+   "headline": "XRP: (3) running as i 0.8013, ii 0.7528, iii 0.8326; iv likely ended at 0.8052 and v targets 0.8341–0.8716. Dies below 0.8013 for this read, 0.7349 for the count.",
+   "bias": "Primary (50%): wave v of (3) to the 0.8341 A top, 0.8716 and 0.9035. Alt (30%): B is not finished; a rejection at 0.8341 and a 4H close under 0.8013 turn it down toward 0.7349. Bear (20%): below 0.7147 the bounce has failed.",
    "keys": [
     {
      "label": "Now",
-     "value": "0.7998 (high 0.8258 at 13:00 UTC Dec 24)"
+     "value": "0.8176 at 22:00 UTC Dec 25; high 0.8326 (12:00 UTC), low 0.8052 (15:00 UTC)"
     },
     {
      "label": "Bull count dies below",
@@ -3670,10 +3679,31 @@
      "deg": "mid"
     },
     {
+     "t": 1797976800000,
+     "p": 0.8013,
+     "label": "i",
+     "pos": "above",
+     "deg": "mid"
+    },
+    {
+     "t": 1798034400000,
+     "p": 0.7528,
+     "label": "ii",
+     "pos": "below",
+     "deg": "mid"
+    },
+    {
      "t": 1798200000000,
      "p": 0.8326,
-     "label": "(3) (running)",
+     "label": "iii",
      "pos": "above",
+     "deg": "mid"
+    },
+    {
+     "t": 1798210800000,
+     "p": 0.8052,
+     "label": "iv?",
+     "pos": "below",
      "deg": "mid"
     }
    ],
@@ -3763,15 +3793,25 @@
      "kind": "sup",
      "label": "Wave 5 low",
      "major": true
+    },
+    {
+     "p": 0.8013,
+     "kind": "inv",
+     "label": "(iv) read dies below the i top"
+    },
+    {
+     "p": 0.7349,
+     "kind": "inv",
+     "label": "Count line: (2) low"
     }
    ],
    "plan_lines": [],
    "projection": [
     {
-     "t": 1798400000000,
-     "p": 0.9,
-     "label": "(3)",
-     "text": "0.8341 A top, then 0.90",
+     "t": 1798300000000,
+     "p": 0.8716,
+     "label": "v",
+     "text": "0.8341 A top · 0.8716 (v = i) · 0.9035 (C = A)",
      "pos": "above"
     }
    ],
@@ -3779,28 +3819,28 @@
    "fit_from": "5",
    "scenarios": [
     {
-     "name": "Primary: bull relabel, (3) starting",
-     "prob": 45,
-     "path": "0.8025 was (1) of C; (2) ended at 0.7349 (0.88 retrace). The 20:00 UTC 4H Dec 22 closed 0.7792 (high 0.8013), above 0.770. (3) runs to 0.8341 and 0.9035.",
-     "targets": "0.8025 · 0.8341 · 0.9035",
-     "invalid": "0.7147",
-     "rule": "Wave (2) can't go below the start of wave (1) at 0.7147."
+     "name": "Primary: wave v of (3) running",
+     "prob": 50,
+     "path": "i 0.8013, ii 0.7528, iii 0.8326, iv 0.8052. Wave v takes the 0.8341 A top; a 4H close above it confirms C is running.",
+     "targets": "0.8341 · 0.8716 · 0.9035",
+     "invalid": "0.8013",
+     "rule": "Wave iv can't close under the wave i top 0.8013."
     },
     {
      "name": "Alt: B is not finished",
-     "prob": 35,
-     "path": "The rise from 0.7147 to 0.8025 looks like three waves, and the break of 0.7479 fits that. B ends as a flat at 0.72–0.70, then C starts from there.",
-     "targets": "0.7147 · 0.72–0.70",
+     "prob": 30,
+     "path": "A rejection at the 0.8341 A top and a 4H close under 0.8013 turn it into a B-wave top; then 0.7349.",
+     "targets": "0.8013 · 0.7528 · 0.7349",
      "invalid": "0.8341",
-     "rule": "A 4H close above the A top 0.8341 means C is running and B is done."
+     "rule": "A 4H close above 0.8341 ends this case."
     },
     {
      "name": "Bear: C failed",
      "prob": 20,
-     "path": "A break of 0.7147 means the bounce is over; 0.6453 breaks and wave 5 extends lower.",
-     "targets": "0.7147 · 0.6453, then ~0.60",
+     "path": "A break of 0.7147 means the bounce is over; 0.6453 next.",
+     "targets": "0.7147 · 0.6453",
      "invalid": "0.8341",
-     "rule": "The bear case needs price to stay under the A top; a new high above 0.8341 ends it."
+     "rule": "A new high above 0.8341 ends it."
     }
    ],
    "plan": [
@@ -3926,58 +3966,38 @@
     ],
     [
      "(3)",
-     "Starting",
-     "High 0.8013 so far. Targets 0.8341 (A top), then 0.90."
+     "Running",
+     "From 0.7349: i 0.8013 (22:00 UTC Dec 22), ii 0.7528 (14:00 UTC Dec 23), iii 0.8326 (12:00 UTC Dec 25), iv likely done at 0.8052 (15:00 UTC). v targets 0.8341, 0.8716 (v = i), 0.9035 (C = A). iv must stay above 0.8013."
     ],
     [
      "(5)",
-     "0.83–0.90",
-     "Projected: over the A top toward C = A, only if the bull relabel holds."
+     "0.87–0.90",
+     "Projected, after (4)."
     ]
    ],
    "paths": [
     {
-     "name": "Primary 60%: C runs to 0.90+",
-     "style": "solid",
+     "name": "Alt 30%: B not finished, rejection at the A top",
+     "style": "dashed",
+     "tfs": [
+      "1W",
+      "1D",
+      "4H",
+      "1H",
+      "15m"
+     ],
      "pts": [
       {
-       "t": 1797897600000,
-       "p": 0.83,
-       "label": "(3)",
-       "pos": "above"
-      },
-      {
-       "t": 1798156800000,
-       "p": 0.8,
-       "label": "(4)",
+       "t": 1798260000000,
+       "p": 0.8013,
+       "label": "",
        "pos": "below"
       },
       {
-       "t": 1798934400000,
-       "p": 0.9035,
-       "label": "C",
-       "pos": "above",
-       "text": "C = A 0.9035 · 1.618 A 1.0202"
-      }
-     ]
-    },
-    {
-     "name": "Alt 40%: C ends early",
-     "style": "dashed",
-     "pts": [
-      {
-       "t": 1797984000000,
-       "p": 0.84,
-       "label": "C?",
-       "pos": "above",
-       "text": "C ends 0.83–0.85"
-      },
-      {
-       "t": 1799539200000,
-       "p": 0.7,
+       "t": 1798300000000,
+       "p": 0.7349,
        "label": "",
-       "pos": "below",
-       "text": "then lower"
+       "pos": "below"
       }
      ]
     }
@@ -4005,12 +4025,12 @@
    ],
    "tf0": "1D",
    "tv": "BITGET:XAUUSDT.P",
-   "headline": "Gold is in the last leg (5) of C down from 4,700.72; targets 3,410–3,349 while 3,855.87 caps it",
+   "headline": "Gold: (5) of C down is running as i 3,644.94, ii 3,751.39, iii 3,574.02, iv 3,667 (likely done); v targets 3,410–3,349. Wrong above 3,751.39; bear count dies above 3,855.87.",
    "bias": "Bearish while below 3,855.87. Now 3,656.76 (08:20 UTC Dec 24; the 04:00 UTC 4H closed 3,661.6, high 3,666.23, still under 3,695.1 and the 3,725–3,750 short zone) after the 3,574.02 low (Dec 22). Above 3,855.87, the bull alternate (C ended at 3,433.58) takes over.",
    "keys": [
     {
      "label": "Now",
-     "value": "3,640 (range 3,630–3,667 today)"
+     "value": "3,645 at 20:00 UTC Dec 25 (iv high 3,667 on Dec 24)"
     },
     {
      "label": "Bear count dies above",
@@ -4096,8 +4116,15 @@
     {
      "t": 1797940800000,
      "p": 3574.02,
-     "label": "iii? (low so far)",
+     "label": "iii",
      "pos": "below",
+     "deg": "mid"
+    },
+    {
+     "t": 1798099200000,
+     "p": 3667.0,
+     "label": "iv?",
+     "pos": "above",
      "deg": "mid"
     }
    ],
@@ -4169,10 +4196,23 @@
      "p": 3134.5,
      "kind": "fib",
      "label": "(5) floor: can't be longer than (3)"
+    },
+    {
+     "p": 3751.39,
+     "kind": "inv",
+     "label": "Wave v read wrong above (ii high)"
     }
    ],
    "plan_lines": [],
-   "projection": [],
+   "projection": [
+    {
+     "t": 1798500000000,
+     "p": 3410,
+     "label": "v",
+     "text": "wave v of (5): 3,410–3,349",
+     "pos": "below"
+    }
+   ],
    "proj_zones": [],
    "fit_from": "(1)",
    "scenarios": [
@@ -4267,7 +4307,7 @@
     [
      "(5)",
      "Running",
-     "i 3,644.94 (Dec 10), ii 3,751.39 (Dec 14), new low so far 3,574.02 (Dec 22 12:00 UTC 4H, under the Dec 16 3,618.53). Targets 3,410–3,349; floor 3,134.5."
+     "i 3,644.94 (Dec 10), ii 3,751.39 (Dec 14), iii 3,574.02 (Dec 22), iv 3,667 (Dec 24, likely done; it overlaps the i low, so (5) may be an ending diagonal). v targets 3,410–3,349; floor 3,134.5. Wrong above 3,751.39."
     ]
    ],
    "paths": [
