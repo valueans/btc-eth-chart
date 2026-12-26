@@ -20,15 +20,15 @@
   "The stop moves only when the map publishes a move, and the move is logged. A pending setup is cancelled when the map replaces it, when its cancel rule prints, or when it expires.",
   "One position per setup. Several setups on one coin can be open at once, each with its own 100 USDT risk."
  ],
- "asof": "2026-12-25T22:30Z",
+ "asof": "2026-12-26T01:41Z",
  "marks": {
   "BTCUSDT": {
-   "p": 49872.2,
-   "t": "2026-12-25T22:30Z"
+   "p": 50025.9,
+   "t": "2026-12-26T01:41Z"
   },
   "ETHUSDT": {
-   "p": 1590.86,
-   "t": "2026-12-25T22:30Z"
+   "p": 1592.46,
+   "t": "2026-12-26T01:41Z"
   }
  },
  "trades": [
@@ -270,7 +270,7 @@
    "cancel": null,
    "expires": null,
    "status": "pending",
-   "checked": "2026-12-25T22:30Z"
+   "checked": "2026-12-26T01:30Z"
   },
   {
    "id": "T6",
@@ -297,7 +297,7 @@
    "cancel": null,
    "expires": null,
    "status": "pending",
-   "checked": "2026-12-25T22:30Z"
+   "checked": "2026-12-26T01:30Z"
   },
   {
    "coin": "ETHUSDT",
@@ -360,7 +360,7 @@
    "expires": null,
    "id": "T8",
    "status": "pending",
-   "checked": "2026-12-25T22:30Z"
+   "checked": "2026-12-26T01:30Z"
   },
   {
    "coin": "BTCUSDT",
@@ -397,7 +397,7 @@
    "expires": null,
    "id": "T9",
    "status": "open",
-   "checked": "2026-12-25T22:30Z",
+   "checked": "2026-12-26T01:30Z",
    "touched_t": "2026-12-24T18:30Z",
    "entry": 48885,
    "entry_t": "2026-12-24T18:30Z",
@@ -491,7 +491,7 @@
    "expires": null,
    "id": "T11",
    "status": "pending",
-   "checked": "2026-12-25T22:30Z"
+   "checked": "2026-12-26T01:30Z"
   },
   {
    "coin": "BTCUSDT",
@@ -528,7 +528,7 @@
    },
    "id": "T12",
    "status": "open",
-   "checked": "2026-12-25T22:30Z",
+   "checked": "2026-12-26T01:30Z",
    "touched_t": "2026-12-25T14:45Z",
    "entry": 49707.3,
    "entry_t": "2026-12-25T21:30Z",
@@ -578,7 +578,7 @@
    "expires": "2026-12-26T12:00Z",
    "id": "T13",
    "status": "pending",
-   "checked": "2026-12-25T22:30Z",
+   "checked": "2026-12-26T01:30Z",
    "touched_t": "2026-12-25T22:30Z"
   },
   {
@@ -611,7 +611,7 @@
    "expires": "2026-12-26T12:00Z",
    "id": "T14",
    "status": "pending",
-   "checked": "2026-12-25T22:30Z"
+   "checked": "2026-12-26T01:30Z"
   },
   {
    "coin": "ETHUSDT",
@@ -644,7 +644,7 @@
    "expires": "2026-12-26T12:00Z",
    "id": "T15",
    "status": "open",
-   "checked": "2026-12-25T22:30Z",
+   "checked": "2026-12-26T01:30Z",
    "touched_t": "2026-12-25T22:30Z",
    "entry": 1589.25,
    "entry_t": "2026-12-25T22:30Z",
