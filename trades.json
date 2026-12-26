@@ -20,15 +20,15 @@
   "The stop moves only when the map publishes a move, and the move is logged. A pending setup is cancelled when the map replaces it, when its cancel rule prints, or when it expires.",
   "One position per setup. Several setups on one coin can be open at once, each with its own 100 USDT risk."
  ],
- "asof": "2026-12-26T08:31Z",
+ "asof": "2026-12-26T15:13Z",
  "marks": {
   "BTCUSDT": {
-   "p": 49129.1,
-   "t": "2026-12-26T08:31Z"
+   "p": 49342.2,
+   "t": "2026-12-26T15:13Z"
   },
   "ETHUSDT": {
-   "p": 1567.29,
-   "t": "2026-12-26T08:31Z"
+   "p": 1577.38,
+   "t": "2026-12-26T15:13Z"
   }
  },
  "trades": [
@@ -270,7 +270,7 @@
    "cancel": null,
    "expires": null,
    "status": "pending",
-   "checked": "2026-12-26T08:30Z"
+   "checked": "2026-12-26T15:00Z"
   },
   {
    "id": "T6",
@@ -297,7 +297,7 @@
    "cancel": null,
    "expires": null,
    "status": "pending",
-   "checked": "2026-12-26T08:30Z"
+   "checked": "2026-12-26T15:00Z"
   },
   {
    "coin": "ETHUSDT",
@@ -360,7 +360,7 @@
    "expires": null,
    "id": "T8",
    "status": "pending",
-   "checked": "2026-12-26T08:30Z"
+   "checked": "2026-12-26T15:00Z"
   },
   {
    "coin": "BTCUSDT",
@@ -397,7 +397,7 @@
    "expires": null,
    "id": "T9",
    "status": "open",
-   "checked": "2026-12-26T08:30Z",
+   "checked": "2026-12-26T15:00Z",
    "touched_t": "2026-12-24T18:30Z",
    "entry": 48885,
    "entry_t": "2026-12-24T18:30Z",
@@ -491,7 +491,7 @@
    "expires": null,
    "id": "T11",
    "status": "open",
-   "checked": "2026-12-26T08:30Z",
+   "checked": "2026-12-26T15:00Z",
    "touched_t": "2026-12-26T04:30Z",
    "entry": 1560.31,
    "entry_t": "2026-12-26T05:00Z",
@@ -644,8 +644,10 @@
    },
    "expires": "2026-12-26T12:00Z",
    "id": "T14",
-   "status": "pending",
-   "checked": "2026-12-26T08:30Z"
+   "status": "cancelled",
+   "checked": "2026-12-26T12:15Z",
+   "cancel_why": "expired",
+   "cancel_t": "2026-12-26T12:00Z"
   },
   {
    "coin": "ETHUSDT",
@@ -678,7 +680,7 @@
    "expires": "2026-12-26T12:00Z",
    "id": "T15",
    "status": "open",
-   "checked": "2026-12-26T08:30Z",
+   "checked": "2026-12-26T15:00Z",
    "touched_t": "2026-12-25T22:30Z",
    "entry": 1589.25,
    "entry_t": "2026-12-25T22:30Z",
