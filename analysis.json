@@ -1,7 +1,11 @@
 {
- "updated": "2026-12-27T06:20:00Z",
+ "updated": "2026-12-27T06:25:00Z",
  "updatedNote": "04:20 UTC Dec 27: BTC 49,318. Wave 5 running from 48,637.7; wave ii of 5 still building in a 48,930.7–49,450 range (lows 49,103.4 held twice, high 49,400 at 04:00 UTC). Next up 49,450 / 49,584.1 / 49,716.4, then 50,286.6. A 1H close under 48,930.7 brings back the deeper wave 4 case; wave 5 dies under 48,637.7. ETH 1,579 (1,573–1,584 range under 1,589). SOL 59.93: the 00:00 UTC 4H closed 59.80, above 59.55. XRP 0.8042: the 00:00 UTC 4H closed 0.8028, above 0.8013, so wave v stays primary after the 0.7969 dip. Gold 3,645 (weekend, flat). No count invalidation broke.",
  "changelog": [
+  {
+   "t": "2026-12-27T06:25:00Z",
+   "text": "Count correction (labelling error on the locked 1W/1D/4H count, fixed on every timeframe). ETH: (1) = 1,589.38 (a 1,508.49, b 1,414.43, c 1,589.38), (2) = 1,445.01, (3) = 1,624.76. (3) is shorter than (1) and A of (4) overlaps (1), so violet C is an ending diagonal: (4) must stay above 1,480.4 (shorter than (2)), dies below 1,445.01; (5) 1,667–1,705, max ~1,729 (shorter than (3)). BTC same structure: (1) 49,584.1, (2) 46,103.3, (3) 50,666.5; (4) limit 47,185.7, dies below 46,103.3; (5) 51,075–51,993 (MCO's 53,087 only if this is not a diagonal). The c that ended violet B now shows at the B low when Big is off. C's projected subwaves show only with Swing on, so they never float alone. Projection labels fixed: the B top is 'v = B top' (end of B's (c) leg), C runs 1-2-3-4 to '5 = C = end of (4)', no two labels at one price; SOL's 3 of (3) point is now '(v) = 3 of (3)'."
+  },
   {
    "t": "2026-12-27T06:20:00Z",
    "text": "Small (15m) toggle now works on every timeframe, 1D and 4H included: it shows the cyan count inside (4) — a, b, A of (4) (the c end), (a), (b) of B, then i, ii and the projected iii, iv to the B top, C in 1-2-3-4-5. Big (1D) on a lower timeframe shows the next-degree targets as edge arrows. ETH and BTC got the missing a/b of A and i/ii of B's (c) leg."
@@ -561,7 +565,7 @@
   "BTCUSDT": {
    "name": "BTC",
    "dp": 1,
-   "headline": "BTC: wave (4) is likely still running as an A-B-C (50%). A ran 50,666.5 to 48,637.7; B is rising toward 50,232 / 50,666.5 / ~51,145, then C to 48,153–46,703. Alt: wave (5) already running (25%) or the top is in at 50,666.5 (25%).",
+   "headline": "BTC: violet C up is an ending diagonal: (1) 49,584.1, (2) 46,103.3, (3) 50,666.5, (4) running (50%). B of (4) rising toward 50,450 (max 51,145), then C to 48,153–47,186, then (5) to 51,075–51,993. (4) can't go below 47,185.7; diagonal dies below 46,103.3. Alt: (5) already running (25%) or the top is in at 50,666.5 (25%).",
    "bias": "B of wave (4) rising, then C to 48,153–46,703 50 / wave (5) running from 48,637.7 25 / top in at 50,666.5 25. Decider: a hold above 50,666.5 favors wave (5); a rejection in 50,232–50,666 favors B. My read: hours of overlapping chop, and the wave (5) close was only 19 points over 49,584.1.",
    "keys": [
     {
@@ -586,7 +590,7 @@
     },
     {
      "label": "Big picture",
-     "value": "1W/1D big picture: the rally from 40,791.6 is the larger B, drawn as violet A-B-C up (A 51,075.5, B 42,482.4, C up in 5 now in (4)). After (5) tops at 51,075–53,087 (stretch 55,966–57,800), the next-degree C down (the 5 down was its A, this A-B-C up is its B) should break 40,791.6 and head toward ~35,000 (MCO: 31.5k–26.4k, reference only). Swing short only after the (5) top rejection."
+     "value": "1W/1D big picture: the rally from 40,791.6 is the larger B, drawn as violet A-B-C up (A 51,075.5, B 42,482.4, C up as an ending diagonal, now in (4)). After (5) tops at 51,075–51,993 (diagonal max), the next-degree C down (the 5 down was its A, this A-B-C up is its B) should break 40,791.6 and head toward ~35,000 (MCO: 31.5k–26.4k, reference only). Swing short only after the (5) top rejection."
     }
    ],
    "waves": [
@@ -661,18 +665,25 @@
      "deg": "big"
     },
     {
+     "label": "c",
+     "p": 42482.4,
+     "t": 1797444000000,
+     "deg": "small",
+     "pos": "below"
+    },
+    {
      "t": 1797530400000,
      "p": 46474,
-     "label": "(1)",
+     "label": "a",
      "pos": "above",
-     "deg": "mid"
+     "deg": "small"
     },
     {
      "t": 1797598800000,
      "p": 43807.1,
-     "label": "(2)",
+     "label": "b",
      "pos": "below",
-     "deg": "mid"
+     "deg": "small"
     },
     {
      "t": 1797668100000,
@@ -703,7 +714,8 @@
      "p": 44430,
      "label": "0",
      "pos": "below",
-     "deg": "small"
+     "deg": "small",
+     "hide": true
     },
     {
      "t": 1797976800000,
@@ -716,16 +728,16 @@
     {
      "t": 1797977700000,
      "p": 49584.1,
-     "label": "1",
+     "label": "(1)",
      "pos": "above",
-     "deg": "small"
+     "deg": "mid"
     },
     {
      "t": 1798038900000,
      "p": 46103.3,
-     "label": "2",
+     "label": "(2)",
      "pos": "below",
-     "deg": "small"
+     "deg": "mid"
     },
     {
      "t": 1798194600000,
@@ -850,7 +862,7 @@
     {
      "p": 49584.1,
      "kind": "sup",
-     "label": "1 of (3) top",
+     "label": "(1) top",
      "major": true,
      "deg": "small"
     },
@@ -1009,9 +1021,9 @@
      "deg": "mid"
     },
     {
-     "p": 46703,
+     "p": 47185.7,
      "kind": "sup",
-     "label": "C box bottom",
+     "label": "C box bottom = (4) limit",
      "major": true,
      "deg": "mid"
     },
@@ -1027,7 +1039,8 @@
      "kind": "sup",
      "label": "(1) top",
      "major": true,
-     "deg": "mid"
+     "deg": "mid",
+     "dead": true
     },
     {
      "p": 46399,
@@ -1049,13 +1062,15 @@
      "kind": "sup",
      "label": "2 of (3) low",
      "major": false,
-     "deg": "small"
+     "deg": "small",
+     "dead": true
     },
     {
      "p": 46474,
      "kind": "inv",
      "label": "(4) can't close below the (1) top",
-     "deg": "mid"
+     "deg": "mid",
+     "dead": true
     },
     {
      "p": 46064,
@@ -1146,9 +1161,9 @@
      "deg": "small"
     },
     {
-     "p": 43807.1,
+     "p": 46103.3,
      "kind": "inv",
-     "label": "Count dies (2)",
+     "label": "Diagonal dies below the (2) low",
      "deg": "mid"
     },
     {
@@ -1168,6 +1183,18 @@
      "p": 48930.7,
      "label": "(c) of B dies below the (b) low",
      "deg": "small"
+    },
+    {
+     "kind": "inv",
+     "p": 47185.7,
+     "label": "(4) limit: shorter than (2) (diagonal)",
+     "deg": "mid"
+    },
+    {
+     "kind": "inv",
+     "p": 51993.2,
+     "label": "(5) max: shorter than (3), if (4) ends 47,430",
+     "deg": "mid"
     }
    ],
    "plan_lines": [],
@@ -1446,42 +1473,32 @@
     [
      "B",
      "42,482.4",
-     "Done, Dec 15"
+     "Done, Dec 16 (end of c)"
     ],
     [
      "(1)",
-     "46,474",
-     "Done, Dec 16"
+     "49,584.1",
+     "Done, 22:15 UTC Dec 22. A 3-wave rise: a 46,474, b 43,807.1, c 49,584.1."
     ],
     [
      "(2)",
-     "43,807.1",
-     "Done, Dec 18"
-    ],
-    [
-     "(3)",
-     "Done, 50,666.5",
-     "From 43,807.1 ((2) low); topped at 50,666.5 (10:30 UTC Dec 25)."
-    ],
-    [
-     "1 of (3)",
-     "49,584.1",
-     "44,430 to 49,584.1 (20:15 UTC Dec 21 to 22:15 UTC Dec 22)."
-    ],
-    [
-     "2 of (3)",
      "46,103.3",
      "Done, 15:15 UTC Dec 23."
     ],
     [
+     "(3)",
+     "Done, 50,666.5",
+     "From 46,103.3; 4,563 long, shorter than (1) 7,102, so C is an ending diagonal."
+    ],
+    [
      "(4)",
-     "Running? A done 48,637.7, B up",
-     "Primary (50%): an A-B-C. A = 50,666.5 to 48,637.7 (a 49,084.7, b 50,286.6, c 48,637.7 at 10:00 UTC Dec 26). B rising: (a) 49,716.4 (18:30 UTC Dec 26), (b) 48,930.7 (22:15 UTC), (c) running; B top 50,232 / 50,666.5 / ~51,145. Then C to 48,153–46,703. Not B on a 1H hold above 51,145. Alt (25%): wave (4) already ended at 48,637.7."
+     "Running: A done 48,637.7, B up",
+     "A = 50,666.5 to 48,637.7 (a 49,084.7, b 50,286.6). B: (a) 49,716.4, (b) 48,930.7, (c) rising to 50,232 / 50,666.5 (B max 51,145). Then C to 48,153–47,186. Diagonal rules: (4) overlaps (1) (fine in a diagonal), must stay shorter than (2), so not below 47,185.7; dies below (2) 46,103.3."
     ],
     [
      "(5)",
-     "Next (alt: running)",
-     "Primary: comes after C, targets 51,075.5–53,087. Alt (25%): already running from 48,637.7 (i 49,716.4, ii 48,930.7), iii to 50,666 / 51,075 / 53,087; a hold above 50,666.5 favors this. Dies under 48,637.7."
+     "Next",
+     "51,075–51,993; must be shorter than (3), so max about 51,993 if (4) ends at 47,430. MCO’s 53,087 only works if this is not a diagonal."
     ]
    ],
    "paths": [
@@ -1910,18 +1927,39 @@
       "pos": "below"
      },
      {
+      "label": "c",
+      "p": 42482.4,
+      "t": 1797444000000,
+      "deg": "small",
+      "pos": "below"
+     },
+     {
       "t": 1797530400000,
       "p": 46474,
-      "label": "(1)",
-      "deg": "mid",
+      "label": "a",
+      "deg": "small",
       "pos": "above"
      },
      {
       "t": 1797598800000,
       "p": 43807.1,
-      "label": "(2)",
-      "deg": "mid",
+      "label": "b",
+      "deg": "small",
       "pos": "below"
+     },
+     {
+      "t": 1797977700000,
+      "p": 49584.1,
+      "label": "(1)",
+      "pos": "above",
+      "deg": "mid"
+     },
+     {
+      "t": 1798038900000,
+      "p": 46103.3,
+      "label": "(2)",
+      "pos": "below",
+      "deg": "mid"
      },
      {
       "t": 1798194600000,
@@ -2090,7 +2128,8 @@
       "p": 46474,
       "label": "(1) top",
       "major": true,
-      "deg": "mid"
+      "deg": "mid",
+      "dead": true
      },
      {
       "kind": "inv",
@@ -2145,12 +2184,12 @@
      {
       "k": 1,
       "p": 50450,
-      "label": "B",
+      "label": "v = B top",
       "pos": "above"
      },
      {
       "k": 1.2,
-      "p": 49700,
+      "p": 49800,
       "label": "1",
       "pos": "below",
       "sub": true
@@ -2179,12 +2218,12 @@
      {
       "k": 2,
       "p": 47430,
-      "label": "C = end of (4)",
+      "label": "5 = C = end of (4)",
       "pos": "below"
      },
      {
       "k": 4,
-      "p": 53087,
+      "p": 51800,
       "label": "(5)",
       "pos": "above",
       "also": "big",
@@ -2217,15 +2256,15 @@
       "k1": 1.6,
       "k2": 2.4,
       "from": 46703,
-      "to": 48153,
-      "label": "C 48,153–46,703"
+      "to": 47185.7,
+      "label": "C 48,153–47,186"
      },
      {
       "k1": 3.4,
       "k2": 4.6,
       "from": 51075.5,
-      "to": 53087,
-      "label": "(5) 51,075–53,087",
+      "to": 51993.2,
+      "label": "(5) 51,075–51,993 (diagonal max)",
       "also": "big"
      },
      {
@@ -2303,8 +2342,8 @@
   "ETHUSDT": {
    "name": "ETH",
    "dp": 2,
-   "headline": "ETH: wave (4) is an A-B-C. A ended at 1,551, B is rising toward 1,596–1,609 (55%), then C to 1,563–1,535. Wave (5) to 1,667–1,705 comes after. Wave (4) can't close below the (1) top 1,508.49.",
-   "bias": "B up, then C to 1,563–1,535 55 / B already done at 1,590.98, C to 1,516–1,490 30 / chop 15. A 1H close above 1,642 means wave (5) is under way. Wave (4) can't close below the (1) top 1,508.49; count dies under 1,414.43.",
+   "headline": "ETH: violet C up is an ending diagonal: (1) 1,589.38, (2) 1,445.01, (3) 1,624.76, (4) running. B of (4) rising toward 1,602 (max 1,642), then C to 1,563–1,535, then (5) to 1,667–1,705 (max ~1,729). (4) can't go below 1,480.4; diagonal dies below 1,445.01.",
+   "bias": "B up, then C to 1,563–1,535 55 / B already done at 1,590.98, C to 1,516–1,490 30 / chop 15. A 1H close above 1,642 means wave (5) is under way. Diagonal: (4) can't go below 1,480.4; dies under (2) 1,445.01.",
    "keys": [
     {
      "label": "Bias",
@@ -2320,11 +2359,11 @@
     },
     {
      "label": "Wrong below",
-     "value": "1,508.49 ((4) can't close below the (1) top; count 1,414.43, hard 1,303.65)"
+     "value": "1,480.4 ((4) diagonal limit); 1,445.01 ((2) low, diagonal dies); hard 1,303.65"
     },
     {
      "label": "Big picture",
-     "value": "1W/1D big picture: the rally from 1,242.12 is the larger B, drawn as violet A-B-C up (A 1,541.38, B 1,303.65, C up in 5 now in (4)). After (5) tops at 1,667–1,705, the next-degree C down (the 5 down was its A, this A-B-C up is its B) should break 1,242.12. Swing short only after the (5) top rejection."
+     "value": "1W/1D big picture: the rally from 1,242.12 is the larger B, drawn as violet A-B-C up (A 1,541.38, B 1,303.65, C up as an ending diagonal, now in (4)). After (5) tops at 1,667–1,705, the next-degree C down (the 5 down was its A, this A-B-C up is its B) should break 1,242.12. Swing short only after the (5) top rejection."
     }
    ],
    "waves": [
@@ -2406,32 +2445,39 @@
      "deg": "big"
     },
     {
+     "label": "c",
+     "p": 1303.65,
+     "t": 1797436800000,
+     "deg": "small",
+     "pos": "below"
+    },
+    {
      "t": 1797526800000,
      "p": 1508.49,
+     "label": "a",
+     "pos": "above",
+     "deg": "small"
+    },
+    {
+     "t": 1797559200000,
+     "p": 1414.43,
+     "label": "b",
+     "pos": "below",
+     "deg": "small"
+    },
+    {
+     "t": 1797668100000,
+     "p": 1589.38,
      "label": "(1)",
      "pos": "above",
      "deg": "mid"
     },
     {
-     "t": 1797559200000,
-     "p": 1414.43,
+     "t": 1797922800000,
+     "p": 1445.01,
      "label": "(2)",
      "pos": "below",
      "deg": "mid"
-    },
-    {
-     "t": 1797668100000,
-     "p": 1589.38,
-     "label": "1",
-     "pos": "above",
-     "deg": "small"
-    },
-    {
-     "t": 1797922800000,
-     "p": 1445.01,
-     "label": "2",
-     "pos": "below",
-     "deg": "small"
     },
     {
      "t": 1797977700000,
@@ -2564,7 +2610,7 @@
     {
      "p": 1589.38,
      "kind": "res",
-     "label": "1 of (3) top",
+     "label": "(1) top",
      "major": true,
      "deg": "small"
     },
@@ -2682,7 +2728,8 @@
      "kind": "sup",
      "label": "(1) top",
      "major": true,
-     "deg": "mid"
+     "deg": "mid",
+     "dead": true
     },
     {
      "p": 1503.55,
@@ -2756,12 +2803,13 @@
      "p": 1508.49,
      "kind": "inv",
      "label": "(4) can't close below the (1) top",
-     "deg": "mid"
+     "deg": "mid",
+     "dead": true
     },
     {
-     "p": 1414.43,
+     "p": 1445.01,
      "kind": "inv",
-     "label": "Count dies (2)",
+     "label": "Diagonal dies below the (2) low",
      "deg": "mid"
     },
     {
@@ -2795,6 +2843,18 @@
      "p": 1551,
      "label": "A of (4) low",
      "major": true,
+     "deg": "mid"
+    },
+    {
+     "kind": "inv",
+     "p": 1480.39,
+     "label": "(4) limit: shorter than (2) (diagonal)",
+     "deg": "mid"
+    },
+    {
+     "kind": "inv",
+     "p": 1728.75,
+     "label": "(5) max: shorter than (3), if (4) ends 1,549",
      "deg": "mid"
     }
    ],
@@ -3004,37 +3064,32 @@
     [
      "B",
      "1,303.65",
-     "Done, Dec 15"
+     "Done, Dec 16 (end of c: a 1,410.62, b 1,497.42)"
     ],
     [
      "(1)",
-     "1,508.49",
-     "Done, Dec 16"
+     "1,589.38",
+     "Done, Dec 19. A 3-wave rise: a 1,508.49, b 1,414.43, c 1,589.38."
     ],
     [
      "(2)",
-     "1,414.43",
-     "Done, Dec 18"
+     "1,445.01",
+     "Done, 07:00 UTC Dec 22."
     ],
     [
      "(3)",
      "Done, 1,624.76",
-     "From 1,414.43 ((2) low); topped at 1,624.76 (10:30 UTC Dec 25)."
-    ],
-    [
-     "2 of (3)",
-     "1,445.01",
-     "Done at 1,445.01 (07:00 UTC Dec 22), 0.82 of wave 1. The 20:00 UTC 1H close 1,524.68 above 1,522.5 confirms it held."
+     "From 1,445.01; 179.8 long, shorter than (1) 285.7, so C is an ending diagonal."
     ],
     [
      "(4)",
      "Running: A done 1,551, B up",
-     "A-B-C. A = 1,624.76 to 1,551 (a 1,562.18, b 1,604.04, c 1,551 at 04:20 UTC Dec 26). B running: (a) 1,590.98 (18:05 UTC Dec 26), (b) 1,566.4 (22:30 UTC), (c) rising; B top 1,596–1,609 (flat 1,617–1,625). Then C to 1,563–1,535. Not B above 1,642 (1H close). Wave (4) can't close below the (1) top 1,508.49."
+     "A = 1,624.76 to 1,551 (a 1,562.18, b 1,604.04). B: (a) 1,590.98, (b) 1,566.4, (c) rising to the B top 1,596–1,609 (B max 1,642). Then C to 1,563–1,535. Diagonal rules: (4) overlaps (1) (fine in a diagonal), must stay shorter than (2), so not below 1,480.4; dies below (2) 1,445.01."
     ],
     [
      "(5)",
      "Next",
-     "Targets 1,667–1,705 after wave (4). Starts early on a 1H close above 1,642."
+     "1,667–1,705; must be shorter than (3), so max about 1,729 if (4) ends at 1,549."
     ]
    ],
    "paths": [
@@ -3405,18 +3460,39 @@
       "pos": "below"
      },
      {
+      "label": "c",
+      "p": 1303.65,
+      "t": 1797436800000,
+      "deg": "small",
+      "pos": "below"
+     },
+     {
       "t": 1797526800000,
       "p": 1508.49,
-      "label": "(1)",
-      "deg": "mid",
+      "label": "a",
+      "deg": "small",
       "pos": "above"
      },
      {
       "t": 1797559200000,
       "p": 1414.43,
-      "label": "(2)",
-      "deg": "mid",
+      "label": "b",
+      "deg": "small",
       "pos": "below"
+     },
+     {
+      "t": 1797668100000,
+      "p": 1589.38,
+      "label": "(1)",
+      "pos": "above",
+      "deg": "mid"
+     },
+     {
+      "t": 1797922800000,
+      "p": 1445.01,
+      "label": "(2)",
+      "pos": "below",
+      "deg": "mid"
      },
      {
       "t": 1798194600000,
@@ -3555,7 +3631,8 @@
       "p": 1508.49,
       "label": "(1) top",
       "major": true,
-      "deg": "mid"
+      "deg": "mid",
+      "dead": true
      },
      {
       "kind": "inv",
@@ -3610,7 +3687,7 @@
      {
       "k": 1,
       "p": 1602,
-      "label": "B",
+      "label": "v = B top",
       "pos": "above"
      },
      {
@@ -3644,7 +3721,7 @@
      {
       "k": 2,
       "p": 1549,
-      "label": "C = end of (4)",
+      "label": "5 = C = end of (4)",
       "pos": "below"
      },
      {
@@ -3683,7 +3760,7 @@
       "k2": 4.6,
       "from": 1667,
       "to": 1705,
-      "label": "(5) 1,667–1,705",
+      "label": "(5) 1,667–1,705 (max 1,729)",
       "also": "big"
      }
     ],
@@ -4225,7 +4302,7 @@
      {
       "k": 1.3,
       "p": 67.6,
-      "label": "3 of (3)",
+      "label": "(v) = 3 of (3)",
       "pos": "above",
       "deg": "small"
      },
