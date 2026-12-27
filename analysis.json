@@ -1231,6 +1231,10 @@
    ],
    "plan": [
     [
+     "Plan (06:35 UTC Dec 27)",
+     "Read: C up is an ending diagonal, now in (4); B of (4) rising. No swing short until B tops: short only on a 5m/15m rejection close in 50,232–51,145, SL 51,250 (past the B max 51,145), TP 49,000 / 48,153. Scalp longs on 5m ((ii) hold, SL 49,090) and 1m (2 hold, SL 49,145) as in the scalp table. (5) long after C of (4) ends in 48,153–47,186, on a 15m reclaim; SL past 47,185.7."
+    ],
+    [
      "Plan (05:00 UTC Dec 27)",
      "Read: B of wave (4) rising (50%). No swing short until B tops: short only after a rejection close in 50,232–51,145, SL 51,250, TP 49,000 / 48,153. Longs for the (c) leg: range-low sweep 49,103–49,140 then a 5m close > 49,180 (SL 48,900, TP 49,450 / 49,716), or a 5m close > 49,450 and retest (SL 49,090, TP 49,716 / 50,232). A hold above 50,666.5 flips the lead to wave (5)."
     ],
@@ -1929,16 +1933,22 @@
     ],
     "scalp_zones": [
      {
-      "from": 49103,
-      "to": 49140,
+      "from": 49160,
+      "to": 49200,
       "side": "long",
-      "label": "Range long 49,103–49,140: sweep, 5m close > 49,180, SL 48,900, TP 49,450 / 49,716"
+      "label": "5m long 49,160–49,200: 5m close > 49,240, SL 49,090, TP 49,452 / 49,635",
+      "tfs": [
+       "5m"
+      ]
      },
      {
-      "from": 49400,
-      "to": 49450,
+      "from": 49207,
+      "to": 49215,
       "side": "long",
-      "label": "Breakout retest long: after a 5m close > 49,450, SL 49,090, TP 49,716 / 50,287"
+      "label": "1m long 49,207–49,215: 1m close > 49,235, SL 49,145, TP 49,283 / 49,414",
+      "tfs": [
+       "1m"
+      ]
      },
      {
       "from": 50232,
@@ -3093,6 +3103,10 @@
    ],
    "plan": [
     [
+     "Plan (06:35 UTC Dec 27)",
+     "Read: C up is an ending diagonal, now in (4); B of (4) rising. No swing short until B tops: short only on a 5m/15m rejection close in 1,609–1,625, SL 1,645 (past the B max 1,642), TP 1,566 / 1,549. Scalp longs on 5m ((ii) hold, SL 1,572.8) and 1m (2 hold, SL 1,575.8) as in the scalp table. (5) long after C of (4) ends in 1,563–1,535, on a 15m reclaim; SL past 1,480.4."
+    ],
+    [
      "Plan (04:50 UTC Dec 27)",
      "No swing short until B tops: short only a 5m or 15m rejection close in 1,609–1,625, SL 1,632, TP 1,566 / 1,539. Off on a 1H close above 1,642. Scalp long: dip to 1,573–1,576, 5m close > 1,577, SL 1,570, TP 1,584 / 1,591. Wave (5) long after C: 1,563–1,535, wait for a 15m reclaim."
     ],
@@ -3718,16 +3732,28 @@
     ],
     "scalp_zones": [
      {
-      "from": 1573,
-      "to": 1576,
+      "from": 1576,
+      "to": 1577,
       "side": "long",
-      "label": "1m/5m dip long 1,573–1,576: 5m close > 1,577, SL 1,570, TP 1,584 / 1,591"
+      "label": "5m long 1,576–1,577: 5m close > 1,578.5, SL 1,572.8, TP 1,584.4 / 1,589.7",
+      "tfs": [
+       "5m"
+      ]
+     },
+     {
+      "from": 1577.3,
+      "to": 1577.6,
+      "side": "long",
+      "label": "1m long 1,577.3–1,577.6: 1m close > 1,578.2, SL 1,575.8, TP 1,579.8 / 1,583.4",
+      "tfs": [
+       "1m"
+      ]
      },
      {
       "from": 1609,
       "to": 1625,
       "side": "short",
-      "label": "B-top short 1,609–1,625: rejection close, SL 1,632, TP 1,566 / 1,539"
+      "label": "B-top short 1,609–1,625: rejection close, SL 1,645, TP 1,566 / 1,549"
      }
     ]
    },

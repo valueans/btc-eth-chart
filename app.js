@@ -46,7 +46,7 @@ const ALLTF=['1W','1D','4H','1H','15m','5m','1m'];
 const LTF=()=>st.tf==='5m'||st.tf==='1m';
 const SCTF=()=>['1H','15m','5m','1m'].includes(st.tf);
 const HTF=()=>st.tf==='1W'||st.tf==='1D'||st.tf==='4H';
-function asset0(){const a=A.assets[st.sym];if(HTF()&&a.htf)return {...a,...a.htf};if(!LTF()||!a.ltf)return a;const o={...a,...a.ltf};o.scalp=a.scalp?{...a.scalp,zones:a.ltf.scalp_zones||a.scalp.zones}:null;return o}
+function asset0(){const a=A.assets[st.sym];if(HTF()&&a.htf)return {...a,...a.htf};if(!LTF()||!a.ltf)return a;const o={...a,...a.ltf};o.scalp=a.scalp?{...a.scalp,zones:(a.ltf.scalp_zones||a.scalp.zones||[]).filter(z=>!z.tfs||z.tfs.includes(st.tf))}:null;return o}
 // One shared scenario per coin (a.sc): the same projected points, target zones and alternates on every timeframe.
 // Points are placed k steps to the right of the last candle, so the path keeps its shape at any zoom.
 function asset(){const o=asset0(),sc=A.assets[st.sym].sc;if(!sc)return o;const b=bars(st.sym,st.tf);if(!b.length)return o;
