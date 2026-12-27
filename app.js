@@ -23,11 +23,12 @@ const when=t=>new Date(t).toLocaleString([], {month:'short',day:'numeric',hour:'
 const LW=window.LightweightCharts;
 function colours(){
  const p=$('probe'),out={};
- for(const n of ['bg','ink','mute','line','panel','acc','up','dn','res','sup','fib','inv','stop','tp','entry','liq','vp']){
+ for(const n of ['bg','ink','mute','line','panel','acc','up','dn','res','sup','fib','inv','stop','tp','entry','liq','vp','wbig','wmid','wsmall']){
   p.style.color=`var(--${n})`;out[n]=getComputedStyle(p).color||'#888';
  }
  col=out;
 }
+const DC=d=>d==='big'?col.wbig:d==='small'?col.wsmall:col.wmid,PD=q=>q.deg||(q.big?'big':q.sub?'small':'mid'),ALT=p=>p.style==='dashed'||/^alt/i.test(p.name||'');
 const rgba=(c,a)=>{const m=String(c).match(/[\d.]+/g);return m&&m.length>=3?`rgba(${m[0]},${m[1]},${m[2]},${a})`:c};
 function bars(sym,tf){
  if(live[sym+tf])return live[sym+tf];
@@ -215,18 +216,18 @@ chart.applyOptions({timeScale:{timeVisible:!hiTF(),secondsVisible:false}});
    const pv=pts[pts.length-1];if(pv&&t<=pv.t){if((RK[w.deg]||2)>(RK[pv.w.deg]||2))pts[pts.length-1]={t:pv.t,p:w.p,w};continue}
    pts.push({t,p:w.p,w})}
   wavePos=pts;
-  if(pts.length>1){const s=chart.addLineSeries({...base,color:col.fib,lineWidth:2,lineStyle:2});s.setData(pts.map(x=>({time:sec(x.t),value:x.p})));extra.push(s)}
+  if(pts.length>1){const s=chart.addLineSeries({...base,color:col.wmid,lineWidth:2,lineStyle:0});s.setData(pts.map(x=>({time:sec(x.t),value:x.p,color:DC(x.w.deg)})));extra.push(s)}
   const big=pts.filter(x=>x.w.deg==='big');
-  if(big.length>1){const s=chart.addLineSeries({...base,color:rgba(col.ink,.38),lineWidth:3,lineStyle:0,autoscaleInfoProvider:()=>null});s.setData(big.map(x=>({time:sec(x.t),value:x.p})));extra.push(s)}
+  if(big.length>1){const s=chart.addLineSeries({...base,color:col.wbig,lineWidth:3,lineStyle:0,autoscaleInfoProvider:()=>null});s.setData(big.map(x=>({time:sec(x.t),value:x.p})));extra.push(s)}
   const pr=a.projection||[];
   if(pr.length&&pts.length){const q=[pts[pts.length-1]];
-   for(const o of pr){let t=snap(o.t);if(t<=q[q.length-1].t)t=q[q.length-1].t+grid.step;q.push({t,p:o.p})}
-   const s=chart.addLineSeries({...base,color:col.acc,lineWidth:2,lineStyle:2,...(SCTF()?{autoscaleInfoProvider:()=>null}:{})});s.setData(q.map(x=>({time:sec(x.t),value:x.p})));extra.push(s)}
+   for(const o of pr){let t=snap(o.t);if(t<=q[q.length-1].t)t=q[q.length-1].t+grid.step;q.push({t,p:o.p,color:DC(PD(o))})}
+   const s=chart.addLineSeries({...base,color:col.wmid,lineWidth:2,lineStyle:2,...(SCTF()?{autoscaleInfoProvider:()=>null}:{})});s.setData(q.map(x=>({time:sec(x.t),value:x.p,...(x.color?{color:x.color}:{})})));extra.push(s)}
   // larger-degree C paths (1D/4H): primary solid, alternate dashed
   for(const p of pathsOn(a)){if(!pts.length)break;const q=[{t:pts[pts.length-1].t,p:pts[pts.length-1].p}];
    for(const o of p.pts){let t=snap(o.t);if(t<=q[q.length-1].t)t=q[q.length-1].t+grid.step;q.push({t,p:o.p,o})}
-   const c=p.color&&col[p.color]?col[p.color]:p.style==='dashed'?col.dn:col.up;
-   const s=chart.addLineSeries({...base,color:c,lineWidth:p.style==='dashed'?2:3,lineStyle:p.style==='dashed'?2:0,...(SCTF()?{autoscaleInfoProvider:()=>null}:{})});s.setData(q.map(x=>({time:sec(x.t),value:x.p})));extra.push(s);
+   const al=ALT(p),c=al?col.dn:col.wmid;
+   const s=chart.addLineSeries({...base,color:c,lineWidth:al?2:3,lineStyle:al?2:0,...(SCTF()?{autoscaleInfoProvider:()=>null}:{})});s.setData(q.map(x=>({time:sec(x.t),value:x.p})));extra.push(s);
    pathPos.push({p,q,c})}
  }
  // levels as price lines (labels on the right axis, like TradingView)
@@ -295,8 +296,8 @@ function drawOverlay(W,H){
   // projected zones: boxes now, labels later
   const zl=[];
   for(const z of liveZones(a)){const x1=X(floorT(z.t1)),x2=X(snap(z.t2)),y1=Y(Math.max(z.from,z.to)),y2=Y(Math.min(z.from,z.to));
-   if([x1,x2,y1,y2].some(v=>v===null))continue;c.fillStyle=rgba(col.fib,.12);c.fillRect(x1,y1,Math.max(2,x2-x1),Math.max(2,y2-y1));
-   c.strokeStyle=col.fib;c.setLineDash([3,3]);c.strokeRect(x1,y1,Math.max(2,x2-x1),Math.max(2,y2-y1));c.setLineDash([]);zl.push({z,x1,y1})}
+   if([x1,x2,y1,y2].some(v=>v===null))continue;const zc=z.alt?col.dn:DC(PD(z));c.fillStyle=rgba(zc,.12);c.fillRect(x1,y1,Math.max(2,x2-x1),Math.max(2,y2-y1));
+   c.strokeStyle=zc;c.setLineDash([3,3]);c.strokeRect(x1,y1,Math.max(2,x2-x1),Math.max(2,y2-y1));c.setLineDash([]);zl.push({z,x1,y1,zc})}
   // wave labels, placed on the same candles as the zigzag (bigger degree wins a clash)
   c.textAlign='center';const rk={big:0,mid:1,small:2};
   const lab=[...wavePos].filter(o=>!(hiTF()&&o.w.deg==='small')).sort((p,q)=>(rk[p.w.deg]??1)-(rk[q.w.deg]??1));
@@ -305,9 +306,9 @@ function drawOverlay(W,H){
    c.font=(big?'700 16px':w.deg==='mid'?'600 13px':'12px')+' "Space Grotesk",Inter,sans-serif';const lw=Math.max(36,c.measureText(w.label).width+10);
    const bx={x1:x-lw/2,x2:x+lw/2,y1:up?y-(big?38:32):y+2,y2:up?y-2:y+(big?38:32)};
    if(!claim(bx))continue;
-   c.fillStyle=w.deg==='small'?col.mute:col.ink;
+   c.fillStyle=DC(w.deg);
    const ty=up?y-12:y+12;
-   if(big){const tw=c.measureText(w.label).width+10;c.strokeStyle=rgba(col.ink,.6);c.lineWidth=1.2;c.beginPath();c.arc(x,ty,Math.max(9,tw/2),0,7);c.stroke()}
+   if(big){const tw=c.measureText(w.label).width+10;c.strokeStyle=col.wbig;c.lineWidth=1.4;c.beginPath();c.arc(x,ty,Math.max(9,tw/2),0,7);c.stroke()}
    const lw2=c.measureText(w.label).width+8,py=up?ty-(big?19:14):ty+(big?19:14);
    if(!big){const sty=c.fillStyle;c.fillStyle=rgba(col.bg,.95);c.fillRect(x-lw2/2,ty-9,lw2,18);c.fillStyle=sty}
    c.fillText(w.label,x,ty);c.font='11px Inter,sans-serif';const pw2=c.measureText(fmt(w.p,dp)).width+6;
@@ -316,11 +317,11 @@ function drawOverlay(W,H){
   const edge=(x,y,colr,txt)=>{const top=y<0,yy=top?8:ph-8;c.fillStyle=colr;c.beginPath();if(top){c.moveTo(x,yy-6);c.lineTo(x-6,yy+4);c.lineTo(x+6,yy+4)}else{c.moveTo(x,yy+6);c.lineTo(x-6,yy-4);c.lineTo(x+6,yy-4)}c.fill();
    tag(txt,Math.max(40,Math.min(pw-40,x)),top?yy+16:yy-16,colr,'600 12px "Space Grotesk",Inter,sans-serif')};
   for(const q of a.projection||[]){const x=X(snap(q.t)),y=Y(q.p);if(x===null||y===null)continue;const up=q.pos!=='below',t2=q.text||fmt(q.p,dp);
-   if(y<0||y>ph){edge(Math.min(x,pw-10),y,col.acc,q.label+' '+fmt(q.p,dp));continue}
-   c.fillStyle=col.acc;c.beginPath();c.arc(x,y,3.5,0,7);c.fill();
-   const ty=up?y-12:y+12;if(tag(q.label,x,ty,col.acc,'600 13px "Space Grotesk",Inter,sans-serif'))tag(t2,Math.max(30,Math.min(pw-30,x)),up?ty-16:ty+16,col.acc,'11px Inter,sans-serif')}
+   const qc=DC(PD(q));if(y<0||y>ph){edge(Math.min(x,pw-10),y,qc,q.label+' '+fmt(q.p,dp));continue}
+   c.fillStyle=qc;c.beginPath();c.arc(x,y,3.5,0,7);c.fill();
+   const ty=up?y-12:y+12;if(tag(q.label,x,ty,qc,'600 13px "Space Grotesk",Inter,sans-serif'))tag(t2,Math.max(30,Math.min(pw-30,x)),up?ty-16:ty+16,qc,'11px Inter,sans-serif')}
   // zone labels
-  for(const {z,x1,y1} of zl)tag(z.label,Math.max(6,x1+4),y1-10,col.fib,'11px Inter,sans-serif','left');
+  for(const {z,x1,y1,zc} of zl)tag(z.label,Math.max(6,x1+4),y1-10,zc,'11px Inter,sans-serif','left');
   // alternate paths: dot at each point, short name at the end
   for(const {p,q,c:pc} of pathPos){
    q.forEach((o,i)=>{if(!i||!o.o)return;const x=X(o.t),y=Y(o.p);if(x===null||y===null)return;const up=o.o.pos!=='below';

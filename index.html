@@ -14,7 +14,7 @@
 --acc:#00a862;--accbg:light-dark(#eafaf2,#07261a);
 --up:light-dark(#0a9a5c,#26c281);--dn:light-dark(#d63b3b,#f0605d);
 --res:light-dark(#d63b3b,#f0605d);--sup:light-dark(#0a9a5c,#26c281);--fib:light-dark(#2f6fe0,#6ea3ff);--inv:light-dark(#b8860b,#f2c94c);
---stop:light-dark(#c03bd6,#d77bf0);--liq:light-dark(#d9730d,#ff9f43);--vp:light-dark(#7048e8,#a78bfa);--tp:light-dark(#0e8a8a,#3fd0d0);--entry:light-dark(#2f6fe0,#6ea3ff)}
+--stop:light-dark(#c03bd6,#d77bf0);--liq:light-dark(#d9730d,#ff9f43);--vp:light-dark(#7048e8,#a78bfa);--tp:light-dark(#0e8a8a,#3fd0d0);--entry:light-dark(#2f6fe0,#6ea3ff);--wbig:light-dark(#7c3aed,#b794f6);--wmid:light-dark(#1d64d8,#5b9bff);--wsmall:light-dark(#0891b2,#22d3ee)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -121,6 +121,10 @@ table.tr small{display:block;color:var(--mute);font-size:12px}
 <div class="wrap"><div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit" aria-label="Fit whole chart">Fit</button></div></div>
 <div id="chart"><div id="lw" aria-label="Price chart with wave counts and levels"></div><canvas id="ov"></canvas><div id="ohlc"></div><span id="probe"></span></div>
 <div class="wrap">
+ <div class="legend wl"><b>Waves:</b>
+  <span><i style="background:var(--wbig)"></i>Big picture (1W/1D)</span><span><i style="background:var(--wmid)"></i>Swing (4H/1H)</span>
+  <span><i style="background:var(--wsmall)"></i>Small waves (15m and below)</span><span><i style="background:repeating-linear-gradient(90deg,var(--dn) 0 4px,transparent 4px 7px)"></i>Red dashed = alternate if the main count breaks</span>
+ </div>
  <div class="legend">
   <span><i style="background:var(--res)"></i>Resistance</span><span><i style="background:var(--sup)"></i>Support</span>
   <span><i style="background:var(--fib)"></i>Fib target</span><span><i style="background:var(--inv)"></i>Invalidation</span>
@@ -136,7 +140,7 @@ table.tr small{display:block;color:var(--mute);font-size:12px}
 <div class="wrap">
  <section><div class="grid">
   <div><h3 id="cbh">Larger count (daily)</h3><table id="countbig"></table><h3 style="margin-top:18px" id="ch2">Wave count (C leg)</h3><table id="count"></table><h3 style="margin-top:18px">Scenarios</h3><div id="scen"></div></div>
-  <div><h3>Trade plan</h3><table id="plan"></table></div>
+  <div><h3>Trade plan</h3><table id="plan"></table><p class="note">Position size and orders come from your last screenshot and may be out of date.</p></div>
  </div></section>
  <section id="scalpsec"><h3>Scalp plan</h3><div class="grid"><table id="scalp"></table><div><div class="lv" id="slv"></div><p class="note" id="smeth"></p></div></div></section>
  <section><div class="grid">
@@ -157,7 +161,7 @@ table.tr small{display:block;color:var(--mute);font-size:12px}
 </div>
 
 <script src="lw.js?v=423"></script>
-<script src="app.js?v=40"></script>
+<script src="app.js?v=41"></script>
 <script src="trades.js?v=2"></script>
 </body>
 </html>

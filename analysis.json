@@ -1,7 +1,11 @@
 {
- "updated": "2026-12-27T05:50:00Z",
+ "updated": "2026-12-27T05:58:00Z",
  "updatedNote": "04:20 UTC Dec 27: BTC 49,318. Wave 5 running from 48,637.7; wave ii of 5 still building in a 48,930.7–49,450 range (lows 49,103.4 held twice, high 49,400 at 04:00 UTC). Next up 49,450 / 49,584.1 / 49,716.4, then 50,286.6. A 1H close under 48,930.7 brings back the deeper wave 4 case; wave 5 dies under 48,637.7. ETH 1,579 (1,573–1,584 range under 1,589). SOL 59.93: the 00:00 UTC 4H closed 59.80, above 59.55. XRP 0.8042: the 00:00 UTC 4H closed 0.8028, above 0.8013, so wave v stays primary after the 0.7969 dip. Gold 3,645 (weekend, flat). No count invalidation broke.",
  "changelog": [
+  {
+   "t": "2026-12-27T05:58:00Z",
+   "text": "Waves coloured by degree on every coin and timeframe: violet = big picture (1W/1D count), blue = swing (4H/1H, e.g. the A-B-C of (4)), cyan = small waves (15m and below, e.g. i-v inside a leg). Red dashed = alternate count, only if the main count breaks. Same degree keeps the same colour on every timeframe. Legend under the chart."
+  },
   {
    "t": "2026-12-27T05:50:00Z",
    "text": "Big picture on 1W/1D, MCO-style: after this rally (a bigger B) tops at (5), the projected bigger C down. BTC: breaks 40,791.6, then ~35,000 (zone 35,000–31,500; MCO 31.5k–26.4k as reference). ETH, SOL, XRP: bigger C breaks their wave 5 lows. Gold: after v ends (5) at 3,410, a new rise back over 3,855.87 toward 4,041 / 4,302. 4H/1H show the swing structure, 15m/5m/1m the scalp detail, all from the same scenario."
@@ -683,7 +687,7 @@
      "p": 44430,
      "label": "0",
      "pos": "below",
-     "deg": "mid"
+     "deg": "small"
     },
     {
      "t": 1797976800000,
@@ -698,14 +702,14 @@
      "p": 49584.1,
      "label": "1",
      "pos": "above",
-     "deg": "mid"
+     "deg": "small"
     },
     {
      "t": 1798038900000,
      "p": 46103.3,
      "label": "2",
      "pos": "below",
-     "deg": "mid"
+     "deg": "small"
     },
     {
      "t": 1798194600000,
@@ -2253,14 +2257,14 @@
      "p": 1589.38,
      "label": "1",
      "pos": "above",
-     "deg": "mid"
+     "deg": "small"
     },
     {
      "t": 1797922800000,
      "p": 1445.01,
      "label": "2",
      "pos": "below",
-     "deg": "mid"
+     "deg": "small"
     },
     {
      "t": 1797977700000,
@@ -3550,28 +3554,28 @@
      "p": 61.581,
      "label": "1",
      "pos": "above",
-     "deg": "mid"
+     "deg": "small"
     },
     {
      "t": 1797912000000,
      "p": 56.45,
      "label": "2",
      "pos": "below",
-     "deg": "mid"
+     "deg": "small"
     },
     {
      "t": 1797976800000,
      "p": 62.464,
      "label": "(i)",
      "pos": "above",
-     "deg": "mid"
+     "deg": "small"
     },
     {
      "t": 1798038000000,
      "p": 57.884,
      "label": "(ii)",
      "pos": "below",
-     "deg": "mid"
+     "deg": "small"
     },
     {
      "t": 1798192800000,
@@ -3888,19 +3892,22 @@
       "k": 1.3,
       "p": 67.6,
       "label": "3 of (3)",
-      "pos": "above"
+      "pos": "above",
+      "deg": "small"
      },
      {
       "k": 1.7,
       "p": 65.0,
       "label": "4",
-      "pos": "below"
+      "pos": "below",
+      "deg": "small"
      },
      {
       "k": 2.2,
       "p": 69.0,
       "label": "5 = (3)",
-      "pos": "above"
+      "pos": "above",
+      "deg": "small"
      },
      {
       "k": 2.7,
@@ -3928,7 +3935,8 @@
       "k2": 1.5,
       "from": 63.23,
       "to": 67.6,
-      "label": "3 of (3) 63.23–67.6"
+      "label": "3 of (3) 63.23–67.6",
+      "deg": "small"
      },
      {
       "k1": 3.1,
@@ -4068,14 +4076,14 @@
       "p": 61.581,
       "label": "1",
       "pos": "above",
-      "deg": "mid"
+      "deg": "small"
      },
      {
       "t": 1797912000000,
       "p": 56.45,
       "label": "2",
       "pos": "below",
-      "deg": "mid"
+      "deg": "small"
      },
      {
       "t": 1797976800000,
@@ -4269,28 +4277,28 @@
      "p": 0.8013,
      "label": "i",
      "pos": "above",
-     "deg": "mid"
+     "deg": "small"
     },
     {
      "t": 1798034400000,
      "p": 0.7528,
      "label": "ii",
      "pos": "below",
-     "deg": "mid"
+     "deg": "small"
     },
     {
      "t": 1798200000000,
      "p": 0.8326,
      "label": "iii",
      "pos": "above",
-     "deg": "mid"
+     "deg": "small"
     },
     {
      "t": 1798338600000,
      "p": 0.7969,
      "label": "iv",
      "pos": "below",
-     "deg": "mid"
+     "deg": "small"
     }
    ],
    "levels": [
@@ -4610,7 +4618,8 @@
       "k": 1.5,
       "p": 0.8716,
       "label": "v = (3)",
-      "pos": "above"
+      "pos": "above",
+      "deg": "small"
      },
      {
       "k": 2.2,
@@ -4638,7 +4647,8 @@
       "k2": 2.2,
       "from": 0.8341,
       "to": 0.8716,
-      "label": "v 0.8341–0.8716"
+      "label": "v 0.8341–0.8716",
+      "deg": "small"
      },
      {
       "k1": 2.9,
@@ -4918,28 +4928,28 @@
      "p": 3644.94,
      "label": "i",
      "pos": "below",
-     "deg": "mid"
+     "deg": "small"
     },
     {
      "t": 1797206400000,
      "p": 3751.39,
      "label": "ii",
      "pos": "above",
-     "deg": "mid"
+     "deg": "small"
     },
     {
      "t": 1797940800000,
      "p": 3574.02,
      "label": "iii",
      "pos": "below",
-     "deg": "mid"
+     "deg": "small"
     },
     {
      "t": 1798099200000,
      "p": 3667.0,
      "label": "iv?",
      "pos": "above",
-     "deg": "mid"
+     "deg": "small"
     }
    ],
    "levels": [
@@ -5173,7 +5183,8 @@
       "k": 1.5,
       "p": 3410,
       "label": "v = end of (5)",
-      "pos": "below"
+      "pos": "below",
+      "deg": "small"
      },
      {
       "k": 3,
@@ -5194,7 +5205,8 @@
       "k2": 2.2,
       "from": 3349,
       "to": 3410,
-      "label": "v 3,410–3,349"
+      "label": "v 3,410–3,349",
+      "deg": "small"
      }
     ],
     "alts": [
