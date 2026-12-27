@@ -47,7 +47,8 @@ function asset0(){const a=A.assets[st.sym];if(HTF()&&a.htf)return {...a,...a.htf
 // Points are placed k steps to the right of the last candle, so the path keeps its shape at any zoom.
 function asset(){const o=asset0(),sc=A.assets[st.sym].sc;if(!sc)return o;const b=bars(st.sym,st.tf);if(!b.length)return o;
  const step=STEP[st.tf]||9e5,G=HTF()?({'1W':2,'1D':3,'4H':5}[st.tf]||3):Math.max(5,Math.round(Math.min(b.length,600)*0.05)),L=b[b.length-1].t,T=k=>L+Math.round(k*G)*step;
- return {...o,projection:sc.proj.filter(q=>!q.sub||SCTF()).map(q=>({...q,t:T(q.k)})),proj_zones:sc.zones.map(z=>({...z,t1:T(z.k1),t2:T(z.k2)})),
+ const lv=x=>(!x.sub||SCTF())&&(!x.big||hiTF());
+ return {...o,projection:sc.proj.filter(lv).map(q=>({...q,t:T(q.k)})),proj_zones:sc.zones.filter(lv).map(z=>({...z,t1:T(z.k1),t2:T(z.k2)})),
   paths:(sc.alts||[]).map(p=>({...p,tfs:[st.tf],pts:p.pts.map(q=>({label:'',...q,t:T(q.k)}))}))}}
 const tfsOf=a=>(a&&a.tfs)||['1D','4H','1H','15m'];
 const hiTF=()=>st.tf==='1W'||st.tf==='1D';

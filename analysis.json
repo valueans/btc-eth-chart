@@ -1,7 +1,11 @@
 {
- "updated": "2026-12-27T05:45:00Z",
+ "updated": "2026-12-27T05:50:00Z",
  "updatedNote": "04:20 UTC Dec 27: BTC 49,318. Wave 5 running from 48,637.7; wave ii of 5 still building in a 48,930.7–49,450 range (lows 49,103.4 held twice, high 49,400 at 04:00 UTC). Next up 49,450 / 49,584.1 / 49,716.4, then 50,286.6. A 1H close under 48,930.7 brings back the deeper wave 4 case; wave 5 dies under 48,637.7. ETH 1,579 (1,573–1,584 range under 1,589). SOL 59.93: the 00:00 UTC 4H closed 59.80, above 59.55. XRP 0.8042: the 00:00 UTC 4H closed 0.8028, above 0.8013, so wave v stays primary after the 0.7969 dip. Gold 3,645 (weekend, flat). No count invalidation broke.",
  "changelog": [
+  {
+   "t": "2026-12-27T05:50:00Z",
+   "text": "Big picture on 1W/1D, MCO-style: after this rally (a bigger B) tops at (5), the projected bigger C down. BTC: breaks 40,791.6, then ~35,000 (zone 35,000–31,500; MCO 31.5k–26.4k as reference). ETH, SOL, XRP: bigger C breaks their wave 5 lows. Gold: after v ends (5) at 3,410, a new rise back over 3,855.87 toward 4,041 / 4,302. 4H/1H show the swing structure, 15m/5m/1m the scalp detail, all from the same scenario."
+  },
   {
    "t": "2026-12-27T05:45:00Z",
    "text": "One scenario per coin, drawn the same on every timeframe: same target points, zones and labels from 1W to 1m. ETH: B 1,602, C = end of (4) 1,549 (zone 1,563–1,535), (5) 1,667–1,705; alt 30% C to 1,516–1,490. BTC: B 50,450, C = end of (4) 47,430 (zone 48,153–46,703), (5) 51,075–53,087. Wave (4) is labelled A-B-C on every timeframe; (a)(b) only inside B on 1H and below. Removed the stale ETH \"Primary 65%\" path. SOL, XRP, gold: same one-scenario drawing; XRP alt now shows its 35%; XRP iv updated to the 0.7969 low. Removed the old \"Bear view: C top\" bands. On 1H and below the price axis now fits the candles and the nearest targets; farther targets show as an arrow at the chart edge with their price. Full counts drawn: every unfinished move now shows its remaining projected waves (an impulse to 5, a correction to 3). ETH/BTC: (c) of B iii-iv-v to the B top, C in 5 waves to the end of (4), then (5); the small waves show on 1H and below. SOL: (iii)-(iv)-(v) = 3 of (3), then 4, 5 = (3), (4), (5). XRP: v = (3), then (4), (5)."
@@ -559,6 +563,10 @@
     {
      "label": "Paper",
      "value": "T20 long open from 49,603 (SL 48,600, TP 50,286.6 / 50,666.5); T16 long open from 48,992.6 (TP1 hit, SL 48,100, TP2 50,286); T9 long open from 48,885 (TP1 hit, SL 48,050); T18 pending (deeper wave (4) case only); T8 pending"
+    },
+    {
+     "label": "Big picture",
+     "value": "1W/1D big picture: the rally from 40,791.6 is a bigger B (A 51,075.5, B 42,482.4, C up in 5 now in (4)). After (5) tops at 51,075–53,087 (stretch 55,966–57,800), the bigger C down should break 40,791.6 and head toward ~35,000 (MCO: 31.5k–26.4k, reference only). Swing short only after the (5) top rejection."
     }
    ],
    "waves": [
@@ -2020,6 +2028,20 @@
       "p": 53087,
       "label": "(5)",
       "pos": "above"
+     },
+     {
+      "k": 6,
+      "p": 40791.6,
+      "label": "Bigger C: breaks the 5 low",
+      "pos": "below",
+      "big": true
+     },
+     {
+      "k": 8,
+      "p": 35000,
+      "label": "Bigger C ~35,000",
+      "pos": "below",
+      "big": true
      }
     ],
     "zones": [
@@ -2043,6 +2065,22 @@
       "from": 51075.5,
       "to": 53087,
       "label": "(5) 51,075–53,087"
+     },
+     {
+      "k1": 7.5,
+      "k2": 8.5,
+      "from": 31500,
+      "to": 35000,
+      "label": "Bigger C 35,000–31,500",
+      "big": true
+     },
+     {
+      "k1": 3.6,
+      "k2": 4.6,
+      "from": 55966,
+      "to": 57800,
+      "label": "Stretch B top 55,966–57,800",
+      "big": true
      }
     ],
     "alts": [
@@ -2099,6 +2137,10 @@
     {
      "label": "Wrong below",
      "value": "1,508.49 ((4) can't close below the (1) top; count 1,414.43, hard 1,303.65)"
+    },
+    {
+     "label": "Big picture",
+     "value": "1W/1D big picture: the rally from 1,242.12 is a bigger B (A 1,541.38, B 1,303.65, C up in 5 now in (4)). After (5) tops at 1,667–1,705, the bigger C down should break 1,242.12. Swing short only after the (5) top rejection."
     }
    ],
    "waves": [
@@ -3286,6 +3328,13 @@
       "p": 1705,
       "label": "(5)",
       "pos": "above"
+     },
+     {
+      "k": 6,
+      "p": 1242.12,
+      "label": "Bigger C: breaks the 5 low",
+      "pos": "below",
+      "big": true
      }
     ],
     "zones": [
@@ -3357,6 +3406,10 @@
     {
      "label": "C = A",
      "value": "64.42"
+    },
+    {
+     "label": "Big picture",
+     "value": "1W/1D big picture: the rally from 51.749 is a bigger B; after (5) tops (up to 71.5), the bigger C down should break 51.749."
     }
    ],
    "waves": [
@@ -3834,6 +3887,13 @@
       "p": 71.5,
       "label": "(5) = C top",
       "pos": "above"
+     },
+     {
+      "k": 4.5,
+      "p": 51.749,
+      "label": "Bigger C: breaks the 5 low",
+      "pos": "below",
+      "big": true
      }
     ],
     "zones": [
@@ -4044,6 +4104,10 @@
     {
      "label": "C = A",
      "value": "0.9035"
+    },
+    {
+     "label": "Big picture",
+     "value": "1W/1D big picture: the rally from 0.6453 is a bigger B; after (5) tops (0.8716–0.9035), the bigger C down should break 0.6453."
     }
    ],
    "waves": [
@@ -4520,6 +4584,13 @@
       "p": 0.9035,
       "label": "(5) = C top",
       "pos": "above"
+     },
+     {
+      "k": 4.5,
+      "p": 0.6453,
+      "label": "Bigger C: breaks the 5 low",
+      "pos": "below",
+      "big": true
      }
     ],
     "zones": [
@@ -4734,6 +4805,10 @@
     {
      "label": "Floor for (5)",
      "value": "3,134.5"
+    },
+    {
+     "label": "Big picture",
+     "value": "1W/1D big picture: v of (5) to 3,410 ends the whole fall from 5,617.02 (A-B-C); then a new rise back over 3,855.87 toward 4,041 / 4,302."
     }
    ],
    "waves": [
@@ -5047,6 +5122,18 @@
       "p": 3410,
       "label": "v = end of (5)",
       "pos": "below"
+     },
+     {
+      "k": 3,
+      "p": 3855.87,
+      "label": "New rise: back over (4)",
+      "big": true
+     },
+     {
+      "k": 4.5,
+      "p": 4302,
+      "label": "New rise 4,041 / 4,302",
+      "big": true
      }
     ],
     "zones": [
