@@ -319,7 +319,7 @@ function drawOverlay(W,H){
   for(const q of a.projection||[]){const x=X(snap(q.t)),y=Y(q.p);if(x===null||y===null)continue;const up=q.pos!=='below',t2=q.text||fmt(q.p,dp);
    const qc=DC(PD(q));if(y<0||y>ph){edge(Math.min(x,pw-10),y,qc,q.label+' '+fmt(q.p,dp));continue}
    c.fillStyle=qc;c.beginPath();c.arc(x,y,3.5,0,7);c.fill();
-   const ty=up?y-12:y+12;if(tag(q.label,x,ty,qc,'600 13px "Space Grotesk",Inter,sans-serif'))tag(t2,Math.max(30,Math.min(pw-30,x)),up?ty-16:ty+16,qc,'11px Inter,sans-serif')}
+   const ty=up?y-12:y+12;c.font='600 13px Inter,sans-serif';const xl=Math.max(40,Math.min(pw-c.measureText(q.label).width/2-6,x));if(tag(q.label,xl,ty,qc,'600 13px "Space Grotesk",Inter,sans-serif'))tag(t2,Math.max(30,Math.min(pw-30,xl)),up?ty-16:ty+16,qc,'11px Inter,sans-serif')}
   // zone labels
   for(const {z,x1,y1,zc} of zl)tag(z.label,Math.max(6,x1+4),y1-10,zc,'11px Inter,sans-serif','left');
   // alternate paths: dot at each point, short name at the end
