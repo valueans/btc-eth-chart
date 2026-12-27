@@ -758,7 +758,8 @@
     {
      "p": 51500,
      "kind": "fib",
-     "label": "3 of (3) = 1.618 × 1"
+     "label": "3 of (3) = 1.618 × 1",
+     "dead": true
     },
     {
      "p": 51075.5,
@@ -769,24 +770,26 @@
     {
      "p": 50700,
      "kind": "fib",
-     "label": "Wave 5 target (low end)"
+     "label": "Wave 5 target (low end)",
+     "dead": true
     },
     {
      "p": 50666.5,
      "kind": "res",
-     "label": "Wave 3 high (10:30 UTC Dec 25)",
-     "major": false
+     "label": "(3) top",
+     "major": true
     },
     {
      "p": 49948,
      "kind": "res",
      "label": "Old wave 3 high (16:15 UTC Dec 24): taken",
-     "major": false
+     "major": false,
+     "dead": true
     },
     {
      "p": 49716.4,
      "kind": "res",
-     "label": "Wave 5 first push high (18:30 UTC Dec 26)",
+     "label": "(a) of B high",
      "major": false
     },
     {
@@ -798,7 +801,7 @@
     {
      "p": 49584.1,
      "kind": "sup",
-     "label": "Wave 1 top: 1H closed 49,603 above at 18:00 UTC Dec 26 (wave 5 confirmed); support",
+     "label": "1 of (3) top",
      "major": true
     },
     {
@@ -810,59 +813,66 @@
     {
      "p": 48923,
      "kind": "fib",
-     "label": "Wave 4 = 0.382 of wave 3"
+     "label": "Wave 4 = 0.382 of wave 3",
+     "dead": true
     },
     {
      "p": 48817.5,
      "kind": "sup",
      "label": "Dec 24 pullback low 48,817.5: taken 03:45 UTC Dec 26",
-     "major": false
+     "major": false,
+     "dead": true
     },
     {
      "p": 48720,
      "kind": "sup",
-     "label": "Main level: 1H closed back above at 22:00 UTC Dec 24 (49,030.8); support",
+     "label": "Main level 48,720",
      "major": true
     },
     {
      "p": 48637.7,
      "kind": "sup",
-     "label": "Wave 4 low so far 48,637.7 (10:00 UTC Dec 26)",
-     "major": false
+     "label": "A of (4) low",
+     "major": true
     },
     {
      "p": 48387.5,
      "kind": "res",
      "label": "Old wave 3 high (10:30 UTC Dec 24): taken",
-     "major": false
+     "major": false,
+     "dead": true
     },
     {
      "p": 48385,
      "kind": "fib",
-     "label": "Wave 4 = 0.5 of wave 3"
+     "label": "Wave 4 = 0.5 of wave 3",
+     "dead": true
     },
     {
      "p": 48368,
      "kind": "fib",
-     "label": "0.236 of 44,430–49,584.1"
+     "label": "0.236 of 44,430–49,584.1",
+     "dead": true
     },
     {
      "p": 48288,
      "kind": "sup",
      "label": "Wave 4 low so far (19:00 UTC Dec 24)",
-     "major": false
+     "major": false,
+     "dead": true
     },
     {
      "p": 48278.6,
      "kind": "sup",
-     "label": "Dec 9 daily high: support; tested 19:00 UTC (low 48,288)",
+     "label": "Dec 9 daily high",
      "major": true
     },
     {
      "p": 48256,
      "kind": "sup",
      "label": "Wave 4 low so far (22:30 UTC)",
-     "major": false
+     "major": false,
+     "dead": true
     },
     {
      "p": 48175.6,
@@ -872,13 +882,15 @@
     {
      "p": 48026,
      "kind": "fib",
-     "label": "Wave 4 = 0.5 of 46,103.3–49,948"
+     "label": "Wave 4 = 0.5 of 46,103.3–49,948",
+     "dead": true
     },
     {
      "p": 48019.4,
      "kind": "sup",
      "label": "21:00 UTC 1H close (wave 3 confirm)",
-     "major": false
+     "major": false,
+     "dead": true
     },
     {
      "p": 47615,
@@ -889,7 +901,7 @@
     {
      "p": 47458.5,
      "kind": "sup",
-     "label": "Old wave 1 top: 1H closed 47,778.2 above (05:00 UTC Dec 24), now support",
+     "label": "Old wave 1 top",
      "major": true
     },
     {
@@ -902,14 +914,15 @@
     {
      "p": 47366,
      "kind": "sup",
-     "label": "47,366: 1H close under confirms top in",
+     "label": "Top-in trigger: 1H close below",
      "major": true
     },
     {
      "p": 47210.1,
      "kind": "sup",
      "label": "Dip low so far (01:00 UTC Dec 23)",
-     "major": false
+     "major": false,
+     "dead": true
     },
     {
      "p": 47007,
@@ -921,25 +934,26 @@
      "p": 46763.2,
      "kind": "sup",
      "label": "13:45 UTC low: broken 14:15 UTC",
-     "major": false
+     "major": false,
+     "dead": true
     },
     {
      "p": 46703,
      "kind": "sup",
-     "label": "Wave 4 C box bottom 46,703 (wave 5 read dies on 1H close under)",
+     "label": "C box bottom",
      "major": true
     },
     {
      "p": 46680,
      "kind": "res",
-     "label": "Bull/bear pivot: 1H closed 46,735.8 back above (16:00 UTC Dec 23), now support",
+     "label": "Bull/bear pivot",
      "major": true
     },
     {
      "p": 46474,
-     "kind": "res",
-     "label": "(1) top: lost 14:30 UTC Dec 23",
-     "major": false
+     "kind": "sup",
+     "label": "(1) top",
+     "major": true
     },
     {
      "p": 46399,
@@ -951,12 +965,13 @@
      "p": 46120,
      "kind": "res",
      "label": "Old add trigger: cleared 20:15 UTC",
-     "major": false
+     "major": false,
+     "dead": true
     },
     {
      "p": 46103.3,
      "kind": "sup",
-     "label": "Wave 2 low (15:15 UTC Dec 23)",
+     "label": "2 of (3) low",
      "major": false
     },
     {
@@ -974,13 +989,15 @@
      "p": 45852.4,
      "kind": "res",
      "label": "Old wave 2 low · broken 22:30 UTC",
-     "major": false
+     "major": false,
+     "dead": true
     },
     {
      "p": 45683.5,
      "kind": "sup",
      "label": "Old wave 2 low 22:45 UTC (broken)",
-     "major": false
+     "major": false,
+     "dead": true
     },
     {
      "p": 45632.8,
@@ -998,7 +1015,8 @@
      "p": 45350,
      "kind": "sup",
      "label": "Wave 3 base · stop for adds",
-     "major": true
+     "major": true,
+     "dead": true
     },
     {
      "p": 45201.9,
@@ -1022,7 +1040,8 @@
      "p": 44641.4,
      "kind": "sup",
      "label": "Wave 2 low 44,641.4 (14:45 UTC)",
-     "major": false
+     "major": false,
+     "dead": true
     },
     {
      "p": 44588.5,
@@ -1167,7 +1186,7 @@
     ]
    ],
    "scalp": {
-    "asof": "2026-12-27T04:20:00Z",
+    "asof": "2026-12-27T05:20:00Z",
     "levels": [
      {
       "p": 49716.4,
@@ -1613,13 +1632,13 @@
      {
       "kind": "sup",
       "p": 48637.7,
-      "label": "A low",
+      "label": "A of (4) low",
       "major": true
      },
      {
       "kind": "res",
       "p": 50666.5,
-      "label": "Wave 3 top: hold above favors wave 5, rejection favors B",
+      "label": "(3) top: hold above favors (5), rejection favors B",
       "major": true
      },
      {
@@ -1919,7 +1938,7 @@
      {
       "kind": "sup",
       "p": 48637.7,
-      "label": "(4) a low",
+      "label": "A of (4) low",
       "major": true
      },
      {
@@ -2216,134 +2235,151 @@
      "p": 1690,
      "kind": "res",
      "label": "MCO box top",
-     "major": false
+     "major": false,
+     "dead": true
     },
     {
      "p": 1667,
      "kind": "fib",
-     "label": "Wave 5 target (low end)"
+     "label": "(5) target (low end)"
     },
     {
      "p": 1624.76,
      "kind": "res",
-     "label": "Wave 3 high so far (10:30 UTC Dec 25)",
-     "major": false
+     "label": "(3) top",
+     "major": true
     },
     {
      "p": 1619.3,
      "kind": "fib",
-     "label": "(3) = (1): traded 10:30 UTC Dec 25 (1,624.76)"
+     "label": "(3) = (1): traded 10:30 UTC Dec 25 (1,624.76)",
+     "dead": true
     },
     {
      "p": 1603.65,
      "kind": "sup",
-     "label": "Old high 1,603.65: 1H closed above 10:00 UTC Dec 25 (1,610.35); support now",
+     "label": "Old high 1,603.65",
      "major": true
     },
     {
      "p": 1602.9,
      "kind": "fib",
-     "label": "C = A: tagged 15:00 UTC Dec 24"
+     "label": "C = A: tagged 15:00 UTC Dec 24",
+     "dead": true
     },
     {
      "p": 1589.38,
      "kind": "res",
-     "label": "Wave 1 of (3) top: traded 1,603.65 (15:00 UTC Dec 24); needs a 1H close above",
+     "label": "1 of (3) top",
      "major": true
     },
     {
      "p": 1583.7,
      "kind": "res",
      "label": "Lower high: taken 15:00 UTC",
-     "major": false
+     "major": false,
+     "dead": true
     },
     {
      "p": 1573.59,
      "kind": "sup",
      "label": "Old high: taken, now support",
-     "major": true
+     "major": true,
+     "dead": true
     },
     {
      "p": 1573,
      "kind": "res",
      "label": "Wave 3 high so far (22:15 UTC)",
-     "major": false
+     "major": false,
+     "dead": true
     },
     {
      "p": 1557.54,
      "kind": "res",
      "label": "Range top: lost 18:00 UTC Dec 24",
-     "major": true
+     "major": true,
+     "dead": true
     },
     {
      "p": 1552.46,
      "kind": "sup",
      "label": "Pullback low so far (18:15 UTC Dec 24), tested 1,552",
-     "major": false
+     "major": false,
+     "dead": true
     },
     {
      "p": 1552,
      "kind": "res",
      "label": "1H closed 1,545.43 under (18:00 UTC Dec 24); resistance again",
-     "major": true
+     "major": true,
+     "dead": true
     },
     {
      "p": 1549,
      "kind": "res",
      "label": "Wave 3 high so far (06:15 UTC Dec 24)",
-     "major": false
+     "major": false,
+     "dead": true
     },
     {
      "p": 1541.38,
      "kind": "sup",
-     "label": "A top: 1H closed above 21:00 UTC (1,549.69), now support",
+     "label": "A top",
      "major": true
     },
     {
      "p": 1538.67,
      "kind": "sup",
      "label": "22:00 UTC Dec 23 high: taken 05:15 UTC Dec 24, now support",
-     "major": false
+     "major": false,
+     "dead": true
     },
     {
      "p": 1535,
      "kind": "sup",
      "label": "Pullback low so far (19:00 UTC Dec 24)",
-     "major": false
+     "major": false,
+     "dead": true
     },
     {
      "p": 1530.2,
      "kind": "sup",
      "label": "(4) a low: swept 14:00 UTC; retaken 22:00 UTC",
-     "major": true
+     "major": true,
+     "dead": true
     },
     {
      "p": 1528.7,
      "kind": "fib",
-     "label": "0.618 of 1,482.37–1,603.65"
+     "label": "0.618 of 1,482.37–1,603.65",
+     "dead": true
     },
     {
      "p": 1522.5,
      "kind": "fib",
-     "label": "Pivot: reclaimed 20:00 UTC (1H close 1,524.68)"
+     "label": "Pivot: reclaimed 20:00 UTC (1H close 1,524.68)",
+     "dead": true
     },
     {
      "p": 1514.01,
      "kind": "sup",
      "label": "(4) low 14:00 UTC · swept",
-     "major": false
+     "major": false,
+     "dead": true
     },
     {
      "p": 1508.49,
      "kind": "sup",
-     "label": "(1) top: reclaimed 20:15 UTC (now support)",
+     "label": "(1) top",
      "major": true
     },
     {
      "p": 1503.55,
      "kind": "sup",
      "label": "13:45 UTC low (swept 1,504.89)",
-     "major": false
+     "major": false,
+     "dead": true
     },
     {
      "p": 1501.9,
@@ -2355,13 +2391,15 @@
      "p": 1495.32,
      "kind": "res",
      "label": "Diagonal rule: broken 02:30 UTC",
-     "major": false
+     "major": false,
+     "dead": true
     },
     {
      "p": 1492.25,
      "kind": "sup",
      "label": "Old wave 2 low 02:30 UTC (broken)",
-     "major": false
+     "major": false,
+     "dead": true
     },
     {
      "p": 1482.37,
@@ -2379,13 +2417,15 @@
      "p": 1475,
      "kind": "sup",
      "label": "Wave 3 base · stop for adds",
-     "major": true
+     "major": true,
+     "dead": true
     },
     {
      "p": 1468.8,
      "kind": "sup",
      "label": "Wave 2 low 1,468.8 (14:30 UTC)",
-     "major": false
+     "major": false,
+     "dead": true
     },
     {
      "p": 1451.9,
@@ -2411,17 +2451,25 @@
     {
      "p": 1556.1,
      "kind": "fib",
-     "label": "Wave 4 = 0.382 of wave 3"
+     "label": "Wave 4 = 0.382 of wave 3",
+     "dead": true
     },
     {
      "p": 1513.7,
      "kind": "fib",
-     "label": "Wave 4 = 0.618 of wave 3"
+     "label": "Wave 4 = 0.618 of wave 3",
+     "dead": true
     },
     {
      "kind": "inv",
      "p": 1642.0,
      "label": "Not a B wave above (1H close): wave (5) under way"
+    },
+    {
+     "kind": "sup",
+     "p": 1551,
+     "label": "A of (4) low",
+     "major": true
     }
    ],
    "plan_lines": [],
@@ -2490,7 +2538,7 @@
     ]
    ],
    "scalp": {
-    "asof": "2026-12-27T04:20:00Z",
+    "asof": "2026-12-27T05:20:00Z",
     "levels": [
      {
       "p": 1604.04,
@@ -2854,13 +2902,13 @@
      {
       "kind": "res",
       "p": 1624.76,
-      "label": "Wave 3 top",
+      "label": "(3) top",
       "major": true
      },
      {
       "kind": "res",
       "p": 1604.04,
-      "label": "b high",
+      "label": "High 1,604 (Dec 25)",
       "major": true
      },
      {
@@ -2902,7 +2950,7 @@
      {
       "kind": "sup",
       "p": 1551.0,
-      "label": "A low",
+      "label": "A of (4) low",
       "major": true
      },
      {
@@ -3124,7 +3172,7 @@
      {
       "kind": "sup",
       "p": 1551,
-      "label": "(4) a low",
+      "label": "A of (4) low",
       "major": true
      },
      {
@@ -4089,7 +4137,8 @@
      "p": 0.7783,
      "kind": "res",
      "label": "Bounce high 20:00 UTC 4H Dec 22",
-     "major": false
+     "major": false,
+     "dead": true
     },
     {
      "p": 0.77,
@@ -4102,18 +4151,20 @@
      "p": 0.7479,
      "kind": "res",
      "label": "Old (2) low: broken Dec 21, reclaimed 20:00 UTC 4H Dec 22",
-     "major": false
+     "major": false,
+     "dead": true
     },
     {
      "p": 0.7458,
      "kind": "sup",
      "label": "Low 0.7458 (Dec 21)",
-     "major": false
+     "major": false,
+     "dead": true
     },
     {
      "p": 0.7349,
      "kind": "sup",
-     "label": "(2)? low 0.7349 (Dec 22)",
+     "label": "(2) low",
      "major": true
     },
     {
@@ -4130,7 +4181,7 @@
     {
      "p": 0.8013,
      "kind": "inv",
-     "label": "(iv) read dies below the i top"
+     "label": "iv dies below the i top (4H close)"
     },
     {
      "p": 0.7349,
