@@ -42,6 +42,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 #hint{font:13px Inter,sans-serif;color:var(--acc);align-self:center}
 #probe{position:absolute;width:0;height:0;overflow:hidden}
 .zoom{display:flex;gap:6px;flex-wrap:wrap;padding:0 0 8px}.zoom button[aria-pressed=true]{background:var(--acc);color:#fff}.zoom button{padding:0 8px;min-width:40px;min-height:36px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;font:600 16px Inter,sans-serif}
+.tog .dg{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);padding:8px 0}
 .legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
 .hero{background:var(--accbg);padding:22px 0;margin-top:8px}
@@ -112,6 +113,9 @@ table.tr small{display:block;color:var(--mute);font-size:12px}
  </div>
  <div class="bar" id="layers">
   <button class="tog" data-l="waves" aria-pressed="true">Waves</button>
+  <button class="tog" data-d="big" aria-pressed="true"><i class="dg" style="background:var(--wbig)"></i>Big (1D)</button>
+  <button class="tog" data-d="mid" aria-pressed="true"><i class="dg" style="background:var(--wmid)"></i>Swing (4H)</button>
+  <button class="tog" data-d="small" aria-pressed="true"><i class="dg" style="background:var(--wsmall)"></i>Small (15m)</button>
   <button class="tog" data-l="inv" aria-pressed="true">Invalidation</button>
   <button class="tog" data-l="levels" aria-pressed="true">Major S/R</button>
   <button class="tog" data-l="fib" aria-pressed="true">Fib targets</button>
@@ -161,7 +165,7 @@ table.tr small{display:block;color:var(--mute);font-size:12px}
 </div>
 
 <script src="lw.js?v=423"></script>
-<script src="app.js?v=43"></script>
+<script src="app.js?v=44"></script>
 <script src="trades.js?v=2"></script>
 </body>
 </html>

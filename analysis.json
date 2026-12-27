@@ -1,7 +1,11 @@
 {
- "updated": "2026-12-27T06:05:00Z",
+ "updated": "2026-12-27T06:10:00Z",
  "updatedNote": "04:20 UTC Dec 27: BTC 49,318. Wave 5 running from 48,637.7; wave ii of 5 still building in a 48,930.7–49,450 range (lows 49,103.4 held twice, high 49,400 at 04:00 UTC). Next up 49,450 / 49,584.1 / 49,716.4, then 50,286.6. A 1H close under 48,930.7 brings back the deeper wave 4 case; wave 5 dies under 48,637.7. ETH 1,579 (1,573–1,584 range under 1,589). SOL 59.93: the 00:00 UTC 4H closed 59.80, above 59.55. XRP 0.8042: the 00:00 UTC 4H closed 0.8028, above 0.8013, so wave v stays primary after the 0.7969 dip. Gold 3,645 (weekend, flat). No count invalidation broke.",
  "changelog": [
+  {
+   "t": "2026-12-27T06:10:00Z",
+   "text": "New Big (1D) / Swing (4H) / Small (15m) buttons next to Waves hide or show each degree: its waves, labels, targets, Fib levels, invalidation lines and alternate paths. The choice is remembered per timeframe."
+  },
   {
    "t": "2026-12-27T06:05:00Z",
    "text": "Running wave on every coin now shows its target, its Fib turn levels and its maximum. ETH B: target 1,602, Fib 61.8% 1,596.6 / 78.6% 1,609 / 90% 1,617.4 / 100% 1,624.76 (flat), B max / invalidation 1,642. BTC B: target 50,450, Fib 61.8% 49,891.5 / 78.6% 50,232 / 90% 50,463.6 / 100% 50,666.5, B max / invalidation 51,145. SOL (iii): 1.0 / 1.272 / 1.618 × (i) = 63.90 / 65.53 / 67.62, dies below 57.884. XRP v: 0.618 / 1.0 × i = 0.8379 / 0.8633, dies on a 4H close below 0.8013. Gold v: 3,536.6 (0.618 × i), max 3,489.6 because v can't be longer than iii (the old 3,410 target broke that rule). Fib, invalidation, stop and target lines are coloured by degree (violet 1D big picture, blue 4H swing, cyan 15m small) and each label starts with its tag (1D / 4H / 15m). Support and resistance keep red/green and get the same tag."
@@ -2120,7 +2124,9 @@
       "k": 4,
       "p": 53087,
       "label": "(5)",
-      "pos": "above"
+      "pos": "above",
+      "also": "big",
+      "blabel": "C top = (5)"
      },
      {
       "k": 6,
@@ -2157,7 +2163,8 @@
       "k2": 4.6,
       "from": 51075.5,
       "to": 53087,
-      "label": "(5) 51,075–53,087"
+      "label": "(5) 51,075–53,087",
+      "also": "big"
      },
      {
       "k1": 7.5,
@@ -3514,7 +3521,9 @@
       "k": 4,
       "p": 1705,
       "label": "(5)",
-      "pos": "above"
+      "pos": "above",
+      "also": "big",
+      "blabel": "C top = (5)"
      },
      {
       "k": 6,
@@ -3544,7 +3553,8 @@
       "k2": 4.6,
       "from": 1667,
       "to": 1705,
-      "label": "(5) 1,667–1,705"
+      "label": "(5) 1,667–1,705",
+      "also": "big"
      }
     ],
     "alts": [
@@ -4113,7 +4123,9 @@
       "k": 3.4,
       "p": 71.5,
       "label": "(5) = C top",
-      "pos": "above"
+      "pos": "above",
+      "also": "big",
+      "blabel": "C top = (5)"
      },
      {
       "k": 4.5,
@@ -4137,7 +4149,8 @@
       "k2": 3.7,
       "from": 69.0,
       "to": 71.5,
-      "label": "(5) 69.0–71.5"
+      "label": "(5) 69.0–71.5",
+      "also": "big"
      }
     ],
     "alts": [
@@ -4860,7 +4873,9 @@
       "k": 3.2,
       "p": 0.9035,
       "label": "(5) = C top",
-      "pos": "above"
+      "pos": "above",
+      "also": "big",
+      "blabel": "C top = (5)"
      },
      {
       "k": 4.5,
@@ -4884,7 +4899,8 @@
       "k2": 3.5,
       "from": 0.8716,
       "to": 0.9035,
-      "label": "(5) 0.8716–0.9035"
+      "label": "(5) 0.8716–0.9035",
+      "also": "big"
      }
     ],
     "alts": [
@@ -5447,7 +5463,9 @@
       "p": 3536.6,
       "label": "v = end of (5)",
       "pos": "below",
-      "deg": "small"
+      "deg": "small",
+      "also": "big",
+      "blabel": "C end = (5)"
      },
      {
       "k": 3,
@@ -5469,7 +5487,8 @@
       "from": 3536.6,
       "to": 3489.63,
       "label": "v 3,536.6–3,489.6 (max)",
-      "deg": "small"
+      "deg": "small",
+      "also": "big"
      }
     ],
     "alts": [

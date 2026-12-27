@@ -30,6 +30,8 @@ function colours(){
 }
 const DC=d=>d==='big'?col.wbig:d==='small'?col.wsmall:col.wmid,PD=q=>q.deg||(q.big?'big':q.sub?'small':'mid'),ALT=p=>p.style==='dashed'||/^alt/i.test(p.name||'');
 const TG={big:'1D',mid:'4H',small:'15m'};
+const degSet=()=>{st.deg=st.deg||{};if(!st.deg[st.tf])st.deg[st.tf]=hiTF()?{big:true,mid:false,small:false}:{big:true,mid:true,small:true};return st.deg[st.tf]};
+const degOn=d=>degSet()[d||'mid']!==false;
 const rgba=(c,a)=>{const m=String(c).match(/[\d.]+/g);return m&&m.length>=3?`rgba(${m[0]},${m[1]},${m[2]},${a})`:c};
 function bars(sym,tf){
  if(live[sym+tf])return live[sym+tf];
@@ -49,9 +51,10 @@ function asset0(){const a=A.assets[st.sym];if(HTF()&&a.htf)return {...a,...a.htf
 // Points are placed k steps to the right of the last candle, so the path keeps its shape at any zoom.
 function asset(){const o=asset0(),sc=A.assets[st.sym].sc;if(!sc)return o;const b=bars(st.sym,st.tf);if(!b.length)return o;
  const step=STEP[st.tf]||9e5,G=HTF()?({'1W':2,'1D':3,'4H':5}[st.tf]||3):Math.max(5,Math.round(Math.min(b.length,600)*0.05)),L=b[b.length-1].t,T=k=>L+Math.round(k*G)*step;
- const lv=x=>(!x.sub||SCTF())&&(!x.big||hiTF());
- return {...o,fibs:sc.fib||null,projection:sc.proj.filter(lv).map(q=>({...q,t:T(q.k)})),proj_zones:sc.zones.filter(lv).map(z=>({...z,t1:T(z.k1),t2:T(z.k2)})),
-  paths:(sc.alts||[]).map(p=>({...p,tfs:[st.tf],pts:p.pts.map(q=>({label:'',...q,t:T(q.k)}))}))}}
+ const lv=x=>(!x.sub||SCTF())&&(!x.big||hiTF())&&(degOn(PD(x))||(x.also&&degOn(x.also)));
+      const bl=x=>!degOn(PD(x))&&x.also&&x.blabel?{...x,label:x.blabel}:x;
+ return {...o,fibs:sc.fib&&degOn(sc.fib.deg)?sc.fib:null,projection:sc.proj.filter(lv).map(bl).map(q=>({...q,t:T(q.k)})),proj_zones:sc.zones.filter(lv).map(z=>({...z,t1:T(z.k1),t2:T(z.k2)})),
+  paths:(sc.alts||[]).filter(p=>degOn(p.deg||'mid')).map(p=>({...p,tfs:[st.tf],pts:p.pts.map(q=>({label:'',...q,t:T(q.k)}))}))}}
 const tfsOf=a=>(a&&a.tfs)||['1D','4H','1H','15m'];
 const hiTF=()=>st.tf==='1W'||st.tf==='1D';
 // Time <-> bar index using the real candle times, so gaps in exchange history don't shift labels.
@@ -137,7 +140,7 @@ const pathsOn=a=>st.layers.waves?(a.paths||[]).filter(p=>(p.tfs||['1W','1D','4H'
 function activeLines(a){
  const ln=[];
  // invalidation lines belong to the wave count; S/R to the S/R layer
- mainLevels(a).forEach(l=>{if((l.kind==='fib'&&st.layers.fib)||(l.kind==='inv'&&st.layers.waves&&st.layers.inv!==false)||(l.kind!=='fib'&&l.kind!=='inv'&&st.layers.levels))ln.push(l)});
+ mainLevels(a).forEach(l=>{if(['inv','fib','tp','stop','entry'].includes(l.kind)&&!degOn(l.deg))return;if((l.kind==='fib'&&st.layers.fib)||(l.kind==='inv'&&st.layers.waves&&st.layers.inv!==false)||(l.kind!=='fib'&&l.kind!=='inv'&&st.layers.levels))ln.push(l)});
  if(st.layers.plan)(a.plan_lines||[]).forEach(l=>ln.push(l));
  const sc=scalpOf(a,st.sym);if(st.layers.scalp&&SCTF()&&sc)(sc.levels||[]).forEach(l=>ln.push({...l,deg:l.deg||'small'}));
  if(st.layers.scalp&&LTF())(a.scalp_lines||[]).forEach(l=>ln.push({...l,deg:l.deg||'small'}));
@@ -213,7 +216,7 @@ chart.applyOptions({timeScale:{timeVisible:!hiTF(),secondsVisible:false}});
   // On 1W/1D small-degree waves are left out; two waves in one candle keep only the larger degree,
   // so labels never pile up or get pushed into later candles while history loads.
   const RK={big:3,mid:2,small:1},b0=b.length?b[0].t:grid.t0;
-  const pts=[];for(const w of a.waves){if(w.t<b0||w.t>lastT+grid.step)continue;if(hiTF()&&w.deg==='small')continue;let t=floorT(w.t);
+  const pts=[];for(const w of a.waves){if(w.t<b0||w.t>lastT+grid.step)continue;if(hiTF()&&w.deg==='small')continue;if(!degOn(w.deg))continue;let t=floorT(w.t);
    const pv=pts[pts.length-1];if(pv&&t<=pv.t){if((RK[w.deg]||2)>(RK[pv.w.deg]||2))pts[pts.length-1]={t:pv.t,p:w.p,w};continue}
    pts.push({t,p:w.p,w})}
   wavePos=pts;
@@ -375,7 +378,7 @@ function renderText(){
  $('stamp').textContent='Analysis updated '+when(A.updated);
  document.querySelectorAll('#sym button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v===st.sym)));
  document.querySelectorAll('#tf button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v===st.tf)));
- document.querySelectorAll('#layers button').forEach(x=>x.setAttribute('aria-pressed',String(!!st.layers[x.dataset.l])));
+ document.querySelectorAll('#layers button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.d?degOn(x.dataset.d):!!st.layers[x.dataset.l])));
 }
 // Live data. REST fills recent history; the Bitget public WebSocket streams the ticker and the open candle.
 // If Bitget can't be reached from this browser (some networks, regions and content blockers stop it),
@@ -478,7 +481,7 @@ const switchTo=()=>{refit=true;renderText();render(true);pull(true);subscribe();
 $('sym').addEventListener('click',e=>{const v=e.target.dataset&&e.target.dataset.v;if(!v)return;st.sym=v;fixTF();save();switchTo()});
 function fixTF(){const a=A.assets[st.sym],t=tfsOf(a);if(!t.includes(st.tf))st.tf=a.tf0&&t.includes(a.tf0)?a.tf0:t.includes('4H')?'4H':t[0]}
 $('tf').addEventListener('click',e=>{const v=e.target.dataset&&e.target.dataset.v;if(!v)return;st.tf=v;save();switchTo()});
-$('layers').addEventListener('click',e=>{const l=e.target.dataset&&e.target.dataset.l;if(!l)return;st.layers[l]=!st.layers[l];save();renderText();render(false);chart.priceScale('right').applyOptions({autoScale:true})});
+$('layers').addEventListener('click',e=>{const bt=e.target.closest&&e.target.closest('button'),d=bt&&bt.dataset.d;if(d){const g=degSet();g[d]=!degOn(d);save();renderText();render(false);chart.priceScale('right').applyOptions({autoScale:true});return}const l=bt&&bt.dataset.l;if(!l)return;st.layers[l]=!st.layers[l];save();renderText();render(false);chart.priceScale('right').applyOptions({autoScale:true})});
 addEventListener('keydown',e=>{const tfs=tfsOf(A&&A.assets[st.sym]);if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
  const i=tfs.indexOf(st.tf)+(e.key==='ArrowRight'?1:-1);if(tfs[i]){st.tf=tfs[i];save();switchTo()}});
 const re=()=>{colours();if(chart){chart.remove();chart=null;makeChart();render(true)}};
