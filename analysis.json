@@ -1,7 +1,11 @@
 {
- "updated": "2026-12-27T06:10:00Z",
+ "updated": "2026-12-27T06:15:00Z",
  "updatedNote": "04:20 UTC Dec 27: BTC 49,318. Wave 5 running from 48,637.7; wave ii of 5 still building in a 48,930.7–49,450 range (lows 49,103.4 held twice, high 49,400 at 04:00 UTC). Next up 49,450 / 49,584.1 / 49,716.4, then 50,286.6. A 1H close under 48,930.7 brings back the deeper wave 4 case; wave 5 dies under 48,637.7. ETH 1,579 (1,573–1,584 range under 1,589). SOL 59.93: the 00:00 UTC 4H closed 59.80, above 59.55. XRP 0.8042: the 00:00 UTC 4H closed 0.8028, above 0.8013, so wave v stays primary after the 0.7969 dip. Gold 3,645 (weekend, flat). No count invalidation broke.",
  "changelog": [
+  {
+   "t": "2026-12-27T06:15:00Z",
+   "text": "1W/1D count fixes. ETH: (2) at 1,414.43 now shows; on 1D it sits in the same daily candle as the (1) top 1,508.49, so both labels share that candle with a short vertical stroke (same for any two waves in one candle, every coin). The violet count reads 5 down, A, B, then C up, with blue (1)-(5) inside C; with Swing off, the C top shows as 'C top = (5)'. The drop after C is now labelled 'Next-degree C': the 5 down was the larger A, this A-B-C up is the larger B. Wave rules checked: ETH (1) 204.8 < (3) 210.3, BTC (1) 3,991.6 < (3) 6,859.4, so (5) has no cap; (4) stays above the (1) top on both."
+  },
   {
    "t": "2026-12-27T06:10:00Z",
    "text": "New Big (1D) / Swing (4H) / Small (15m) buttons next to Waves hide or show each degree: its waves, labels, targets, Fib levels, invalidation lines and alternate paths. The choice is remembered per timeframe."
@@ -578,7 +582,7 @@
     },
     {
      "label": "Big picture",
-     "value": "1W/1D big picture: the rally from 40,791.6 is a bigger B (A 51,075.5, B 42,482.4, C up in 5 now in (4)). After (5) tops at 51,075–53,087 (stretch 55,966–57,800), the bigger C down should break 40,791.6 and head toward ~35,000 (MCO: 31.5k–26.4k, reference only). Swing short only after the (5) top rejection."
+     "value": "1W/1D big picture: the rally from 40,791.6 is a bigger B (A 51,075.5, B 42,482.4, C up in 5 now in (4)). After (5) tops at 51,075–53,087 (stretch 55,966–57,800), the next-degree C down (the 5 down was its A, this A-B-C up is its B) should break 40,791.6 and head toward ~35,000 (MCO: 31.5k–26.4k, reference only). Swing short only after the (5) top rejection."
     }
    ],
    "waves": [
@@ -2131,14 +2135,14 @@
      {
       "k": 6,
       "p": 40791.6,
-      "label": "Bigger C: breaks the 5 low",
+      "label": "Next-degree C: drop below the 5 low",
       "pos": "below",
       "big": true
      },
      {
       "k": 8,
       "p": 35000,
-      "label": "Bigger C ~35,000",
+      "label": "Next-degree C ~35,000",
       "pos": "below",
       "big": true
      }
@@ -2171,7 +2175,7 @@
       "k2": 8.5,
       "from": 31500,
       "to": 35000,
-      "label": "Bigger C 35,000–31,500",
+      "label": "Next-degree C 35,000–31,500",
       "big": true
      },
      {
@@ -2262,7 +2266,7 @@
     },
     {
      "label": "Big picture",
-     "value": "1W/1D big picture: the rally from 1,242.12 is a bigger B (A 1,541.38, B 1,303.65, C up in 5 now in (4)). After (5) tops at 1,667–1,705, the bigger C down should break 1,242.12. Swing short only after the (5) top rejection."
+     "value": "1W/1D big picture: the rally from 1,242.12 is a bigger B (A 1,541.38, B 1,303.65, C up in 5 now in (4)). After (5) tops at 1,667–1,705, the next-degree C down (the 5 down was its A, this A-B-C up is its B) should break 1,242.12. Swing short only after the (5) top rejection."
     }
    ],
    "waves": [
@@ -3528,7 +3532,7 @@
      {
       "k": 6,
       "p": 1242.12,
-      "label": "Bigger C: breaks the 5 low",
+      "label": "Next-degree C: drop below the 5 low",
       "pos": "below",
       "big": true
      }
@@ -3628,7 +3632,7 @@
     },
     {
      "label": "Big picture",
-     "value": "1W/1D big picture: the rally from 51.749 is a bigger B; after (5) tops (up to 71.5), the bigger C down should break 51.749."
+     "value": "1W/1D big picture: the rally from 51.749 is a bigger B; after (5) tops (up to 71.5), the next-degree C down (the 5 down was its A, this A-B-C up is its B) should break 51.749."
     }
    ],
    "waves": [
@@ -4130,7 +4134,7 @@
      {
       "k": 4.5,
       "p": 51.749,
-      "label": "Bigger C: breaks the 5 low",
+      "label": "Next-degree C: drop below the 5 low",
       "pos": "below",
       "big": true
      }
@@ -4379,7 +4383,7 @@
     },
     {
      "label": "Big picture",
-     "value": "1W/1D big picture: the rally from 0.6453 is a bigger B; after (5) tops (0.8716–0.9035), the bigger C down should break 0.6453."
+     "value": "1W/1D big picture: the rally from 0.6453 is a bigger B; after (5) tops (0.8716–0.9035), the next-degree C down (the 5 down was its A, this A-B-C up is its B) should break 0.6453."
     }
    ],
    "waves": [
@@ -4880,7 +4884,7 @@
      {
       "k": 4.5,
       "p": 0.6453,
-      "label": "Bigger C: breaks the 5 low",
+      "label": "Next-degree C: drop below the 5 low",
       "pos": "below",
       "big": true
      }

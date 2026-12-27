@@ -39,7 +39,7 @@ function bars(sym,tf){
  return d.c.map((k,i)=>({t:d.t0+i*d.step,o:k[0],h:k[1],l:k[2],c:k[3]}));
 }
 const STEP={'1W':6048e5,'1D':864e5,'4H':144e5,'1H':36e5,'15m':9e5,'5m':3e5,'1m':6e4};
-let wavePos=[],pathPos=[],chart=null,cs=null,extra=[],plines=[],grid={t0:0,step:9e5,n:0,b:[]},ov=null,octx=null,dirty=true,lastKey='',resetNext=true;
+let vStrokes=[],wavePos=[],pathPos=[],chart=null,cs=null,extra=[],plines=[],grid={t0:0,step:9e5,n:0,b:[]},ov=null,octx=null,dirty=true,lastKey='',resetNext=true;
 const sec=ms=>Math.round(ms/1000);
 const ALLTF=['1W','1D','4H','1H','15m','5m','1m'];
 // 1m/5m: fast charts with their own micro count, S/R and scalp lines (asset.ltf in analysis.json).
@@ -217,11 +217,15 @@ chart.applyOptions({timeScale:{timeVisible:!hiTF(),secondsVisible:false}});
   // so labels never pile up or get pushed into later candles while history loads.
   const RK={big:3,mid:2,small:1},b0=b.length?b[0].t:grid.t0;
   const pts=[];for(const w of a.waves){if(w.t<b0||w.t>lastT+grid.step)continue;if(hiTF()&&w.deg==='small')continue;if(!degOn(w.deg))continue;let t=floorT(w.t);
-   const pv=pts[pts.length-1];if(pv&&t<=pv.t){if((RK[w.deg]||2)>(RK[pv.w.deg]||2))pts[pts.length-1]={t:pv.t,p:w.p,w};continue}
+   const pv=pts[pts.length-1];if(pv&&t<=pv.t){const r1=RK[w.deg]||2,r0=RK[pv.w.deg]||2;
+    // two waves of the same degree in one candle (e.g. (1) top and (2) low on 1D): keep both, joined by a vertical stroke
+    if(r1===r0&&!pv.dup){pts.push({t:pv.t,p:w.p,w,dup:true});continue}
+    if(r1>r0)pts[pts.length-1]={t:pv.t,p:w.p,w};continue}
    pts.push({t,p:w.p,w})}
-  wavePos=pts;
-  if(pts.length>1){const s=chart.addLineSeries({...base,color:col.wmid,lineWidth:2,lineStyle:0});s.setData(pts.map(x=>({time:sec(x.t),value:x.p,color:DC(x.w.deg)})));extra.push(s)}
-  const big=pts.filter(x=>x.w.deg==='big');
+  wavePos=pts;vStrokes=[];
+  {let seg=[];const flush=()=>{if(seg.length>1){const s=chart.addLineSeries({...base,color:col.wmid,lineWidth:2,lineStyle:0});s.setData(seg.map(x=>({time:sec(x.t),value:x.p,color:DC(x.w.deg)})));extra.push(s)}};
+   for(const x of pts){if(x.dup){const pv=seg[seg.length-1];flush();vStrokes.push({t:x.t,p1:pv.p,p2:x.p,c:DC(x.w.deg)});seg=[x];continue}seg.push(x)}flush()}
+  const big=pts.filter(x=>x.w.deg==='big'&&!x.dup);
   if(big.length>1){const s=chart.addLineSeries({...base,color:col.wbig,lineWidth:3,lineStyle:0,autoscaleInfoProvider:()=>null});s.setData(big.map(x=>({time:sec(x.t),value:x.p})));extra.push(s)}
   const pr=a.projection||[];
   if(pr.length&&pts.length){const q=[pts[pts.length-1]];
@@ -302,6 +306,7 @@ function drawOverlay(W,H){
   for(const z of liveZones(a)){const x1=X(floorT(z.t1)),x2=X(snap(z.t2)),y1=Y(Math.max(z.from,z.to)),y2=Y(Math.min(z.from,z.to));
    if([x1,x2,y1,y2].some(v=>v===null))continue;const zc=z.alt?col.dn:DC(PD(z));c.fillStyle=rgba(zc,.12);c.fillRect(x1,y1,Math.max(2,x2-x1),Math.max(2,y2-y1));
    c.strokeStyle=zc;c.setLineDash([3,3]);c.strokeRect(x1,y1,Math.max(2,x2-x1),Math.max(2,y2-y1));c.setLineDash([]);zl.push({z,x1,y1,zc})}
+  for(const v of vStrokes){const x=X(v.t),y1=Y(v.p1),y2=Y(v.p2);if(x===null||y1===null||y2===null)continue;c.strokeStyle=v.c;c.lineWidth=2;c.beginPath();c.moveTo(x,y1);c.lineTo(x,y2);c.stroke()}
   // wave labels, placed on the same candles as the zigzag (bigger degree wins a clash)
   c.textAlign='center';const rk={big:0,mid:1,small:2};
   const lab=[...wavePos].filter(o=>!(hiTF()&&o.w.deg==='small')).sort((p,q)=>(rk[p.w.deg]??1)-(rk[q.w.deg]??1));
