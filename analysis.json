@@ -1,7 +1,11 @@
 {
- "updated": "2026-12-27T06:35:00Z",
+ "updated": "2026-12-27T06:40:00Z",
  "updatedNote": "04:20 UTC Dec 27: BTC 49,318. Wave 5 running from 48,637.7; wave ii of 5 still building in a 48,930.7–49,450 range (lows 49,103.4 held twice, high 49,400 at 04:00 UTC). Next up 49,450 / 49,584.1 / 49,716.4, then 50,286.6. A 1H close under 48,930.7 brings back the deeper wave 4 case; wave 5 dies under 48,637.7. ETH 1,579 (1,573–1,584 range under 1,589). SOL 59.93: the 00:00 UTC 4H closed 59.80, above 59.55. XRP 0.8042: the 00:00 UTC 4H closed 0.8028, above 0.8013, so wave v stays primary after the 0.7969 dip. Gold 3,645 (weekend, flat). No count invalidation broke.",
  "changelog": [
+  {
+   "t": "2026-12-27T06:40:00Z",
+   "text": "Label check on every coin. Wave and projection labels can no longer be hidden by an overlap; a crowded label moves to the other side or further out (SOL '5 = (3)' was hidden on 4H). Gold: (5) is an ending diagonal (iv 3,667 overlaps the i low 3,644.94); v 3,536.6, max 3,489.6, so (5) likely ends above the 3,433.58 (3) low; under 3,489.6, iii is still running toward 3,410–3,349. Text tables match."
+  },
   {
    "t": "2026-12-27T06:35:00Z",
    "text": "5m and 1m now have their own counts. ETH 5m: (i) 1,581.51, (ii) 1,576.00, (iii) to 1,584.4 / 1,589.7, dies below 1,573.07. ETH 1m: 1 1,579.81, 2 1,577.27, 3 to 1,583.4, dies below 1,576.00. BTC 5m: (i) 49,400, (ii) 49,155.1, (iii) to 49,452 / 49,635, dies below 49,103.4. BTC 1m: 1 49,282.9, 2 49,207, 3 to 49,414, dies below 49,155.1. Each has its own Fib levels and scalp setup. 5m/1m show only targets up to the end of (4); farther lines are not drawn. Text tables and scalp level names now use today's count."
@@ -5775,11 +5779,11 @@
     },
     {
      "label": "Next target",
-     "value": "3,410–3,349"
+     "value": "3,536.6 (v = 0.618 × i), max 3,489.6"
     },
     {
-     "label": "Must break",
-     "value": "3,433.58"
+     "label": "If it breaks 3,489.6",
+     "value": "iii was not done; then 3,433.58 and 3,410–3,349"
     },
     {
      "label": "Floor for (5)",
@@ -5787,7 +5791,7 @@
     },
     {
      "label": "Big picture",
-     "value": "1W/1D big picture: v of (5) to 3,410 ends the whole fall from 5,617.02 (A-B-C); then a new rise back over 3,855.87 toward 4,041 / 4,302."
+     "value": "1W/1D big picture: v of (5) to 3,536.6–3,489.6 ends the whole fall from 5,617.02 (A-B-C; a truncated (5), above the 3,433.58 (3) low, because (5) is a diagonal); then a new rise back over 3,855.87 toward 4,041 / 4,302."
     }
    ],
    "waves": [
@@ -5980,8 +5984,8 @@
     {
      "name": "Primary: (5) of C down is running",
      "prob": 50,
-     "path": "C from 4,700.72 needs one more low. (5) from 3,855.87 breaks 3,433.58 and reaches 3,410–3,349. That would end the whole fall from 5,617.",
-     "targets": "3,433.6 · 3,410 · 3,349 (floor 3,134.5)",
+     "path": "C from 4,700.72 ends with (5), an ending diagonal from 3,855.87: v targets 3,536.6, max 3,489.6 (v shorter than iii), so (5) likely ends above the 3,433.58 (3) low (truncated). That would end the whole fall from 5,617. A drop under 3,489.6 means iii is still running: then 3,433.58 and 3,410–3,349.",
+     "targets": "3,536.6 · 3,489.6 (below it: 3,410 · 3,349)",
      "invalid": "3,855.87",
      "rule": "(5) can't start above (4); a move over 3,855.87 means (4) or the whole C is over. (5) also can't be longer than (3), so 3,134.5 is the floor."
     },
@@ -6041,7 +6045,7 @@
     [
      "C",
      "Running",
-     "50%: one more leg down to 3,410–3,349. 30%: C already ended at 3,433.58. C = A would be 3,034, but this C can only reach 3,134.5."
+     "50%: (5) ends as a diagonal at 3,536.6–3,489.6 (above the 3,433.58 low). 30%: C already ended at 3,433.58. A drop under 3,489.6 turns it into a longer (5) to 3,410–3,349; floor 3,134.5."
     ]
    ],
    "count": [
