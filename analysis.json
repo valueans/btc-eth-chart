@@ -5762,7 +5762,7 @@
    ],
    "tf0": "1D",
    "tv": "BITGET:XAUUSDT.P",
-   "headline": "Gold: (5) of C down is running as i 3,644.94, ii 3,751.39, iii 3,574.02, iv 3,667 (likely done); v targets 3,536.6 (0.618 × i), max 3,489.6 (v can’t be longer than iii; a drop past it means iii is mislabelled). Wrong above 3,751.39; bear count dies above 3,855.87.",
+   "headline": "Gold: (5) of C down is an ending diagonal (iv 3,667 overlaps the i low 3,644.94, which only a diagonal allows): i 3,644.94, ii 3,751.39, iii 3,574.02, iv 3,667 (likely done); v targets 3,536.6 (0.618 × i), max 3,489.6 (v must be shorter than iii). Wrong above 3,751.39; bear count dies above 3,855.87.",
    "bias": "Bearish while below 3,855.87. Now 3,656.76 (08:20 UTC Dec 24; the 04:00 UTC 4H closed 3,661.6, high 3,666.23, still under 3,695.1 and the 3,725–3,750 short zone) after the 3,574.02 low (Dec 22). Above 3,855.87, the bull alternate (C ended at 3,433.58) takes over.",
    "keys": [
     {
@@ -5864,7 +5864,7 @@
     {
      "t": 1798099200000,
      "p": 3667.0,
-     "label": "iv?",
+     "label": "iv",
      "pos": "above",
      "deg": "small"
     }
@@ -6068,7 +6068,7 @@
     [
      "(5)",
      "Running",
-     "i 3,644.94 (Dec 10), ii 3,751.39 (Dec 14), iii 3,574.02 (Dec 22), iv 3,667 (Dec 24, likely done; it overlaps the i low, so (5) may be an ending diagonal). v targets 3,410–3,349; floor 3,134.5. Wrong above 3,751.39."
+     "Ending diagonal: i 3,644.94 (Dec 10), ii 3,751.39 (Dec 14), iii 3,574.02 (Dec 22), iv 3,667 (Dec 24, likely done; it overlaps the i low, allowed only in a diagonal). v targets 3,536.6 (0.618 × i), max 3,489.6 (v shorter than iii). Wrong above 3,751.39."
     ]
    ],
    "paths": [
@@ -6251,7 +6251,7 @@
      {
       "t": 1798099200000,
       "p": 3667.0,
-      "label": "iv?",
+      "label": "iv",
       "pos": "above",
       "deg": "small"
      }

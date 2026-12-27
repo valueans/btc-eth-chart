@@ -313,12 +313,14 @@ function drawOverlay(W,H){
   for(const {t,w} of lab){if(w.hide)continue;const x=X(t),y=Y(w.p);if(x===null||y===null||x<-30||x>pw+30)continue;
    const up=w.pos==='above',big=w.deg==='big';
    c.font=(big?'700 16px':w.deg==='mid'?'600 13px':'12px')+' "Space Grotesk",Inter,sans-serif';const lw=Math.max(36,c.measureText(w.label).width+10);
-   const bx={x1:x-lw/2,x2:x+lw/2,y1:up?y-(big?38:32):y+2,y2:up?y-2:y+(big?38:32)};
-   if(!claim(bx))continue;
+   // never drop a wave label: try its side, the other side, then stacked further out, then draw it anyway
+   const H=big?38:32,mk=(u,o)=>({x1:x-lw/2,x2:x+lw/2,y1:u?y-H-o:y+2+o,y2:u?y-2-o:y+H+o,u,o});
+   const cands=[mk(up,0),mk(!up,0),mk(up,H),mk(!up,H),mk(up,2*H)];let bx=cands.find(r=>!hit(r))||cands[0];boxes.push(bx);
+   const off=bx.o,upx=bx.u;
    c.fillStyle=DC(w.deg);
-   const ty=up?y-12:y+12;
+   const ty=upx?y-12-off:y+12+off;
    if(big){const tw=c.measureText(w.label).width+10;c.strokeStyle=col.wbig;c.lineWidth=1.4;c.beginPath();c.arc(x,ty,Math.max(9,tw/2),0,7);c.stroke()}
-   const lw2=c.measureText(w.label).width+8,py=up?ty-(big?19:14):ty+(big?19:14);
+   const lw2=c.measureText(w.label).width+8,py=upx?ty-(big?19:14):ty+(big?19:14);
    if(!big){const sty=c.fillStyle;c.fillStyle=rgba(col.bg,.95);c.fillRect(x-lw2/2,ty-9,lw2,18);c.fillStyle=sty}
    c.fillText(w.label,x,ty);c.font='11px Inter,sans-serif';const pw2=c.measureText(fmt(w.p,dp)).width+6;
    c.fillStyle=rgba(col.bg,.95);c.fillRect(x-pw2/2,py-7,pw2,14);c.fillStyle=col.mute;c.fillText(fmt(w.p,dp),x,py)}
@@ -328,7 +330,12 @@ function drawOverlay(W,H){
   for(const q of a.projection||[]){const x=X(snap(q.t)),y=Y(q.p);if(x===null||y===null)continue;const up=q.pos!=='below',t2=q.text||fmt(q.p,dp);
    const qc=DC(PD(q));if(y<0||y>ph){edge(Math.min(x,pw-10),y,qc,q.label+' '+fmt(q.p,dp));continue}
    c.fillStyle=qc;c.beginPath();c.arc(x,y,3.5,0,7);c.fill();
-   const ty=up?y-12:y+12;c.font='600 13px Inter,sans-serif';const xl=Math.max(40,Math.min(pw-c.measureText(q.label).width/2-6,x));if(tag(q.label,xl,ty,qc,'600 13px "Space Grotesk",Inter,sans-serif'))tag(t2,Math.max(30,Math.min(pw-30,xl)),up?ty-16:ty+16,qc,'11px Inter,sans-serif')}
+   c.font='600 13px "Space Grotesk",Inter,sans-serif';const xl=Math.max(40,Math.min(pw-c.measureText(q.label).width/2-6,x)),lw3=c.measureText(q.label).width+8;
+   // never drop a projection label: label + price as one block, tried on its side, the other side, then further out, else drawn anyway
+   const blk=(u,o)=>u?{x1:xl-lw3/2,x2:xl+lw3/2,y1:y-12-o-24,y2:y-4-o,u,o}:{x1:xl-lw3/2,x2:xl+lw3/2,y1:y+4+o,y2:y+12+o+24,u,o};
+   const pc2=[blk(up,0),blk(!up,0),blk(up,30),blk(!up,30),blk(up,60)];const bq=pc2.find(r=>!hit(r))||pc2[0];
+   const ty=bq.u?y-12-bq.o:y+12+bq.o;const draw=(txt,yy,f)=>{c.font=f;const tw=c.measureText(txt).width+8;c.fillStyle=rgba(col.bg,.88);c.fillRect(xl-tw/2,yy-8,tw,16);c.fillStyle=qc;c.textAlign='center';c.fillText(txt,xl,yy)};
+   draw(q.label,ty,'600 13px "Space Grotesk",Inter,sans-serif');draw(t2,bq.u?ty-16:ty+16,'11px Inter,sans-serif');boxes.push(bq)}
   // running wave: Fib levels where price can turn, coloured by degree
   const fb=a.fibs,fbb=bars(st.sym,st.tf),fLT=fbb.length?floorT(fbb[fbb.length-1].t):null;if(fb&&st.layers.waves&&st.layers.fib!==false&&fLT){const x0=Math.max(0,X(fLT)??0),fc=DC(fb.deg||'mid');
    c.save();c.setLineDash([2,3]);c.lineWidth=1;c.strokeStyle=rgba(fc,.85);
