@@ -1772,6 +1772,24 @@
       "p": 51145.0,
       "label": "B max / invalidation (1H hold above)",
       "deg": "mid"
+     },
+     {
+      "kind": "inv",
+      "p": 47185.7,
+      "label": "(4) limit: shorter than (2) (diagonal)",
+      "deg": "mid"
+     },
+     {
+      "kind": "inv",
+      "p": 46103.3,
+      "label": "Diagonal dies below the (2) low",
+      "deg": "mid"
+     },
+     {
+      "kind": "inv",
+      "p": 51993.2,
+      "label": "(5) max: shorter than (3), if (4) ends 47,430",
+      "deg": "mid"
      }
     ],
     "scalp_lines": [
@@ -2141,13 +2159,32 @@
       "kind": "inv",
       "p": 46474,
       "label": "(4) can’t close below the (1) top",
-      "deg": "mid"
+      "deg": "mid",
+      "dead": true
      },
      {
       "kind": "inv",
       "p": 42482.4,
       "label": "Count dies below B",
       "deg": "big"
+     },
+     {
+      "kind": "inv",
+      "p": 47185.7,
+      "label": "(4) limit: shorter than (2) (diagonal)",
+      "deg": "mid"
+     },
+     {
+      "kind": "inv",
+      "p": 46103.3,
+      "label": "Diagonal dies below the (2) low",
+      "deg": "mid"
+     },
+     {
+      "kind": "inv",
+      "p": 51993.2,
+      "label": "(5) max: shorter than (3), if (4) ends 47,430",
+      "deg": "mid"
      }
     ],
     "big_zones": [],
@@ -3352,6 +3389,24 @@
       "p": 1573.07,
       "label": "Wave iii of (c) dies below the ii low",
       "deg": "small"
+     },
+     {
+      "kind": "inv",
+      "p": 1480.39,
+      "label": "(4) limit: shorter than (2) (diagonal)",
+      "deg": "mid"
+     },
+     {
+      "kind": "inv",
+      "p": 1445.01,
+      "label": "Diagonal dies below the (2) low",
+      "deg": "mid"
+     },
+     {
+      "kind": "inv",
+      "p": 1728.75,
+      "label": "(5) max: shorter than (3), if (4) ends 1,549",
+      "deg": "mid"
      }
     ],
     "scalp_lines": [
@@ -3644,13 +3699,32 @@
       "kind": "inv",
       "p": 1508.49,
       "label": "(4) can’t close below the (1) top",
-      "deg": "mid"
+      "deg": "mid",
+      "dead": true
      },
      {
       "kind": "inv",
       "p": 1303.65,
       "label": "Count dies below B",
       "deg": "big"
+     },
+     {
+      "kind": "inv",
+      "p": 1480.39,
+      "label": "(4) limit: shorter than (2) (diagonal)",
+      "deg": "mid"
+     },
+     {
+      "kind": "inv",
+      "p": 1445.01,
+      "label": "Diagonal dies below the (2) low",
+      "deg": "mid"
+     },
+     {
+      "kind": "inv",
+      "p": 1728.75,
+      "label": "(5) max: shorter than (3), if (4) ends 1,549",
+      "deg": "mid"
      }
     ],
     "big_zones": [],
