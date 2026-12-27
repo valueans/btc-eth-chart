@@ -1,7 +1,11 @@
 {
- "updated": "2026-12-27T04:20:00Z",
+ "updated": "2026-12-27T05:00:00Z",
  "updatedNote": "04:20 UTC Dec 27: BTC 49,318. Wave 5 running from 48,637.7; wave ii of 5 still building in a 48,930.7–49,450 range (lows 49,103.4 held twice, high 49,400 at 04:00 UTC). Next up 49,450 / 49,584.1 / 49,716.4, then 50,286.6. A 1H close under 48,930.7 brings back the deeper wave 4 case; wave 5 dies under 48,637.7. ETH 1,579 (1,573–1,584 range under 1,589). SOL 59.93: the 00:00 UTC 4H closed 59.80, above 59.55. XRP 0.8042: the 00:00 UTC 4H closed 0.8028, above 0.8013, so wave v stays primary after the 0.7969 dip. Gold 3,645 (weekend, flat). No count invalidation broke.",
  "changelog": [
+  {
+   "t": "2026-12-27T05:00:00Z",
+   "text": "BTC 1m and 5m charts added: wave 5 micro count (i 49,716.4, ii 48,930.7, range 49,103–49,450; iii starts on a 5m close above 49,450), S/R and two scalp longs (range-low sweep, SL 48,900; breakout retest, SL 49,090). Wave iii read dies below 48,930.7; wave 5 below 48,637.7."
+  },
   {
    "t": "2026-12-27T04:50:00Z",
    "text": "ETH 1m and 5m charts added with their own micro count, S/R and scalp setups. ETH read changed to match the 04:34 UTC chat: wave 4 is an A-B-C with A at 1,551; B rising toward 1,596–1,609 (55%), then C to 1,563–1,535; the old c-leg to 1,516–1,490 is now the 30% alt (dies above 1,590.98). Not B above 1,642."
@@ -1230,6 +1234,14 @@
      [
       "Long (wave 5 confirm)",
       "Paper T20: enter on a 1H close above 49,584.1 (wave 5 confirmed). SL 48,600 (under 48,637.7). TP1 50,286.6 (~0.7R), TP2 50,666.5 (~1.1R). Off on a 1H close under 48,600 before it triggers."
+     ],
+     [
+      "1m/5m long (range low 49,103–49,140)",
+      "Sweep of the 49,103.4 range low into 49,103–49,140 (sell stops under it), then a 5m close back above 49,180. Entry ~49,180, SL 48,900 (past the 48,930.7 wave ii low). TP1 49,450 (1.0R), TP2 49,716 (1.9R). Off on a 5m close under 48,930.7."
+     ],
+     [
+      "1m/5m long (range breakout)",
+      "A 5m close above 49,450, then a retest of 49,400–49,450 that holds. Entry ~49,430, SL 49,090 (under the range low). TP1 49,716 (0.8R), TP2 50,287 (2.5R). No shorts inside wave 5; short only after a wave 5 top rejection at 50,666–51,075."
      ]
     ]
    },
@@ -1476,9 +1488,185 @@
     "1D",
     "4H",
     "1H",
-    "15m"
+    "15m",
+    "5m",
+    "1m"
    ],
-   "fit_from": "(2)"
+   "fit_from": "(2)",
+   "ltf": {
+    "note": "1m/5m micro count of wave 5: i 49,716.4, ii 48,930.7, then a 49,103–49,450 range; iii starts on a break above 49,450.",
+    "fit_from": "all",
+    "waves": [
+     {
+      "t": 1798279500000,
+      "p": 48637.7,
+      "label": "4",
+      "deg": "mid",
+      "pos": "below"
+     },
+     {
+      "t": 1798310100000,
+      "p": 49716.4,
+      "label": "i",
+      "deg": "small",
+      "pos": "above"
+     },
+     {
+      "t": 1798323900000,
+      "p": 48930.7,
+      "label": "ii",
+      "deg": "small",
+      "pos": "below"
+     },
+     {
+      "t": 1798330200000,
+      "p": 49447.4,
+      "label": "(i)?",
+      "deg": "small",
+      "pos": "above"
+     },
+     {
+      "t": 1798339200000,
+      "p": 49103.4,
+      "label": "(ii)?",
+      "deg": "small",
+      "pos": "below"
+     }
+    ],
+    "projection": [
+     {
+      "t": 1798357800000,
+      "p": 50286.6,
+      "label": "iii"
+     },
+     {
+      "t": 1798368600000,
+      "p": 49850,
+      "label": "iv"
+     },
+     {
+      "t": 1798390200000,
+      "p": 50666.5,
+      "label": "v"
+     }
+    ],
+    "proj_zones": [
+     {
+      "from": 49103.4,
+      "to": 49450,
+      "t1": 1798330200000,
+      "t2": 1798350600000,
+      "label": "Range 49,103–49,450: a 5m close above 49,450 starts iii"
+     },
+     {
+      "from": 49716.4,
+      "to": 50286.6,
+      "t1": 1798350600000,
+      "t2": 1798361400000,
+      "label": "Wave iii target 49,716–50,287"
+     }
+    ],
+    "levels": [
+     {
+      "kind": "res",
+      "p": 50286.6,
+      "label": "High 22:00 UTC Dec 25",
+      "major": true
+     },
+     {
+      "kind": "res",
+      "p": 49716.4,
+      "label": "Wave i top",
+      "major": true
+     },
+     {
+      "kind": "res",
+      "p": 49528.6,
+      "label": "High 14:00 UTC Dec 26",
+      "major": true
+     },
+     {
+      "kind": "res",
+      "p": 49450.0,
+      "label": "Range top (49,447.4 at 01:10 UTC)",
+      "major": true
+     },
+     {
+      "kind": "sup",
+      "p": 49103.4,
+      "label": "Range low (03:40 UTC)",
+      "major": true
+     },
+     {
+      "kind": "sup",
+      "p": 48930.7,
+      "label": "Wave ii low",
+      "major": true
+     },
+     {
+      "kind": "sup",
+      "p": 48637.7,
+      "label": "Wave 4 low",
+      "major": true
+     },
+     {
+      "kind": "inv",
+      "p": 48930.7,
+      "label": "Wave iii read dies below the ii low"
+     },
+     {
+      "kind": "inv",
+      "p": 48637.7,
+      "label": "Wave 5 dies below the wave 4 low"
+     }
+    ],
+    "scalp_lines": [
+     {
+      "kind": "entry",
+      "p": 49180,
+      "label": "Range long: sweep 49,103–49,140, 5m close > 49,180"
+     },
+     {
+      "kind": "stop",
+      "p": 48900,
+      "label": "Range long stop 48,900 (past the ii low)"
+     },
+     {
+      "kind": "tp",
+      "p": 49450,
+      "label": "TP1 49,450 (1.0R)"
+     },
+     {
+      "kind": "tp",
+      "p": 49716.4,
+      "label": "TP2 49,716 (1.9R)"
+     },
+     {
+      "kind": "entry",
+      "p": 49430,
+      "label": "Breakout long: 5m close > 49,450, retest 49,400–49,450"
+     },
+     {
+      "kind": "stop",
+      "p": 49090,
+      "label": "Breakout stop 49,090 (under the range low)"
+     }
+    ],
+    "scalp_zones": [
+     {
+      "from": 49103,
+      "to": 49140,
+      "side": "long",
+      "label": "Range long 49,103–49,140: sweep, 5m close > 49,180, SL 48,900, TP 49,450 / 49,716"
+     },
+     {
+      "from": 49400,
+      "to": 49450,
+      "side": "long",
+      "label": "Breakout retest long: after a 5m close > 49,450, SL 49,090, TP 49,716 / 50,287"
+     }
+    ]
+   }
   },
   "ETHUSDT": {
    "name": "ETH",
