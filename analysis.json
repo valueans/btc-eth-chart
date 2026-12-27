@@ -4,7 +4,7 @@
  "changelog": [
   {
    "t": "2026-12-27T05:45:00Z",
-   "text": "One scenario per coin, drawn the same on every timeframe: same target points, zones and labels from 1W to 1m. ETH: B 1,602, C = end of (4) 1,549 (zone 1,563–1,535), (5) 1,667–1,705; alt 30% C to 1,516–1,490. BTC: B 50,450, C = end of (4) 47,430 (zone 48,153–46,703), (5) 51,075–53,087. Wave (4) is labelled A-B-C on every timeframe; (a)(b) only inside B on 1H and below. Removed the stale ETH \"Primary 65%\" path. SOL, XRP, gold: same one-scenario drawing; XRP alt now shows its 35%; XRP iv updated to the 0.7969 low."
+   "text": "One scenario per coin, drawn the same on every timeframe: same target points, zones and labels from 1W to 1m. ETH: B 1,602, C = end of (4) 1,549 (zone 1,563–1,535), (5) 1,667–1,705; alt 30% C to 1,516–1,490. BTC: B 50,450, C = end of (4) 47,430 (zone 48,153–46,703), (5) 51,075–53,087. Wave (4) is labelled A-B-C on every timeframe; (a)(b) only inside B on 1H and below. Removed the stale ETH \"Primary 65%\" path. SOL, XRP, gold: same one-scenario drawing; XRP alt now shows its 35%; XRP iv updated to the 0.7969 low. Removed the old \"Bear view: C top\" bands. On 1H and below the price axis now fits the candles and the nearest targets; farther targets show as an arrow at the chart edge with their price."
   },
   {
    "t": "2026-12-27T05:25:00Z",
@@ -1453,13 +1453,7 @@
      ]
     }
    ],
-   "big_zones": [
-    {
-     "from": 55000,
-     "to": 56000,
-     "label": "Bear view: C top 55–56k"
-    }
-   ],
+   "big_zones": [],
    "count_big": [
     [
      "Top",
@@ -1963,13 +1957,7 @@
       "label": "Count dies below B"
      }
     ],
-    "big_zones": [
-     {
-      "from": 55000,
-      "to": 56000,
-      "label": "Bear view: C top 55–56k"
-     }
-    ]
+    "big_zones": []
    },
    "sc": {
     "proj": [
@@ -2743,13 +2731,7 @@
      ]
     }
    ],
-   "big_zones": [
-    {
-     "from": 1718,
-     "to": 1752,
-     "label": "Bear view: C top 1,720–1,750"
-    }
-   ],
+   "big_zones": [],
    "count_big": [
     [
      "Top",
@@ -3197,13 +3179,7 @@
       "label": "Count dies below B"
      }
     ],
-    "big_zones": [
-     {
-      "from": 1718,
-      "to": 1752,
-      "label": "Bear view: C top 1,720–1,750"
-     }
-    ]
+    "big_zones": []
    },
    "sc": {
     "proj": [
@@ -3719,13 +3695,7 @@
      ]
     }
    ],
-   "big_zones": [
-    {
-     "from": 64.4,
-     "to": 69.0,
-     "label": "Bear view: C top 64–69"
-    }
-   ],
+   "big_zones": [],
    "fundamentals": [
     "Headline only, not read: Tradingnews says SOL held about 57 as an issuance cut went live and SOL ETFs had about $14.8M of outflows.",
     "SOL follows BTC tick for tick this month: same Dec 4–5 low, Dec 8–9 A top and Dec 16 B low.",
@@ -4391,13 +4361,7 @@
      ]
     }
    ],
-   "big_zones": [
-    {
-     "from": 0.885,
-     "to": 0.905,
-     "label": "Bear view: C top 0.89–0.90"
-    }
-   ],
+   "big_zones": [],
    "fundamentals": [
     "Headline only, not read: Tradingnews says spot XRP ETFs are holding near their December lows with flat flows.",
     "XRP follows BTC tick for tick this month: same Dec 4–5 low, Dec 8–9 A top and Dec 16 B low.",

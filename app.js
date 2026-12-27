@@ -168,10 +168,11 @@ function makeChart(){
 function keyPrices(){
  if(!A)return[];const a=asset(),b=bars(st.sym,st.tf);if(!b.length)return[];
  const last=b[b.length-1].c,band=st.tf==='1m'?0.012:st.tf==='5m'?0.025:SCTF()?0.08:0.15,out=[];
- if(st.layers.waves){(a.projection||[]).forEach(q=>out.push(q.p));liveZones(a).forEach(z=>{out.push(z.from,z.to)})}
+ const near=SCTF();
+ if(st.layers.waves){(near?(a.projection||[]).slice(0,2):(a.projection||[])).forEach(q=>out.push(q.p));(near?liveZones(a).slice(0,2):liveZones(a)).forEach(z=>{out.push(z.from,z.to)})}
  if(LTF()){const k=out.filter(p=>Math.abs(p/last-1)<=band);out.length=0;out.push(...k)}
  activeLines(a).forEach(l=>{if(Math.abs(l.p/last-1)<=band)out.push(l.p)});
- pathsOn(a).forEach(p=>p.pts.forEach(q=>out.push(q.p)));
+ if(!near)pathsOn(a).forEach(p=>p.pts.forEach(q=>out.push(q.p)));
  if(st.layers.levels&&(hiTF()||st.tf==='4H'))(a.big_zones||[]).forEach(z=>out.push(z.from,z.to));
  return out;
 }
@@ -219,12 +220,12 @@ chart.applyOptions({timeScale:{timeVisible:!hiTF(),secondsVisible:false}});
   const pr=a.projection||[];
   if(pr.length&&pts.length){const q=[pts[pts.length-1]];
    for(const o of pr){let t=snap(o.t);if(t<=q[q.length-1].t)t=q[q.length-1].t+grid.step;q.push({t,p:o.p})}
-   const s=chart.addLineSeries({...base,color:col.acc,lineWidth:2,lineStyle:2});s.setData(q.map(x=>({time:sec(x.t),value:x.p})));extra.push(s)}
+   const s=chart.addLineSeries({...base,color:col.acc,lineWidth:2,lineStyle:2,...(SCTF()?{autoscaleInfoProvider:()=>null}:{})});s.setData(q.map(x=>({time:sec(x.t),value:x.p})));extra.push(s)}
   // larger-degree C paths (1D/4H): primary solid, alternate dashed
   for(const p of pathsOn(a)){if(!pts.length)break;const q=[{t:pts[pts.length-1].t,p:pts[pts.length-1].p}];
    for(const o of p.pts){let t=snap(o.t);if(t<=q[q.length-1].t)t=q[q.length-1].t+grid.step;q.push({t,p:o.p,o})}
    const c=p.color&&col[p.color]?col[p.color]:p.style==='dashed'?col.dn:col.up;
-   const s=chart.addLineSeries({...base,color:c,lineWidth:p.style==='dashed'?2:3,lineStyle:p.style==='dashed'?2:0});s.setData(q.map(x=>({time:sec(x.t),value:x.p})));extra.push(s);
+   const s=chart.addLineSeries({...base,color:c,lineWidth:p.style==='dashed'?2:3,lineStyle:p.style==='dashed'?2:0,...(SCTF()?{autoscaleInfoProvider:()=>null}:{})});s.setData(q.map(x=>({time:sec(x.t),value:x.p})));extra.push(s);
    pathPos.push({p,q,c})}
  }
  // levels as price lines (labels on the right axis, like TradingView)
@@ -311,7 +312,10 @@ function drawOverlay(W,H){
    c.fillText(w.label,x,ty);c.font='11px Inter,sans-serif';const pw2=c.measureText(fmt(w.p,dp)).width+6;
    c.fillStyle=rgba(col.bg,.95);c.fillRect(x-pw2/2,py-7,pw2,14);c.fillStyle=col.mute;c.fillText(fmt(w.p,dp),x,py)}
   // projection points: label and price
+  const edge=(x,y,colr,txt)=>{const top=y<0,yy=top?8:ph-8;c.fillStyle=colr;c.beginPath();if(top){c.moveTo(x,yy-6);c.lineTo(x-6,yy+4);c.lineTo(x+6,yy+4)}else{c.moveTo(x,yy+6);c.lineTo(x-6,yy-4);c.lineTo(x+6,yy-4)}c.fill();
+   tag(txt,Math.max(40,Math.min(pw-40,x)),top?yy+16:yy-16,colr,'600 12px "Space Grotesk",Inter,sans-serif')};
   for(const q of a.projection||[]){const x=X(snap(q.t)),y=Y(q.p);if(x===null||y===null)continue;const up=q.pos!=='below',t2=q.text||fmt(q.p,dp);
+   if(y<0||y>ph){edge(Math.min(x,pw-10),y,col.acc,q.label+' '+fmt(q.p,dp));continue}
    c.fillStyle=col.acc;c.beginPath();c.arc(x,y,3.5,0,7);c.fill();
    const ty=up?y-12:y+12;if(tag(q.label,x,ty,col.acc,'600 13px "Space Grotesk",Inter,sans-serif'))tag(t2,Math.max(30,Math.min(pw-30,x)),up?ty-16:ty+16,col.acc,'11px Inter,sans-serif')}
   // zone labels
@@ -321,7 +325,8 @@ function drawOverlay(W,H){
    q.forEach((o,i)=>{if(!i||!o.o)return;const x=X(o.t),y=Y(o.p);if(x===null||y===null)return;const up=o.o.pos!=='below';
     c.fillStyle=pc;c.beginPath();c.arc(x,y,3,0,7);c.fill();const ty=up?y-12:y+12;
     if(o.o.label)tag(o.o.label,x,ty,pc,'600 12px "Space Grotesk",Inter,sans-serif');if(o.o.text)tag(o.o.text,x,up?ty-16:ty+16,pc,'11px Inter,sans-serif')});
-   const e=q[q.length-1],x=X(e.t),y=Y(e.p);if(x!==null&&y!==null&&p.name){c.font='600 11px Inter,sans-serif';const tw=c.measureText(p.name).width+8,cx=Math.max(tw/2,Math.min(pw-tw/2,x));
+   const e=q[q.length-1],x=X(e.t),y=Y(e.p);if(x!==null&&y!==null&&p.name&&(y<0||y>ph)){edge(Math.min(x,pw-10),y,pc,p.name+' '+fmt(e.p,dp))}
+   else if(x!==null&&y!==null&&p.name){c.font='600 11px Inter,sans-serif';const tw=c.measureText(p.name).width+8,cx=Math.max(tw/2,Math.min(pw-tw/2,x));
     tag(p.name,cx,y+(e.o&&e.o.pos==='below'?-22:22),pc,'600 11px Inter,sans-serif')}}
   c.textAlign='left';
  }
