@@ -34,10 +34,14 @@ function bars(sym,tf){
  const d=C&&C[sym]&&C[sym][tf];if(!d)return[];
  return d.c.map((k,i)=>({t:d.t0+i*d.step,o:k[0],h:k[1],l:k[2],c:k[3]}));
 }
-const STEP={'1W':6048e5,'1D':864e5,'4H':144e5,'1H':36e5,'15m':9e5};
+const STEP={'1W':6048e5,'1D':864e5,'4H':144e5,'1H':36e5,'15m':9e5,'5m':3e5,'1m':6e4};
 let wavePos=[],pathPos=[],chart=null,cs=null,extra=[],plines=[],grid={t0:0,step:9e5,n:0,b:[]},ov=null,octx=null,dirty=true,lastKey='',resetNext=true;
 const sec=ms=>Math.round(ms/1000);
-const ALLTF=['1W','1D','4H','1H','15m'];
+const ALLTF=['1W','1D','4H','1H','15m','5m','1m'];
+// 1m/5m: fast charts with their own micro count, S/R and scalp lines (asset.ltf in analysis.json).
+const LTF=()=>st.tf==='5m'||st.tf==='1m';
+const SCTF=()=>['1H','15m','5m','1m'].includes(st.tf);
+function asset(){const a=A.assets[st.sym];if(!LTF()||!a.ltf)return a;const o={...a,...a.ltf};o.scalp=a.scalp?{...a.scalp,zones:a.ltf.scalp_zones||a.scalp.zones}:null;return o}
 const tfsOf=a=>(a&&a.tfs)||['1D','4H','1H','15m'];
 const hiTF=()=>st.tf==='1W'||st.tf==='1D';
 // Time <-> bar index using the real candle times, so gaps in exchange history don't shift labels.
@@ -51,7 +55,7 @@ const floorT=ms=>tAt(Math.floor(idx(ms)+1e-9));
 function lineStyle(k){return k==='fib'?2:(k==='tp'||k==='entry'||k==='liq'||k==='vp')?1:0}
 // Support/resistance: colour follows the last CLOSED candle of the timeframe on screen. A level above that
 // close is resistance (red), below it support (green); a wick through that closes back changes nothing.
-const TFMS={'15m':9e5,'1H':36e5,'4H':144e5,'1D':864e5,'1W':6048e5};
+const TFMS={'1m':6e4,'5m':3e5,'15m':9e5,'1H':36e5,'4H':144e5,'1D':864e5,'1W':6048e5};
 function refClose(){const b=bars(st.sym,st.tf);if(!b.length)return null;const step=TFMS[st.tf]||9e5,now=Date.now();
  for(let i=b.length-1;i>=0;i--)if(b[i].t+step<=now)return b[i].c;return b[b.length-1].c}
 const isSR=k=>k==='res'||k==='sup';
@@ -107,7 +111,7 @@ async function pullAuto(force){
  try{
   const get=(tf,n)=>getRows(sym,tf,n);
   const [h1,m15]=await Promise.all([get('1H',100),get('15m',100)]);if(h1.length<20||m15.length<20)return;
-  buildAuto(sym,h1,m15);if(sym===st.sym){renderText();if(st.tf==='1H'||st.tf==='15m')render(false)}
+  buildAuto(sym,h1,m15);if(sym===st.sym){renderText();if(SCTF())render(false)}
  }catch(e){}
 }
 // The scalp layer to show: written levels while fresh, live levels once they are over 90 minutes old.
@@ -125,7 +129,8 @@ function activeLines(a){
  // invalidation lines belong to the wave count; S/R to the S/R layer
  mainLevels(a).forEach(l=>{if((l.kind==='fib'&&st.layers.fib)||(l.kind==='inv'&&st.layers.waves&&st.layers.inv!==false)||(l.kind!=='fib'&&l.kind!=='inv'&&st.layers.levels))ln.push(l)});
  if(st.layers.plan)(a.plan_lines||[]).forEach(l=>ln.push(l));
- const sc=scalpOf(a,st.sym);if(st.layers.scalp&&(st.tf==='1H'||st.tf==='15m')&&sc)(sc.levels||[]).forEach(l=>ln.push(l));
+ const sc=scalpOf(a,st.sym);if(st.layers.scalp&&SCTF()&&sc)(sc.levels||[]).forEach(l=>ln.push(l));
+ if(st.layers.scalp&&LTF())(a.scalp_lines||[]).forEach(l=>ln.push(l));
  return ln;
 }
 function makeChart(){
@@ -154,9 +159,10 @@ function makeChart(){
 }
 // Prices the default view must show: (4)/(5) targets and zones, plus key levels near price.
 function keyPrices(){
- if(!A)return[];const a=A.assets[st.sym],b=bars(st.sym,st.tf);if(!b.length)return[];
- const last=b[b.length-1].c,band=(st.tf==='1H'||st.tf==='15m')?0.08:0.15,out=[];
+ if(!A)return[];const a=asset(),b=bars(st.sym,st.tf);if(!b.length)return[];
+ const last=b[b.length-1].c,band=st.tf==='1m'?0.012:st.tf==='5m'?0.025:SCTF()?0.08:0.15,out=[];
  if(st.layers.waves){(a.projection||[]).forEach(q=>out.push(q.p));liveZones(a).forEach(z=>{out.push(z.from,z.to)})}
+ if(LTF()){const k=out.filter(p=>Math.abs(p/last-1)<=band);out.length=0;out.push(...k)}
  activeLines(a).forEach(l=>{if(Math.abs(l.p/last-1)<=band)out.push(l.p)});
  pathsOn(a).forEach(p=>p.pts.forEach(q=>out.push(q.p)));
  if(st.layers.levels&&(hiTF()||st.tf==='4H'))(a.big_zones||[]).forEach(z=>out.push(z.from,z.to));
@@ -170,7 +176,7 @@ function showOHLC(k){
 }
 function render(resetView){
  if(!A||!C||!chart)return;
- const a=A.assets[st.sym],b=bars(st.sym,st.tf),dp=a.dp;
+ const a=asset(),b=bars(st.sym,st.tf),dp=a.dp;
  let oldRange=null;const lt=x=>{const f=Math.floor(x);return tAt(f)+(x-f)*grid.step};
  if(!resetView){try{const r=chart.timeScale().getVisibleLogicalRange();if(r&&grid.b.length)oldRange={from:lt(r.from),to:lt(r.to)}}catch(e){}}
  extra.forEach(s=>{try{chart.removeSeries(s)}catch(e){}});extra=[];
@@ -224,10 +230,10 @@ chart.applyOptions({timeScale:{timeVisible:!hiTF(),secondsVisible:false}});
  $('px').textContent=fmt(b[b.length-1].c,dp);showOHLC(null);dirty=true;
 }
 function fit(){
- const a=A.assets[st.sym],n=grid.n;let e=n+8;
+ const a=asset(),n=grid.n;let e=n+8;
  if(st.layers.waves)(a.projection||[]).forEach(q=>{e=Math.max(e,Math.min(idx(snap(q.t))+5,n+Math.max(60,n*0.25)))});
  if(hiTF())pathsOn(a).forEach(p=>p.pts.forEach(q=>{e=Math.max(e,idx(snap(q.t))+8)}));
- const cap={'15m':600,'1H':600,'4H':400,'1D':520,'1W':400}[st.tf]||400;
+ const cap={'1m':500,'5m':600,'15m':600,'1H':600,'4H':400,'1D':520,'1W':400}[st.tf]||400;
  const i5=hiTF()?-1:(a.fit_from||'5')==='all'?-1:a.waves.map(x=>x.label).lastIndexOf(a.fit_from||'5');
  const w=a.waves.filter((x,i)=>x.t>=grid.t0&&i>=i5).map(x=>idx(x.t));const first=w.length?Math.min(...w)-10:n-cap;
  const from=Math.max(-1,Math.max(n-cap,first));
@@ -259,12 +265,12 @@ function tick(){
 function drawOverlay(W,H){
  const dpr=window.devicePixelRatio||1;if(ov.width!==Math.round(W*dpr)||ov.height!==Math.round(H*dpr)){ov.width=Math.round(W*dpr);ov.height=Math.round(H*dpr)}
  const c=octx;c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);
- const a=A.assets[st.sym],dp=a.dp,b=bars(st.sym,st.tf);if(!b.length)return;
+ const a=asset(),dp=a.dp,b=bars(st.sym,st.tf);if(!b.length)return;
  const pw=W-chart.priceScale('right').width(),ph=H-chart.timeScale().height();
  const X=ms=>chart.timeScale().logicalToCoordinate(idx(ms)),Y=p=>cs.priceToCoordinate(p);
  c.save();c.beginPath();c.rect(0,0,pw,ph);c.clip();c.textBaseline='middle';
  // scalp zones (1H/15m)
- const scz=scalpOf(a,st.sym);if(st.layers.scalp&&(st.tf==='1H'||st.tf==='15m')&&scz){
+ const scz=scalpOf(a,st.sym);if(st.layers.scalp&&SCTF()&&scz){
   // finished setups (stopped, cancelled, never triggered...) are history: keep them off the chart
   for(const z of (scz.zones||[]).filter(z=>!/cancel|never trigger|stopped|replaced|failed|closed|TPs? hit|TP1 hit|took TP|void/i.test(z.label||''))){const y1=Y(Math.max(z.from,z.to)),y2=Y(Math.min(z.from,z.to));if(y1===null||y2===null)continue;
    const cz=z.side==='short'?col.dn:col.up;c.fillStyle=rgba(cz,.14);c.fillRect(0,y1,pw,Math.max(2,y2-y1));
@@ -351,7 +357,7 @@ function renderText(){
 // If Bitget can't be reached from this browser (some networks, regions and content blockers stop it),
 // the page falls back to OKX's USDT perpetual candles, polled every few seconds. If neither answers,
 // the badge says how old the prices are instead of looking frozen. Fetches are blocked inside claude.ai.
-const WS_TF={'1W':'candle1W','1D':'candle1D','4H':'candle4H','1H':'candle1H','15m':'candle15m'};
+const WS_TF={'1W':'candle1W','1D':'candle1D','4H':'candle4H','1H':'candle1H','15m':'candle15m','5m':'candle5m','1m':'candle1m'};
 let ws=null,wsSub=null,wsPing=null,lastTick={},wsAt=0,src=null,lastErr='';
 const BG='https://api.bitget.com/api/v2/mix/market/';
 const okxInst=sym=>sym.replace(/USDT$/,'-USDT-SWAP');
@@ -383,7 +389,7 @@ function setFeed(on){const f=$('feed');
  else{const t=C&&C.fetched?when(C.fetched):'';f.textContent=t?'prices as of '+t:'snapshot';f.className='badge stale';
   f.title=(sameHost?'Live prices are blocked inside claude.ai; this page shows the candles saved at the last hourly refresh.':'Could not reach Bitget or OKX from this browser. '+lastErr)+' Tap to retry.'}}
 // History: the newest candles first, then older pages, so you can scroll back months.
-const DEPTH={'15m':2000,'1H':1500,'4H':1100,'1D':1000,'1W':400},deep={};let refit=true,fails=0,lastPull=0;
+const DEPTH={'1m':1000,'5m':1500,'15m':2000,'1H':1500,'4H':1100,'1D':1000,'1W':400},deep={};let refit=true,fails=0,lastPull=0;
 async function loadDeep(sym,tf){
  const key=sym+tf;if(deep[key])return;deep[key]=1;
  let rows=null;
