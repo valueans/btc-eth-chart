@@ -46,7 +46,7 @@ function asset0(){const a=A.assets[st.sym];if(HTF()&&a.htf)return {...a,...a.htf
 // One shared scenario per coin (a.sc): the same projected points, target zones and alternates on every timeframe.
 // Points are placed k steps to the right of the last candle, so the path keeps its shape at any zoom.
 function asset(){const o=asset0(),sc=A.assets[st.sym].sc;if(!sc)return o;const b=bars(st.sym,st.tf);if(!b.length)return o;
- const step=STEP[st.tf]||9e5,G={'1W':2,'1D':3,'4H':5,'1H':8,'15m':12,'5m':18,'1m':24}[st.tf]||8,L=b[b.length-1].t,T=k=>L+Math.round(k*G)*step;
+ const step=STEP[st.tf]||9e5,G={'1W':2,'1D':3,'4H':5,'1H':7,'15m':9,'5m':8,'1m':8}[st.tf]||8,L=b[b.length-1].t,T=k=>L+Math.round(k*G)*step;
  return {...o,projection:sc.proj.map(q=>({...q,t:T(q.k)})),proj_zones:sc.zones.map(z=>({...z,t1:T(z.k1),t2:T(z.k2)})),
   paths:(sc.alts||[]).map(p=>({...p,tfs:[st.tf],pts:p.pts.map(q=>({label:'',...q,t:T(q.k)}))}))}}
 const tfsOf=a=>(a&&a.tfs)||['1D','4H','1H','15m'];
@@ -244,7 +244,7 @@ function fit(){
  const i5=hiTF()?-1:(a.fit_from||'5')==='all'?-1:a.waves.map(x=>x.label).lastIndexOf(a.fit_from||'5');
  const w=a.waves.filter((x,i)=>x.t>=grid.t0&&i>=i5).map(x=>idx(x.t));const first=w.length?Math.min(...w)-10:n-cap;
  const from=Math.max(-1,Math.max(n-cap,first));
- e=Math.min(e,n+Math.max(10,Math.round((n-from)*(HTF()?0.45:0.22))));
+ e=Math.min(e,n+Math.max(10,Math.round((n-from)*(HTF()?0.45:0.32))));
  chart.priceScale('right').applyOptions({autoScale:true});
  chart.timeScale().setVisibleLogicalRange({from,to:e});dirty=true;
 }

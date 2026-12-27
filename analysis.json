@@ -2066,7 +2066,7 @@
     },
     {
      "label": "Wrong below",
-     "value": "1,445.01 (count 1,414.43, hard 1,303.65)"
+     "value": "1,508.49 ((4) can't close below the (1) top; count 1,414.43, hard 1,303.65)"
     }
    ],
    "waves": [
@@ -2703,7 +2703,7 @@
     [
      "(4)",
      "Running: A done 1,551, B up",
-     "A-B-C. A = 1,624.76 to 1,551 (a 1,562.18, b 1,604.04, c 1,551 at 04:20 UTC Dec 26). B running: (a) 1,590.98 (18:05 UTC Dec 26), (b) 1,566.4 (22:30 UTC), (c) rising; B top 1,596–1,609 (flat 1,617–1,625). Then C to 1,563–1,535. Not B above 1,642 (1H close). Wave (4) must stay above 1,445.01."
+     "A-B-C. A = 1,624.76 to 1,551 (a 1,562.18, b 1,604.04, c 1,551 at 04:20 UTC Dec 26). B running: (a) 1,590.98 (18:05 UTC Dec 26), (b) 1,566.4 (22:30 UTC), (c) rising; B top 1,596–1,609 (flat 1,617–1,625). Then C to 1,563–1,535. Not B above 1,642 (1H close). Wave (4) can't close below the (1) top 1,508.49."
     ],
     [
      "(5)",
