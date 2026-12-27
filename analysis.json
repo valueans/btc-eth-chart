@@ -864,7 +864,7 @@
      "kind": "sup",
      "label": "(1) top",
      "major": true,
-     "deg": "small"
+     "deg": "mid"
     },
     {
      "p": 49250,
@@ -980,7 +980,8 @@
      "kind": "sup",
      "label": "Old wave 1 top",
      "major": true,
-     "deg": "small"
+     "deg": "small",
+     "dead": true
     },
     {
      "p": 47422.3,
@@ -1039,7 +1040,7 @@
      "kind": "sup",
      "label": "(1) top",
      "major": true,
-     "deg": "mid",
+     "deg": "small",
      "dead": true
     },
     {
@@ -1062,14 +1063,14 @@
      "kind": "sup",
      "label": "2 of (3) low",
      "major": false,
-     "deg": "small",
+     "deg": "mid",
      "dead": true
     },
     {
      "p": 46474,
      "kind": "inv",
      "label": "(4) can't close below the (1) top",
-     "deg": "mid",
+     "deg": "small",
      "dead": true
     },
     {
@@ -1703,7 +1704,7 @@
       "p": 50286.6,
       "label": "High 22:00 UTC Dec 25",
       "major": true,
-      "deg": "mid"
+      "deg": "small"
      },
      {
       "kind": "res",
@@ -2146,7 +2147,7 @@
       "p": 46474,
       "label": "(1) top",
       "major": true,
-      "deg": "mid",
+      "deg": "small",
       "dead": true
      },
      {
@@ -2159,7 +2160,7 @@
       "kind": "inv",
       "p": 46474,
       "label": "(4) can’t close below the (1) top",
-      "deg": "mid",
+      "deg": "small",
       "dead": true
      },
      {
@@ -2649,7 +2650,7 @@
      "kind": "res",
      "label": "(1) top",
      "major": true,
-     "deg": "small"
+     "deg": "mid"
     },
     {
      "p": 1583.7,
@@ -2765,7 +2766,7 @@
      "kind": "sup",
      "label": "(1) top",
      "major": true,
-     "deg": "mid",
+     "deg": "small",
      "dead": true
     },
     {
@@ -2840,7 +2841,7 @@
      "p": 1508.49,
      "kind": "inv",
      "label": "(4) can't close below the (1) top",
-     "deg": "mid",
+     "deg": "small",
      "dead": true
     },
     {
@@ -3686,7 +3687,7 @@
       "p": 1508.49,
       "label": "(1) top",
       "major": true,
-      "deg": "mid",
+      "deg": "small",
       "dead": true
      },
      {
@@ -3699,7 +3700,7 @@
       "kind": "inv",
       "p": 1508.49,
       "label": "(4) can’t close below the (1) top",
-      "deg": "mid",
+      "deg": "small",
       "dead": true
      },
      {
