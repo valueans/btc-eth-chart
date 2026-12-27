@@ -4340,7 +4340,7 @@
     ],
     [
      "(1)",
-     "0.8025?",
+     "0.8025",
      "Relabel: 0.7922 and 0.7479 sit inside (1), which topped at 0.8025 (Dec 17)."
     ],
     [
@@ -4351,7 +4351,7 @@
     [
      "(3)",
      "Running",
-     "From 0.7349: i 0.8013 (22:00 UTC Dec 22), ii 0.7528 (14:00 UTC Dec 23), iii 0.8326 (12:00 UTC Dec 25), iv running, low 0.7979 (04:30 UTC Dec 26); the 08:00 UTC 4H closed 0.8047 back above the i top. v targets 0.8341, 0.8716 (v = i), 0.9035 (C = A)."
+     "From 0.7349: i 0.8013 (22:00 UTC Dec 22), ii 0.7528 (14:00 UTC Dec 23), iii 0.8326 (12:00 UTC Dec 25), iv 0.7969 (02:30 UTC Dec 27); the 00:00 UTC Dec 27 4H closed 0.8028, back above the i top. v targets 0.8341, 0.8716 (v = i), 0.9035 (C = A)."
     ],
     [
      "(4)",
