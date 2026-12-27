@@ -29,6 +29,7 @@ function colours(){
  col=out;
 }
 const DC=d=>d==='big'?col.wbig:d==='small'?col.wsmall:col.wmid,PD=q=>q.deg||(q.big?'big':q.sub?'small':'mid'),ALT=p=>p.style==='dashed'||/^alt/i.test(p.name||'');
+const TG={big:'1D',mid:'4H',small:'15m'};
 const rgba=(c,a)=>{const m=String(c).match(/[\d.]+/g);return m&&m.length>=3?`rgba(${m[0]},${m[1]},${m[2]},${a})`:c};
 function bars(sym,tf){
  if(live[sym+tf])return live[sym+tf];
@@ -49,7 +50,7 @@ function asset0(){const a=A.assets[st.sym];if(HTF()&&a.htf)return {...a,...a.htf
 function asset(){const o=asset0(),sc=A.assets[st.sym].sc;if(!sc)return o;const b=bars(st.sym,st.tf);if(!b.length)return o;
  const step=STEP[st.tf]||9e5,G=HTF()?({'1W':2,'1D':3,'4H':5}[st.tf]||3):Math.max(5,Math.round(Math.min(b.length,600)*0.05)),L=b[b.length-1].t,T=k=>L+Math.round(k*G)*step;
  const lv=x=>(!x.sub||SCTF())&&(!x.big||hiTF());
- return {...o,projection:sc.proj.filter(lv).map(q=>({...q,t:T(q.k)})),proj_zones:sc.zones.filter(lv).map(z=>({...z,t1:T(z.k1),t2:T(z.k2)})),
+ return {...o,fibs:sc.fib||null,projection:sc.proj.filter(lv).map(q=>({...q,t:T(q.k)})),proj_zones:sc.zones.filter(lv).map(z=>({...z,t1:T(z.k1),t2:T(z.k2)})),
   paths:(sc.alts||[]).map(p=>({...p,tfs:[st.tf],pts:p.pts.map(q=>({label:'',...q,t:T(q.k)}))}))}}
 const tfsOf=a=>(a&&a.tfs)||['1D','4H','1H','15m'];
 const hiTF=()=>st.tf==='1W'||st.tf==='1D';
@@ -138,8 +139,8 @@ function activeLines(a){
  // invalidation lines belong to the wave count; S/R to the S/R layer
  mainLevels(a).forEach(l=>{if((l.kind==='fib'&&st.layers.fib)||(l.kind==='inv'&&st.layers.waves&&st.layers.inv!==false)||(l.kind!=='fib'&&l.kind!=='inv'&&st.layers.levels))ln.push(l)});
  if(st.layers.plan)(a.plan_lines||[]).forEach(l=>ln.push(l));
- const sc=scalpOf(a,st.sym);if(st.layers.scalp&&SCTF()&&sc)(sc.levels||[]).forEach(l=>ln.push(l));
- if(st.layers.scalp&&LTF())(a.scalp_lines||[]).forEach(l=>ln.push(l));
+ const sc=scalpOf(a,st.sym);if(st.layers.scalp&&SCTF()&&sc)(sc.levels||[]).forEach(l=>ln.push({...l,deg:l.deg||'small'}));
+ if(st.layers.scalp&&LTF())(a.scalp_lines||[]).forEach(l=>ln.push({...l,deg:l.deg||'small'}));
  return ln;
 }
 function makeChart(){
@@ -232,9 +233,9 @@ chart.applyOptions({timeScale:{timeVisible:!hiTF(),secondsVisible:false}});
  }
  // levels as price lines (labels on the right axis, like TradingView)
  const rc=refClose();srRef=rc;
- for(const l0 of activeLines(a)){const l=isSR(l0.kind)?{...l0,label:srLabel(l0.label)}:l0;const k=srKind(l,rc),c=col[k]||col.mute;
+ for(const l0 of activeLines(a)){const d=l0.deg||'mid',l1=isSR(l0.kind)?{...l0,label:srLabel(l0.label)}:l0,l={...l1,label:TG[d]+' · '+l1.label};const k=srKind(l,rc),dc=['inv','fib','stop','tp','entry'].includes(l.kind),c=dc?DC(d):(col[k]||col.mute);
   const pl=cs.createPriceLine({price:l.p,color:c,lineWidth:(l.kind==='inv'||l.kind==='stop')?2:1,lineStyle:lineStyle(l.kind),axisLabelVisible:true,title:l.label,axisLabelColor:c,axisLabelTextColor:'#fff'});
-  plines.push({pl,l,shown:true,sk:k})}
+  plines.push({pl,l,shown:true,sk:k,dc})}
  if(resetView)fit();
  else if(oldRange){chart.timeScale().setVisibleLogicalRange({from:idx(oldRange.from),to:idx(oldRange.to)})}
  $('px').textContent=fmt(b[b.length-1].c,dp);showOHLC(null);dirty=true;
@@ -264,7 +265,7 @@ function declutter(){
 let srRef=null;
 // Recolour support/resistance when a candle closes through a level (not on a live wick).
 function srRecolour(){const rc=refClose();if(rc===srRef)return;srRef=rc;let ch=false;
- for(const o of plines){if(!isSR(o.l.kind))continue;const k=srKind(o.l,rc);if(k!==o.sk){o.sk=k;ch=true;const c=col[k]||col.mute;o.pl.applyOptions({color:c,axisLabelColor:c})}}
+ for(const o of plines){if(!isSR(o.l.kind)||o.dc)continue;const k=srKind(o.l,rc);if(k!==o.sk){o.sk=k;ch=true;const c=col[k]||col.mute;o.pl.applyOptions({color:c,axisLabelColor:c})}}
  if(ch)renderLevels()}
 function tick(){
  if(!chart||!A)return;srRecolour();const box=$('chart'),W=box.clientWidth,H=box.clientHeight;
@@ -320,6 +321,12 @@ function drawOverlay(W,H){
    const qc=DC(PD(q));if(y<0||y>ph){edge(Math.min(x,pw-10),y,qc,q.label+' '+fmt(q.p,dp));continue}
    c.fillStyle=qc;c.beginPath();c.arc(x,y,3.5,0,7);c.fill();
    const ty=up?y-12:y+12;c.font='600 13px Inter,sans-serif';const xl=Math.max(40,Math.min(pw-c.measureText(q.label).width/2-6,x));if(tag(q.label,xl,ty,qc,'600 13px "Space Grotesk",Inter,sans-serif'))tag(t2,Math.max(30,Math.min(pw-30,xl)),up?ty-16:ty+16,qc,'11px Inter,sans-serif')}
+  // running wave: Fib levels where price can turn, coloured by degree
+  const fb=a.fibs,fbb=bars(st.sym,st.tf),fLT=fbb.length?floorT(fbb[fbb.length-1].t):null;if(fb&&st.layers.waves&&st.layers.fib!==false&&fLT){const x0=Math.max(0,X(fLT)??0),fc=DC(fb.deg||'mid');
+   c.save();c.setLineDash([2,3]);c.lineWidth=1;c.strokeStyle=rgba(fc,.85);
+   for(const f of fb.levels){const y=Y(f.p);if(y===null||y<0||y>ph)continue;c.beginPath();c.moveTo(x0,y);c.lineTo(pw,y);c.stroke();
+    tag(`${TG[fb.deg||'mid']} · ${fb.wave} ${f.r} ${fmt(f.p,dp)}`,x0+6,y-8,fc,'11px Inter,sans-serif','left')}
+   c.restore()}
   // zone labels
   for(const {z,x1,y1,zc} of zl)tag(z.label,Math.max(6,x1+4),y1-10,zc,'11px Inter,sans-serif','left');
   // alternate paths: dot at each point, short name at the end

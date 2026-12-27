@@ -1,7 +1,11 @@
 {
- "updated": "2026-12-27T05:58:00Z",
+ "updated": "2026-12-27T06:05:00Z",
  "updatedNote": "04:20 UTC Dec 27: BTC 49,318. Wave 5 running from 48,637.7; wave ii of 5 still building in a 48,930.7–49,450 range (lows 49,103.4 held twice, high 49,400 at 04:00 UTC). Next up 49,450 / 49,584.1 / 49,716.4, then 50,286.6. A 1H close under 48,930.7 brings back the deeper wave 4 case; wave 5 dies under 48,637.7. ETH 1,579 (1,573–1,584 range under 1,589). SOL 59.93: the 00:00 UTC 4H closed 59.80, above 59.55. XRP 0.8042: the 00:00 UTC 4H closed 0.8028, above 0.8013, so wave v stays primary after the 0.7969 dip. Gold 3,645 (weekend, flat). No count invalidation broke.",
  "changelog": [
+  {
+   "t": "2026-12-27T06:05:00Z",
+   "text": "Running wave on every coin now shows its target, its Fib turn levels and its maximum. ETH B: target 1,602, Fib 61.8% 1,596.6 / 78.6% 1,609 / 90% 1,617.4 / 100% 1,624.76 (flat), B max / invalidation 1,642. BTC B: target 50,450, Fib 61.8% 49,891.5 / 78.6% 50,232 / 90% 50,463.6 / 100% 50,666.5, B max / invalidation 51,145. SOL (iii): 1.0 / 1.272 / 1.618 × (i) = 63.90 / 65.53 / 67.62, dies below 57.884. XRP v: 0.618 / 1.0 × i = 0.8379 / 0.8633, dies on a 4H close below 0.8013. Gold v: 3,536.6 (0.618 × i), max 3,489.6 because v can't be longer than iii (the old 3,410 target broke that rule). Fib, invalidation, stop and target lines are coloured by degree (violet 1D big picture, blue 4H swing, cyan 15m small) and each label starts with its tag (1D / 4H / 15m). Support and resistance keep red/green and get the same tag."
+  },
   {
    "t": "2026-12-27T05:58:00Z",
    "text": "Waves coloured by degree on every coin and timeframe: violet = big picture (1W/1D count), blue = swing (4H/1H, e.g. the A-B-C of (4)), cyan = small waves (15m and below, e.g. i-v inside a leg). Red dashed = alternate count, only if the main count breaks. Same degree keeps the same colour on every timeframe. Legend under the chart."
@@ -760,332 +764,386 @@
     {
      "p": 59122,
      "kind": "fib",
-     "label": "C = 1.618 A"
+     "label": "C = 1.618 A",
+     "deg": "mid"
     },
     {
      "p": 52766,
      "kind": "fib",
-     "label": "C = A"
+     "label": "C = A",
+     "deg": "mid"
     },
     {
      "p": 51500,
      "kind": "fib",
      "label": "3 of (3) = 1.618 × 1",
-     "dead": true
+     "dead": true,
+     "deg": "mid"
     },
     {
      "p": 51075.5,
      "kind": "res",
      "label": "A top",
-     "major": true
+     "major": true,
+     "deg": "big"
     },
     {
      "p": 50700,
      "kind": "fib",
      "label": "Wave 5 target (low end)",
-     "dead": true
+     "dead": true,
+     "deg": "mid"
     },
     {
      "p": 50666.5,
      "kind": "res",
      "label": "(3) top",
-     "major": true
+     "major": true,
+     "deg": "mid"
     },
     {
      "p": 49948,
      "kind": "res",
      "label": "Old wave 3 high (16:15 UTC Dec 24): taken",
      "major": false,
-     "dead": true
+     "dead": true,
+     "deg": "mid"
     },
     {
      "p": 49716.4,
      "kind": "res",
      "label": "(a) of B high",
-     "major": false
+     "major": false,
+     "deg": "small"
     },
     {
      "p": 49620,
      "kind": "inv",
      "label": "Wave 5 in doubt on a 15m close below (wave 4 c-leg)",
-     "dead": true
+     "dead": true,
+     "deg": "mid"
     },
     {
      "p": 49584.1,
      "kind": "sup",
      "label": "1 of (3) top",
-     "major": true
+     "major": true,
+     "deg": "small"
     },
     {
      "p": 49250,
      "kind": "fib",
      "label": "3 of (3) = 1: hit 22:15 UTC",
-     "dead": true
+     "dead": true,
+     "deg": "mid"
     },
     {
      "p": 48923,
      "kind": "fib",
      "label": "Wave 4 = 0.382 of wave 3",
-     "dead": true
+     "dead": true,
+     "deg": "mid"
     },
     {
      "p": 48817.5,
      "kind": "sup",
      "label": "Dec 24 pullback low 48,817.5: taken 03:45 UTC Dec 26",
      "major": false,
-     "dead": true
+     "dead": true,
+     "deg": "mid"
     },
     {
      "p": 48720,
      "kind": "sup",
      "label": "Main level 48,720",
-     "major": true
+     "major": true,
+     "deg": "mid"
     },
     {
      "p": 48637.7,
      "kind": "sup",
      "label": "A of (4) low",
-     "major": true
+     "major": true,
+     "deg": "mid"
     },
     {
      "p": 48387.5,
      "kind": "res",
      "label": "Old wave 3 high (10:30 UTC Dec 24): taken",
      "major": false,
-     "dead": true
+     "dead": true,
+     "deg": "mid"
     },
     {
      "p": 48385,
      "kind": "fib",
      "label": "Wave 4 = 0.5 of wave 3",
-     "dead": true
+     "dead": true,
+     "deg": "mid"
     },
     {
      "p": 48368,
      "kind": "fib",
      "label": "0.236 of 44,430–49,584.1",
-     "dead": true
+     "dead": true,
+     "deg": "mid"
     },
     {
      "p": 48288,
      "kind": "sup",
      "label": "Wave 4 low so far (19:00 UTC Dec 24)",
      "major": false,
-     "dead": true
+     "dead": true,
+     "deg": "mid"
     },
     {
      "p": 48278.6,
      "kind": "sup",
      "label": "Dec 9 daily high",
-     "major": true
+     "major": true,
+     "deg": "mid"
     },
     {
      "p": 48256,
      "kind": "sup",
      "label": "Wave 4 low so far (22:30 UTC)",
      "major": false,
-     "dead": true
+     "dead": true,
+     "deg": "mid"
     },
     {
      "p": 48175.6,
      "kind": "inv",
-     "label": "Top in at 50,666.5 on a 1H close below"
+     "label": "Top in at 50,666.5 on a 1H close below",
+     "deg": "mid"
     },
     {
      "p": 48026,
      "kind": "fib",
      "label": "Wave 4 = 0.5 of 46,103.3–49,948",
-     "dead": true
+     "dead": true,
+     "deg": "mid"
     },
     {
      "p": 48019.4,
      "kind": "sup",
      "label": "21:00 UTC 1H close (wave 3 confirm)",
      "major": false,
-     "dead": true
+     "dead": true,
+     "deg": "mid"
     },
     {
      "p": 47615,
      "kind": "fib",
      "label": "Wave 2 = 0.382 (passed)",
-     "dead": true
+     "dead": true,
+     "deg": "mid"
     },
     {
      "p": 47458.5,
      "kind": "sup",
      "label": "Old wave 1 top",
-     "major": true
+     "major": true,
+     "deg": "small"
     },
     {
      "p": 47422.3,
      "kind": "res",
      "label": "Lower high 13:00 UTC: taken 21:00 UTC",
      "major": false,
-     "dead": true
+     "dead": true,
+     "deg": "mid"
     },
     {
      "p": 47366,
      "kind": "sup",
      "label": "Top-in trigger: 1H close below",
-     "major": true
+     "major": true,
+     "deg": "mid"
     },
     {
      "p": 47210.1,
      "kind": "sup",
      "label": "Dip low so far (01:00 UTC Dec 23)",
      "major": false,
-     "dead": true
+     "dead": true,
+     "deg": "mid"
     },
     {
      "p": 47007,
      "kind": "fib",
      "label": "Wave 2 = 0.5: lost 13:30 UTC (15m close 46,863.9)",
-     "dead": true
+     "dead": true,
+     "deg": "mid"
     },
     {
      "p": 46763.2,
      "kind": "sup",
      "label": "13:45 UTC low: broken 14:15 UTC",
      "major": false,
-     "dead": true
+     "dead": true,
+     "deg": "mid"
     },
     {
      "p": 46703,
      "kind": "sup",
      "label": "C box bottom",
-     "major": true
+     "major": true,
+     "deg": "mid"
     },
     {
      "p": 46680,
      "kind": "res",
      "label": "Bull/bear pivot",
-     "major": true
+     "major": true,
+     "deg": "mid"
     },
     {
      "p": 46474,
      "kind": "sup",
      "label": "(1) top",
-     "major": true
+     "major": true,
+     "deg": "mid"
     },
     {
      "p": 46399,
      "kind": "fib",
      "label": "Wave 2 = 0.618: lost 14:30 UTC Dec 23",
-     "dead": true
+     "dead": true,
+     "deg": "mid"
     },
     {
      "p": 46120,
      "kind": "res",
      "label": "Old add trigger: cleared 20:15 UTC",
      "major": false,
-     "dead": true
+     "dead": true,
+     "deg": "mid"
     },
     {
      "p": 46103.3,
      "kind": "sup",
      "label": "2 of (3) low",
-     "major": false
+     "major": false,
+     "deg": "small"
     },
     {
      "p": 46474,
      "kind": "inv",
-     "label": "(4) can't close below the (1) top"
+     "label": "(4) can't close below the (1) top",
+     "deg": "mid"
     },
     {
      "p": 46064,
      "kind": "fib",
      "label": "Wave 2 = 0.382",
-     "dead": true
+     "dead": true,
+     "deg": "mid"
     },
     {
      "p": 45852.4,
      "kind": "res",
      "label": "Old wave 2 low · broken 22:30 UTC",
      "major": false,
-     "dead": true
+     "dead": true,
+     "deg": "small"
     },
     {
      "p": 45683.5,
      "kind": "sup",
      "label": "Old wave 2 low 22:45 UTC (broken)",
      "major": false,
-     "dead": true
+     "dead": true,
+     "deg": "mid"
     },
     {
      "p": 45632.8,
      "kind": "fib",
      "label": "Wave 2 = 0.5 · zone top",
-     "dead": true
+     "dead": true,
+     "deg": "mid"
     },
     {
      "p": 45533,
      "kind": "fib",
      "label": "Wave 2 = 0.786 of 44,430–49,584.1",
-     "dead": true
+     "dead": true,
+     "deg": "mid"
     },
     {
      "p": 45350,
      "kind": "sup",
      "label": "Wave 3 base · stop for adds",
      "major": true,
-     "dead": true
+     "dead": true,
+     "deg": "mid"
     },
     {
      "p": 45201.9,
      "kind": "fib",
      "label": "Wave 2 = 0.618",
-     "dead": true
+     "dead": true,
+     "deg": "mid"
     },
     {
      "p": 45133,
      "kind": "fib",
      "label": "Wave 2 zone low (MCO)",
-     "dead": true
+     "dead": true,
+     "deg": "mid"
     },
     {
      "p": 44791.6,
      "kind": "inv",
      "label": "Diagonal alt died: broken 14:30 UTC, reclaimed 14:45 UTC",
-     "dead": true
+     "dead": true,
+     "deg": "mid"
     },
     {
      "p": 44641.4,
      "kind": "sup",
      "label": "Wave 2 low 44,641.4 (14:45 UTC)",
      "major": false,
-     "dead": true
+     "dead": true,
+     "deg": "mid"
     },
     {
      "p": 44588.5,
      "kind": "fib",
      "label": "Wave 2 = 0.786",
-     "dead": true
+     "dead": true,
+     "deg": "mid"
     },
     {
      "p": 44430,
      "kind": "inv",
      "label": "Wave 1 start: count wrong below",
-     "dead": true
+     "dead": true,
+     "deg": "small"
     },
     {
      "p": 43807.1,
      "kind": "inv",
-     "label": "Count dies (2)"
+     "label": "Count dies (2)",
+     "deg": "mid"
     },
     {
      "p": 42482.4,
      "kind": "inv",
-     "label": "Hard inval (B)"
+     "label": "Hard inval (B)",
+     "deg": "big"
     },
     {
      "kind": "inv",
      "p": 51145.0,
-     "label": "Not a B wave on a 1H hold above"
+     "label": "B max / invalidation (1H hold above)",
+     "deg": "mid"
     },
     {
      "kind": "inv",
      "p": 48930.7,
-     "label": "(c) of B dies below the (b) low"
+     "label": "(c) of B dies below the (b) low",
+     "deg": "small"
     }
    ],
    "plan_lines": [],
@@ -1603,65 +1661,76 @@
       "kind": "res",
       "p": 50286.6,
       "label": "High 22:00 UTC Dec 25",
-      "major": true
+      "major": true,
+      "deg": "mid"
      },
      {
       "kind": "res",
       "p": 49716.4,
       "label": "(a) of B top",
-      "major": true
+      "major": true,
+      "deg": "small"
      },
      {
       "kind": "res",
       "p": 49528.6,
       "label": "High 14:00 UTC Dec 26",
-      "major": true
+      "major": true,
+      "deg": "small"
      },
      {
       "kind": "res",
       "p": 49450.0,
       "label": "Range top (49,447.4 at 01:10 UTC)",
-      "major": true
+      "major": true,
+      "deg": "small"
      },
      {
       "kind": "sup",
       "p": 49103.4,
       "label": "Range low (03:40 UTC)",
-      "major": true
+      "major": true,
+      "deg": "small"
      },
      {
       "kind": "sup",
       "p": 48930.7,
       "label": "(b) of B low",
-      "major": true
+      "major": true,
+      "deg": "small"
      },
      {
       "kind": "sup",
       "p": 48637.7,
       "label": "A of (4) low",
-      "major": true
+      "major": true,
+      "deg": "mid"
      },
      {
       "kind": "res",
       "p": 50666.5,
       "label": "(3) top: hold above favors (5), rejection favors B",
-      "major": true
+      "major": true,
+      "deg": "mid"
      },
      {
       "kind": "res",
       "p": 51145.0,
       "label": "B top zone high",
-      "major": true
+      "major": true,
+      "deg": "small"
      },
      {
       "kind": "inv",
       "p": 48930.7,
-      "label": "(c) of B dies below the (b) low"
+      "label": "(c) of B dies below the (b) low",
+      "deg": "small"
      },
      {
       "kind": "inv",
       "p": 51145.0,
-      "label": "Not a B wave on a 1H hold above"
+      "label": "B max / invalidation (1H hold above)",
+      "deg": "mid"
      }
     ],
     "scalp_lines": [
@@ -1933,40 +2002,47 @@
       "kind": "res",
       "p": 51075.5,
       "label": "A top",
-      "major": true
+      "major": true,
+      "deg": "big"
      },
      {
       "kind": "res",
       "p": 50666.5,
       "label": "(3) top",
-      "major": true
+      "major": true,
+      "deg": "mid"
      },
      {
       "kind": "sup",
       "p": 48637.7,
       "label": "A of (4) low",
-      "major": true
+      "major": true,
+      "deg": "mid"
      },
      {
       "kind": "sup",
       "p": 46474,
       "label": "(1) top",
-      "major": true
+      "major": true,
+      "deg": "mid"
      },
      {
       "kind": "inv",
       "p": 51145,
-      "label": "Not a B wave above (1H hold)"
+      "label": "B max / invalidation (1H hold above)",
+      "deg": "mid"
      },
      {
       "kind": "inv",
       "p": 46474,
-      "label": "(4) can’t close below the (1) top"
+      "label": "(4) can’t close below the (1) top",
+      "deg": "mid"
      },
      {
       "kind": "inv",
       "p": 42482.4,
-      "label": "Count dies below B"
+      "label": "Count dies below B",
+      "deg": "big"
      }
     ],
     "big_zones": [],
@@ -2130,7 +2206,29 @@
        }
       ]
      }
-    ]
+    ],
+    "fib": {
+     "wave": "B",
+     "deg": "mid",
+     "levels": [
+      {
+       "r": "61.8%",
+       "p": 49891.5
+      },
+      {
+       "r": "78.6%",
+       "p": 50232.3
+      },
+      {
+       "r": "90%",
+       "p": 50463.6
+      },
+      {
+       "r": "100% (flat)",
+       "p": 50666.5
+      }
+     ]
+    }
    }
   },
   "ETHUSDT": {
@@ -2315,252 +2413,292 @@
     {
      "p": 1788,
      "kind": "fib",
-     "label": "C = 1.618 A"
+     "label": "C = 1.618 A",
+     "deg": "mid"
     },
     {
      "p": 1746,
      "kind": "fib",
-     "label": "(3) 1.618 ext"
+     "label": "(3) 1.618 ext",
+     "deg": "mid"
     },
     {
      "p": 1690,
      "kind": "res",
      "label": "MCO box top",
      "major": false,
-     "dead": true
+     "dead": true,
+     "deg": "mid"
     },
     {
      "p": 1667,
      "kind": "fib",
-     "label": "(5) target (low end)"
+     "label": "(5) target (low end)",
+     "deg": "mid"
     },
     {
      "p": 1624.76,
      "kind": "res",
      "label": "(3) top",
-     "major": true
+     "major": true,
+     "deg": "mid"
     },
     {
      "p": 1619.3,
      "kind": "fib",
      "label": "(3) = (1): traded 10:30 UTC Dec 25 (1,624.76)",
-     "dead": true
+     "dead": true,
+     "deg": "mid"
     },
     {
      "p": 1603.65,
      "kind": "sup",
      "label": "Old high 1,603.65",
-     "major": true
+     "major": true,
+     "deg": "mid"
     },
     {
      "p": 1602.9,
      "kind": "fib",
      "label": "C = A: tagged 15:00 UTC Dec 24",
-     "dead": true
+     "dead": true,
+     "deg": "mid"
     },
     {
      "p": 1589.38,
      "kind": "res",
      "label": "1 of (3) top",
-     "major": true
+     "major": true,
+     "deg": "small"
     },
     {
      "p": 1583.7,
      "kind": "res",
      "label": "Lower high: taken 15:00 UTC",
      "major": false,
-     "dead": true
+     "dead": true,
+     "deg": "mid"
     },
     {
      "p": 1573.59,
      "kind": "sup",
      "label": "Old high: taken, now support",
      "major": true,
-     "dead": true
+     "dead": true,
+     "deg": "mid"
     },
     {
      "p": 1573,
      "kind": "res",
      "label": "Wave 3 high so far (22:15 UTC)",
      "major": false,
-     "dead": true
+     "dead": true,
+     "deg": "mid"
     },
     {
      "p": 1557.54,
      "kind": "res",
      "label": "Range top: lost 18:00 UTC Dec 24",
      "major": true,
-     "dead": true
+     "dead": true,
+     "deg": "mid"
     },
     {
      "p": 1552.46,
      "kind": "sup",
      "label": "Pullback low so far (18:15 UTC Dec 24), tested 1,552",
      "major": false,
-     "dead": true
+     "dead": true,
+     "deg": "mid"
     },
     {
      "p": 1552,
      "kind": "res",
      "label": "1H closed 1,545.43 under (18:00 UTC Dec 24); resistance again",
      "major": true,
-     "dead": true
+     "dead": true,
+     "deg": "mid"
     },
     {
      "p": 1549,
      "kind": "res",
      "label": "Wave 3 high so far (06:15 UTC Dec 24)",
      "major": false,
-     "dead": true
+     "dead": true,
+     "deg": "mid"
     },
     {
      "p": 1541.38,
      "kind": "sup",
      "label": "A top",
-     "major": true
+     "major": true,
+     "deg": "big"
     },
     {
      "p": 1538.67,
      "kind": "sup",
      "label": "22:00 UTC Dec 23 high: taken 05:15 UTC Dec 24, now support",
      "major": false,
-     "dead": true
+     "dead": true,
+     "deg": "mid"
     },
     {
      "p": 1535,
      "kind": "sup",
      "label": "Pullback low so far (19:00 UTC Dec 24)",
      "major": false,
-     "dead": true
+     "dead": true,
+     "deg": "mid"
     },
     {
      "p": 1530.2,
      "kind": "sup",
      "label": "(4) a low: swept 14:00 UTC; retaken 22:00 UTC",
      "major": true,
-     "dead": true
+     "dead": true,
+     "deg": "mid"
     },
     {
      "p": 1528.7,
      "kind": "fib",
      "label": "0.618 of 1,482.37–1,603.65",
-     "dead": true
+     "dead": true,
+     "deg": "mid"
     },
     {
      "p": 1522.5,
      "kind": "fib",
      "label": "Pivot: reclaimed 20:00 UTC (1H close 1,524.68)",
-     "dead": true
+     "dead": true,
+     "deg": "mid"
     },
     {
      "p": 1514.01,
      "kind": "sup",
      "label": "(4) low 14:00 UTC · swept",
      "major": false,
-     "dead": true
+     "dead": true,
+     "deg": "mid"
     },
     {
      "p": 1508.49,
      "kind": "sup",
      "label": "(1) top",
-     "major": true
+     "major": true,
+     "deg": "mid"
     },
     {
      "p": 1503.55,
      "kind": "sup",
      "label": "13:45 UTC low (swept 1,504.89)",
      "major": false,
-     "dead": true
+     "dead": true,
+     "deg": "mid"
     },
     {
      "p": 1501.9,
      "kind": "fib",
      "label": "Wave 2 0.5 retrace",
-     "dead": true
+     "dead": true,
+     "deg": "mid"
     },
     {
      "p": 1495.32,
      "kind": "res",
      "label": "Diagonal rule: broken 02:30 UTC",
      "major": false,
-     "dead": true
+     "dead": true,
+     "deg": "mid"
     },
     {
      "p": 1492.25,
      "kind": "sup",
      "label": "Old wave 2 low 02:30 UTC (broken)",
      "major": false,
-     "dead": true
+     "dead": true,
+     "deg": "mid"
     },
     {
      "p": 1482.37,
      "kind": "inv",
      "label": "Wave (iii) invalid below (ii) low",
-     "dead": true
+     "dead": true,
+     "deg": "small"
     },
     {
      "p": 1481.3,
      "kind": "fib",
      "label": "Wave 2 0.618 · bear trigger (4H close)",
-     "dead": true
+     "dead": true,
+     "deg": "mid"
     },
     {
      "p": 1475,
      "kind": "sup",
      "label": "Wave 3 base · stop for adds",
      "major": true,
-     "dead": true
+     "dead": true,
+     "deg": "mid"
     },
     {
      "p": 1468.8,
      "kind": "sup",
      "label": "Wave 2 low 1,468.8 (14:30 UTC)",
      "major": false,
-     "dead": true
+     "dead": true,
+     "deg": "mid"
     },
     {
      "p": 1451.9,
      "kind": "fib",
      "label": "Wave 2 0.786",
-     "dead": true
+     "dead": true,
+     "deg": "mid"
     },
     {
      "p": 1508.49,
      "kind": "inv",
-     "label": "(4) can't close below the (1) top"
+     "label": "(4) can't close below the (1) top",
+     "deg": "mid"
     },
     {
      "p": 1414.43,
      "kind": "inv",
-     "label": "Count dies (2)"
+     "label": "Count dies (2)",
+     "deg": "mid"
     },
     {
      "p": 1303.65,
      "kind": "inv",
-     "label": "Hard inval (B)"
+     "label": "Hard inval (B)",
+     "deg": "big"
     },
     {
      "p": 1556.1,
      "kind": "fib",
      "label": "Wave 4 = 0.382 of wave 3",
-     "dead": true
+     "dead": true,
+     "deg": "mid"
     },
     {
      "p": 1513.7,
      "kind": "fib",
      "label": "Wave 4 = 0.618 of wave 3",
-     "dead": true
+     "dead": true,
+     "deg": "mid"
     },
     {
      "kind": "inv",
      "p": 1642.0,
-     "label": "Not a B wave above (1H close): wave (5) under way"
+     "label": "B max / invalidation (1H close above)",
+     "deg": "mid"
     },
     {
      "kind": "sup",
      "p": 1551,
      "label": "A of (4) low",
-     "major": true
+     "major": true,
+     "deg": "mid"
     }
    ],
    "plan_lines": [],
@@ -2988,70 +3126,82 @@
       "kind": "res",
       "p": 1624.76,
       "label": "(3) top",
-      "major": true
+      "major": true,
+      "deg": "mid"
      },
      {
       "kind": "res",
       "p": 1604.04,
       "label": "High 1,604 (Dec 25)",
-      "major": true
+      "major": true,
+      "deg": "small"
      },
      {
       "kind": "res",
       "p": 1590.98,
       "label": "(a) of B high (18:05 UTC Dec 26)",
-      "major": true
+      "major": true,
+      "deg": "small"
      },
      {
       "kind": "res",
       "p": 1583.99,
       "label": "High 02:00 UTC Dec 27",
-      "major": true
+      "major": true,
+      "deg": "small"
      },
      {
       "kind": "sup",
       "p": 1576.0,
       "label": "Double low 04:25 UTC",
-      "major": true
+      "major": true,
+      "deg": "small"
      },
      {
       "kind": "sup",
       "p": 1573.07,
       "label": "Low 03:00 UTC Dec 27",
-      "major": true
+      "major": true,
+      "deg": "small"
      },
      {
       "kind": "sup",
       "p": 1566.4,
       "label": "(b) of B low",
-      "major": true
+      "major": true,
+      "deg": "small"
      },
      {
       "kind": "sup",
       "p": 1555.1,
       "label": "Low 10:05 UTC Dec 26",
-      "major": true
+      "major": true,
+      "deg": "small"
      },
      {
       "kind": "sup",
       "p": 1551.0,
       "label": "A of (4) low",
-      "major": true
+      "major": true,
+      "deg": "mid"
      },
      {
       "kind": "inv",
       "p": 1566.4,
-      "label": "(c) of B dies below the (b) low"
+      "label": "(c) of B dies below the (b) low",
+      "deg": "small"
      },
      {
       "kind": "inv",
       "p": 1642.0,
-      "label": "Not a B wave above (1H close)"
+      "label": "B max / invalidation (1H close above)",
+      "deg": "mid"
      },
      {
       "kind": "inv",
       "p": 1573.07,
-      "label": "Wave iii of (c) dies below the ii low"
+      "label": "Wave iii of (c) dies below the ii low",
+      "deg": "small"
      }
     ],
     "scalp_lines": [
@@ -3246,40 +3396,47 @@
       "kind": "res",
       "p": 1624.76,
       "label": "(3) top",
-      "major": true
+      "major": true,
+      "deg": "mid"
      },
      {
       "kind": "res",
       "p": 1541.38,
       "label": "A top",
-      "major": true
+      "major": true,
+      "deg": "big"
      },
      {
       "kind": "sup",
       "p": 1551,
       "label": "A of (4) low",
-      "major": true
+      "major": true,
+      "deg": "mid"
      },
      {
       "kind": "sup",
       "p": 1508.49,
       "label": "(1) top",
-      "major": true
+      "major": true,
+      "deg": "mid"
      },
      {
       "kind": "inv",
       "p": 1642,
-      "label": "Not a B wave above (1H close)"
+      "label": "B max / invalidation (1H close above)",
+      "deg": "mid"
      },
      {
       "kind": "inv",
       "p": 1508.49,
-      "label": "(4) can’t close below the (1) top"
+      "label": "(4) can’t close below the (1) top",
+      "deg": "mid"
      },
      {
       "kind": "inv",
       "p": 1303.65,
-      "label": "Count dies below B"
+      "label": "Count dies below B",
+      "deg": "big"
      }
     ],
     "big_zones": [],
@@ -3401,7 +3558,29 @@
        }
       ]
      }
-    ]
+    ],
+    "fib": {
+     "wave": "B",
+     "deg": "mid",
+     "levels": [
+      {
+       "r": "61.8%",
+       "p": 1596.58
+      },
+      {
+       "r": "78.6%",
+       "p": 1608.98
+      },
+      {
+       "r": "90%",
+       "p": 1617.38
+      },
+      {
+       "r": "100% (flat)",
+       "p": 1624.76
+      }
+     ]
+    }
    }
   },
   "SOLUSDT": {
@@ -3590,85 +3769,100 @@
     {
      "p": 71.512,
      "kind": "fib",
-     "label": "C = 1.618 A"
+     "label": "C = 1.618 A",
+     "deg": "mid"
     },
     {
      "p": 69.02,
      "kind": "res",
      "label": "5-wave 0.236 retrace",
-     "major": false
+     "major": false,
+     "deg": "mid"
     },
     {
      "p": 64.417,
      "kind": "fib",
-     "label": "C = A"
+     "label": "C = A",
+     "deg": "mid"
     },
     {
      "p": 63.854,
      "kind": "fib",
-     "label": "(3) = 1.618 (1)"
+     "label": "(3) = 1.618 (1)",
+     "deg": "mid"
     },
     {
      "p": 63.23,
      "kind": "res",
      "label": "A top · resistance",
-     "major": true
+     "major": true,
+     "deg": "big"
     },
     {
      "p": 62.649,
      "kind": "res",
      "label": "(iii) high so far (Dec 25)",
-     "major": true
+     "major": true,
+     "deg": "mid"
     },
     {
      "p": 60.329,
      "kind": "res",
      "label": "3 of (3) high so far (20:00 UTC 4H Dec 22)",
      "major": false,
-     "dead": true
+     "dead": true,
+     "deg": "mid"
     },
     {
      "p": 58.633,
      "kind": "sup",
      "label": "(1) top · support",
-     "major": true
+     "major": true,
+     "deg": "mid"
     },
     {
      "p": 57.645,
      "kind": "fib",
-     "label": "(3) 0.5 retrace"
+     "label": "(3) 0.5 retrace",
+     "deg": "mid"
     },
     {
      "p": 56.45,
      "kind": "sup",
      "label": "Wave 2 of (3) low",
-     "major": true
+     "major": true,
+     "deg": "small"
     },
     {
      "p": 54.636,
      "kind": "inv",
-     "label": "Count dies ((2) low)"
+     "label": "Count dies ((2) low)",
+     "deg": "mid"
     },
     {
      "p": 52.936,
      "kind": "inv",
-     "label": "Hard inval (B)"
+     "label": "Hard inval (B)",
+     "deg": "big"
     },
     {
      "p": 51.749,
      "kind": "sup",
      "label": "Wave 5 low",
-     "major": true
+     "major": true,
+     "deg": "big"
     },
     {
      "p": 57.884,
      "kind": "inv",
-     "label": "(iii) read dies below the (ii) low"
+     "label": "(iii) invalidation: dies below the (ii) low",
+     "deg": "small"
     },
     {
      "p": 59.55,
      "kind": "inv",
-     "label": "First warning: 4H close below"
+     "label": "First warning: 4H close below",
+     "deg": "mid"
     }
    ],
    "plan_lines": [],
@@ -3961,7 +4155,25 @@
        }
       ]
      }
-    ]
+    ],
+    "fib": {
+     "wave": "(iii)",
+     "deg": "small",
+     "levels": [
+      {
+       "r": "1.0×(i)",
+       "p": 63.9
+      },
+      {
+       "r": "1.272×(i)",
+       "p": 65.53
+      },
+      {
+       "r": "1.618×(i)",
+       "p": 67.62
+      }
+     ]
+    }
    },
    "htf": {
     "waves": [
@@ -4305,103 +4517,120 @@
     {
      "p": 1.0202,
      "kind": "fib",
-     "label": "C = 1.618 A"
+     "label": "C = 1.618 A",
+     "deg": "mid"
     },
     {
      "p": 0.9035,
      "kind": "fib",
-     "label": "C = A"
+     "label": "C = A",
+     "deg": "mid"
     },
     {
      "p": 0.8944,
      "kind": "res",
      "label": "5-wave 0.236 retrace",
-     "major": false
+     "major": false,
+     "deg": "mid"
     },
     {
      "p": 0.8593,
      "kind": "res",
      "label": "Nov 20 low · now resistance",
-     "major": false
+     "major": false,
+     "deg": "mid"
     },
     {
      "p": 0.8341,
      "kind": "res",
      "label": "A top · resistance",
-     "major": true
+     "major": true,
+     "deg": "big"
     },
     {
      "p": 0.8254,
      "kind": "fib",
      "label": "(3) = (1)",
-     "dead": true
+     "dead": true,
+     "deg": "mid"
     },
     {
      "p": 0.8326,
      "kind": "res",
      "label": "iii high so far (Dec 25)",
-     "major": true
+     "major": true,
+     "deg": "small"
     },
     {
      "p": 0.8025,
      "kind": "sup",
      "label": "(1) top · support",
-     "major": true
+     "major": true,
+     "deg": "mid"
     },
     {
      "p": 0.7783,
      "kind": "res",
      "label": "Bounce high 20:00 UTC 4H Dec 22",
      "major": false,
-     "dead": true
+     "dead": true,
+     "deg": "mid"
     },
     {
      "p": 0.77,
      "kind": "res",
      "label": "Bull trigger: 4H close above",
      "major": true,
-     "dead": true
+     "dead": true,
+     "deg": "mid"
     },
     {
      "p": 0.7479,
      "kind": "res",
      "label": "Old (2) low: broken Dec 21, reclaimed 20:00 UTC 4H Dec 22",
      "major": false,
-     "dead": true
+     "dead": true,
+     "deg": "mid"
     },
     {
      "p": 0.7458,
      "kind": "sup",
      "label": "Low 0.7458 (Dec 21)",
      "major": false,
-     "dead": true
+     "dead": true,
+     "deg": "mid"
     },
     {
      "p": 0.7349,
      "kind": "sup",
      "label": "(2) low",
-     "major": true
+     "major": true,
+     "deg": "mid"
     },
     {
      "p": 0.7147,
      "kind": "inv",
-     "label": "Hard inval (B)"
+     "label": "Hard inval (B)",
+     "deg": "big"
     },
     {
      "p": 0.6453,
      "kind": "sup",
      "label": "Wave 5 low",
-     "major": true
+     "major": true,
+     "deg": "big"
     },
     {
      "p": 0.8013,
      "kind": "inv",
-     "label": "iv dies below the i top (4H close)"
+     "label": "v invalidation: 4H close below the i top",
+     "deg": "small"
     },
     {
      "p": 0.7349,
      "kind": "inv",
-     "label": "Count line: (2) low"
+     "label": "Count line: (2) low",
+     "deg": "mid"
     }
    ],
    "plan_lines": [],
@@ -4673,7 +4902,21 @@
        }
       ]
      }
-    ]
+    ],
+    "fib": {
+     "wave": "v",
+     "deg": "small",
+     "levels": [
+      {
+       "r": "0.618×i",
+       "p": 0.8379
+      },
+      {
+       "r": "1.0×i",
+       "p": 0.8633
+      }
+     ]
+    }
    },
    "htf": {
     "waves": [
@@ -4845,7 +5088,7 @@
    ],
    "tf0": "1D",
    "tv": "BITGET:XAUUSDT.P",
-   "headline": "Gold: (5) of C down is running as i 3,644.94, ii 3,751.39, iii 3,574.02, iv 3,667 (likely done); v targets 3,410–3,349. Wrong above 3,751.39; bear count dies above 3,855.87.",
+   "headline": "Gold: (5) of C down is running as i 3,644.94, ii 3,751.39, iii 3,574.02, iv 3,667 (likely done); v targets 3,536.6 (0.618 × i), max 3,489.6 (v can’t be longer than iii; a drop past it means iii is mislabelled). Wrong above 3,751.39; bear count dies above 3,855.87.",
    "bias": "Bearish while below 3,855.87. Now 3,656.76 (08:20 UTC Dec 24; the 04:00 UTC 4H closed 3,661.6, high 3,666.23, still under 3,695.1 and the 3,725–3,750 short zone) after the 3,574.02 low (Dec 22). Above 3,855.87, the bull alternate (C ended at 3,433.58) takes over.",
    "keys": [
     {
@@ -4957,74 +5200,94 @@
      "p": 4154.98,
      "kind": "res",
      "label": "(2) high",
-     "major": true
+     "major": true,
+     "deg": "mid"
     },
     {
      "p": 3880.67,
      "kind": "res",
      "label": "(1) low · (4) can't reach it",
-     "major": true
+     "major": true,
+     "deg": "mid"
     },
     {
      "p": 3855.87,
      "kind": "inv",
-     "label": "Bear count dies ((4) high)"
+     "label": "Bear count dies ((4) high)",
+     "deg": "mid"
     },
     {
      "p": 3751.39,
      "kind": "res",
      "label": "ii high · short zone",
-     "major": true
+     "major": true,
+     "deg": "small"
     },
     {
      "p": 3724.14,
      "kind": "res",
      "label": "Dec 17 bounce high",
-     "major": false
+     "major": false,
+     "deg": "mid"
     },
     {
      "p": 3618.53,
      "kind": "sup",
      "label": "Dec 16 low",
-     "major": false
+     "major": false,
+     "deg": "mid"
     },
     {
      "p": 3593.81,
      "kind": "sup",
      "label": "Dec 2–3 lows · alt (2) zone",
-     "major": true
+     "major": true,
+     "deg": "mid"
     },
     {
      "p": 3507.17,
      "kind": "sup",
      "label": "Nov 20 low",
-     "major": false
+     "major": false,
+     "deg": "mid"
     },
     {
      "p": 3433.58,
      "kind": "sup",
      "label": "(3) low",
-     "major": true
+     "major": true,
+     "deg": "mid"
     },
     {
      "p": 3410.0,
      "kind": "fib",
-     "label": "(5) = 0.618 (3)"
+     "label": "(5) = 0.618 (3)",
+     "deg": "mid",
+     "dead": true
     },
     {
      "p": 3349.0,
      "kind": "fib",
-     "label": "(5) = 0.618 (1)"
+     "label": "(5) = 0.618 (1)",
+     "deg": "mid"
     },
     {
      "p": 3134.5,
      "kind": "fib",
-     "label": "(5) floor: can't be longer than (3)"
+     "label": "(5) floor: can't be longer than (3)",
+     "deg": "mid"
     },
     {
      "p": 3751.39,
      "kind": "inv",
-     "label": "Wave v read wrong above (ii high)"
+     "label": "Wave v read wrong above (ii high)",
+     "deg": "small"
+    },
+    {
+     "kind": "inv",
+     "p": 3489.63,
+     "label": "v max: can't be longer than iii (3,489.6)",
+     "deg": "small"
     }
    ],
    "plan_lines": [],
@@ -5181,7 +5444,7 @@
     "proj": [
      {
       "k": 1.5,
-      "p": 3410,
+      "p": 3536.6,
       "label": "v = end of (5)",
       "pos": "below",
       "deg": "small"
@@ -5203,9 +5466,9 @@
      {
       "k1": 1,
       "k2": 2.2,
-      "from": 3349,
-      "to": 3410,
-      "label": "v 3,410–3,349",
+      "from": 3536.6,
+      "to": 3489.63,
+      "label": "v 3,536.6–3,489.6 (max)",
       "deg": "small"
      }
     ],
@@ -5224,7 +5487,17 @@
        }
       ]
      }
-    ]
+    ],
+    "fib": {
+     "wave": "v",
+     "deg": "small",
+     "levels": [
+      {
+       "r": "0.618×i",
+       "p": 3536.6
+      }
+     ]
+    }
    },
    "htf": {
     "waves": [

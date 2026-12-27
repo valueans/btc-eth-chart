@@ -121,9 +121,9 @@ table.tr small{display:block;color:var(--mute);font-size:12px}
 <div class="wrap"><div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit" aria-label="Fit whole chart">Fit</button></div></div>
 <div id="chart"><div id="lw" aria-label="Price chart with wave counts and levels"></div><canvas id="ov"></canvas><div id="ohlc"></div><span id="probe"></span></div>
 <div class="wrap">
- <div class="legend wl"><b>Waves:</b>
-  <span><i style="background:var(--wbig)"></i>Big picture (1W/1D)</span><span><i style="background:var(--wmid)"></i>Swing (4H/1H)</span>
-  <span><i style="background:var(--wsmall)"></i>Small waves (15m and below)</span><span><i style="background:repeating-linear-gradient(90deg,var(--dn) 0 4px,transparent 4px 7px)"></i>Red dashed = alternate if the main count breaks</span>
+ <div class="legend wl"><b>Degree colours (waves, Fib, invalidation, stops, targets):</b>
+  <span><i style="background:var(--wbig)"></i>1D = big picture (1W/1D)</span><span><i style="background:var(--wmid)"></i>4H = swing (4H/1H)</span>
+  <span><i style="background:var(--wsmall)"></i>15m = small (15m and below)</span><span><i style="background:repeating-linear-gradient(90deg,var(--dn) 0 4px,transparent 4px 7px)"></i>Red dashed = alternate if the main count breaks</span>
  </div>
  <div class="legend">
   <span><i style="background:var(--res)"></i>Resistance</span><span><i style="background:var(--sup)"></i>Support</span>
@@ -161,7 +161,7 @@ table.tr small{display:block;color:var(--mute);font-size:12px}
 </div>
 
 <script src="lw.js?v=423"></script>
-<script src="app.js?v=42"></script>
+<script src="app.js?v=43"></script>
 <script src="trades.js?v=2"></script>
 </body>
 </html>
