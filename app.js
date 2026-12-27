@@ -238,7 +238,7 @@ function fit(){
  const i5=hiTF()?-1:(a.fit_from||'5')==='all'?-1:a.waves.map(x=>x.label).lastIndexOf(a.fit_from||'5');
  const w=a.waves.filter((x,i)=>x.t>=grid.t0&&i>=i5).map(x=>idx(x.t));const first=w.length?Math.min(...w)-10:n-cap;
  const from=Math.max(-1,Math.max(n-cap,first));
- e=Math.min(e,n+Math.max(10,Math.round((n-from)*0.22)));
+ e=Math.min(e,n+Math.max(10,Math.round((n-from)*(HTF()?0.45:0.22))));
  chart.priceScale('right').applyOptions({autoScale:true});
  chart.timeScale().setVisibleLogicalRange({from,to:e});dirty=true;
 }
