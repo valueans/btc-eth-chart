@@ -50,9 +50,9 @@ function asset0(){const a=A.assets[st.sym];if(HTF()&&a.htf)return {...a,...a.htf
 // One shared scenario per coin (a.sc): the same projected points, target zones and alternates on every timeframe.
 // Points are placed k steps to the right of the last candle, so the path keeps its shape at any zoom.
 function asset(){const o=asset0(),sc=A.assets[st.sym].sc;if(!sc)return o;const b=bars(st.sym,st.tf);if(!b.length)return o;
- const step=STEP[st.tf]||9e5,G=HTF()?({'1W':2,'1D':3,'4H':5}[st.tf]||3):Math.max(5,Math.round(Math.min(b.length,600)*0.05)),L=b[b.length-1].t,T=k=>L+Math.round(k*G)*step;
+ const step=STEP[st.tf]||9e5,G=HTF()?({'1W':2,'1D':3,'4H':5}[st.tf]||3):({'5m':48,'1m':90}[st.tf]||Math.max(5,Math.round(Math.min(b.length,600)*0.05))),L=b[b.length-1].t,T=k=>L+Math.round(k*G)*step;
  const lv=x=>(!x.tfs||x.tfs.includes(st.tf))&&(!LTF()||x.tfs||x.k<=2)&&(!x.sub||((SCTF()||!hiTF())&&degOn('mid')))&&(!x.big||hiTF()||degOn('big'))&&(degOn(PD(x))||(x.also&&degOn(x.also)));
-      const bl=x=>!degOn(PD(x))&&x.also&&x.blabel?{...x,label:x.blabel}:x;
+      const bl=x=>!degOn(PD(x))&&x.also&&x.blabel?{...x,label:x.blabel}:(x.tfl&&x.tfl[st.tf]?{...x,label:x.tfl[st.tf]}:x);
  return {...o,fibs:((f)=>f&&degOn(f.deg)?f:null)((sc.fib_tf&&sc.fib_tf[st.tf])||sc.fib),projection:sc.proj.filter(lv).map(bl).map(q=>({...q,t:T(q.k)})),proj_zones:sc.zones.filter(z=>lv({...z,k:z.k1})).map(z=>({...z,t1:T(z.k1),t2:T(z.k2)})),
   paths:(sc.alts||[]).filter(p=>degOn(p.deg||'mid')).map(p=>({...p,tfs:[st.tf],pts:p.pts.map(q=>({label:'',...q,t:T(q.k)}))}))}}
 const tfsOf=a=>(a&&a.tfs)||['1D','4H','1H','15m'];
