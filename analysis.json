@@ -1,7 +1,11 @@
 {
- "updated": "2026-12-27T05:25:00Z",
+ "updated": "2026-12-27T05:45:00Z",
  "updatedNote": "04:20 UTC Dec 27: BTC 49,318. Wave 5 running from 48,637.7; wave ii of 5 still building in a 48,930.7–49,450 range (lows 49,103.4 held twice, high 49,400 at 04:00 UTC). Next up 49,450 / 49,584.1 / 49,716.4, then 50,286.6. A 1H close under 48,930.7 brings back the deeper wave 4 case; wave 5 dies under 48,637.7. ETH 1,579 (1,573–1,584 range under 1,589). SOL 59.93: the 00:00 UTC 4H closed 59.80, above 59.55. XRP 0.8042: the 00:00 UTC 4H closed 0.8028, above 0.8013, so wave v stays primary after the 0.7969 dip. Gold 3,645 (weekend, flat). No count invalidation broke.",
  "changelog": [
+  {
+   "t": "2026-12-27T05:45:00Z",
+   "text": "One scenario per coin, drawn the same on every timeframe: same target points, zones and labels from 1W to 1m. ETH: B 1,602, C = end of (4) 1,549 (zone 1,563–1,535), (5) 1,667–1,705; alt 30% C to 1,516–1,490. BTC: B 50,450, C = end of (4) 47,430 (zone 48,153–46,703), (5) 51,075–53,087. Wave (4) is labelled A-B-C on every timeframe; (a)(b) only inside B on 1H and below. Removed the stale ETH \"Primary 65%\" path. SOL, XRP, gold: same one-scenario drawing; XRP alt now shows its 35%; XRP iv updated to the 0.7969 low."
+  },
   {
    "t": "2026-12-27T05:25:00Z",
    "text": "Cleaner larger timeframes for BTC and ETH (1W/1D/4H): one count with degree labels only (Top 1-5, A, B, then (1) (2) (3), (4) running, projected (5)), a few key levels, short alternate labels; odds and notes stay in the side panel. Labels no longer overlap. 50,666.5 / 1,624.76 are now labelled (3) on every timeframe, and the current pullback is (4)."
@@ -707,33 +711,35 @@
      "p": 49084.7,
      "label": "a",
      "pos": "below",
-     "deg": "mid"
+     "deg": "mid",
+     "hide": true
     },
     {
      "t": 1798236000000,
      "p": 50286.6,
      "label": "b",
      "pos": "above",
-     "deg": "mid"
+     "deg": "mid",
+     "hide": true
     },
     {
      "t": 1798279200000,
      "p": 48637.7,
-     "label": "a of (4)",
+     "label": "A of (4)",
      "pos": "below",
      "deg": "mid"
     },
     {
      "t": 1798309800000,
      "p": 49716.4,
-     "label": "(a) of b",
+     "label": "(a) of B",
      "pos": "above",
      "deg": "small"
     },
     {
      "t": 1798323900000,
      "p": 48930.7,
-     "label": "(b) of b",
+     "label": "(b) of B",
      "deg": "small",
      "pos": "below"
     }
@@ -1499,7 +1505,7 @@
      {
       "t": 1798279500000,
       "p": 48637.7,
-      "label": "A",
+      "label": "A of (4)",
       "deg": "mid",
       "pos": "below"
      },
@@ -1809,7 +1815,7 @@
      {
       "t": 1798279200000,
       "p": 48637.7,
-      "label": "a",
+      "label": "A of (4)",
       "deg": "mid",
       "pos": "below"
      }
@@ -1943,6 +1949,80 @@
       "from": 55000,
       "to": 56000,
       "label": "Bear view: C top 55–56k"
+     }
+    ]
+   },
+   "sc": {
+    "proj": [
+     {
+      "k": 1,
+      "p": 50450,
+      "label": "B"
+     },
+     {
+      "k": 2,
+      "p": 47430,
+      "label": "C = end of (4)",
+      "pos": "below"
+     },
+     {
+      "k": 4,
+      "p": 53087,
+      "label": "(5)"
+     }
+    ],
+    "zones": [
+     {
+      "k1": 0.6,
+      "k2": 1.4,
+      "from": 50232,
+      "to": 51145,
+      "label": "B top 50,232–51,145"
+     },
+     {
+      "k1": 1.6,
+      "k2": 2.4,
+      "from": 46703,
+      "to": 48153,
+      "label": "C 48,153–46,703"
+     },
+     {
+      "k1": 3.4,
+      "k2": 4.6,
+      "from": 51075.5,
+      "to": 53087,
+      "label": "(5) 51,075–53,087"
+     }
+    ],
+    "alts": [
+     {
+      "name": "Alt 25%: (5) now",
+      "style": "dashed",
+      "color": "fib",
+      "pts": [
+       {
+        "k": 1,
+        "p": 50666.5
+       },
+       {
+        "k": 2.5,
+        "p": 53087
+       }
+      ]
+     },
+     {
+      "name": "Alt 25%: top in",
+      "style": "dashed",
+      "pts": [
+       {
+        "k": 1.5,
+        "p": 47366
+       },
+       {
+        "k": 3,
+        "p": 46103.3
+       }
+      ]
      }
     ]
    }
@@ -2102,9 +2182,23 @@
     {
      "t": 1798258500000,
      "p": 1551,
-     "label": "a of (4)",
+     "label": "A of (4)",
      "pos": "below",
      "deg": "mid"
+    },
+    {
+     "t": 1798308300000,
+     "p": 1590.98,
+     "label": "(a)",
+     "deg": "small",
+     "pos": "above"
+    },
+    {
+     "t": 1798324200000,
+     "p": 1566.4,
+     "label": "(b)",
+     "deg": "small",
+     "pos": "below"
     }
    ],
    "levels": [
@@ -2672,7 +2766,7 @@
      {
       "t": 1798194900000,
       "p": 1624.76,
-      "label": "3",
+      "label": "(3)",
       "deg": "mid",
       "pos": "above"
      },
@@ -2681,19 +2775,21 @@
       "p": 1562.18,
       "label": "a",
       "deg": "small",
-      "pos": "below"
+      "pos": "below",
+      "hide": true
      },
      {
       "t": 1798236900000,
       "p": 1604.04,
       "label": "b",
       "deg": "small",
-      "pos": "above"
+      "pos": "above",
+      "hide": true
      },
      {
       "t": 1798258800000,
       "p": 1551.0,
-      "label": "A",
+      "label": "A of (4)",
       "deg": "mid",
       "pos": "below"
      },
@@ -2954,7 +3050,7 @@
      {
       "t": 1798258500000,
       "p": 1551,
-      "label": "a",
+      "label": "A of (4)",
       "deg": "mid",
       "pos": "below"
      }
@@ -3058,6 +3154,61 @@
       "from": 1718,
       "to": 1752,
       "label": "Bear view: C top 1,720–1,750"
+     }
+    ]
+   },
+   "sc": {
+    "proj": [
+     {
+      "k": 1,
+      "p": 1602,
+      "label": "B"
+     },
+     {
+      "k": 2,
+      "p": 1549,
+      "label": "C = end of (4)",
+      "pos": "below"
+     },
+     {
+      "k": 4,
+      "p": 1705,
+      "label": "(5)"
+     }
+    ],
+    "zones": [
+     {
+      "k1": 0.6,
+      "k2": 1.4,
+      "from": 1596,
+      "to": 1609,
+      "label": "B top 1,596–1,609"
+     },
+     {
+      "k1": 1.6,
+      "k2": 2.4,
+      "from": 1535,
+      "to": 1563,
+      "label": "C 1,563–1,535"
+     },
+     {
+      "k1": 3.4,
+      "k2": 4.6,
+      "from": 1667,
+      "to": 1705,
+      "label": "(5) 1,667–1,705"
+     }
+    ],
+    "alts": [
+     {
+      "name": "Alt 30%: B done, C to 1,516–1,490",
+      "style": "dashed",
+      "pts": [
+       {
+        "k": 1.8,
+        "p": 1503
+       }
+      ]
      }
     ]
    }
@@ -3236,7 +3387,8 @@
      "p": 62.649,
      "label": "(iii)? (running)",
      "pos": "above",
-     "deg": "mid"
+     "deg": "mid",
+     "hide": true
     }
    ],
    "levels": [
@@ -3530,7 +3682,187 @@
     "Headline only, not read: Tradingnews says SOL held about 57 as an issuance cut went live and SOL ETFs had about $14.8M of outflows.",
     "SOL follows BTC tick for tick this month: same Dec 4–5 low, Dec 8–9 A top and Dec 16 B low.",
     "Bitget 4H candles: the Dec 19 push over 58.633 came on about twice the volume of the bars before it."
-   ]
+   ],
+   "sc": {
+    "proj": [
+     {
+      "k": 1.5,
+      "p": 64.42,
+      "label": "(iii) of 3"
+     }
+    ],
+    "zones": [
+     {
+      "k1": 1,
+      "k2": 2.2,
+      "from": 63.23,
+      "to": 67.6,
+      "label": "(iii) 63.23–67.6"
+     }
+    ],
+    "alts": [
+     {
+      "name": "Alt 30%: C tops under 63.23",
+      "style": "dashed",
+      "pts": [
+       {
+        "k": 1,
+        "p": 59.55
+       },
+       {
+        "k": 2,
+        "p": 57.884
+       }
+      ]
+     }
+    ]
+   },
+   "htf": {
+    "waves": [
+     {
+      "t": 1758254400000,
+      "p": 253.429,
+      "label": "Top",
+      "pos": "above",
+      "deg": "big"
+     },
+     {
+      "t": 1760155200000,
+      "p": 142.8,
+      "label": "1",
+      "pos": "below",
+      "deg": "big"
+     },
+     {
+      "t": 1760414400000,
+      "p": 211.303,
+      "label": "2",
+      "pos": "above",
+      "deg": "big"
+     },
+     {
+      "t": 1770350400000,
+      "p": 67.287,
+      "label": "3",
+      "pos": "below",
+      "deg": "big"
+     },
+     {
+      "t": 1778558400000,
+      "p": 98.344,
+      "label": "a",
+      "pos": "above",
+      "deg": "small"
+     },
+     {
+      "t": 1780372800000,
+      "p": 60.039,
+      "label": "b",
+      "pos": "below",
+      "deg": "small"
+     },
+     {
+      "t": 1790481600000,
+      "p": 124.933,
+      "label": "4",
+      "pos": "above",
+      "deg": "big"
+     },
+     {
+      "t": 1796443200000,
+      "p": 51.749,
+      "label": "5",
+      "pos": "below",
+      "deg": "big"
+     },
+     {
+      "t": 1796788800000,
+      "p": 63.23,
+      "label": "A",
+      "pos": "above",
+      "deg": "big"
+     },
+     {
+      "t": 1796961600000,
+      "p": 55.938,
+      "label": "a",
+      "pos": "below",
+      "deg": "small"
+     },
+     {
+      "t": 1797134400000,
+      "p": 58.682,
+      "label": "b",
+      "pos": "above",
+      "deg": "small"
+     },
+     {
+      "t": 1797480000000,
+      "p": 52.936,
+      "label": "B",
+      "pos": "below",
+      "deg": "big"
+     },
+     {
+      "t": 1797523200000,
+      "p": 58.633,
+      "label": "(1)",
+      "pos": "above",
+      "deg": "mid"
+     },
+     {
+      "t": 1797595200000,
+      "p": 54.636,
+      "label": "(2)",
+      "pos": "below",
+      "deg": "mid"
+     },
+     {
+      "t": 1797681600000,
+      "p": 60.653,
+      "label": "(3)?",
+      "pos": "above",
+      "deg": "mid",
+      "hide": true
+     },
+     {
+      "t": 1797768000000,
+      "p": 61.581,
+      "label": "1",
+      "pos": "above",
+      "deg": "mid"
+     },
+     {
+      "t": 1797912000000,
+      "p": 56.45,
+      "label": "2",
+      "pos": "below",
+      "deg": "mid"
+     },
+     {
+      "t": 1797976800000,
+      "p": 62.464,
+      "label": "(i)",
+      "pos": "above",
+      "deg": "small"
+     },
+     {
+      "t": 1798038000000,
+      "p": 57.884,
+      "label": "(ii)",
+      "pos": "below",
+      "deg": "small"
+     },
+     {
+      "t": 1798192800000,
+      "p": 62.649,
+      "label": "(iii)? (running)",
+      "pos": "above",
+      "deg": "mid",
+      "hide": true
+     }
+    ]
+   }
   },
   "XRPUSDT": {
    "name": "XRP",
@@ -3666,7 +3998,7 @@
     {
      "t": 1797667200000,
      "p": 0.8025,
-     "label": "(1)?",
+     "label": "(1)",
      "pos": "above",
      "deg": "mid"
     },
@@ -3699,9 +4031,9 @@
      "deg": "mid"
     },
     {
-     "t": 1798258500000,
-     "p": 0.7979,
-     "label": "iv (running)",
+     "t": 1798338600000,
+     "p": 0.7969,
+     "label": "iv",
      "pos": "below",
      "deg": "mid"
     }
@@ -4019,7 +4351,187 @@
     "Headline only, not read: Tradingnews says spot XRP ETFs are holding near their December lows with flat flows.",
     "XRP follows BTC tick for tick this month: same Dec 4–5 low, Dec 8–9 A top and Dec 16 B low.",
     "The Aug 21 spike to 1.7007 came on over 10x normal daily volume, and price gave it all back by November (Bitget daily candles)."
-   ]
+   ],
+   "sc": {
+    "proj": [
+     {
+      "k": 1.5,
+      "p": 0.8716,
+      "label": "v of (3)"
+     }
+    ],
+    "zones": [
+     {
+      "k1": 1,
+      "k2": 2.2,
+      "from": 0.8341,
+      "to": 0.8716,
+      "label": "v 0.8341–0.8716"
+     }
+    ],
+    "alts": [
+     {
+      "name": "Alt 35%: B not done",
+      "style": "dashed",
+      "pts": [
+       {
+        "k": 1,
+        "p": 0.7528
+       },
+       {
+        "k": 2.2,
+        "p": 0.7349
+       }
+      ]
+     }
+    ]
+   },
+   "htf": {
+    "waves": [
+     {
+      "t": 1752811200000,
+      "p": 3.6655,
+      "label": "Top",
+      "pos": "above",
+      "deg": "big"
+     },
+     {
+      "t": 1754193600000,
+      "p": 2.7267,
+      "label": "1",
+      "pos": "below",
+      "deg": "big"
+     },
+     {
+      "t": 1754625600000,
+      "p": 3.3818,
+      "label": "2",
+      "pos": "above",
+      "deg": "big"
+     },
+     {
+      "t": 1770350400000,
+      "p": 1.1172,
+      "label": "3",
+      "pos": "below",
+      "deg": "big"
+     },
+     {
+      "t": 1771128000000,
+      "p": 1.6695,
+      "label": "a",
+      "pos": "above",
+      "deg": "small"
+     },
+     {
+      "t": 1786766400000,
+      "p": 0.9836,
+      "label": "b",
+      "pos": "below",
+      "deg": "small"
+     },
+     {
+      "t": 1787371200000,
+      "p": 1.7007,
+      "label": "4",
+      "pos": "above",
+      "deg": "big"
+     },
+     {
+      "t": 1796443200000,
+      "p": 0.6453,
+      "label": "5",
+      "pos": "below",
+      "deg": "big"
+     },
+     {
+      "t": 1796788800000,
+      "p": 0.8341,
+      "label": "A",
+      "pos": "above",
+      "deg": "big"
+     },
+     {
+      "t": 1796961600000,
+      "p": 0.7599,
+      "label": "a",
+      "pos": "below",
+      "deg": "small"
+     },
+     {
+      "t": 1797134400000,
+      "p": 0.7947,
+      "label": "b",
+      "pos": "above",
+      "deg": "small"
+     },
+     {
+      "t": 1797480000000,
+      "p": 0.7147,
+      "label": "B",
+      "pos": "below",
+      "deg": "big"
+     },
+     {
+      "t": 1797537600000,
+      "p": 0.7922,
+      "label": "(1)",
+      "pos": "above",
+      "deg": "mid",
+      "hide": true
+     },
+     {
+      "t": 1797595200000,
+      "p": 0.7479,
+      "label": "(2)",
+      "pos": "below",
+      "deg": "mid",
+      "hide": true
+     },
+     {
+      "t": 1797667200000,
+      "p": 0.8025,
+      "label": "(1)",
+      "pos": "above",
+      "deg": "mid"
+     },
+     {
+      "t": 1797955200000,
+      "p": 0.7349,
+      "label": "(2)",
+      "pos": "below",
+      "deg": "mid"
+     },
+     {
+      "t": 1797976800000,
+      "p": 0.8013,
+      "label": "i",
+      "pos": "above",
+      "deg": "small"
+     },
+     {
+      "t": 1798034400000,
+      "p": 0.7528,
+      "label": "ii",
+      "pos": "below",
+      "deg": "small"
+     },
+     {
+      "t": 1798200000000,
+      "p": 0.8326,
+      "label": "iii",
+      "pos": "above",
+      "deg": "small"
+     },
+     {
+      "t": 1798338600000,
+      "p": 0.7969,
+      "label": "iv",
+      "pos": "below",
+      "deg": "small"
+     }
+    ]
+   }
   },
   "XAUUSDT": {
    "name": "Gold",
@@ -4358,7 +4870,123 @@
     "Headline only, not read: Nation Thailand says the dollar hit a 21-month high on Dec 16, and gold fell another 1% on Dec 18 as yields rose.",
     "Headline only, not read: Centrino Capital says the Bank of Japan raised rates to 1.50% on Dec 18.",
     "A strong dollar and rising yields favour the bear count. A turn in the dollar is the main risk to it."
-   ]
+   ],
+   "sc": {
+    "proj": [
+     {
+      "k": 1.5,
+      "p": 3410,
+      "label": "v = end of (5)",
+      "pos": "below"
+     }
+    ],
+    "zones": [
+     {
+      "k1": 1,
+      "k2": 2.2,
+      "from": 3349,
+      "to": 3410,
+      "label": "v 3,410–3,349"
+     }
+    ],
+    "alts": [
+     {
+      "name": "Alt 30%: C ended at 3,433.58",
+      "style": "dashed",
+      "pts": [
+       {
+        "k": 1.2,
+        "p": 3880
+       },
+       {
+        "k": 2.6,
+        "p": 4041
+       }
+      ]
+     }
+    ]
+   },
+   "htf": {
+    "waves": [
+     {
+      "t": 1769659200000,
+      "p": 5617.02,
+      "label": "Top",
+      "pos": "above",
+      "deg": "big"
+     },
+     {
+      "t": 1782792000000,
+      "p": 3950.28,
+      "label": "A",
+      "pos": "below",
+      "deg": "big"
+     },
+     {
+      "t": 1787630400000,
+      "p": 4700.72,
+      "label": "B",
+      "pos": "above",
+      "deg": "big"
+     },
+     {
+      "t": 1793419200000,
+      "p": 3880.67,
+      "label": "(1)",
+      "pos": "below",
+      "deg": "mid"
+     },
+     {
+      "t": 1794283200000,
+      "p": 4154.98,
+      "label": "(2)",
+      "pos": "above",
+      "deg": "mid"
+     },
+     {
+      "t": 1795579200000,
+      "p": 3433.58,
+      "label": "(3)",
+      "pos": "below",
+      "deg": "mid"
+     },
+     {
+      "t": 1796875200000,
+      "p": 3855.87,
+      "label": "(4)",
+      "pos": "above",
+      "deg": "mid"
+     },
+     {
+      "t": 1796961600000,
+      "p": 3644.94,
+      "label": "i",
+      "pos": "below",
+      "deg": "small"
+     },
+     {
+      "t": 1797206400000,
+      "p": 3751.39,
+      "label": "ii",
+      "pos": "above",
+      "deg": "small"
+     },
+     {
+      "t": 1797940800000,
+      "p": 3574.02,
+      "label": "iii",
+      "pos": "below",
+      "deg": "small"
+     },
+     {
+      "t": 1798099200000,
+      "p": 3667.0,
+      "label": "iv?",
+      "pos": "above",
+      "deg": "small"
+     }
+    ]
+   }
   }
  },
  "scalpMethod": "Scalp levels use the last 24h of 15m candles and the last 4 days of 1H candles from Bitget. Volume profile spreads each candle's volume evenly across its range (an approximation of true tick volume). Liquidity pools are untaken swing highs and lows on 15m and 1H, plus equal highs and lows where stops tend to sit."
