@@ -231,6 +231,7 @@ function fit(){
  const i5=hiTF()?-1:(a.fit_from||'5')==='all'?-1:a.waves.map(x=>x.label).lastIndexOf(a.fit_from||'5');
  const w=a.waves.filter((x,i)=>x.t>=grid.t0&&i>=i5).map(x=>idx(x.t));const first=w.length?Math.min(...w)-10:n-cap;
  const from=Math.max(-1,Math.max(n-cap,first));
+ e=Math.min(e,n+Math.max(10,Math.round((n-from)*0.22)));
  chart.priceScale('right').applyOptions({autoScale:true});
  chart.timeScale().setVisibleLogicalRange({from,to:e});dirty=true;
 }
@@ -468,3 +469,11 @@ async function boot(){
 }
 boot();
 }
+
+// Chart fills the window under the controls on any screen size (phone to TV).
+function sizeChart(){const c=document.getElementById('chart'),lg=document.querySelector('#mapview .legend');if(!c||c.offsetParent===null)return;
+ const top=c.getBoundingClientRect().top+window.scrollY,bot=lg?lg.offsetHeight+4:44;
+ document.documentElement.style.setProperty('--ctop',Math.round(top)+'px');document.documentElement.style.setProperty('--cbot',Math.round(bot)+'px')}
+window.addEventListener('resize',sizeChart);window.addEventListener('load',sizeChart);
+document.addEventListener('DOMContentLoaded',sizeChart);setTimeout(sizeChart,300);setTimeout(sizeChart,1500);
+try{new ResizeObserver(sizeChart).observe(document.querySelector('#mapview .bar')||document.body)}catch(e){}

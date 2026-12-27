@@ -35,7 +35,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .badge{font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
 .badge.live{border-color:var(--acc);color:var(--acc)}
 .badge.stale{border-color:var(--inv);color:var(--inv);cursor:pointer}
-#chart{position:relative;height:62vh;min-height:360px;max-height:720px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#chart{position:relative;height:calc(100dvh - var(--ctop,220px) - var(--cbot,44px));min-height:320px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 #lw{position:absolute;inset:0}
 #ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
 #ohlc{position:absolute;left:8px;top:6px;z-index:4;pointer-events:none;font:12px Inter,sans-serif;color:var(--ink);background:color-mix(in srgb,var(--bg) 70%,transparent);padding:2px 6px;border-radius:4px}#ohlc span{color:var(--mute)}#ohlc .u{color:var(--up)}#ohlc .d{color:var(--dn)}
@@ -45,7 +45,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);padding:8px 0}
 .legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
 .hero{background:var(--accbg);padding:22px 0;margin-top:8px}
-.hero h2{font-size:clamp(24px,4.2vw,40px);max-width:24ch}
+.hero h2{font-size:clamp(20px,2.2vw,30px);max-width:52ch}
 .hero p{margin:8px 0 0;color:var(--mute)}
 .keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:18px}
 .keys div{border-top:2px solid var(--acc);padding-top:8px}
@@ -86,6 +86,8 @@ table.tr small{display:block;color:var(--mute);font-size:12px}
 .pill{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:99px;border:1px solid currentColor}
 .hit{text-decoration:line-through;opacity:.6}
 .tv-top .keys b.up{color:var(--up)}.tv-top .keys b.dn{color:var(--dn)}
+@media(min-width:1500px){.wrap{max-width:none;padding:0 24px}}
+@media(max-height:620px){header{padding:6px 0 4px}.bar{padding-bottom:4px}.seg button,.tog{min-height:32px}.zoom{padding-bottom:4px}}
 @media(max-width:600px){header h1{font-size:18px}.price b{font-size:22px}:is(#count,#countbig,#plan,#scalp){font-size:14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -155,7 +157,7 @@ table.tr small{display:block;color:var(--mute);font-size:12px}
 </div>
 
 <script src="lw.js?v=423"></script>
-<script src="app.js?v=30"></script>
+<script src="app.js?v=31"></script>
 <script src="trades.js?v=2"></script>
 </body>
 </html>
