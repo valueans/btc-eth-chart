@@ -1965,7 +1965,20 @@
       "label": "Count dies below B"
      }
     ],
-    "big_zones": []
+    "big_zones": [],
+    "locked": true,
+    "locked_since": "2026-12-27T05:50:00Z",
+    "invalidation": [
+     {
+      "p": 42482.4,
+      "rule": "Below the B low 42,482.4 the rally count is wrong"
+     },
+     {
+      "p": 59122,
+      "rule": "Above 1.618 A (59,122) it is not a bigger B"
+     }
+    ],
+    "note": "Big-picture count stays fixed; replace it only when one of these invalidation levels breaks."
    },
    "sc": {
     "proj": [
@@ -3265,7 +3278,20 @@
       "label": "Count dies below B"
      }
     ],
-    "big_zones": []
+    "big_zones": [],
+    "locked": true,
+    "locked_since": "2026-12-27T05:50:00Z",
+    "invalidation": [
+     {
+      "p": 1303.65,
+      "rule": "Below the B low 1,303.65 the rally count is wrong"
+     },
+     {
+      "p": 1788,
+      "rule": "Above 1.618 A (1,788) it is not a bigger B"
+     }
+    ],
+    "note": "Big-picture count stays fixed; replace it only when one of these invalidation levels breaks."
    },
    "sc": {
     "proj": [
@@ -4073,7 +4099,20 @@
       "deg": "mid",
       "hide": true
      }
-    ]
+    ],
+    "locked": true,
+    "locked_since": "2026-12-27T05:50:00Z",
+    "invalidation": [
+     {
+      "p": 52.936,
+      "rule": "Below the B low 52.936 the rally count is wrong"
+     },
+     {
+      "p": 71.512,
+      "rule": "Above 1.618 A (71.512) it is not a bigger B"
+     }
+    ],
+    "note": "Big-picture count stays fixed; replace it only when one of these invalidation levels breaks."
    }
   },
   "XRPUSDT": {
@@ -4770,7 +4809,20 @@
       "pos": "below",
       "deg": "small"
      }
-    ]
+    ],
+    "locked": true,
+    "locked_since": "2026-12-27T05:50:00Z",
+    "invalidation": [
+     {
+      "p": 0.7147,
+      "rule": "Below the B low 0.7147 the rally count is wrong"
+     },
+     {
+      "p": 1.0202,
+      "rule": "Above 1.618 A (1.0202) it is not a bigger B"
+     }
+    ],
+    "note": "Big-picture count stays fixed; replace it only when one of these invalidation levels breaks."
    }
   },
   "XAUUSDT": {
@@ -5241,7 +5293,20 @@
       "pos": "above",
       "deg": "small"
      }
-    ]
+    ],
+    "locked": true,
+    "locked_since": "2026-12-27T05:50:00Z",
+    "invalidation": [
+     {
+      "p": 3855.87,
+      "rule": "Above the (4) high 3,855.87 the bear count is wrong"
+     },
+     {
+      "p": 3134.5,
+      "rule": "Below 3,134.5, (5) would be longer than (3): count wrong"
+     }
+    ],
+    "note": "Big-picture count stays fixed; replace it only when one of these invalidation levels breaks."
    }
   }
  },
