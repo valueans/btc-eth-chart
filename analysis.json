@@ -4,7 +4,7 @@
  "changelog": [
   {
    "t": "2026-12-27T05:00:00Z",
-   "text": "BTC 1m and 5m charts added: wave 5 micro count (i 49,716.4, ii 48,930.7, range 49,103–49,450; iii starts on a 5m close above 49,450), S/R and two scalp longs (range-low sweep, SL 48,900; breakout retest, SL 49,090). Wave iii read dies below 48,930.7; wave 5 below 48,637.7."
+   "text": "BTC 1m/5m relabelled to the chat read: wave (4) A-B-C with A 50,666.5 to 48,637.7; B rising ((a) 49,716.4, (b) 48,930.7, (c) running) into 50,232 / 50,666.5 / ~51,145, then C to 48,153–46,703. Longs kept for the (c) leg; short only after a rejection close in the B top zone (SL 51,250, TP 49,000 / 48,153). Not B on a 1H hold above 51,145."
   },
   {
    "t": "2026-12-27T04:50:00Z",
@@ -1237,11 +1237,15 @@
      ],
      [
       "1m/5m long (range low 49,103–49,140)",
-      "Sweep of the 49,103.4 range low into 49,103–49,140 (sell stops under it), then a 5m close back above 49,180. Entry ~49,180, SL 48,900 (past the 48,930.7 wave ii low). TP1 49,450 (1.0R), TP2 49,716 (1.9R). Off on a 5m close under 48,930.7."
+      "Fits B's (c) leg. Sweep of the 49,103.4 range low into 49,103–49,140 (sell stops under it), then a 5m close back above 49,180. Entry ~49,180, SL 48,900 (past the 48,930.7 (b) low). TP1 49,450 (1.0R), TP2 49,716 (1.9R). Off on a 5m close under 48,930.7."
      ],
      [
       "1m/5m long (range breakout)",
-      "A 5m close above 49,450, then a retest of 49,400–49,450 that holds. Entry ~49,430, SL 49,090 (under the range low). TP1 49,716 (0.8R), TP2 50,287 (2.5R). No shorts inside wave 5; short only after a wave 5 top rejection at 50,666–51,075."
+      "A 5m close above 49,450, then a retest of 49,400–49,450 that holds. Entry ~49,430, SL 49,090 (under the range low). TP1 49,716 (0.8R), TP2 50,232 (2.4R)."
+     ],
+     [
+      "1m/5m short (B top 50,232–51,145)",
+      "Only after B pushes into 50,232 / 50,666.5 / ~51,145 and a 5m or 15m candle closes back down with a rejection wick. SL 51,250 (past 51,145). TP1 49,000, TP2 48,153. Off on a 1H hold above 51,145 (then it is not a B wave)."
      ]
     ]
    },
@@ -1494,60 +1498,55 @@
    ],
    "fit_from": "(2)",
    "ltf": {
-    "note": "1m/5m micro count of wave 5: i 49,716.4, ii 48,930.7, then a 49,103–49,450 range; iii starts on a break above 49,450.",
+    "note": "1m/5m read (agreed in chat 04:57 UTC): wave (4) is an A-B-C. A = 50,666.5 to 48,637.7; B is rising: (a) 49,716.4, (b) 48,930.7, (c) running. B top zone 50,232 / 50,666.5 / ~51,145, then C to 48,153–46,703.",
     "fit_from": "all",
     "waves": [
      {
       "t": 1798279500000,
       "p": 48637.7,
-      "label": "4",
+      "label": "A",
       "deg": "mid",
       "pos": "below"
      },
      {
       "t": 1798310100000,
       "p": 49716.4,
-      "label": "i",
+      "label": "(a)",
       "deg": "small",
       "pos": "above"
      },
      {
       "t": 1798323900000,
       "p": 48930.7,
-      "label": "ii",
+      "label": "(b)",
       "deg": "small",
       "pos": "below"
      },
      {
       "t": 1798330200000,
       "p": 49447.4,
-      "label": "(i)?",
+      "label": "i?",
       "deg": "small",
       "pos": "above"
      },
      {
       "t": 1798339200000,
       "p": 49103.4,
-      "label": "(ii)?",
+      "label": "ii?",
       "deg": "small",
       "pos": "below"
      }
     ],
     "projection": [
      {
-      "t": 1798357800000,
-      "p": 50286.6,
-      "label": "iii"
+      "t": 1798361400000,
+      "p": 50232,
+      "label": "B"
      },
      {
-      "t": 1798368600000,
-      "p": 49850,
-      "label": "iv"
-     },
-     {
-      "t": 1798390200000,
-      "p": 50666.5,
-      "label": "v"
+      "t": 1798404600000,
+      "p": 48153,
+      "label": "C"
      }
     ],
     "proj_zones": [
@@ -1556,14 +1555,21 @@
       "to": 49450,
       "t1": 1798330200000,
       "t2": 1798350600000,
-      "label": "Range 49,103–49,450: a 5m close above 49,450 starts iii"
+      "label": "Range 49,103–49,450: a 5m close above 49,450 speeds up (c)"
      },
      {
-      "from": 49716.4,
-      "to": 50286.6,
-      "t1": 1798350600000,
-      "t2": 1798361400000,
-      "label": "Wave iii target 49,716–50,287"
+      "from": 50232,
+      "to": 51145,
+      "t1": 1798354200000,
+      "t2": 1798372200000,
+      "label": "B top zone 50,232 / 50,666.5 / ~51,145"
+     },
+     {
+      "from": 46703,
+      "to": 48153,
+      "t1": 1798383000000,
+      "t2": 1798419000000,
+      "label": "C target 48,153–46,703"
      }
     ],
     "levels": [
@@ -1576,7 +1582,7 @@
      {
       "kind": "res",
       "p": 49716.4,
-      "label": "Wave i top",
+      "label": "(a) of B top",
       "major": true
      },
      {
@@ -1600,24 +1606,36 @@
      {
       "kind": "sup",
       "p": 48930.7,
-      "label": "Wave ii low",
+      "label": "(b) of B low",
       "major": true
      },
      {
       "kind": "sup",
       "p": 48637.7,
-      "label": "Wave 4 low",
+      "label": "A low",
+      "major": true
+     },
+     {
+      "kind": "res",
+      "p": 50666.5,
+      "label": "Wave 3 top",
+      "major": true
+     },
+     {
+      "kind": "res",
+      "p": 51145.0,
+      "label": "B top zone high",
       "major": true
      },
      {
       "kind": "inv",
       "p": 48930.7,
-      "label": "Wave iii read dies below the ii low"
+      "label": "(c) of B dies below the (b) low"
      },
      {
       "kind": "inv",
-      "p": 48637.7,
-      "label": "Wave 5 dies below the wave 4 low"
+      "p": 51145.0,
+      "label": "Not a B wave on a 1H hold above"
      }
     ],
     "scalp_lines": [
@@ -1649,7 +1667,17 @@
      {
       "kind": "stop",
       "p": 49090,
-      "label": "Breakout stop 49,090 (under the range low)"
+      "label": "Breakout stop 49,090"
+     },
+     {
+      "kind": "entry",
+      "p": 50232,
+      "label": "B-top short: rejection close in 50,232–51,145"
+     },
+     {
+      "kind": "stop",
+      "p": 51250,
+      "label": "Short stop 51,250 (past 51,145)"
      }
     ],
     "scalp_zones": [
@@ -1664,6 +1692,12 @@
       "to": 49450,
       "side": "long",
       "label": "Breakout retest long: after a 5m close > 49,450, SL 49,090, TP 49,716 / 50,287"
+     },
+     {
+      "from": 50232,
+      "to": 51145,
+      "side": "short",
+      "label": "B-top short 50,232–51,145: rejection close, SL 51,250, TP 49,000 / 48,153"
      }
     ]
    }
