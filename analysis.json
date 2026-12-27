@@ -1,7 +1,11 @@
 {
- "updated": "2026-12-27T05:05:00Z",
+ "updated": "2026-12-27T05:25:00Z",
  "updatedNote": "04:20 UTC Dec 27: BTC 49,318. Wave 5 running from 48,637.7; wave ii of 5 still building in a 48,930.7–49,450 range (lows 49,103.4 held twice, high 49,400 at 04:00 UTC). Next up 49,450 / 49,584.1 / 49,716.4, then 50,286.6. A 1H close under 48,930.7 brings back the deeper wave 4 case; wave 5 dies under 48,637.7. ETH 1,579 (1,573–1,584 range under 1,589). SOL 59.93: the 00:00 UTC 4H closed 59.80, above 59.55. XRP 0.8042: the 00:00 UTC 4H closed 0.8028, above 0.8013, so wave v stays primary after the 0.7969 dip. Gold 3,645 (weekend, flat). No count invalidation broke.",
  "changelog": [
+  {
+   "t": "2026-12-27T05:25:00Z",
+   "text": "Cleaner larger timeframes for BTC and ETH (1W/1D/4H): one count with degree labels only (Top 1-5, A, B, then (1) (2) (3), (4) running, projected (5)), a few key levels, short alternate labels; odds and notes stay in the side panel. Labels no longer overlap. 50,666.5 / 1,624.76 are now labelled (3) on every timeframe, and the current pullback is (4)."
+  },
   {
    "t": "2026-12-27T05:05:00Z",
    "text": "BTC main read now matches the 1m/5m charts: B of wave 4 rising, then C to 48,153–46,703 (50%); wave 5 running (25%, dashed path); top in at 50,666.5 (25%, dashed path). Labels: 48,637.7 is A of 4, 49,716.4 (a) of B, 48,930.7 (b) of B. Decider: a hold above 50,666.5 favors wave 5; a rejection in 50,232–50,666 favors B. Not B on a 1H hold above 51,145."
@@ -529,16 +533,16 @@
   "BTCUSDT": {
    "name": "BTC",
    "dp": 1,
-   "headline": "BTC: wave 4 is likely still running as an A-B-C (50%). A ran 50,666.5 to 48,637.7; B is rising toward 50,232 / 50,666.5 / ~51,145, then C to 48,153–46,703. Alt: wave 5 already running (25%) or the top is in at 50,666.5 (25%).",
-   "bias": "B of wave 4 rising, then C to 48,153–46,703 50 / wave 5 running from 48,637.7 25 / top in at 50,666.5 25. Decider: a hold above 50,666.5 favors wave 5; a rejection in 50,232–50,666 favors B. My read: hours of overlapping chop, and the wave 5 close was only 19 points over 49,584.1.",
+   "headline": "BTC: wave (4) is likely still running as an A-B-C (50%). A ran 50,666.5 to 48,637.7; B is rising toward 50,232 / 50,666.5 / ~51,145, then C to 48,153–46,703. Alt: wave (5) already running (25%) or the top is in at 50,666.5 (25%).",
+   "bias": "B of wave (4) rising, then C to 48,153–46,703 50 / wave (5) running from 48,637.7 25 / top in at 50,666.5 25. Decider: a hold above 50,666.5 favors wave (5); a rejection in 50,232–50,666 favors B. My read: hours of overlapping chop, and the wave (5) close was only 19 points over 49,584.1.",
    "keys": [
     {
      "label": "Now",
-     "value": "49,173 at 04:55 UTC Dec 27; B of wave 4 rising: (a) 49,716.4, (b) 48,930.7, (c) in a 49,103–49,450 range; next up 49,450 / 49,716.4 / 50,232"
+     "value": "49,173 at 04:55 UTC Dec 27; B of wave (4) rising: (a) 49,716.4, (b) 48,930.7, (c) in a 49,103–49,450 range; next up 49,450 / 49,716.4 / 50,232"
     },
     {
      "label": "Bias",
-     "value": "B of wave 4 50 / wave 5 running 25 / top in at 50,666.5 25"
+     "value": "B of wave (4) 50 / wave (5) running 25 / top in at 50,666.5 25"
     },
     {
      "label": "Bull holds above",
@@ -546,11 +550,11 @@
     },
     {
      "label": "Bull targets",
-     "value": "49,716.4 · 50,232 · 50,666.5 · ~51,145 (B top zone); wave 5 later 51,075.5 · 53,087"
+     "value": "49,716.4 · 50,232 · 50,666.5 · ~51,145 (B top zone); wave (5) later 51,075.5 · 53,087"
     },
     {
      "label": "Paper",
-     "value": "T20 long open from 49,603 (SL 48,600, TP 50,286.6 / 50,666.5); T16 long open from 48,992.6 (TP1 hit, SL 48,100, TP2 50,286); T9 long open from 48,885 (TP1 hit, SL 48,050); T18 pending (deeper wave 4 case only); T8 pending"
+     "value": "T20 long open from 49,603 (SL 48,600, TP 50,286.6 / 50,666.5); T16 long open from 48,992.6 (TP1 hit, SL 48,100, TP2 50,286); T9 long open from 48,885 (TP1 hit, SL 48,050); T18 pending (deeper wave (4) case only); T8 pending"
     }
    ],
    "waves": [
@@ -694,7 +698,7 @@
     {
      "t": 1798194600000,
      "p": 50666.5,
-     "label": "3",
+     "label": "(3)",
      "pos": "above",
      "deg": "mid"
     },
@@ -715,21 +719,21 @@
     {
      "t": 1798279200000,
      "p": 48637.7,
-     "label": "A of 4",
+     "label": "a of (4)",
      "pos": "below",
      "deg": "mid"
     },
     {
      "t": 1798309800000,
      "p": 49716.4,
-     "label": "(a) of B",
+     "label": "(a) of b",
      "pos": "above",
      "deg": "small"
     },
     {
      "t": 1798323900000,
      "p": 48930.7,
-     "label": "(b) of B",
+     "label": "(b) of b",
      "deg": "small",
      "pos": "below"
     }
@@ -950,9 +954,9 @@
      "major": false
     },
     {
-     "p": 46103.3,
+     "p": 46474,
      "kind": "inv",
-     "label": "Wave 2 low: wave 4 must stay above"
+     "label": "(4) can't close below the (1) top"
     },
     {
      "p": 46064,
@@ -1050,17 +1054,17 @@
    "plan_lines": [],
    "scenarios": [
     {
-     "name": "Primary: wave 4 B rising, then C to 48,153–46,703",
+     "name": "Primary: wave (4) B rising, then C to 48,153–46,703",
      "prob": 50,
-     "path": "A ran 50,666.5 to 48,637.7. B is a 3-wave rise ((a) 49,716.4, (b) 48,930.7, (c) running) into 50,232 / 50,666.5 / ~51,145. C then drops to 48,153–46,703, and wave 5 follows. Reasons: hours of overlapping chop, and the wave 5 close was only 19 points over 49,584.1.",
+     "path": "A ran 50,666.5 to 48,637.7. B is a 3-wave rise ((a) 49,716.4, (b) 48,930.7, (c) running) into 50,232 / 50,666.5 / ~51,145. C then drops to 48,153–46,703, and wave (5) follows. Reasons: hours of overlapping chop, and the wave (5) close was only 19 points over 49,584.1.",
      "targets": "50,232 · 50,666.5 · 51,145, then 48,153 · 46,703",
      "invalid": "51,145",
      "rule": "A 1H hold above 51,145 means it is not a B wave. A rejection in 50,232–50,666 favors this read."
     },
     {
-     "name": "Alt: wave 5 running from 48,637.7",
+     "name": "Alt: wave (5) running from 48,637.7",
      "prob": 25,
-     "path": "Wave 4 ended at 48,637.7. Wave 5: i 49,716.4, ii 48,930.7, iii next.",
+     "path": "Wave (4) ended at 48,637.7. Wave (5): i 49,716.4, ii 48,930.7, iii next.",
      "targets": "50,666 · 51,075 · 53,087",
      "invalid": "48,637.7",
      "rule": "A hold above 50,666.5 favors this read. Under 48,637.7 it is off."
@@ -1077,7 +1081,7 @@
    "plan": [
     [
      "Plan (05:00 UTC Dec 27)",
-     "Read: B of wave 4 rising (50%). No swing short until B tops: short only after a rejection close in 50,232–51,145, SL 51,250, TP 49,000 / 48,153. Longs for the (c) leg: range-low sweep 49,103–49,140 then a 5m close > 49,180 (SL 48,900, TP 49,450 / 49,716), or a 5m close > 49,450 and retest (SL 49,090, TP 49,716 / 50,232). A hold above 50,666.5 flips the lead to wave 5."
+     "Read: B of wave (4) rising (50%). No swing short until B tops: short only after a rejection close in 50,232–51,145, SL 51,250, TP 49,000 / 48,153. Longs for the (c) leg: range-low sweep 49,103–49,140 then a 5m close > 49,180 (SL 48,900, TP 49,450 / 49,716), or a 5m close > 49,450 and retest (SL 49,090, TP 49,716 / 50,232). A hold above 50,666.5 flips the lead to wave (5)."
     ],
     [
      "Plan (23:20 UTC Dec 26)",
@@ -1283,17 +1287,17 @@
     {
      "t": 1798361400000,
      "p": 50450,
-     "label": "B"
+     "label": "b"
     },
     {
      "t": 1798419000000,
      "p": 47430,
-     "label": "C of 4"
+     "label": "(4)"
     },
     {
      "t": 1798606200000,
      "p": 53087,
-     "label": "5"
+     "label": "(5)"
     }
    ],
    "proj_zones": [
@@ -1302,21 +1306,21 @@
      "to": 51145,
      "t1": 1798354200000,
      "t2": 1798375800000,
-     "label": "B top zone 50,232 / 50,666.5 / ~51,145"
+     "label": "b top zone 50,232 / 50,666.5 / ~51,145"
     },
     {
      "from": 46703,
      "to": 48153,
      "t1": 1798390200000,
      "t2": 1798455000000,
-     "label": "C of 4 target 48,153–46,703"
+     "label": "(4) target 48,153–46,703"
     },
     {
      "from": 51075.5,
      "to": 53087,
      "t1": 1798519800000,
      "t2": 1798692600000,
-     "label": "Wave 5 target 51,075.5–53,087 (after C)"
+     "label": "(5) target 51,075.5–53,087 (after C)"
     }
    ],
    "count": [
@@ -1337,8 +1341,8 @@
     ],
     [
      "(3)",
-     "Running",
-     "Running from 43,807.1. Inside it: 0 at 44,430, then waves 1 to 5 below; wave 5 now running."
+     "Done, 50,666.5",
+     "From 43,807.1 ((2) low); topped at 50,666.5 (10:30 UTC Dec 25)."
     ],
     [
      "1 of (3)",
@@ -1351,24 +1355,19 @@
      "Done, 15:15 UTC Dec 23."
     ],
     [
-     "3 of (3)",
-     "Done, 50,666.5",
-     "Top 50,666.5 (10:30 UTC Dec 25)."
-    ],
-    [
-     "4 of (3)",
+     "(4)",
      "Running? A done 48,637.7, B up",
-     "Primary (50%): an A-B-C. A = 50,666.5 to 48,637.7 (a 49,084.7, b 50,286.6, c 48,637.7 at 10:00 UTC Dec 26). B rising: (a) 49,716.4 (18:30 UTC Dec 26), (b) 48,930.7 (22:15 UTC), (c) running; B top 50,232 / 50,666.5 / ~51,145. Then C to 48,153–46,703. Not B on a 1H hold above 51,145. Alt (25%): wave 4 already ended at 48,637.7."
+     "Primary (50%): an A-B-C. A = 50,666.5 to 48,637.7 (a 49,084.7, b 50,286.6, c 48,637.7 at 10:00 UTC Dec 26). B rising: (a) 49,716.4 (18:30 UTC Dec 26), (b) 48,930.7 (22:15 UTC), (c) running; B top 50,232 / 50,666.5 / ~51,145. Then C to 48,153–46,703. Not B on a 1H hold above 51,145. Alt (25%): wave (4) already ended at 48,637.7."
     ],
     [
-     "5 of (3)",
+     "(5)",
      "Next (alt: running)",
      "Primary: comes after C, targets 51,075.5–53,087. Alt (25%): already running from 48,637.7 (i 49,716.4, ii 48,930.7), iii to 50,666 / 51,075 / 53,087; a hold above 50,666.5 favors this. Dies under 48,637.7."
     ]
    ],
    "paths": [
     {
-     "name": "Alt 25%: wave 5 running, iii to 50,666 / 51,075 / 53,087",
+     "name": "Alt: (5) now · 25%",
      "style": "dashed",
      "color": "fib",
      "tfs": [
@@ -1405,7 +1404,7 @@
      ]
     },
     {
-     "name": "Alt 25%: top in at 50,666.5 (1H close < 47,366, then 46,103.3)",
+     "name": "Alt: top in · 25%",
      "style": "dashed",
      "tfs": [
       "1D",
@@ -1494,7 +1493,7 @@
    ],
    "fit_from": "(2)",
    "ltf": {
-    "note": "1m/5m read: primary 50%, wave (4) is an A-B-C (A = 50,666.5 to 48,637.7; B rising: (a) 49,716.4, (b) 48,930.7, (c) running; B top 50,232 / 50,666.5 / ~51,145, then C to 48,153–46,703). Reasons: hours of overlapping chop, and the wave 5 close was only 19 points over 49,584.1. Alt 25%: wave 5 is running (i 49,716.4, ii 48,930.7, iii next; targets 50,666 / 51,075 / 53,087). A hold above 50,666.5 favors wave 5; a rejection in 50,232–50,666 favors B.",
+    "note": "1m/5m read: primary 50%, wave (4) is an A-B-C (A = 50,666.5 to 48,637.7; B rising: (a) 49,716.4, (b) 48,930.7, (c) running; B top 50,232 / 50,666.5 / ~51,145, then C to 48,153–46,703). Reasons: hours of overlapping chop, and the wave (5) close was only 19 points over 49,584.1. Alt 25%: wave (5) is running (i 49,716.4, ii 48,930.7, iii next; targets 50,666 / 51,075 / 53,087). A hold above 50,666.5 favors wave (5); a rejection in 50,232–50,666 favors B.",
     "fit_from": "all",
     "waves": [
      {
@@ -1727,13 +1726,232 @@
       ]
      }
     ]
+   },
+   "htf": {
+    "waves": [
+     {
+      "t": 1759809600000,
+      "p": 126173.6,
+      "label": "Top",
+      "deg": "big",
+      "pos": "above"
+     },
+     {
+      "t": 1760155200000,
+      "p": 101668.1,
+      "label": "1",
+      "deg": "big",
+      "pos": "below"
+     },
+     {
+      "t": 1761537600000,
+      "p": 116350.6,
+      "label": "2",
+      "deg": "big",
+      "pos": "above"
+     },
+     {
+      "t": 1770350400000,
+      "p": 59900.5,
+      "label": "3",
+      "deg": "big",
+      "pos": "below"
+     },
+     {
+      "t": 1790006400000,
+      "p": 87373,
+      "label": "4",
+      "deg": "big",
+      "pos": "above"
+     },
+     {
+      "t": 1796400000000,
+      "p": 40791.6,
+      "label": "5",
+      "deg": "big",
+      "pos": "below"
+     },
+     {
+      "t": 1796832000000,
+      "p": 51075.5,
+      "label": "A",
+      "deg": "big",
+      "pos": "above"
+     },
+     {
+      "t": 1797444000000,
+      "p": 42482.4,
+      "label": "B",
+      "deg": "big",
+      "pos": "below"
+     },
+     {
+      "t": 1797530400000,
+      "p": 46474,
+      "label": "(1)",
+      "deg": "mid",
+      "pos": "above"
+     },
+     {
+      "t": 1797598800000,
+      "p": 43807.1,
+      "label": "(2)",
+      "deg": "mid",
+      "pos": "below"
+     },
+     {
+      "t": 1798194600000,
+      "p": 50666.5,
+      "label": "(3)",
+      "deg": "mid",
+      "pos": "above"
+     },
+     {
+      "t": 1798279200000,
+      "p": 48637.7,
+      "label": "a",
+      "deg": "mid",
+      "pos": "below"
+     }
+    ],
+    "projection": [
+     {
+      "t": 1798434000000,
+      "p": 50450,
+      "label": "b"
+     },
+     {
+      "t": 1798606800000,
+      "p": 47430,
+      "label": "(4)",
+      "pos": "below"
+     },
+     {
+      "t": 1799557200000,
+      "p": 53087,
+      "label": "(5)"
+     }
+    ],
+    "proj_zones": [
+     {
+      "from": 46703,
+      "to": 48153,
+      "t1": 1798520400000,
+      "t2": 1798779600000,
+      "label": "(4) 48,153–46,703"
+     },
+     {
+      "from": 51075.5,
+      "to": 53087,
+      "t1": 1799211600000,
+      "t2": 1799902800000,
+      "label": "(5) 51,075–53,087"
+     }
+    ],
+    "paths": [
+     {
+      "name": "Alt: (5) now · 25%",
+      "style": "dashed",
+      "color": "fib",
+      "tfs": [
+       "1W",
+       "1D",
+       "4H"
+      ],
+      "pts": [
+       {
+        "t": 1798520400000,
+        "p": 50666.5,
+        "label": "",
+        "pos": "above"
+       },
+       {
+        "t": 1799038800000,
+        "p": 53087,
+        "label": "",
+        "pos": "above"
+       }
+      ]
+     },
+     {
+      "name": "Alt: top in · 25%",
+      "style": "dashed",
+      "tfs": [
+       "1W",
+       "1D",
+       "4H"
+      ],
+      "pts": [
+       {
+        "t": 1798606800000,
+        "p": 47366,
+        "label": "",
+        "pos": "below"
+       },
+       {
+        "t": 1799038800000,
+        "p": 46103.3,
+        "label": "",
+        "pos": "below"
+       }
+      ]
+     }
+    ],
+    "levels": [
+     {
+      "kind": "res",
+      "p": 51075.5,
+      "label": "A top",
+      "major": true
+     },
+     {
+      "kind": "res",
+      "p": 50666.5,
+      "label": "(3) top",
+      "major": true
+     },
+     {
+      "kind": "sup",
+      "p": 48637.7,
+      "label": "(4) a low",
+      "major": true
+     },
+     {
+      "kind": "sup",
+      "p": 46474,
+      "label": "(1) top",
+      "major": true
+     },
+     {
+      "kind": "inv",
+      "p": 51145,
+      "label": "Not a B wave above (1H hold)"
+     },
+     {
+      "kind": "inv",
+      "p": 46474,
+      "label": "(4) can’t close below the (1) top"
+     },
+     {
+      "kind": "inv",
+      "p": 42482.4,
+      "label": "Count dies below B"
+     }
+    ],
+    "big_zones": [
+     {
+      "from": 55000,
+      "to": 56000,
+      "label": "Bear view: C top 55–56k"
+     }
+    ]
    }
   },
   "ETHUSDT": {
    "name": "ETH",
    "dp": 2,
-   "headline": "ETH: wave 4 is an A-B-C. A ended at 1,551, B is rising toward 1,596–1,609 (55%), then C to 1,563–1,535. Wave 5 to 1,667–1,705 comes after. Wave 4 must hold 1,445.01.",
-   "bias": "B up, then C to 1,563–1,535 55 / B already done at 1,590.98, C to 1,516–1,490 30 / chop 15. A 1H close above 1,642 means wave 5 is under way. Wave 4 must hold 1,445.01; count dies under 1,414.43.",
+   "headline": "ETH: wave (4) is an A-B-C. A ended at 1,551, B is rising toward 1,596–1,609 (55%), then C to 1,563–1,535. Wave (5) to 1,667–1,705 comes after. Wave (4) can't close below the (1) top 1,508.49.",
+   "bias": "B up, then C to 1,563–1,535 55 / B already done at 1,590.98, C to 1,516–1,490 30 / chop 15. A 1H close above 1,642 means wave (5) is under way. Wave (4) can't close below the (1) top 1,508.49; count dies under 1,414.43.",
    "keys": [
     {
      "label": "Bias",
@@ -1877,14 +2095,14 @@
     {
      "t": 1798194600000,
      "p": 1624.76,
-     "label": "3",
+     "label": "(3)",
      "pos": "above",
-     "deg": "small"
+     "deg": "mid"
     },
     {
      "t": 1798258500000,
      "p": 1551,
-     "label": "A of 4",
+     "label": "a of (4)",
      "pos": "below",
      "deg": "mid"
     }
@@ -2082,9 +2300,9 @@
      "dead": true
     },
     {
-     "p": 1445.01,
+     "p": 1508.49,
      "kind": "inv",
-     "label": "Wave 2 low: wave 4 must stay above"
+     "label": "(4) can't close below the (1) top"
     },
     {
      "p": 1414.43,
@@ -2109,18 +2327,18 @@
     {
      "kind": "inv",
      "p": 1642.0,
-     "label": "Not a B wave above (1H close): wave 5 under way"
+     "label": "Not a B wave above (1H close): wave (5) under way"
     }
    ],
    "plan_lines": [],
    "scenarios": [
     {
-     "name": "Primary: wave 4 B up, then C to 1,563–1,535",
+     "name": "Primary: wave (4) B up, then C to 1,563–1,535",
      "prob": 55,
-     "path": "A ended at 1,551. B is a 3-wave rise ((a) 1,590.98, (b) 1,566.4, (c) running) into 1,596–1,609 (or 1,617–1,625 if a flat). C then drops to 1,563–1,535, and wave 5 follows to 1,667–1,705.",
+     "path": "A ended at 1,551. B is a 3-wave rise ((a) 1,590.98, (b) 1,566.4, (c) running) into 1,596–1,609 (or 1,617–1,625 if a flat). C then drops to 1,563–1,535, and wave (5) follows to 1,667–1,705.",
      "targets": "1,596 · 1,609 · then 1,563 · 1,535",
      "invalid": "1,642",
-     "rule": "A 1H close above 1,642 means wave 4 is over and wave 5 is running."
+     "rule": "A 1H close above 1,642 means wave (4) is over and wave (5) is running."
     },
     {
      "name": "Alt: B done at 1,590.98, C to 1,516–1,490",
@@ -2136,13 +2354,13 @@
      "path": "Range 1,551–1,605 for a while before C.",
      "targets": "1,551–1,605",
      "invalid": "1,642",
-     "rule": "Above 1,642 wave 5 is running."
+     "rule": "Above 1,642 wave (5) is running."
     }
    ],
    "plan": [
     [
      "Plan (04:50 UTC Dec 27)",
-     "No swing short until B tops: short only a 5m or 15m rejection close in 1,609–1,625, SL 1,632, TP 1,566 / 1,539. Off on a 1H close above 1,642. Scalp long: dip to 1,573–1,576, 5m close > 1,577, SL 1,570, TP 1,584 / 1,591. Wave 5 long after C: 1,563–1,535, wait for a 15m reclaim."
+     "No swing short until B tops: short only a 5m or 15m rejection close in 1,609–1,625, SL 1,632, TP 1,566 / 1,539. Off on a 1H close above 1,642. Scalp long: dip to 1,573–1,576, 5m close > 1,577, SL 1,570, TP 1,584 / 1,591. Wave (5) long after C: 1,563–1,535, wait for a 15m reclaim."
     ],
     [
      "Plan (04:20 UTC Dec 26)",
@@ -2278,17 +2496,17 @@
     {
      "t": 1798353600000,
      "p": 1602,
-     "label": "B"
+     "label": "b"
     },
     {
      "t": 1798389600000,
      "p": 1549,
-     "label": "C of 4"
+     "label": "(4)"
     },
     {
      "t": 1798476000000,
      "p": 1705,
-     "label": "5"
+     "label": "(5)"
     }
    ],
    "proj_zones": [
@@ -2304,14 +2522,14 @@
      "to": 1563,
      "t1": 1798368000000,
      "t2": 1798411200000,
-     "label": "C of 4 target 1,563–1,535"
+     "label": "(4) target 1,563–1,535"
     },
     {
      "from": 1667,
      "to": 1705,
      "t1": 1798432800000,
      "t2": 1798519200000,
-     "label": "Wave 5 target 1,667–1,705"
+     "label": "(5) target 1,667–1,705"
     }
    ],
    "count": [
@@ -2332,8 +2550,8 @@
     ],
     [
      "(3)",
-     "Running",
-     "Running from 1,414.43. Wave 1 of (3) = 1,589.38 (Dec 19), wave 2 = 1,445.01 (Dec 22), wave 3 = 1,624.76 (Dec 25), wave 4 running."
+     "Done, 1,624.76",
+     "From 1,414.43 ((2) low); topped at 1,624.76 (10:30 UTC Dec 25)."
     ],
     [
      "2 of (3)",
@@ -2341,19 +2559,14 @@
      "Done at 1,445.01 (07:00 UTC Dec 22), 0.82 of wave 1. The 20:00 UTC 1H close 1,524.68 above 1,522.5 confirms it held."
     ],
     [
-     "3 of (3)",
-     "Done, 1,624.76",
-     "From 1,445.01; top 1,624.76 (10:30 UTC Dec 25)."
-    ],
-    [
-     "4 of (3)",
+     "(4)",
      "Running: A done 1,551, B up",
-     "A-B-C. A = 1,624.76 to 1,551 (a 1,562.18, b 1,604.04, c 1,551 at 04:20 UTC Dec 26). B running: (a) 1,590.98 (18:05 UTC Dec 26), (b) 1,566.4 (22:30 UTC), (c) rising; B top 1,596–1,609 (flat 1,617–1,625). Then C to 1,563–1,535. Not B above 1,642 (1H close). Wave 4 must stay above 1,445.01."
+     "A-B-C. A = 1,624.76 to 1,551 (a 1,562.18, b 1,604.04, c 1,551 at 04:20 UTC Dec 26). B running: (a) 1,590.98 (18:05 UTC Dec 26), (b) 1,566.4 (22:30 UTC), (c) rising; B top 1,596–1,609 (flat 1,617–1,625). Then C to 1,563–1,535. Not B above 1,642 (1H close). Wave (4) must stay above 1,445.01."
     ],
     [
-     "5 of (3)",
+     "(5)",
      "Next",
-     "Targets 1,667–1,705 after wave 4. Starts early on a 1H close above 1,642."
+     "Targets 1,667–1,705 after wave (4). Starts early on a 1H close above 1,642."
     ]
    ],
    "paths": [
@@ -2453,7 +2666,7 @@
    ],
    "fit_from": "(2)",
    "ltf": {
-    "note": "1m/5m micro count from the 04:34 UTC Dec 27 chat read: A of wave 4 ended at 1,551, B is running and may make one more high. Inside B, (c) is a 5-wave rise from 1,566.4: i 1,583.99, ii 1,573.07, iii running.",
+    "note": "1m/5m micro count from the 04:34 UTC Dec 27 chat read: A of wave (4) ended at 1,551, B is running and may make one more high. Inside B, (c) is a 5-wave rise from 1,566.4: i 1,583.99, ii 1,573.07, iii running.",
     "fit_from": "all",
     "waves": [
      {
@@ -2656,6 +2869,195 @@
       "to": 1625,
       "side": "short",
       "label": "B-top short 1,609–1,625: rejection close, SL 1,632, TP 1,566 / 1,539"
+     }
+    ]
+   },
+   "htf": {
+    "waves": [
+     {
+      "t": 1756094400000,
+      "p": 4956.31,
+      "label": "Top",
+      "deg": "big",
+      "pos": "above"
+     },
+     {
+      "t": 1760155200000,
+      "p": 3405.79,
+      "label": "1",
+      "deg": "big",
+      "pos": "below"
+     },
+     {
+      "t": 1760414400000,
+      "p": 4289.22,
+      "label": "2",
+      "deg": "big",
+      "pos": "above"
+     },
+     {
+      "t": 1770350400000,
+      "p": 1737.6,
+      "label": "3",
+      "deg": "big",
+      "pos": "below"
+     },
+     {
+      "t": 1790006400000,
+      "p": 2806.73,
+      "label": "4",
+      "deg": "big",
+      "pos": "above"
+     },
+     {
+      "t": 1796472000000,
+      "p": 1242.12,
+      "label": "5",
+      "deg": "big",
+      "pos": "below"
+     },
+     {
+      "t": 1796817600000,
+      "p": 1541.38,
+      "label": "A",
+      "deg": "big",
+      "pos": "above"
+     },
+     {
+      "t": 1797436800000,
+      "p": 1303.65,
+      "label": "B",
+      "deg": "big",
+      "pos": "below"
+     },
+     {
+      "t": 1797526800000,
+      "p": 1508.49,
+      "label": "(1)",
+      "deg": "mid",
+      "pos": "above"
+     },
+     {
+      "t": 1797559200000,
+      "p": 1414.43,
+      "label": "(2)",
+      "deg": "mid",
+      "pos": "below"
+     },
+     {
+      "t": 1798194600000,
+      "p": 1624.76,
+      "label": "(3)",
+      "deg": "mid",
+      "pos": "above"
+     },
+     {
+      "t": 1798258500000,
+      "p": 1551,
+      "label": "a",
+      "deg": "mid",
+      "pos": "below"
+     }
+    ],
+    "projection": [
+     {
+      "t": 1798434000000,
+      "p": 1602,
+      "label": "b"
+     },
+     {
+      "t": 1798606800000,
+      "p": 1549,
+      "label": "(4)",
+      "pos": "below"
+     },
+     {
+      "t": 1799557200000,
+      "p": 1705,
+      "label": "(5)"
+     }
+    ],
+    "proj_zones": [
+     {
+      "from": 1535,
+      "to": 1563,
+      "t1": 1798520400000,
+      "t2": 1798779600000,
+      "label": "(4) 1,563–1,535"
+     },
+     {
+      "from": 1667,
+      "to": 1705,
+      "t1": 1799211600000,
+      "t2": 1799902800000,
+      "label": "(5) 1,667–1,705"
+     }
+    ],
+    "paths": [
+     {
+      "name": "Alt: c down now · 30%",
+      "style": "dashed",
+      "tfs": [
+       "1W",
+       "1D",
+       "4H"
+      ],
+      "pts": [
+       {
+        "t": 1798520400000,
+        "p": 1516,
+        "label": "",
+        "pos": "below"
+       }
+      ]
+     }
+    ],
+    "levels": [
+     {
+      "kind": "res",
+      "p": 1624.76,
+      "label": "(3) top",
+      "major": true
+     },
+     {
+      "kind": "res",
+      "p": 1541.38,
+      "label": "A top",
+      "major": true
+     },
+     {
+      "kind": "sup",
+      "p": 1551,
+      "label": "(4) a low",
+      "major": true
+     },
+     {
+      "kind": "sup",
+      "p": 1508.49,
+      "label": "(1) top",
+      "major": true
+     },
+     {
+      "kind": "inv",
+      "p": 1642,
+      "label": "Not a B wave above (1H close)"
+     },
+     {
+      "kind": "inv",
+      "p": 1508.49,
+      "label": "(4) can’t close below the (1) top"
+     },
+     {
+      "kind": "inv",
+      "p": 1303.65,
+      "label": "Count dies below B"
+     }
+    ],
+    "big_zones": [
+     {
+      "from": 1718,
+      "to": 1752,
+      "label": "Bear view: C top 1,720–1,750"
      }
     ]
    }

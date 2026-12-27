@@ -41,7 +41,8 @@ const ALLTF=['1W','1D','4H','1H','15m','5m','1m'];
 // 1m/5m: fast charts with their own micro count, S/R and scalp lines (asset.ltf in analysis.json).
 const LTF=()=>st.tf==='5m'||st.tf==='1m';
 const SCTF=()=>['1H','15m','5m','1m'].includes(st.tf);
-function asset(){const a=A.assets[st.sym];if(!LTF()||!a.ltf)return a;const o={...a,...a.ltf};o.scalp=a.scalp?{...a.scalp,zones:a.ltf.scalp_zones||a.scalp.zones}:null;return o}
+const HTF=()=>st.tf==='1W'||st.tf==='1D'||st.tf==='4H';
+function asset(){const a=A.assets[st.sym];if(HTF()&&a.htf)return {...a,...a.htf};if(!LTF()||!a.ltf)return a;const o={...a,...a.ltf};o.scalp=a.scalp?{...a.scalp,zones:a.ltf.scalp_zones||a.scalp.zones}:null;return o}
 const tfsOf=a=>(a&&a.tfs)||['1D','4H','1H','15m'];
 const hiTF=()=>st.tf==='1W'||st.tf==='1D';
 // Time <-> bar index using the real candle times, so gaps in exchange history don't shift labels.
@@ -279,40 +280,43 @@ function drawOverlay(W,H){
   c.fillStyle=rgba(col.dn,.10);c.fillRect(0,y1,pw,Math.max(2,y2-y1));c.strokeStyle=rgba(col.dn,.5);c.setLineDash([4,4]);c.strokeRect(-1,y1,pw+2,Math.max(2,y2-y1));c.setLineDash([]);
   c.font='600 11px Inter,sans-serif';c.textAlign='left';const tw=c.measureText(z.label).width;c.fillStyle=rgba(col.bg,.8);c.fillRect(4,(y1+y2)/2-7,tw+8,14);c.fillStyle=col.dn;c.fillText(z.label,8,(y1+y2)/2)}
  if(st.layers.waves){
-  // projected zones
+  // Every label on the chart claims a box; a label that would overlap one already drawn is skipped.
+  const boxes=[],hit=r=>boxes.some(o=>o.x1<r.x2&&r.x1<o.x2&&o.y1<r.y2&&r.y1<o.y2),claim=r=>{if(hit(r))return false;boxes.push(r);return true};
+  const tag=(txt,x,y,colr,font,align)=>{c.font=font;const tw=c.measureText(txt).width+8,x1=align==='left'?x-4:x-tw/2,r={x1,x2:x1+tw,y1:y-8,y2:y+8};
+   if(!claim(r))return false;c.fillStyle=rgba(col.bg,.88);c.fillRect(r.x1,r.y1,tw,16);c.fillStyle=colr;c.textAlign=align||'center';c.fillText(txt,align==='left'?x:x,y);c.textAlign='center';return true};
+  // projected zones: boxes now, labels later
+  const zl=[];
   for(const z of liveZones(a)){const x1=X(floorT(z.t1)),x2=X(snap(z.t2)),y1=Y(Math.max(z.from,z.to)),y2=Y(Math.min(z.from,z.to));
    if([x1,x2,y1,y2].some(v=>v===null))continue;c.fillStyle=rgba(col.fib,.12);c.fillRect(x1,y1,Math.max(2,x2-x1),Math.max(2,y2-y1));
-   c.strokeStyle=col.fib;c.setLineDash([3,3]);c.strokeRect(x1,y1,Math.max(2,x2-x1),Math.max(2,y2-y1));c.setLineDash([]);
-   c.font='11px Inter,sans-serif';c.textAlign='left';const zw=c.measureText(z.label).width;c.fillStyle=rgba(col.bg,.8);c.fillRect(Math.max(2,x1),y1-17,zw+8,14);c.fillStyle=col.fib;c.fillText(z.label,Math.max(6,x1+4),y1-10)}
-  // wave labels, placed on the same candles as the zigzag
-  c.textAlign='center';const boxes=[],rk={big:0,mid:1,small:2};
+   c.strokeStyle=col.fib;c.setLineDash([3,3]);c.strokeRect(x1,y1,Math.max(2,x2-x1),Math.max(2,y2-y1));c.setLineDash([]);zl.push({z,x1,y1})}
+  // wave labels, placed on the same candles as the zigzag (bigger degree wins a clash)
+  c.textAlign='center';const rk={big:0,mid:1,small:2};
   const lab=[...wavePos].filter(o=>!(hiTF()&&o.w.deg==='small')).sort((p,q)=>(rk[p.w.deg]??1)-(rk[q.w.deg]??1));
   for(const {t,w} of lab){if(w.hide)continue;const x=X(t),y=Y(w.p);if(x===null||y===null||x<-30||x>pw+30)continue;
    const up=w.pos==='above',big=w.deg==='big';
-   const bx={x1:x-18,x2:x+18,y1:up?y-(big?38:32):y+2,y2:up?y-2:y+(big?38:32)};
-   if(boxes.some(o=>o.x1<bx.x2&&bx.x1<o.x2&&o.y1<bx.y2&&bx.y1<o.y2))continue;boxes.push(bx);
-   c.font=(big?'700 16px':w.deg==='mid'?'600 13px':'12px')+' "Space Grotesk",Inter,sans-serif';c.fillStyle=w.deg==='small'?col.mute:col.ink;
+   c.font=(big?'700 16px':w.deg==='mid'?'600 13px':'12px')+' "Space Grotesk",Inter,sans-serif';const lw=Math.max(36,c.measureText(w.label).width+10);
+   const bx={x1:x-lw/2,x2:x+lw/2,y1:up?y-(big?38:32):y+2,y2:up?y-2:y+(big?38:32)};
+   if(!claim(bx))continue;
+   c.fillStyle=w.deg==='small'?col.mute:col.ink;
    const ty=up?y-12:y+12;
    if(big){const tw=c.measureText(w.label).width+10;c.strokeStyle=rgba(col.ink,.6);c.lineWidth=1.2;c.beginPath();c.arc(x,ty,Math.max(9,tw/2),0,7);c.stroke()}
-   const lw=c.measureText(w.label).width+8,py=up?ty-(big?19:14):ty+(big?19:14);
-   if(!big){const sty=c.fillStyle;c.fillStyle=rgba(col.bg,.95);c.fillRect(x-lw/2,ty-9,lw,18);c.fillStyle=sty}
+   const lw2=c.measureText(w.label).width+8,py=up?ty-(big?19:14):ty+(big?19:14);
+   if(!big){const sty=c.fillStyle;c.fillStyle=rgba(col.bg,.95);c.fillRect(x-lw2/2,ty-9,lw2,18);c.fillStyle=sty}
    c.fillText(w.label,x,ty);c.font='11px Inter,sans-serif';const pw2=c.measureText(fmt(w.p,dp)).width+6;
    c.fillStyle=rgba(col.bg,.95);c.fillRect(x-pw2/2,py-7,pw2,14);c.fillStyle=col.mute;c.fillText(fmt(w.p,dp),x,py)}
-  // larger-degree C paths: labels at each point, scenario name at the end
-  for(const {p,q,c:pc} of pathPos){
-   q.forEach((o,i)=>{if(!i||!o.o)return;const x=X(o.t),y=Y(o.p);if(x===null||y===null)return;const up=o.o.pos!=='below';
-    c.fillStyle=pc;c.beginPath();c.arc(x,y,3.5,0,7);c.fill();
-    c.font='600 13px "Space Grotesk",Inter,sans-serif';const ty=up?y-12:y+12;if(o.o.label)c.fillText(o.o.label,x,ty);
-    const t2=o.o.text;if(t2){c.font='11px Inter,sans-serif';const half=c.measureText(t2).width/2+4,cx=Math.max(half,Math.min(pw-half,x)),yy=up?ty-14:ty+14;
-     c.fillStyle=rgba(col.bg,.85);c.fillRect(cx-half,yy-7,half*2,14);c.fillStyle=pc;c.fillText(t2,cx,yy)}});
-   const e=q[q.length-1],x=X(e.t),y=Y(e.p);if(x!==null&&y!==null&&p.name){c.font='600 11px Inter,sans-serif';const tw=c.measureText(p.name).width+8,cx=Math.max(tw/2,Math.min(pw-tw/2,x)),yy=y+(e.o&&e.o.pos==='below'?-30:30);
-    c.fillStyle=rgba(col.bg,.85);c.fillRect(cx-tw/2,yy-8,tw,16);c.fillStyle=pc;c.fillText(p.name,cx,yy)}}
-  // projection points
+  // projection points: label and price
   for(const q of a.projection||[]){const x=X(snap(q.t)),y=Y(q.p);if(x===null||y===null)continue;const up=q.pos!=='below',t2=q.text||fmt(q.p,dp);
    c.fillStyle=col.acc;c.beginPath();c.arc(x,y,3.5,0,7);c.fill();
-   c.font='600 13px "Space Grotesk",Inter,sans-serif';const ty=up?y-12:y+12;c.fillText(q.label,x,ty);
-   c.font='11px Inter,sans-serif';const half=c.measureText(t2).width/2+4,cx=Math.max(half,Math.min(pw-half,x)),yy=up?ty-14:ty+14;
-   c.fillStyle=rgba(col.bg,.85);c.fillRect(cx-half,yy-7,half*2,14);c.fillStyle=col.acc;c.fillText(t2,cx,yy)}
+   const ty=up?y-12:y+12;if(tag(q.label,x,ty,col.acc,'600 13px "Space Grotesk",Inter,sans-serif'))tag(t2,Math.max(30,Math.min(pw-30,x)),up?ty-16:ty+16,col.acc,'11px Inter,sans-serif')}
+  // zone labels
+  for(const {z,x1,y1} of zl)tag(z.label,Math.max(6,x1+4),y1-10,col.fib,'11px Inter,sans-serif','left');
+  // alternate paths: dot at each point, short name at the end
+  for(const {p,q,c:pc} of pathPos){
+   q.forEach((o,i)=>{if(!i||!o.o)return;const x=X(o.t),y=Y(o.p);if(x===null||y===null)return;const up=o.o.pos!=='below';
+    c.fillStyle=pc;c.beginPath();c.arc(x,y,3,0,7);c.fill();const ty=up?y-12:y+12;
+    if(o.o.label)tag(o.o.label,x,ty,pc,'600 12px "Space Grotesk",Inter,sans-serif');if(o.o.text)tag(o.o.text,x,up?ty-16:ty+16,pc,'11px Inter,sans-serif')});
+   const e=q[q.length-1],x=X(e.t),y=Y(e.p);if(x!==null&&y!==null&&p.name){c.font='600 11px Inter,sans-serif';const tw=c.measureText(p.name).width+8,cx=Math.max(tw/2,Math.min(pw-tw/2,x));
+    tag(p.name,cx,y+(e.o&&e.o.pos==='below'?-22:22),pc,'600 11px Inter,sans-serif')}}
   c.textAlign='left';
  }
  c.restore();
