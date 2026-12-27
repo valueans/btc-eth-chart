@@ -51,9 +51,9 @@ function asset0(){const a=A.assets[st.sym];if(HTF()&&a.htf)return {...a,...a.htf
 // Points are placed k steps to the right of the last candle, so the path keeps its shape at any zoom.
 function asset(){const o=asset0(),sc=A.assets[st.sym].sc;if(!sc)return o;const b=bars(st.sym,st.tf);if(!b.length)return o;
  const step=STEP[st.tf]||9e5,G=HTF()?({'1W':2,'1D':3,'4H':5}[st.tf]||3):Math.max(5,Math.round(Math.min(b.length,600)*0.05)),L=b[b.length-1].t,T=k=>L+Math.round(k*G)*step;
- const lv=x=>(!x.sub||((SCTF()||!hiTF())&&degOn('mid')))&&(!x.big||hiTF()||degOn('big'))&&(degOn(PD(x))||(x.also&&degOn(x.also)));
+ const lv=x=>(!x.tfs||x.tfs.includes(st.tf))&&(!LTF()||x.tfs||x.k<=2)&&(!x.sub||((SCTF()||!hiTF())&&degOn('mid')))&&(!x.big||hiTF()||degOn('big'))&&(degOn(PD(x))||(x.also&&degOn(x.also)));
       const bl=x=>!degOn(PD(x))&&x.also&&x.blabel?{...x,label:x.blabel}:x;
- return {...o,fibs:sc.fib&&degOn(sc.fib.deg)?sc.fib:null,projection:sc.proj.filter(lv).map(bl).map(q=>({...q,t:T(q.k)})),proj_zones:sc.zones.filter(lv).map(z=>({...z,t1:T(z.k1),t2:T(z.k2)})),
+ return {...o,fibs:((f)=>f&&degOn(f.deg)?f:null)((sc.fib_tf&&sc.fib_tf[st.tf])||sc.fib),projection:sc.proj.filter(lv).map(bl).map(q=>({...q,t:T(q.k)})),proj_zones:sc.zones.filter(z=>lv({...z,k:z.k1})).map(z=>({...z,t1:T(z.k1),t2:T(z.k2)})),
   paths:(sc.alts||[]).filter(p=>degOn(p.deg||'mid')).map(p=>({...p,tfs:[st.tf],pts:p.pts.map(q=>({label:'',...q,t:T(q.k)}))}))}}
 const tfsOf=a=>(a&&a.tfs)||['1D','4H','1H','15m'];
 const hiTF=()=>st.tf==='1W'||st.tf==='1D';
@@ -140,10 +140,10 @@ const pathsOn=a=>st.layers.waves?(a.paths||[]).filter(p=>(p.tfs||['1W','1D','4H'
 function activeLines(a){
  const ln=[];
  // invalidation lines belong to the wave count; S/R to the S/R layer
- mainLevels(a).forEach(l=>{if(['inv','fib','tp','stop','entry'].includes(l.kind)&&!degOn(l.deg))return;if((l.kind==='fib'&&st.layers.fib)||(l.kind==='inv'&&st.layers.waves&&st.layers.inv!==false)||(l.kind!=='fib'&&l.kind!=='inv'&&st.layers.levels))ln.push(l)});
+ mainLevels(a).forEach(l=>{if(l.tfs&&!l.tfs.includes(st.tf))return;if(['inv','fib','tp','stop','entry'].includes(l.kind)&&!degOn(l.deg))return;if((l.kind==='fib'&&st.layers.fib)||(l.kind==='inv'&&st.layers.waves&&st.layers.inv!==false)||(l.kind!=='fib'&&l.kind!=='inv'&&st.layers.levels))ln.push(l)});
  if(st.layers.plan)(a.plan_lines||[]).forEach(l=>ln.push(l));
  const sc=scalpOf(a,st.sym);if(st.layers.scalp&&SCTF()&&sc)(sc.levels||[]).forEach(l=>ln.push({...l,deg:l.deg||'small'}));
- if(st.layers.scalp&&LTF())(a.scalp_lines||[]).forEach(l=>ln.push({...l,deg:l.deg||'small'}));
+ if(st.layers.scalp&&LTF())(a.scalp_lines||[]).filter(l=>!l.tfs||l.tfs.includes(st.tf)).forEach(l=>ln.push({...l,deg:l.deg||'small'}));
  return ln;
 }
 function makeChart(){
@@ -216,7 +216,7 @@ chart.applyOptions({timeScale:{timeVisible:!hiTF(),secondsVisible:false}});
   // On 1W/1D small-degree waves are left out; two waves in one candle keep only the larger degree,
   // so labels never pile up or get pushed into later candles while history loads.
   const RK={big:3,mid:2,small:1},b0=b.length?b[0].t:grid.t0;
-  const pts=[];for(const w of a.waves){if(w.t<b0||w.t>lastT+grid.step)continue;if(!degOn(w.deg))continue;let t=floorT(w.t);
+  const pts=[];for(const w of a.waves){if(w.t<b0||w.t>lastT+grid.step)continue;if(!degOn(w.deg))continue;if(w.tfs&&!w.tfs.includes(st.tf))continue;let t=floorT(w.t);
    const pv=pts[pts.length-1];if(pv&&t<=pv.t){const r1=RK[w.deg]||2,r0=RK[pv.w.deg]||2;
     // two waves of the same degree in one candle (e.g. (1) top and (2) low on 1D): keep both, joined by a vertical stroke
     if(r1===r0&&!pv.dup){pts.push({t:pv.t,p:w.p,w,dup:true});continue}
@@ -240,7 +240,7 @@ chart.applyOptions({timeScale:{timeVisible:!hiTF(),secondsVisible:false}});
  }
  // levels as price lines (labels on the right axis, like TradingView)
  const rc=refClose();srRef=rc;
- for(const l0 of activeLines(a)){const d=l0.deg||'mid',l1=isSR(l0.kind)?{...l0,label:srLabel(l0.label)}:l0,l={...l1,label:TG[d]+' · '+l1.label};const k=srKind(l,rc),dc=['inv','fib','stop','tp','entry'].includes(l.kind),c=dc?DC(d):(col[k]||col.mute);
+ const lpx=b[b.length-1].c;for(const l0 of activeLines(a)){if(LTF()&&l0.kind!=='inv'&&Math.abs(l0.p/lpx-1)>0.02)continue;const d=l0.deg||'mid',l1=isSR(l0.kind)?{...l0,label:srLabel(l0.label)}:l0,l={...l1,label:TG[d]+' · '+l1.label};const k=srKind(l,rc),dc=['inv','fib','stop','tp','entry'].includes(l.kind),c=dc?DC(d):(col[k]||col.mute);
   const pl=cs.createPriceLine({price:l.p,color:c,lineWidth:(l.kind==='inv'||l.kind==='stop')?2:1,lineStyle:lineStyle(l.kind),axisLabelVisible:true,title:l.label,axisLabelColor:c,axisLabelTextColor:'#fff'});
   plines.push({pl,l,shown:true,sk:k,dc})}
  if(resetView)fit();

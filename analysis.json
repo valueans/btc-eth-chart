@@ -1,7 +1,11 @@
 {
- "updated": "2026-12-27T06:25:00Z",
+ "updated": "2026-12-27T06:35:00Z",
  "updatedNote": "04:20 UTC Dec 27: BTC 49,318. Wave 5 running from 48,637.7; wave ii of 5 still building in a 48,930.7–49,450 range (lows 49,103.4 held twice, high 49,400 at 04:00 UTC). Next up 49,450 / 49,584.1 / 49,716.4, then 50,286.6. A 1H close under 48,930.7 brings back the deeper wave 4 case; wave 5 dies under 48,637.7. ETH 1,579 (1,573–1,584 range under 1,589). SOL 59.93: the 00:00 UTC 4H closed 59.80, above 59.55. XRP 0.8042: the 00:00 UTC 4H closed 0.8028, above 0.8013, so wave v stays primary after the 0.7969 dip. Gold 3,645 (weekend, flat). No count invalidation broke.",
  "changelog": [
+  {
+   "t": "2026-12-27T06:35:00Z",
+   "text": "5m and 1m now have their own counts. ETH 5m: (i) 1,581.51, (ii) 1,576.00, (iii) to 1,584.4 / 1,589.7, dies below 1,573.07. ETH 1m: 1 1,579.81, 2 1,577.27, 3 to 1,583.4, dies below 1,576.00. BTC 5m: (i) 49,400, (ii) 49,155.1, (iii) to 49,452 / 49,635, dies below 49,103.4. BTC 1m: 1 49,282.9, 2 49,207, 3 to 49,414, dies below 49,155.1. Each has its own Fib levels and scalp setup. 5m/1m show only targets up to the end of (4); farther lines are not drawn. Text tables and scalp level names now use today's count."
+  },
   {
    "t": "2026-12-27T06:25:00Z",
    "text": "Count correction (labelling error on the locked 1W/1D/4H count, fixed on every timeframe). ETH: (1) = 1,589.38 (a 1,508.49, b 1,414.43, c 1,589.38), (2) = 1,445.01, (3) = 1,624.76. (3) is shorter than (1) and A of (4) overlaps (1), so violet C is an ending diagonal: (4) must stay above 1,480.4 (shorter than (2)), dies below 1,445.01; (5) 1,667–1,705, max ~1,729 (shorter than (3)). BTC same structure: (1) 49,584.1, (2) 46,103.3, (3) 50,666.5; (4) limit 47,185.7, dies below 46,103.3; (5) 51,075–51,993 (MCO's 53,087 only if this is not a diagonal). The c that ended violet B now shows at the B low when Big is off. C's projected subwaves show only with Swing on, so they never float alone. Projection labels fixed: the B top is 'v = B top' (end of B's (c) leg), C runs 1-2-3-4 to '5 = C = end of (4)', no two labels at one price; SOL's 3 of (3) point is now '(v) = 3 of (3)'."
@@ -566,7 +570,7 @@
    "name": "BTC",
    "dp": 1,
    "headline": "BTC: violet C up is an ending diagonal: (1) 49,584.1, (2) 46,103.3, (3) 50,666.5, (4) running (50%). B of (4) rising toward 50,450 (max 51,145), then C to 48,153–47,186, then (5) to 51,075–51,993. (4) can't go below 47,185.7; diagonal dies below 46,103.3. Alt: (5) already running (25%) or the top is in at 50,666.5 (25%).",
-   "bias": "B of wave (4) rising, then C to 48,153–46,703 50 / wave (5) running from 48,637.7 25 / top in at 50,666.5 25. Decider: a hold above 50,666.5 favors wave (5); a rejection in 50,232–50,666 favors B. My read: hours of overlapping chop, and the wave (5) close was only 19 points over 49,584.1.",
+   "bias": "B of wave (4) rising, then C to 48,153–47,186 50 / wave (5) running from 48,637.7 25 / top in at 50,666.5 25. Decider: a hold above 50,666.5 favors wave (5); a rejection in 50,232–50,666 favors B. My read: hours of overlapping chop, and the wave (5) close was only 19 points over 49,584.1.",
    "keys": [
     {
      "label": "Now",
@@ -1201,10 +1205,10 @@
    "plan_lines": [],
    "scenarios": [
     {
-     "name": "Primary: wave (4) B rising, then C to 48,153–46,703",
+     "name": "Primary: wave (4) B rising, then C to 48,153–47,186",
      "prob": 50,
-     "path": "A ran 50,666.5 to 48,637.7. B is a 3-wave rise ((a) 49,716.4, (b) 48,930.7, (c) running) into 50,232 / 50,666.5 / ~51,145. C then drops to 48,153–46,703, and wave (5) follows. Reasons: hours of overlapping chop, and the wave (5) close was only 19 points over 49,584.1.",
-     "targets": "50,232 · 50,666.5 · 51,145, then 48,153 · 46,703",
+     "path": "A ran 50,666.5 to 48,637.7. B is a 3-wave rise ((a) 49,716.4, (b) 48,930.7, (c) running) into 50,232 / 50,666.5 / ~51,145. C then drops to 48,153–47,186, and wave (5) follows. Reasons: hours of overlapping chop, and the wave (5) close was only 19 points over 49,584.1.",
+     "targets": "50,232 · 50,666.5 · 51,145, then 48,153 · 47,186",
      "invalid": "51,145",
      "rule": "A 1H hold above 51,145 means it is not a B wave. A rejection in 50,232–50,666 favors this read."
     },
@@ -1296,15 +1300,15 @@
     ],
     [
      "Take profit",
-     "Wave 5 targets 49,584, 50,666, 51,075.5 (A top), then 53,087 (MCO wave 5)."
+     "(5) targets 51,075.5 (A top) to 51,993 (diagonal max)."
     ],
     [
      "Confirmation",
-     "Wave 5 from 48,706 (25% case): 15m close above 49,084.7, then 1H close above 49,584. Deeper wave 4: price under 48,706, C box 48,153–46,703. Top in: 1H close under 47,366."
+     "C of (4) under way: a 15m close under 48,930.7 ((b) of B). (5) under way: a 1H hold above 51,145."
     ],
     [
      "Invalidation",
-     "Wave 5 read wrong on a 1H close under 46,703; wave 3 count wrong under 46,103.3; whole count wrong under 44,430."
+     "(4) can't go below 47,185.7 (diagonal: shorter than (2)); the diagonal dies below (2) 46,103.3; the violet count dies below 42,482.4."
     ]
    ],
    "scalp": {
@@ -1318,7 +1322,7 @@
      {
       "p": 50286.6,
       "kind": "liq",
-      "label": "Wave 4b top 50,286.6 (22:00 UTC Dec 25); buy stops above"
+      "label": "b of A top 50,286.6 (22:00 UTC Dec 25); buy stops above"
      },
      {
       "p": 50118.4,
@@ -1328,7 +1332,7 @@
      {
       "p": 49584.1,
       "kind": "liq",
-      "label": "Wave 1 top 49,584.1: 1H closed 49,603 above at 18:00 UTC, then 49,473.8 back under at 19:00 UTC (pivot; a 1H close back above resumes wave iii)"
+      "label": "(1) top 49,584.1: 1H closed 49,603 above at 18:00 UTC, then 49,473.8 back under at 19:00 UTC (pivot)"
      },
      {
       "p": 49250,
@@ -1343,17 +1347,17 @@
      {
       "p": 49084.7,
       "kind": "liq",
-      "label": "Wave 4a low 49,084.7: swept 22:15 UTC Dec 26 to 48,930.7, reclaimed (support)"
+      "label": "a of A low 49,084.7: swept 22:15 UTC Dec 26 to 48,930.7, reclaimed (support)"
      },
      {
       "p": 48637.7,
       "kind": "liq",
-      "label": "Low 48,637.7 (10:00 UTC Dec 26): swept 48,706, then bounced to 49,489.2 (wave 5 case dies under it)"
+      "label": "Low 48,637.7 (10:00 UTC Dec 26): swept 48,706, then bounced to 49,489.2 (A of (4) low; the alt \"(5) now\" dies under it)"
      },
      {
       "p": 48175.6,
       "kind": "liq",
-      "label": "25 Dec low 48,175.6 (wave 4 floor); sell stops under, then 48,138.6 and 48,054"
+      "label": "25 Dec low 48,175.6; sell stops under, then 48,138.6 and 48,054"
      },
      {
       "p": 47508.2,
@@ -1373,7 +1377,7 @@
      {
       "p": 48475,
       "kind": "vp",
-      "label": "4-day HVN 48,475 (support inside the c zone)"
+      "label": "4-day HVN 48,475 (support)"
      },
      {
       "p": 48937.5,
@@ -1388,7 +1392,7 @@
      {
       "p": 48930.7,
       "kind": "liq",
-      "label": "22:15 UTC Dec 26 low 48,930.7 (wave ii of 5 low so far; sell stops below)"
+      "label": "22:15 UTC Dec 26 low 48,930.7 ((b) of B low; sell stops below)"
      }
     ],
     "zones": [
@@ -1413,20 +1417,24 @@
       "Paper T20: enter on a 1H close above 49,584.1 (wave 5 confirmed). SL 48,600 (under 48,637.7). TP1 50,286.6 (~0.7R), TP2 50,666.5 (~1.1R). Off on a 1H close under 48,600 before it triggers."
      ],
      [
-      "1m/5m read",
-      "Primary 50%: B of wave (4) is rising, then C to 48,153–46,703 (hours of overlapping chop; the wave 5 close was only 19 points over 49,584.1). Alt 25%: wave 5 is running (i 49,716.4, ii 48,930.7), iii to 50,666 / 51,075 / 53,087. Decider: a hold above 50,666.5 favors wave 5; a rejection in 50,232–50,666 favors B. The longs work in both reads."
+      "5m count",
+      "Inside iii of B’s (c): (i) 49,400 (04:05 UTC), (ii) 49,155.1 (04:45 UTC), (iii) next to 49,452 / 49,635 (1.0 / 1.618 × (i)). Dies below the ii low 49,103.4."
      ],
      [
-      "1m/5m long (range low 49,103–49,140)",
-      "Fits B's (c) leg. Sweep of the 49,103.4 range low into 49,103–49,140 (sell stops under it), then a 5m close back above 49,180. Entry ~49,180, SL 48,900 (past the 48,930.7 (b) low). TP1 49,450 (1.0R), TP2 49,716 (1.9R). Off on a 5m close under 48,930.7."
+      "5m long ((ii) hold)",
+      "Dip into 49,160–49,200, then a 5m close above 49,240. Entry ~49,240, SL 49,090 (past ii 49,103.4). TP1 49,452 (1.4R), TP2 49,635 (2.6R)."
      ],
      [
-      "1m/5m long (range breakout)",
-      "A 5m close above 49,450, then a retest of 49,400–49,450 that holds. Entry ~49,430, SL 49,090 (under the range low). TP1 49,716 (0.8R), TP2 50,232 (2.4R)."
+      "1m count",
+      "Inside (iii): 1 49,282.9 (05:40 UTC), 2 49,207 (05:50 UTC), 3 next to 49,414 (1.618 × 1). Dies below the (ii) low 49,155.1."
      ],
      [
-      "1m/5m short (B top 50,232–51,145)",
-      "Only after B pushes into 50,232 / 50,666.5 / ~51,145 and a 5m or 15m candle closes back down with a rejection wick. SL 51,250 (past 51,145). TP1 49,000, TP2 48,153. Off on a 1H hold above 51,145 (then it is not a B wave)."
+      "1m long (2 hold)",
+      "Dip into 49,207–49,215, then a 1m close above 49,235. Entry ~49,235, SL 49,145 (past 49,155.1). TP1 49,283 (0.5R), TP2 49,414 (2.0R)."
+     ],
+     [
+      "B-top short (5m/15m)",
+      "Only after B pushes into 50,232–51,145 and a 5m or 15m candle closes back down with a rejection wick. SL 51,250 (past the B max 51,145). TP1 49,000, TP2 48,153."
      ]
     ]
    },
@@ -1610,7 +1618,7 @@
     [
      "C",
      "Running",
-     "60%: the (1)–(5) below is only wave i of C, so C reaches C = A 52,766, maybe 1.618 A 59,122. 40%: C ends early at 48,720–50,205. Bear view: C tops at 55–56k at most."
+     "Running as an ending diagonal: (1) 49,584.1, (2) 46,103.3, (3) 50,666.5, (4) running; (5) 51,075–51,993."
     ]
    ],
    "tfs": [
@@ -1661,6 +1669,48 @@
       "label": "ii",
       "deg": "small",
       "pos": "below"
+     },
+     {
+      "label": "(i)",
+      "p": 49400.0,
+      "t": 1798344300000,
+      "deg": "small",
+      "pos": "above",
+      "tfs": [
+       "5m",
+       "1m"
+      ]
+     },
+     {
+      "label": "(ii)",
+      "p": 49155.1,
+      "t": 1798346700000,
+      "deg": "small",
+      "pos": "below",
+      "tfs": [
+       "5m",
+       "1m"
+      ]
+     },
+     {
+      "label": "1",
+      "p": 49282.9,
+      "t": 1798350000000,
+      "deg": "small",
+      "pos": "above",
+      "tfs": [
+       "1m"
+      ]
+     },
+     {
+      "label": "2",
+      "p": 49207.0,
+      "t": 1798350600000,
+      "deg": "small",
+      "pos": "below",
+      "tfs": [
+       "1m"
+      ]
      }
     ],
     "projection": [
@@ -1791,48 +1841,90 @@
       "p": 51993.2,
       "label": "(5) max: shorter than (3), if (4) ends 47,430",
       "deg": "mid"
+     },
+     {
+      "kind": "inv",
+      "p": 49103.4,
+      "label": "(ii) invalidation: can't go below the ii low",
+      "deg": "small",
+      "tfs": [
+       "5m"
+      ]
+     },
+     {
+      "kind": "inv",
+      "p": 49155.1,
+      "label": "2 invalidation: can't go below the (ii) low",
+      "deg": "small",
+      "tfs": [
+       "1m"
+      ]
      }
     ],
     "scalp_lines": [
      {
       "kind": "entry",
-      "p": 49180,
-      "label": "Range long: sweep 49,103–49,140, 5m close > 49,180"
-     },
-     {
-      "kind": "stop",
-      "p": 48900,
-      "label": "Range long stop 48,900 (past the ii low)"
-     },
-     {
-      "kind": "tp",
-      "p": 49450,
-      "label": "TP1 49,450 (1.0R)"
-     },
-     {
-      "kind": "tp",
-      "p": 49716.4,
-      "label": "TP2 49,716 (1.9R)"
-     },
-     {
-      "kind": "entry",
-      "p": 49430,
-      "label": "Breakout long: 5m close > 49,450, retest 49,400–49,450"
+      "p": 49240,
+      "label": "5m long: dip 49,160–49,200, 5m close > 49,240",
+      "tfs": [
+       "5m"
+      ]
      },
      {
       "kind": "stop",
       "p": 49090,
-      "label": "Breakout stop 49,090"
+      "label": "5m stop 49,090 (past ii 49,103.4)",
+      "tfs": [
+       "5m"
+      ]
+     },
+     {
+      "kind": "tp",
+      "p": 49452,
+      "label": "5m TP1 49,452",
+      "tfs": [
+       "5m"
+      ]
+     },
+     {
+      "kind": "tp",
+      "p": 49635,
+      "label": "5m TP2 49,635",
+      "tfs": [
+       "5m"
+      ]
      },
      {
       "kind": "entry",
-      "p": 50232,
-      "label": "B-top short: rejection close in 50,232–51,145"
+      "p": 49235,
+      "label": "1m long: dip 49,207–49,215, 1m close > 49,235",
+      "tfs": [
+       "1m"
+      ]
      },
      {
       "kind": "stop",
-      "p": 51250,
-      "label": "Short stop 51,250 (past 51,145)"
+      "p": 49145,
+      "label": "1m stop 49,145 (past (ii) 49,155.1)",
+      "tfs": [
+       "1m"
+      ]
+     },
+     {
+      "kind": "tp",
+      "p": 49283,
+      "label": "1m TP1 49,283",
+      "tfs": [
+       "1m"
+      ]
+     },
+     {
+      "kind": "tp",
+      "p": 49414,
+      "label": "1m TP2 49,414",
+      "tfs": [
+       "1m"
+      ]
      }
     ],
     "scalp_zones": [
@@ -2206,6 +2298,48 @@
    "sc": {
     "proj": [
      {
+      "k": 0.05,
+      "p": 49414,
+      "label": "3",
+      "pos": "above",
+      "sub": true,
+      "tfs": [
+       "1m"
+      ]
+     },
+     {
+      "k": 0.1,
+      "p": 49340,
+      "label": "4",
+      "pos": "below",
+      "sub": true,
+      "tfs": [
+       "1m"
+      ]
+     },
+     {
+      "k": 0.15,
+      "p": 49635,
+      "label": "(iii)",
+      "pos": "above",
+      "sub": true,
+      "tfs": [
+       "5m",
+       "1m"
+      ]
+     },
+     {
+      "k": 0.25,
+      "p": 49520,
+      "label": "(iv)",
+      "pos": "below",
+      "sub": true,
+      "tfs": [
+       "5m",
+       "1m"
+      ]
+     },
+     {
       "k": 0.35,
       "p": 50000,
       "label": "iii",
@@ -2374,6 +2508,40 @@
        "p": 50666.5
       }
      ]
+    },
+    "fib_tf": {
+     "5m": {
+      "wave": "(iii)",
+      "deg": "small",
+      "levels": [
+       {
+        "r": "1.0×(i)",
+        "p": 49451.7
+       },
+       {
+        "r": "1.618×(i)",
+        "p": 49635
+       },
+       {
+        "r": "2.618×(i)",
+        "p": 49931.6
+       }
+      ]
+     },
+     "1m": {
+      "wave": "3",
+      "deg": "small",
+      "levels": [
+       {
+        "r": "1.618×1",
+        "p": 49413.8
+       },
+       {
+        "r": "2.618×1",
+        "p": 49541.6
+       }
+      ]
+     }
     }
    }
   },
@@ -2954,11 +3122,11 @@
     ],
     [
      "Confirmation",
-     "Wave 4 c-leg: a 15m close under 1,562.18. Wave 5: a move above 1,624.76."
+     "C of (4) under way: a 15m close under 1,566.4 ((b) of B). (5) under way: a 1H close above 1,642."
     ],
     [
      "Invalidation",
-     "Wave 4 must stay above 1,445.01; count dies under 1,414.43."
+     "(4) can't go below 1,480.4 (diagonal: shorter than (2)); the diagonal dies below (2) 1,445.01; the violet count dies below 1,303.65."
     ]
    ],
    "scalp": {
@@ -2967,7 +3135,7 @@
      {
       "p": 1604.04,
       "kind": "liq",
-      "label": "b-top 1,604.04 (22:15 UTC Dec 25); buy stops above"
+      "label": "b of A top 1,604.04 (22:15 UTC Dec 25); buy stops above"
      },
      {
       "p": 1593.4,
@@ -2977,12 +3145,12 @@
      {
       "p": 1562.18,
       "kind": "liq",
-      "label": "Wave 4a low 1,562.18: broken 03:45 UTC, reclaimed 07:45 UTC Dec 26 (15m close 1,566.96)"
+      "label": "a of A low 1,562.18: broken 03:45 UTC, reclaimed 07:45 UTC Dec 26 (15m close 1,566.96)"
      },
      {
       "p": 1551,
       "kind": "liq",
-      "label": "c-leg low 1,551 (04:30 UTC); sell stops under"
+      "label": "A of (4) low 1,551 (04:30 UTC Dec 26); sell stops under"
      },
      {
       "p": 1525.2,
@@ -3049,12 +3217,24 @@
       "Dip into 1,490–1,516 (sweeps the 1,513.92 pool), then a 15m close back above 1,525. Entry ~1,525, SL 1,440. TP1 1,604 (0.9R), TP2 1,667 (1.7R). Off on a 1H close under 1,445."
      ],
      [
-      "1m/5m long (1,573–1,576 dip)",
-      "Dip into 1,573–1,576 (sell stops under the 1,576 double low and 1,573.07), then a 5m close back above 1,577. Entry ~1,577, SL 1,570 (past the wick zone). TP1 1,584 (1.0R), TP2 1,591 (2.0R). Off on a 5m close under 1,570."
+      "5m count",
+      "Inside iii of B’s (c): (i) 1,581.51 (04:05 UTC), (ii) 1,576.00 (04:45 UTC), (iii) next to 1,584.4 / 1,589.7 (1.0 / 1.618 × (i)). Dies below the ii low 1,573.07."
      ],
      [
-      "1m/5m short (B top 1,609–1,625)",
-      "Only after B pushes into 1,609–1,625 and a 5m or 15m candle closes back under its open with a rejection wick. Entry ~1,609, SL 1,632. TP1 1,566 (1.9R), TP2 1,539 (3.0R). Off on a 1H close above 1,642 (then it is not a B wave)."
+      "5m long ((ii) hold)",
+      "Dip into 1,576–1,577, then a 5m close back above 1,578.5. Entry ~1,578.5, SL 1,572.8 (past ii 1,573.07). TP1 1,584.4 (1.0R), TP2 1,589.7 (2.0R)."
+     ],
+     [
+      "1m count",
+      "Inside (iii): 1 1,579.81 (05:40 UTC), 2 1,577.27 (05:53 UTC), 3 next to 1,583.4 (1.618 × 1). Dies below the (ii) low 1,576.00."
+     ],
+     [
+      "1m long (2 hold)",
+      "Dip into 1,577.3–1,577.6, then a 1m close above 1,578.2. Entry ~1,578.2, SL 1,575.8 (past 1,576.00). TP1 1,579.8 (0.7R), TP2 1,583.4 (2.2R)."
+     ],
+     [
+      "B-top short (5m/15m)",
+      "Only after B pushes into 1,609–1,625 and a 5m or 15m candle closes back down with a rejection wick. Entry ~1,609, SL 1,645 (past the B max 1,642). TP1 1,566, TP2 1,549."
      ]
     ]
    },
@@ -3207,7 +3387,7 @@
     [
      "C",
      "Running",
-     "60%: the (1)–(5) below is only wave i of C, so C reaches 1.618 A 1,788 (C = A 1,603 is already close). 40%: C ends early at 1,603–1,705. Bear view: C tops at 1,720–1,750 at most."
+     "Running as an ending diagonal: (1) 1,589.38, (2) 1,445.01, (3) 1,624.76, (4) running; (5) 1,667–1,705, max ~1,729."
     ]
    ],
    "tfs": [
@@ -3279,6 +3459,48 @@
       "label": "ii",
       "deg": "small",
       "pos": "below"
+     },
+     {
+      "label": "(i)",
+      "p": 1581.51,
+      "t": 1798344300000,
+      "deg": "small",
+      "pos": "above",
+      "tfs": [
+       "5m",
+       "1m"
+      ]
+     },
+     {
+      "label": "(ii)",
+      "p": 1576.0,
+      "t": 1798346700000,
+      "deg": "small",
+      "pos": "below",
+      "tfs": [
+       "5m",
+       "1m"
+      ]
+     },
+     {
+      "label": "1",
+      "p": 1579.81,
+      "t": 1798350000000,
+      "deg": "small",
+      "pos": "above",
+      "tfs": [
+       "1m"
+      ]
+     },
+     {
+      "label": "2",
+      "p": 1577.27,
+      "t": 1798350780000,
+      "deg": "small",
+      "pos": "below",
+      "tfs": [
+       "1m"
+      ]
      }
     ],
     "projection": [
@@ -3408,38 +3630,90 @@
       "p": 1728.75,
       "label": "(5) max: shorter than (3), if (4) ends 1,549",
       "deg": "mid"
+     },
+     {
+      "kind": "inv",
+      "p": 1573.07,
+      "label": "(ii) invalidation: can't go below the ii low",
+      "deg": "small",
+      "tfs": [
+       "5m"
+      ]
+     },
+     {
+      "kind": "inv",
+      "p": 1576.0,
+      "label": "2 invalidation: can't go below the (ii) low",
+      "deg": "small",
+      "tfs": [
+       "1m"
+      ]
      }
     ],
     "scalp_lines": [
      {
       "kind": "entry",
-      "p": 1577.0,
-      "label": "1m/5m long: dip to 1,573–1,576, 5m close > 1,577"
+      "p": 1578.5,
+      "label": "5m long: dip 1,576–1,577, 5m close > 1,578.5",
+      "tfs": [
+       "5m"
+      ]
      },
      {
       "kind": "stop",
-      "p": 1570.0,
-      "label": "Long stop 1,570 (past the 1,573 wicks)"
+      "p": 1572.8,
+      "label": "5m stop 1,572.8 (past ii 1,573.07)",
+      "tfs": [
+       "5m"
+      ]
      },
      {
       "kind": "tp",
-      "p": 1583.99,
-      "label": "Long TP1 1,584 (1.0R)"
+      "p": 1584.4,
+      "label": "5m TP1 1,584.4",
+      "tfs": [
+       "5m"
+      ]
      },
      {
       "kind": "tp",
-      "p": 1590.98,
-      "label": "Long TP2 1,591 (2.0R)"
+      "p": 1589.7,
+      "label": "5m TP2 1,589.7",
+      "tfs": [
+       "5m"
+      ]
      },
      {
       "kind": "entry",
-      "p": 1609.0,
-      "label": "B-top short: 5m/15m rejection close in 1,609–1,625"
+      "p": 1578.2,
+      "label": "1m long: dip 1,577.3–1,577.6, 1m close > 1,578.2",
+      "tfs": [
+       "1m"
+      ]
      },
      {
       "kind": "stop",
-      "p": 1632.0,
-      "label": "Short stop 1,632"
+      "p": 1575.8,
+      "label": "1m stop 1,575.8 (past (ii) 1,576)",
+      "tfs": [
+       "1m"
+      ]
+     },
+     {
+      "kind": "tp",
+      "p": 1579.8,
+      "label": "1m TP1 1,579.8",
+      "tfs": [
+       "1m"
+      ]
+     },
+     {
+      "kind": "tp",
+      "p": 1583.4,
+      "label": "1m TP2 1,583.4",
+      "tfs": [
+       "1m"
+      ]
      }
     ],
     "scalp_zones": [
@@ -3746,6 +4020,48 @@
    "sc": {
     "proj": [
      {
+      "k": 0.05,
+      "p": 1583.4,
+      "label": "3",
+      "pos": "above",
+      "sub": true,
+      "tfs": [
+       "1m"
+      ]
+     },
+     {
+      "k": 0.1,
+      "p": 1581.5,
+      "label": "4",
+      "pos": "below",
+      "sub": true,
+      "tfs": [
+       "1m"
+      ]
+     },
+     {
+      "k": 0.15,
+      "p": 1589.7,
+      "label": "(iii)",
+      "pos": "above",
+      "sub": true,
+      "tfs": [
+       "5m",
+       "1m"
+      ]
+     },
+     {
+      "k": 0.25,
+      "p": 1585.0,
+      "label": "(iv)",
+      "pos": "below",
+      "sub": true,
+      "tfs": [
+       "5m",
+       "1m"
+      ]
+     },
+     {
       "k": 0.35,
       "p": 1595,
       "label": "iii",
@@ -3872,6 +4188,40 @@
        "p": 1624.76
       }
      ]
+    },
+    "fib_tf": {
+     "5m": {
+      "wave": "(iii)",
+      "deg": "small",
+      "levels": [
+       {
+        "r": "1.0×(i)",
+        "p": 1584.44
+       },
+       {
+        "r": "1.618×(i)",
+        "p": 1589.66
+       },
+       {
+        "r": "2.618×(i)",
+        "p": 1598.1
+       }
+      ]
+     },
+     "1m": {
+      "wave": "3",
+      "deg": "small",
+      "levels": [
+       {
+        "r": "1.618×1",
+        "p": 1583.4
+       },
+       {
+        "r": "2.618×1",
+        "p": 1587.2
+       }
+      ]
+     }
     }
    }
   },
