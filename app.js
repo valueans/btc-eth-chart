@@ -51,7 +51,7 @@ function asset0(){const a=A.assets[st.sym];if(HTF()&&a.htf)return {...a,...a.htf
 // Points are placed k steps to the right of the last candle, so the path keeps its shape at any zoom.
 function asset(){const o=asset0(),sc=A.assets[st.sym].sc;if(!sc)return o;const b=bars(st.sym,st.tf);if(!b.length)return o;
  const step=STEP[st.tf]||9e5,G=HTF()?({'1W':2,'1D':3,'4H':5}[st.tf]||3):Math.max(5,Math.round(Math.min(b.length,600)*0.05)),L=b[b.length-1].t,T=k=>L+Math.round(k*G)*step;
- const lv=x=>(!x.sub||SCTF())&&(!x.big||hiTF())&&(degOn(PD(x))||(x.also&&degOn(x.also)));
+ const lv=x=>(!x.sub||SCTF()||!hiTF())&&(!x.big||hiTF()||degOn('big'))&&(degOn(PD(x))||(x.also&&degOn(x.also)));
       const bl=x=>!degOn(PD(x))&&x.also&&x.blabel?{...x,label:x.blabel}:x;
  return {...o,fibs:sc.fib&&degOn(sc.fib.deg)?sc.fib:null,projection:sc.proj.filter(lv).map(bl).map(q=>({...q,t:T(q.k)})),proj_zones:sc.zones.filter(lv).map(z=>({...z,t1:T(z.k1),t2:T(z.k2)})),
   paths:(sc.alts||[]).filter(p=>degOn(p.deg||'mid')).map(p=>({...p,tfs:[st.tf],pts:p.pts.map(q=>({label:'',...q,t:T(q.k)}))}))}}
@@ -216,7 +216,7 @@ chart.applyOptions({timeScale:{timeVisible:!hiTF(),secondsVisible:false}});
   // On 1W/1D small-degree waves are left out; two waves in one candle keep only the larger degree,
   // so labels never pile up or get pushed into later candles while history loads.
   const RK={big:3,mid:2,small:1},b0=b.length?b[0].t:grid.t0;
-  const pts=[];for(const w of a.waves){if(w.t<b0||w.t>lastT+grid.step)continue;if(hiTF()&&w.deg==='small')continue;if(!degOn(w.deg))continue;let t=floorT(w.t);
+  const pts=[];for(const w of a.waves){if(w.t<b0||w.t>lastT+grid.step)continue;if(!degOn(w.deg))continue;let t=floorT(w.t);
    const pv=pts[pts.length-1];if(pv&&t<=pv.t){const r1=RK[w.deg]||2,r0=RK[pv.w.deg]||2;
     // two waves of the same degree in one candle (e.g. (1) top and (2) low on 1D): keep both, joined by a vertical stroke
     if(r1===r0&&!pv.dup){pts.push({t:pv.t,p:w.p,w,dup:true});continue}
@@ -309,7 +309,7 @@ function drawOverlay(W,H){
   for(const v of vStrokes){const x=X(v.t),y1=Y(v.p1),y2=Y(v.p2);if(x===null||y1===null||y2===null)continue;c.strokeStyle=v.c;c.lineWidth=2;c.beginPath();c.moveTo(x,y1);c.lineTo(x,y2);c.stroke()}
   // wave labels, placed on the same candles as the zigzag (bigger degree wins a clash)
   c.textAlign='center';const rk={big:0,mid:1,small:2};
-  const lab=[...wavePos].filter(o=>!(hiTF()&&o.w.deg==='small')).sort((p,q)=>(rk[p.w.deg]??1)-(rk[q.w.deg]??1));
+  const lab=[...wavePos].sort((p,q)=>(rk[p.w.deg]??1)-(rk[q.w.deg]??1));
   for(const {t,w} of lab){if(w.hide)continue;const x=X(t),y=Y(w.p);if(x===null||y===null||x<-30||x>pw+30)continue;
    const up=w.pos==='above',big=w.deg==='big';
    c.font=(big?'700 16px':w.deg==='mid'?'600 13px':'12px')+' "Space Grotesk",Inter,sans-serif';const lw=Math.max(36,c.measureText(w.label).width+10);
