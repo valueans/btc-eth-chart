@@ -251,10 +251,10 @@ function fit(){
  const a=asset(),n=grid.n;let e=n+8;
  if(st.layers.waves)(a.projection||[]).forEach(q=>{e=Math.max(e,Math.min(idx(snap(q.t))+5,n+Math.max(60,n*0.25)))});
  if(hiTF())pathsOn(a).forEach(p=>p.pts.forEach(q=>{e=Math.max(e,idx(snap(q.t))+8)}));
- const cap={'1m':500,'5m':600,'15m':600,'1H':600,'4H':400,'1D':520,'1W':400}[st.tf]||400;
+ const cap={'1m':180,'5m':144,'15m':100,'1H':240,'4H':400,'1D':520,'1W':400}[st.tf]||400;
  const i5=hiTF()?-1:(a.fit_from||'5')==='all'?-1:a.waves.map(x=>x.label).lastIndexOf(a.fit_from||'5');
  const w=a.waves.filter((x,i)=>x.t>=grid.t0&&i>=i5).map(x=>idx(x.t));const first=w.length?Math.min(...w)-10:n-cap;
- const from=Math.max(-1,Math.max(n-cap,first));
+ const from=Math.max(-1,SCTF()?n-cap:Math.max(n-cap,first));
  e=Math.min(e,n+Math.max(10,Math.round((n-from)*(HTF()?0.45:0.32))));
  chart.priceScale('right').applyOptions({autoScale:true});
  chart.timeScale().setVisibleLogicalRange({from,to:e});dirty=true;
@@ -288,17 +288,17 @@ function drawOverlay(W,H){
  const X=ms=>chart.timeScale().logicalToCoordinate(idx(ms)),Y=p=>cs.priceToCoordinate(p);
  c.save();c.beginPath();c.rect(0,0,pw,ph);c.clip();c.textBaseline='middle';
  // scalp zones (1H/15m)
- const scz=scalpOf(a,st.sym);if(st.layers.scalp&&SCTF()&&scz){
+ const szl=[];const scz=scalpOf(a,st.sym);if(st.layers.scalp&&SCTF()&&scz){
   // finished setups (stopped, cancelled, never triggered...) are history: keep them off the chart
   for(const z of (scz.zones||[]).filter(z=>!/cancel|never trigger|stopped|replaced|failed|closed|TPs? hit|TP1 hit|took TP|void/i.test(z.label||''))){const y1=Y(Math.max(z.from,z.to)),y2=Y(Math.min(z.from,z.to));if(y1===null||y2===null)continue;
    const cz=z.side==='short'?col.dn:col.up;c.fillStyle=rgba(cz,.14);c.fillRect(0,y1,pw,Math.max(2,y2-y1));
-   c.font='11px Inter,sans-serif';c.textAlign='left';const tw=c.measureText(z.label).width;c.fillStyle=rgba(col.bg,.75);c.fillRect(4,(y1+y2)/2-7,tw+8,14);c.fillStyle=cz;c.fillText(z.label,8,(y1+y2)/2)}}
+   if((y1+y2)/2>8&&(y1+y2)/2<ph-8)szl.push({t:String(z.label||'').split(':')[0].trim(),y:(y1+y2)/2,cz})}}
  if(st.layers.levels)for(const z of a.big_zones||[]){const y1=Y(Math.max(z.from,z.to)),y2=Y(Math.min(z.from,z.to));if(y1===null||y2===null)continue;
   c.fillStyle=rgba(col.dn,.10);c.fillRect(0,y1,pw,Math.max(2,y2-y1));c.strokeStyle=rgba(col.dn,.5);c.setLineDash([4,4]);c.strokeRect(-1,y1,pw+2,Math.max(2,y2-y1));c.setLineDash([]);
   c.font='600 11px Inter,sans-serif';c.textAlign='left';const tw=c.measureText(z.label).width;c.fillStyle=rgba(col.bg,.8);c.fillRect(4,(y1+y2)/2-7,tw+8,14);c.fillStyle=col.dn;c.fillText(z.label,8,(y1+y2)/2)}
+ const boxes=[],hit=r=>boxes.some(o=>o.x1<r.x2&&r.x1<o.x2&&o.y1<r.y2&&r.y1<o.y2),claim=r=>{if(hit(r))return false;boxes.push(r);return true};
  if(st.layers.waves){
   // Every label on the chart claims a box; a label that would overlap one already drawn is skipped.
-  const boxes=[],hit=r=>boxes.some(o=>o.x1<r.x2&&r.x1<o.x2&&o.y1<r.y2&&r.y1<o.y2),claim=r=>{if(hit(r))return false;boxes.push(r);return true};
   const tag=(txt,x,y,colr,font,align)=>{c.font=font;const tw=c.measureText(txt).width+8,x1=align==='left'?x-4:x-tw/2,r={x1,x2:x1+tw,y1:y-8,y2:y+8};
    if(!claim(r))return false;c.fillStyle=rgba(col.bg,.88);c.fillRect(r.x1,r.y1,tw,16);c.fillStyle=colr;c.textAlign=align||'center';c.fillText(txt,align==='left'?x:x,y);c.textAlign='center';return true};
   // projected zones: boxes now, labels later
@@ -354,6 +354,8 @@ function drawOverlay(W,H){
     tag(p.name,cx,y+(e.o&&e.o.pos==='below'?-22:22),pc,'600 11px Inter,sans-serif')}}
   c.textAlign='left';
  }
+ c.font='11px Inter,sans-serif';c.textAlign='left';
+ for(const L of szl){const tw=c.measureText(L.t).width+8,r={x1:4,x2:4+tw,y1:L.y-7,y2:L.y+7};if(!claim(r))continue;c.fillStyle=rgba(col.bg,.85);c.fillRect(r.x1,r.y1,tw,14);c.fillStyle=L.cz;c.fillText(L.t,8,L.y)}
  c.restore();
 }
 function zoom(f){const ts=chart.timeScale(),r=ts.getVisibleLogicalRange();if(!r)return;const c=(r.from+r.to)/2,w=Math.max(10,Math.min(grid.n*3,(r.to-r.from)*f));ts.setVisibleLogicalRange({from:c-w/2,to:c+w/2})}

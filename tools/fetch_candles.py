@@ -3,7 +3,7 @@ Run by the GitHub Action every 30 minutes so the page's saved snapshot never goe
 Keeps the existing layout: C[sym][tf] = {t0, step, c: [[o, h, l, c, v], ...]} with evenly spaced bars.
 Usage: python3 -I tools/fetch_candles.py candles.json"""
 import json, sys, time, urllib.request
-STEP = {'1W': 604800000, '1D': 86400000, '4H': 14400000, '1H': 3600000, '15m': 900000}
+STEP = {'1W': 604800000, '1D': 86400000, '4H': 14400000, '1H': 3600000, '15m': 900000, '5m': 300000, '1m': 60000}
 WANT = {'BTCUSDT': {'1D': 60, '4H': 90, '1H': 200, '15m': 480, '5m': 576, '1m': 600}, 'ETHUSDT': {'1D': 60, '4H': 90, '1H': 200, '15m': 480, '5m': 576, '1m': 600},
         'SOLUSDT': {'1D': 64, '4H': 120, '1H': 200, '15m': 300}, 'XRPUSDT': {'1D': 64, '4H': 120, '1H': 200, '15m': 300}, 'XAUUSDT': {'1W': 30, '1D': 90, '4H': 120}}
 def get(url):
