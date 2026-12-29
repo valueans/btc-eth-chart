@@ -173,10 +173,10 @@ function makeChart(){
 // Prices the default view must show: (4)/(5) targets and zones, plus key levels near price.
 function keyPrices(){
  if(!A)return[];const a=asset(),b=bars(st.sym,st.tf);if(!b.length)return[];
- const last=b[b.length-1].c,band=st.tf==='1m'?0.012:st.tf==='5m'?0.025:SCTF()?0.08:0.15,out=[];
+ const last=b[b.length-1].c,band={'1m':0.012,'5m':0.02,'15m':0.03,'1H':0.06}[st.tf]||0.15,out=[];
  const near=SCTF();
  if(st.layers.waves){(near?(a.projection||[]).slice(0,2):(a.projection||[])).forEach(q=>out.push(q.p));(near?liveZones(a).slice(0,2):liveZones(a)).forEach(z=>{out.push(z.from,z.to)})}
- if(LTF()){const k=out.filter(p=>Math.abs(p/last-1)<=band);out.length=0;out.push(...k)}
+ if(SCTF()){const k=out.filter(p=>Math.abs(p/last-1)<=band);out.length=0;out.push(...k)}
  activeLines(a).forEach(l=>{if(Math.abs(l.p/last-1)<=band)out.push(l.p)});
  if(!near)pathsOn(a).forEach(p=>p.pts.forEach(q=>out.push(q.p)));
  if(st.layers.levels&&(hiTF()||st.tf==='4H'))(a.big_zones||[]).forEach(z=>out.push(z.from,z.to));
