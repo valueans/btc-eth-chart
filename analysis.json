@@ -1,7 +1,99 @@
 {
- "updated": "2026-12-28T06:20:00Z",
- "updatedNote": "06:20 UTC Dec 28: BTC 48,405, ETH 1,556. C of (4): v of 3 running, lows 48,205 / 1,551.13 (05:35 UTC), sideways bounce since (48,453.5 / 1,558.45). Targets unchanged 48,158–47,845 / 1,546–1,544; v of 3 is wrong above 48,621.4 / 1,565.68. No count broken. No paper trade opened or closed.",
+ "updated": "2026-12-29T08:20:00Z",
+ "updatedNote": "08:20 UTC Dec 29: BTC 48,561, ETH 1,555.73. BTC broke the 48,673.5 ii low (07:30 UTC 15m close 48,603.5; low 48,250), ETH broke 1,563.93 (low 1,543.33). Read: ii/(ii) of c went deeper (BTC W-X-Y, ETH expanded flat) and is likely done while the b lows 48,181.2 / 1,530.74 hold. iii/(iii) starts on a 15m close above 48,720 / 1,561.71 (firm above 49,290.4 / 1,587.18); targets ~49,828.5 / ~1,630.7. A 1H close under 48,181.2 / 1,530.74 makes the red b-not-done case primary (47,932 / ~1,524). T47 cancelled, T48 added.",
  "changelog": [
+  {
+   "t": "2026-12-29T08:20:00Z",
+   "text": "Candles refreshed. BTC broke the ii low 48,673.5 on the 07:30 UTC 15m close and hit 48,250; ETH broke 1,563.93 and hit 1,543.33. Relabelled: BTC ii of c = W-X-Y (Y 48,250), ETH (ii) = expanded flat ((c) 1,543.33), both likely done above the b lows 48,181.2 / 1,530.74. New iii targets ~49,828.5 / ~1,630.7. Red b-not-done alt raised to 35%. T47 cancelled; T48 added (BTC 15m close above 48,720)."
+  },
+  {
+   "t": "2026-12-29T06:20:00Z",
+   "text": "Candles refreshed. BTC dipped to 48,942.9 (2-point wick under 48,945, 15m closed back above), ETH to 1,572.67; both still above their ii/(ii) lows 48,673.5 / 1,563.93. No confirmation close, no invalidation; T47 pending, no paper trade opened or closed. Counts and targets unchanged."
+  },
+  {
+   "t": "2026-12-29T05:20:00Z",
+   "text": "Candles refreshed. Quiet hour: BTC pulled back to 49,070.5 under the 49,280 high, ETH to 1,576.61. No confirmation close, no invalidation, no level swept; T47 still pending. Counts and targets unchanged."
+  },
+  {
+   "t": "2026-12-29T04:20:00Z",
+   "text": "Candles refreshed. BTC iii of c high 49,280 (no 15m close above 49,290.4 yet). ETH wicked to 1,587.18 over the (i) top, but the 03:30 UTC 15m closed 1,583.92, so (iii) is not confirmed and T47 stays pending. T43 took TP1 1,582.74. No invalidation; counts and targets unchanged."
+  },
+  {
+   "t": "2026-12-29T03:20:00Z",
+   "text": "Candles refreshed. BTC ii of c done at 48,673.5 (02:13 UTC; 02:15 UTC 15m close 48,990.4 back over 48,800.1): iii of c running, ii zone removed, iii invalidation moved to 48,673.5. T46 opened at 48,990.4. ETH (ii) of c likely done at 1,563.93; (iii) target ~1,651; (ii) zone kept only as the red alt. T47 (ETH (iii) breakout long) added."
+  },
+  {
+   "t": "2026-12-29T02:20:00Z",
+   "text": "Candles refreshed. BTC broke the 48,800.1 ii low (48,673.5 at 02:13 UTC): iii-started read void; ii of c relabelled as an expanded flat ((a) 48,800.1, (b) 49,290.4, (c) running), iii target moved to ~50,252. T44 cancelled, T46 (ii end reclaim long) added. ETH (ii) of c dipping to 1,563.93; stale iii/iv/v of c level names renamed to (i) subwaves."
+  },
+  {
+   "t": "2026-12-29T01:20:00Z",
+   "text": "Candles refreshed. BTC ii of c done 48,800.1 (01:03 UTC, above the zone); iii of c started (01:00 UTC 15m close 49,166.3 > 49,156.8). ETH v of c 1,584.75 in the test zone; relabelled the five from 1,530.74 as (i) of c, (ii) next. T42 cancelled, T43 opened at 1,578.13. New setups T44 (BTC iii retest long) and T45 (ETH (ii) dip long). Red alts added inside c for both."
+  },
+  {
+   "t": "2026-12-29T00:20:00Z",
+   "text": "Candles refreshed. BTC c of (5) confirmed (23:30 UTC 15m close 49,024.3 > 48,945); i of c done 49,156.8, ii of c running; b of (5) marked done; BTC targets/fibs moved to c of (5). ETH v of c high 1,579.35 (past v = i 1,569.15). T40 took TP1 at 48,945. New setups: BTC ii-of-c dip long, ETH v-of-c dip long."
+  },
+  {
+   "t": "2026-12-28T23:20:00Z",
+   "text": "Candles refreshed. ETH iv of c done at 1,551.69 (22:31 UTC); v started on the 23:00 UTC 15m close 1,560.65; v = i target moved to 1,569.15. BTC low 48,450.4, high 48,812.2, no 15m close over 48,945. SOL/XRP/gold Now lines refreshed. No paper trade opened or closed."
+  },
+  {
+   "t": "2026-12-28T22:20:00Z",
+   "text": "Candles refreshed. ETH iii of c done at 1,567.03 (21:31 UTC); iv running (1,553.46 so far), max 1,548.20; v targets 1,570.92 / 1,582.74 added. BTC high 48,918.9, no 15m close over 48,945. No paper trade opened or closed."
+  },
+  {
+   "t": "2026-12-28T21:20:00Z",
+   "text": "Candles refreshed. ETH c of (5) confirmed on the 20:15 UTC 15m close 1,554.41; b of (5) relabelled done, its zone dropped, c subwaves i 1,548.20 / ii 1,538.46 / iii running added with Fib levels. ETH alt cut to 25%. BTC high 48,854.1, not confirmed. No paper trade opened or closed."
+  },
+  {
+   "t": "2026-12-28T20:20:00Z",
+   "text": "Candles refreshed. ETH took out the a of (5) top 1,552.56 (high 1,556.02 at 20:04 UTC) but the 15m closed 1,552.30, so c is not confirmed yet. BTC high 48,766.9, under 48,945. Count unchanged."
+  },
+  {
+   "t": "2026-12-28T19:20:00Z",
+   "text": "Candles refreshed. Range 48,360–48,642 / 1,538.46–1,546.38 held above the b lows; no level swept, no confirm yet. Count unchanged."
+  },
+  {
+   "t": "2026-12-28T17:20:00Z",
+   "text": "b of (5) extended to 48,181.2 / 1,530.74 (16:46 UTC), swept the 14:36 lows and reclaimed on the 17:00 UTC 15m close. b likely done there; c of (5) confirms on a 15m close above 48,945 / 1,552.56. XRP B leg new low 0.7552."
+  },
+  {
+   "t": "2026-12-28T15:20:00Z",
+   "text": "b of (5) dipped into its zone: BTC 48,284.3, ETH 1,532.11 (14:36 UTC) and closed back above 48,400 / 1,540 on 15m. Read: b likely done, c of (5) starting (confirm on a 15m close above 48,945 / 1,552.56). Paper T40 (BTC 48,530.1) and T41 (ETH 1,540.73) opened. XRP B leg new low 0.7596."
+  },
+  {
+   "t": "2026-12-28T14:20:00Z",
+   "text": "BTC (4) confirmed done at 47,656.7 (15m close 48,842.4 at 13:45 UTC over 48,479.5); ETH spiked to 1,552.56 over 1,550.96, no 15m close yet. Counts now (5) up: a of (5) 48,945 / 1,552.56, b running, c to 51,075–51,993 / 1,662–1,700; (5) max 52,219.9 / 1,700.17. Finished C projections, C zones and the '3 still extending' alt removed. Paper T40/T41 b-of-(5) dip longs added; T5, T6, T8 cancelled."
+  },
+  {
+   "t": "2026-12-28T13:20:00Z",
+   "text": "Candles refreshed to 13:20 UTC. Bounce high 48,403.8 / 1,539.04, still below the 48,479.5 / 1,550.96 confirmation; lows 47,656.7 / 1,520.42 hold. XRP B leg low 0.7617, still above its 0.7528–0.7349 zone. Counts, targets and invalidations unchanged."
+  },
+  {
+   "t": "2026-12-28T12:20:00Z",
+   "text": "Candles refreshed to 12:20 UTC. Pullback low 48,055.1 / 1,526.83 held above the 47,656.7 / 1,520.42 lows; bounce high still below the 48,479.5 / 1,550.96 confirmation. Volume-profile levels redrawn for BTC and ETH. Counts, targets and invalidations unchanged."
+  },
+  {
+   "t": "2026-12-28T11:20:00Z",
+   "text": "Candles refreshed to 11:20 UTC. Bounce high 48,432 / 1,542.64, still below the 48,479.5 / 1,550.96 confirmation; lows 47,656.7 / 1,520.42 hold. Counts, targets and invalidations unchanged."
+  },
+  {
+   "t": "2026-12-28T10:20:00Z",
+   "text": "Candles refreshed to 10:20 UTC. BTC bounce high 48,400, ETH 1,538.32, both below the 48,479.5 / 1,550.96 confirmation. Counts, targets and invalidations unchanged."
+  },
+  {
+   "t": "2026-12-28T09:20:00Z",
+   "text": "Candles refreshed to 09:20 UTC. Bounce to 48,340 / 1,538.32, below the 48,479.5 / 1,550.96 confirmation. Counts, targets and invalidations unchanged."
+  },
+  {
+   "t": "2026-12-28T08:20:00Z",
+   "text": "5 of C so far moved to 47,656.7 / 1,520.42 (08:05 UTC) on every timeframe. ETH swept the 1,525.2 equal lows inside its C zone and reclaimed them. Counts, targets and invalidations unchanged."
+  },
+  {
+   "t": "2026-12-28T07:20:00Z",
+   "text": "BTC/ETH 3 of C ended 48,089.4 / 1,540.51, 4 bounced 48,479.5 / 1,550.96, 5 of C now just above the C zone (47,715.1 / 1,526.15 so far). C zone now 47,551–47,372 / 1,524–1,509. New red alt: 3 still extending. Removed stale htf \"b\" projection and dead htf alts. Paper T18, T38, T39 longs opened; T9, T21, T22 closed."
+  },
   {
    "t": "2026-12-28T06:30:00Z",
    "text": "B of (4) now labelled done on every timeframe (it read \"so far\"), and the 1D/4H \"C of (4) so far\" point moved to the latest C low (BTC 48,205 / ETH 1,551.13)."
@@ -673,28 +765,28 @@
   "BTCUSDT": {
    "name": "BTC",
    "dp": 1,
-   "headline": "BTC: violet C up is an ending diagonal, now in (4) (A-B-C). B of (4) topped at 50,446.2 (W-X-Y). C of (4) is falling in 5 waves: 1 of C 49,338.8, 2 of C 49,636.9, 3 of C running: i 48,887.8, ii 49,434.9, iii 48,400.7, iv 48,621.4 (03:58 UTC), v of 3 running (48,205 so far). v targets 48,158 / 47,872 (v = i) / 47,845 (3 = 1.618 × 1); then 4 bounce ~48,420 and 5 = end of C 47,866–47,450. 3 is wrong above 49,636.9; (4) can't go below 47,185.7. Alt (red, 25%): top in at 50,666.5.",
-   "bias": "C of (4) running, v of 3 of C now 75 / top in at 50,666.5 (red) 25. iv of 3 can't pass 48,887.8; 3 is wrong above 49,636.9; C is wrong above 50,446.2; (4) of the diagonal can't go below 47,185.7.",
+   "headline": "BTC: violet C up is an ending diagonal. (4) is done at 47,656.7. (5) is a zigzag: a 48,945, b done at 48,181.2, c of (5) running. i of c 49,156.8. ii of c went deeper than read: the 07:30 UTC 15m closed 48,603.5 under 48,673.5, so ii is a W-X-Y: W 48,673.5 (flat: (a) 48,800.1, (b) 49,290.4, (c) 48,673.5), X 49,280, Y 48,250 (08:07 UTC, 0.93 of i). ii is likely done if 48,181.2 holds; iii of c confirms on a 15m close above 48,720, firmly above 49,290.4, and targets ~49,828.5 (1.618×i), then c of (5) 51,075–51,993 (max 52,219.9). c dies below the b low 48,181.2.",
+   "bias": "(5) up, primary 55 / b of (5) not done (red) 35 / top in at 50,666.5 (red) 25. c of (5): i 49,156.8; ii a W-X-Y, Y low 48,250 (08:07 UTC), likely done. iii confirms on a 15m close above 48,720 (firm above 49,290.4), targets ~49,828.5, then (5) 51,075–51,993 (max 52,219.9). ii/c wrong below 48,181.2; (5) dies below 47,656.7; diagonal dies below 46,103.3.",
    "keys": [
     {
      "label": "Now",
-     "value": "48,405.4 at 06:20 UTC Dec 28. C of (4) from 50,446.2: 1 of C 49,338.8, 2 of C 49,636.9, 3 of C: i 48,887.8, ii 49,434.9, iii 48,400.7, iv 48,621.4 (done), v of 3 running (48,205 so far at 05:35 UTC). Resistance 48,621.4 (iv top), 48,887.8 (i of 3 low: iv max), 49,636.9 (2 top: 3 wrong above); support 48,175.6, 48,138.6, 47,872 (v = i), 47,845 (3 = 1.618), 47,185.7 ((4) limit)."
+     "value": "48,561 at 08:20 UTC Dec 29. (4) done 47,656.7; a 48,945; b done 48,181.2. c of (5): i 49,156.8; ii = W 48,673.5, X 49,280, Y 48,250 (08:07 UTC, likely done). Resistance 48,720, 49,156.8, 49,290.4, 49,434.9; support 48,250, 48,181.2, 47,932, 47,656.7."
     },
     {
      "label": "Bias",
-     "value": "C of (4) running, v of 3 of C now 75 / top in at 50,666.5 (red) 25. iv of 3 can't pass 48,887.8; 3 is wrong above 49,636.9; C is wrong above 50,446.2; (4) of the diagonal can't go below 47,185.7."
+     "value": "(5) up, primary 55 / b of (5) not done (red) 35 / top in at 50,666.5 (red) 25. c of (5): i 49,156.8; ii a W-X-Y, Y low 48,250 (08:07 UTC), likely done. iii confirms on a 15m close above 48,720 (firm above 49,290.4), targets ~49,828.5, then (5) 51,075–51,993 (max 52,219.9). ii/c wrong below 48,181.2; (5) dies below 47,656.7; diagonal dies below 46,103.3."
     },
     {
      "label": "Bull holds above",
-     "value": "48,637.7 (A low), 47,185.7 ((4) limit), 46,103.3 ((2) low: diagonal dies)"
+     "value": "47,656.7 ((4) low: (5) dies under it), 46,103.3 ((2) low: diagonal dies)"
     },
     {
      "label": "Bull targets",
-     "value": "50,446.2 · 50,666.5 · ~51,145 (B max); wave (5) later 51,075.5 · 51,993"
+     "value": "48,720 (15m close above starts iii) · 49,290.4 · ~49,828.5 (iii of c) · 50,666.5 ((3) top) · (5) 51,075.5–51,993.2 (max 52,219.9)"
     },
     {
      "label": "Paper",
-     "value": "T36 closed at TP2 48,851.6 (01:45 UTC): +1.37R (+123.50 USDT). T21 B-top short open from 50,154.7 (TP1 hit, SL 51,250, TP2 48,153); T20 long open from 49,603 (TP1 hit, SL 1H close under 48,600); T9 long open from 48,885 (SL 48,050)."
+     "value": "T46 long open from 48,990.4 (SL 48,150, TP 49,290.4/50,252); T40 long open from 48,530.1 (TP1 hit, SL 47,600); T38 long open from 47,965 (SL 47,100); T18 long open from 48,240 (SL 46,600). T48 (48,720 reclaim) pending."
     },
     {
      "label": "Big picture",
@@ -995,11 +1087,32 @@
      "deg": "small"
     },
     {
-     "t": 1798436100000,
-     "p": 48205,
-     "label": "v of 3 so far",
+     "t": 1798440180000,
+     "p": 48089.4,
+     "label": "3 of C (done)",
      "pos": "below",
      "deg": "small"
+    },
+    {
+     "t": 1798441380000,
+     "p": 48479.5,
+     "label": "4 of C (done)",
+     "pos": "above",
+     "deg": "small"
+    },
+    {
+     "t": 1798443900000,
+     "p": 47656.7,
+     "label": "5 of C = (4) done",
+     "pos": "below",
+     "deg": "small"
+    },
+    {
+     "t": 1798465020000,
+     "p": 48945.0,
+     "label": "a of (5)",
+     "deg": "small",
+     "pos": "above"
     }
    ],
    "levels": [
@@ -1232,7 +1345,8 @@
      "kind": "sup",
      "label": "C box bottom = (4) limit",
      "major": true,
-     "deg": "mid"
+     "deg": "mid",
+     "dead": true
     },
     {
      "p": 46680,
@@ -1389,7 +1503,8 @@
      "kind": "inv",
      "p": 47185.7,
      "label": "(4) limit: shorter than (2) (diagonal)",
-     "deg": "mid"
+     "deg": "mid",
+     "dead": true
     },
     {
      "kind": "inv",
@@ -1423,7 +1538,8 @@
      "p": 50446.2,
      "kind": "inv",
      "label": "C hasn't started above 50,446.2; B can stretch to the max 51,145.0",
-     "deg": "mid"
+     "deg": "mid",
+     "dead": true
     },
     {
      "p": 49735.9,
@@ -1437,49 +1553,133 @@
      "kind": "inv",
      "p": 49636.9,
      "label": "2 of C top 49,636.9: wave 3 of C wrong above",
-     "deg": "small"
+     "deg": "small",
+     "dead": true
     },
     {
      "kind": "fib",
      "p": 48529.5,
      "label": "3 of C = 1: 48,529.5",
-     "deg": "small"
+     "deg": "small",
+     "dead": true
     },
     {
      "kind": "fib",
      "p": 47845.1,
      "label": "3 of C = 1.618×1: 47,845.1",
+     "deg": "small",
+     "dead": true
+    },
+    {
+     "p": 47656.7,
+     "kind": "sup",
+     "label": "(4) low 47,656.7: (5) wrong below",
+     "major": true,
+     "deg": "mid"
+    },
+    {
+     "p": 48945,
+     "kind": "res",
+     "label": "a of (5) top 48,945",
      "deg": "small"
+    },
+    {
+     "p": 48479.5,
+     "kind": "sup",
+     "label": "4-of-C top 48,479.5: broken 13:45 UTC, now support",
+     "deg": "small"
+    },
+    {
+     "p": 52219.9,
+     "kind": "inv",
+     "label": "(5) max: shorter than (3)",
+     "deg": "mid"
     }
    ],
    "plan_lines": [],
    "scenarios": [
     {
-     "name": "Primary: C of (4), v of 3 running, C ends 47,866–47,450",
-     "prob": 75,
-     "path": "A 50,666.5 to 48,637.7; B = W 50,226.9, X 49,230.1, Y 50,446.2. C from 50,446.2: 1 of C 49,338.8, 2 of C 49,636.9; 3 of C: i 48,887.8, ii 49,434.9, iii 48,400.7, iv 48,621.4, v running (48,205 so far) to 48,158–47,845; 4 ~48,420; 5 = end of C and (4) 47,866–47,450.",
-     "targets": "48,158 · 47,872 · 47,845 · 47,450",
-     "invalid": "48,887.8 / 49,636.9 / 47,185.7",
-     "rule": "iv of 3 can't overlap the i of 3 low 48,887.8; wave 3 is wrong above the 2 top 49,636.9; (4) of a diagonal can't go below 47,185.7."
+     "name": "Primary: (4) done at 47,656.7, (5) up running",
+     "prob": 55,
+     "path": "a of (5) 48,945, b 48,181.2 (done), c of (5): i 49,156.8, ii a W-X-Y (W 48,673.5, X 49,280, Y 48,250, likely done), iii to ~49,828.5, then iv, v to 51,075–51,993.",
+     "targets": "48,720 · 49,290.4 · 49,828.5 (iii) · 50,666.5 · 51,075.5 · 51,993.2",
+     "invalid": "48,181.2",
+     "rule": "ii of c can't go below the start of i, the b low 48,181.2; (5) dies under 47,656.7; (5) must be shorter than (3), so max 52,219.9."
+    },
+    {
+     "name": "Alt inside (5) (red): b of (5) not done",
+     "prob": 35,
+     "path": "The rise from 48,181.2 to 49,290.4 was only (b) of a bigger flat b; b drops under 48,181.2 to 47,932 (0.786 of a) before c. The 07:30 UTC 15m close under 48,673.5 kept this case alive; a 1H close under 48,181.2 makes it primary.",
+     "targets": "48,181.2 · 47,932",
+     "invalid": "47,656.7",
+     "rule": "b can't break the (4) low 47,656.7; a 15m close above 49,290.4 ends this case."
     },
     {
      "name": "Alt (red): top in at 50,666.5",
      "prob": 25,
-     "path": "Wave 3 (or the bigger B) topped at 50,666.5. A 1H close under 47,366, then a break of 46,103.3, confirms it.",
-     "targets": "47,366 · 46,103.3",
+     "path": "The rise from 47,656.7 is only a bounce; the larger B topped at 50,666.5. A break of 47,656.7, then 46,103.3, confirms it.",
+     "targets": "47,656.7 · 46,103.3",
      "invalid": "51,075.5",
      "rule": "A move above the A top 51,075.5 ends this case."
     },
     {
-     "name": "Dead alt: (5) from 49,230.1",
+     "name": "Dead alt: 3 of C still extending",
      "prob": 0,
-     "path": "Died 23:05 UTC Dec 27: price traded 49,080.4, under the 49,230.1 low it needed to hold.",
+     "path": "Died 13:45 UTC Dec 28: the 15m closed 48,842.4, over the 4 top 48,479.5.",
      "targets": "—",
-     "invalid": "49,230.1 (broken)",
-     "rule": "Wave ii of (5) can't go below the (4) low 49,230.1."
+     "invalid": "48,479.5 (broken)",
+     "rule": "5 of C can't run while price closes above the 4 top."
     }
    ],
    "plan": [
+    [
+     "Plan (08:20 UTC Dec 29)",
+     "ii of c went deeper: the 07:30 UTC 15m closed 48,603.5 under 48,673.5 and price hit 48,250 (08:07 UTC), so iii had not started. ii is a W-X-Y (W 48,673.5, X 49,280, Y 48,250 = 0.93 of i), likely done while 48,181.2 holds. New T48: 15m close above 48,720, SL 48,100, TP1 49,290.4 (~0.9R), TP2 49,828.5 (~1.8R). A 1H close under 48,181.2 makes the red b-not-done case (47,932) primary. T46 stays open (SL 48,150). No shorts."
+    ],
+    [
+     "Plan (03:20 UTC Dec 29)",
+     "ii of c is done at 48,673.5 (02:13 UTC, top of the 48,669–48,554 zone): the 02:15 UTC 15m closed 48,990.4 back over 48,800.1, so T46 opened at 48,990.4 (SL 48,150, TP1 49,290.4, TP2 50,252). iii of c is running (49,280 high (04:16 UTC), 48,942.9 dip (06:16 UTC)). iii confirms on a 15m close above 49,290.4 and targets ~50,252. iii is wrong below 48,673.5; a 15m close under it brings back the red b-not-done case (47,932). No shorts."
+    ],
+    [
+     "Plan (02:20 UTC Dec 29)",
+     "BTC broke the 48,800.1 low (48,673.5 at 02:13 UTC; the 02:00 UTC 15m closed 48,716 under it). So iii had not started: ii of c is an expanded flat, (a) 48,800.1, (b) 49,290.4, (c) now inside 48,669–48,554 (0.5–0.618 of i). T44 cancelled. New T46: dip into 48,554–48,700, then a 15m close back above 48,800.1; SL 48,150 (past the b low 48,181.2); TP1 49,290.4 (~0.75R), TP2 50,252 (~2.2R). iii confirms on a 15m close above 49,290.4. c wrong below 48,181.2. No shorts."
+    ],
+    [
+     "Plan (01:20 UTC Dec 29)",
+     "ii of c ended shallow at 48,800.1 (01:03 UTC), above the 48,669–48,554 zone, so T42 is cancelled. The 01:00 UTC 15m closed 49,166.3 over the i top 49,156.8 (spike 49,290.4): iii of c has started. Buy a retest of 49,160–48,950 on a 15m close back above 49,160 (T44), SL 48,750. iii targets 50,247–50,379, then (5) 51,075–51,993. A 15m close under 48,800.1 means ii is still running (48,669–48,554). No shorts."
+    ],
+    [
+     "Plan (00:20 UTC Dec 29)",
+     "c of (5) is confirmed: the 23:30 UTC 15m closed 49,024.3 over the a top 48,945, and T40 took half at TP1 48,945. i of c topped at 49,156.8; ii of c is pulling back (48,876.4 so far). Buy the ii dip: 48,669–48,554 (0.5–0.618 of i), on a 15m close back above 48,800. ii can't break the b low 48,181.2. iii of c targets ~50,250 (1.618×i), then (5) 51,075–51,993. No shorts."
+    ],
+    [
+     "Plan (21:20 UTC Dec 28)",
+     "BTC pushed to 48,918.9 (21:23 UTC), 26 under the a top 48,945, and faded to 48,560; no 15m close above it. c of (5) confirms on a 15m close above 48,945. T40/T38/T18 longs hold. Dips to 48,507–48,360 hold the read; a 15m close under 48,181.2 means b is going to 47,932. (5) wrong under 47,656.7."
+    ],
+    [
+     "Plan (20:20 UTC Dec 28)",
+     "Higher low 48,360 (18:28 UTC), then 48,766.9 (20:04 UTC). c of (5) confirms on a 15m close above 48,945. T40/T38/T18 longs hold. (5) wrong under 47,656.7."
+    ],
+    [
+     "Plan (17:20 UTC Dec 28)",
+     "b of (5) went deeper: low 48,181.2 at 16:46 UTC (0.59 of a, inside 48,300–48,150), then the 17:00 UTC 15m closed 48,622.6. Read: b done at 48,181.2, c of (5) starting. Confirm on a 15m close above 48,945. T40/T38/T18 longs hold, no shorts. If b breaks 48,181.2, 47,932 (0.786) is last; (5) dies under 47,656.7."
+    ],
+    [
+     "Plan (15:20 UTC Dec 28)",
+     "b of (5) reached its zone: low 48,284.3 at 14:36 UTC (0.5 of a), and the 14:45 UTC 15m closed 48,530.1 over 48,400, so T40 opened at 48,530.1 (SL 47,600, TP1 48,945, TP2 50,666.5). c of (5) is confirmed on a 15m close above 48,945. No shorts. If b goes deeper, 48,150 (0.618) and 47,932 (0.786) are next; it dies under 47,656.7."
+    ],
+    [
+     "Plan (14:20 UTC Dec 28)",
+     "(4) is done at 47,656.7: the 13:45 UTC 15m closed 48,842.4 over 48,479.5. a of (5) 48,945; b of (5) now. No shorts: this is the start of (5). T38/T18 longs hold. T40: dip into 48,150–48,300, then a 15m close back above 48,400; SL 47,600 (past the (4) low); TP1 48,945 (0.7R), TP2 50,666.5 (2.8R). Cancel on a 1H close under 47,656.7."
+    ],
+    [
+     "Plan (08:20 UTC Dec 28)",
+     "5 of C reached 47,656.7 (08:05 UTC), 0.6×1 already passed, then bounced to 48,072.9. C may be done; it is confirmed only on a 15m close above 48,479.5. Still wrong for (4) below 47,185.7. No shorts. T38/T18 longs hold (SL 47,100 / 46,600). New longs on that 15m close, stop under 47,185.7, TP 49,434.9 / 51,075.5."
+    ],
+    [
+     "Plan (07:20 UTC Dec 28)",
+     "3 of C ended 48,089.4 (06:43 UTC), 4 bounced to 48,479.5, and 5 of C is now just above the C zone (47,656.7 so far). No shorts here: this is the end of (4). Longs: confirm on a 15m close above 48,479.5; stop under 47,185.7. Shorts: take profit into 47,551–47,372."
+    ],
     [
      "Plan (04:20 UTC Dec 28)",
      "iii of 3 of C ended 48,400.7; iv bounced to 48,621.4 (03:58 UTC, under the 48,887.8 i low); v of 3 now running, 48,205 so far. Next 48,158, then 47,872–47,845. No new short mid-leg. Longs (T38): wait for 5 of C at 47,866–47,450 and a 15m close back above 47,950; stop 47,100. Shorts: stop above 48,887.8 (iv max) or 49,636.9."
@@ -1638,7 +1838,7 @@
     ]
    ],
    "scalp": {
-    "asof": "2026-12-28T06:20:00Z",
+    "asof": "2026-12-29T08:20Z",
     "levels": [
      {
       "p": 50123.4,
@@ -1695,32 +1895,6 @@
       "p": 47508.2,
       "kind": "liq",
       "label": "15m low pool 47,508.2"
-     },
-     {
-      "p": 49375,
-      "kind": "vp",
-      "label": "4-day POC 49,375; 24h POC 49,812.5 (price above both: support) · swept ",
-      "dead": true
-     },
-     {
-      "p": 50300,
-      "kind": "vp",
-      "label": "4-day VAH 50,300 (price under it); 24h VAH 50,025 (price above it)"
-     },
-     {
-      "p": 48475,
-      "kind": "vp",
-      "label": "4-day HVN 48,475 (support) · lost 02:50 UTC Dec 28 (low 48,400.7), now resistance"
-     },
-     {
-      "p": 48937.5,
-      "kind": "vp",
-      "label": "24h HVN 48,937.5 (support on dips)"
-     },
-     {
-      "p": 48000,
-      "kind": "vp",
-      "label": "4-day VAL 48,000"
      },
      {
       "p": 48930.7,
@@ -1783,11 +1957,6 @@
       "label": "Equal lows 49,834–49,815 (17:00 UTC): sell stops under, then 49,735.9 · swept 21:07 UTC (49,620), no 15m close under"
      },
      {
-      "p": 50362.5,
-      "kind": "vp",
-      "label": "24h LVN 50,362.5 (thin: price moves fast through it)"
-     },
-     {
       "p": 50058.7,
       "kind": "liq",
       "label": "i of (i) low 50,058.7: swept 20:00 UTC to 50,020; resistance"
@@ -1831,108 +2000,229 @@
      {
       "p": 47508.2,
       "kind": "liq",
-      "label": "Low 47,508.2: sell stops inside the C end zone 47,866–47,450"
-     },
-     {
-      "p": 48900,
-      "kind": "vp",
-      "label": "4-day VAL 48,900, POC 49,425 (price below value: resistance)"
+      "label": "Low 47,508.2: sell stops inside the C end zone 47,866–47,450",
+      "dead": true
      },
      {
       "p": 48621.4,
       "kind": "liq",
-      "label": "iv of 3 top 48,621.4 (03:58 UTC): buy stops above; a 15m close above means 3 of C is done"
+      "label": "iv of 3 top 48,621.4 (03: not retaken; 3 of C ended at the 06:43 UTC low instead"
      },
      {
       "p": 48400.7,
       "kind": "liq",
-      "label": "iii of 3 low 48,400.7 (03:06 UTC): swept 04:06 UTC by v of 3 (low 48,205 at 05:35 UTC), not reclaimed"
+      "label": "iii of 3 low 48,400.7 (03: swept, now resistance"
+     },
+     {
+      "p": 48089.4,
+      "kind": "liq",
+      "label": "3 of C low 48,089.4: below the new b zone; support"
+     },
+     {
+      "p": 48479.5,
+      "kind": "liq",
+      "label": "4 of C top 48,479.5: swept 13:21 UTC, 15m close 48,842.4 at 13:45 UTC confirmed C done; now support"
+     },
+     {
+      "p": 47508.2,
+      "kind": "liq",
+      "label": "Low pool 47,508.2 (sell stops): likely 5-of-C magnet",
+      "dead": true
+     },
+     {
+      "p": 48945.0,
+      "kind": "liq",
+      "label": "Old a of (5) top 48,945: swept 23:30 UTC and closed above (c confirmed); now support"
+     },
+     {
+      "p": 48284.3,
+      "kind": "liq",
+      "label": "Old b of (5) low 48,284.3 (14:36 UTC): swept 16:46 UTC (48,181.2) and reclaimed"
+     },
+     {
+      "p": 48337.5,
+      "kind": "vp",
+      "label": "24h POC 48,337.5: support inside the b zone"
+     },
+     {
+      "p": 48850,
+      "kind": "vp",
+      "label": "4-day VAL 48,850: support under the old a top"
+     },
+     {
+      "p": 49425,
+      "kind": "vp",
+      "label": "4-day POC 49,425: resistance above"
+     },
+     {
+      "p": 48181.2,
+      "kind": "liq",
+      "label": "b of (5) low 48,181.2 (16:46 UTC): sell stops under; c of (5) is wrong if it breaks"
+     },
+     {
+      "p": 48360.0,
+      "kind": "liq",
+      "label": "c of (5) higher low 48,360 (18:28 UTC): sell stops under; a break points back to the 48,181.2 b low"
+     },
+     {
+      "p": 48766.9,
+      "kind": "liq",
+      "label": "c of (5) 48,766.9 (20:04 UTC): taken"
+     },
+     {
+      "kind": "res",
+      "p": 49156.8,
+      "label": "i of c high 49,156.8 (23:48 UTC): resistance inside ii",
+      "major": true
+     },
+     {
+      "kind": "sup",
+      "p": 48876.4,
+      "label": "ii of c early low 48,876.4 (00:10 UTC): taken",
+      "major": false,
+      "dead": true
+     },
+     {
+      "p": 49290.4,
+      "kind": "liq",
+      "label": "(b) of ii high 49,290.4 (01:11 UTC spike): buy stops above; a 15m close above confirms iii"
+     },
+     {
+      "p": 48800.1,
+      "kind": "liq",
+      "label": "(a) of ii low 48,800.1 (01:03 UTC): swept 02:00 UTC; a 15m close back above means ii likely done · broken 07:30 UTC, now resistance",
+      "dead": true
+     },
+     {
+      "p": 48673.5,
+      "kind": "liq",
+      "label": "Old ii low 48,673.5: broken on the 07:30 UTC 15m close (48,603.5); now resistance",
+      "dead": true
+     },
+     {
+      "p": 48562.5,
+      "kind": "sup",
+      "label": "Old 24h POC 48,562.5: broken 07:30 UTC",
+      "major": true,
+      "dead": true
+     },
+     {
+      "p": 49097.8,
+      "label": "iii of c high so far 49,280 (04:16 UTC): buy stops above, then 49,290.4",
+      "kind": "res"
+     },
+     {
+      "p": 48720.0,
+      "kind": "liq",
+      "label": "Y-drop start 48,720 (07:45 UTC high): buy stops above; a 15m close above starts iii of c (T48)"
+     },
+     {
+      "p": 48250.0,
+      "kind": "liq",
+      "label": "ii of c low so far 48,250 (08:07 UTC): sell stops under, then the b low 48,181.2"
+     },
+     {
+      "p": 48562.5,
+      "kind": "vp",
+      "label": "24h POC 48,562.5: pivot",
+      "major": true
+     },
+     {
+      "p": 48225.0,
+      "kind": "vp",
+      "label": "24h VAL 48,225: support just above the b low"
      }
     ],
     "zones": [
      {
-      "from": 50232,
-      "to": 51145,
-      "side": "short",
-      "label": "B-top rejection short (T21): triggered 18:00 UTC at 50,154.7, SL 51,250"
-     },
-     {
       "from": 47450,
       "to": 47866,
       "side": "long",
-      "label": "Wave 5 of C end long (T38): pending, 15m close > 47,950, SL 47,100"
+      "label": "Wave 5 of C end long (T38): open from 47,965 (07:00 UTC 15m close), SL 47,100"
      }
     ],
     "plan": [
      [
       "Status",
-      "Price 48,405 at 06:20 UTC Dec 28. v of 3 of C running: iv topped 48,621.4 (03:58 UTC), then a new low 48,205 (05:35 UTC) under the iii low 48,400.7; sideways bounce since to 48,453.5, no 15m turn. 4-day POC 49,425, VAL 48,900. Overhead 48,400.7, 48,621.4 (iv top), 48,887.8 (iv max). Support 48,175.6, 48,138.6, 48,054, 47,872–47,845."
+      "Price 48,561 at 08:20 UTC Dec 29. ii of c dipped to 48,250 (08:07 UTC) after the 07:30 UTC 15m close under 48,673.5. Overhead 48,720, 49,156.8, 49,290.4. Support 48,250, 48,225 (VAL), 48,181.2, 47,932."
      ],
      [
-      "5m count",
-      "C from 50,446.2: 1 of C 49,338.8, 2 of C 49,636.9 (done); 3: i 48,887.8, ii 49,434.9, iii 48,400.7, iv 48,621.4 (done), v running; 3 ends ~47,872–47,845; 4 ~48,420; 5 = C 47,866–47,450; wrong above 49,636.9."
+      "15m count",
+      "(4) low 47,656.7. (5): a 48,945; b 48,181.2 (done); c: i 49,156.8, ii W-X-Y to 48,250 (likely done), iii to ~49,828.5, iv-v to 51,075–51,993. ii can't pass 48,181.2."
      ],
      [
-      "1m count",
-      "v of 3 of C running from 48,621.4: 48,205 so far, next 48,158 (0.618×i), then 47,872 (v = i). A 15m close above 48,621.4 says 3 ended early and 4 has started."
+      "5m/1m count",
+      "ii of c: W 48,673.5 ((a) 48,800.1, (b) 49,290.4, (c) 48,673.5), X 49,280 (04:16 UTC), Y 48,250 (08:07 UTC). iii starts on a 15m close above 48,720; wrong under 48,181.2."
+     ],
+     [
+      "15m long (ii of c end, T48 pending)",
+      "15m close above 48,720. SL 48,100 (past the b low and its wicks). TP1 49,290.4 (~0.9R), TP2 49,828.5 (~1.8R). Cancel on a 1H close under 48,181.2."
+     ],
+     [
+      "15m long (b of (5) dip, T40 open)",
+      "Open from 48,530.1. TP1 48,945 hit 23:30 UTC (half off). SL 47,600. TP2 50,666.5. Close on a 1H close under 47,656.7."
+     ],
+     [
+      "15m long (ii of c end, T46 open)",
+      "Opened 48,990.4 on the 02:15 UTC 15m close back over 48,800.1. SL 48,150 (past the b low 48,181.2 and its wicks). TP1 49,290.4 (~0.36R), TP2 50,252 (~1.5R). Close on a 1H close under 48,181.2."
      ],
      [
       "15m long (wave 5 of C end, T38)",
-      "Dip into 47,450–47,866, then a 15m close back above 47,950. SL 47,100 (under the (4) limit 47,185.7). TP1 49,434.9 (1.75R), TP2 51,075.5 (3.7R). Off on a 1H close under 47,185.7 or above 49,636.9 first."
-     ],
-     [
-      "T36 (closed)",
-      "(iv)-of-C short from 49,611: TP1 49,192.4, TP2 48,851.6 hit 01:45 UTC. +1.37R, +123.50 USDT."
-     ],
-     [
-      "15m short (B-top rejection, T21)",
-      "Open from 50,154.7 (17:45 UTC 15m close back under 50,232). SL 51,250 (past the B max 51,145). TP1 49,000 (1.1R), TP2 48,153 (1.8R). Close on a 1H close above 51,250."
-     ],
-     [
-      "Long (wave 5 confirm, T20)",
-      "Open from 49,603; TP1 50,286.6 hit 18:00 UTC. SL 48,600, TP2 50,666.5. Off on a 1H close under 48,600."
-     ],
-     [
-      "15m short (C wave, T32)",
-      "Closed 18:00 UTC at the 50,260 stop: −1R (−110.52). Y of B ran to 50,446.2 first."
-     ],
-     [
-      "Long (c-leg end, T16)",
-      "Closed 18:00 UTC: TP2 50,286 hit. +98.93 USDT (+1.06R)."
+      "Open from 47,965 (07:00 UTC 15m close above 47,950). SL 47,100. TP1 49,434.9, TP2 51,075.5. Close on a 1H close under 47,185.7."
      ]
     ]
    },
    "projection": [
     {
-     "t": 1798394280000,
-     "p": 50446.2,
-     "label": "B so far"
+     "t": 1798443900000,
+     "p": 47656.7,
+     "label": "(4) done"
     },
     {
-     "t": 1798443600000,
-     "p": 47650,
-     "label": "(4)"
+     "t": 1798475160000,
+     "p": 48181.2,
+     "label": "b of (5) done"
     },
     {
-     "t": 1798610400000,
+     "t": 1798501680000,
+     "p": 49156.8,
+     "label": "i of c done"
+    },
+    {
+     "t": 1798531620000,
+     "p": 48250,
+     "label": "ii of c (likely done)"
+    },
+    {
+     "t": 1798567200000,
+     "p": 49828.5,
+     "label": "iii of c"
+    },
+    {
+     "t": 1798592400000,
+     "p": 49450,
+     "label": "iv of c"
+    },
+    {
+     "t": 1798634000000,
      "p": 51800,
-     "label": "(5)"
+     "label": "v of c = (5)"
     }
    ],
    "proj_zones": [
     {
-     "from": 47450.0,
-     "to": 47865.5,
-     "t1": 1798420000000,
-     "t2": 1798470000000,
-     "label": "(4) target 47,866–47,450"
+     "from": 49765,
+     "to": 49828.5,
+     "t1": 1798545600000,
+     "t2": 1798578000000,
+     "label": "iii of c ~49,828.5 (1.618×i from the ii low 48,250; wrong below 48,181.2)"
     },
     {
      "from": 51075.5,
      "to": 51993.2,
      "t1": 1798519800000,
      "t2": 1798692600000,
-     "label": "(5) target 51,075–51,993 (after C)"
+     "label": "(5) target 51,075.5–51,993.2"
     }
    ],
    "count": [
@@ -1958,18 +2248,18 @@
     ],
     [
      "(4)",
-     "Running: A 48,637.7, B 50,446.2, C down (v of 3 of C running)",
-     "A = 50,666.5 to 48,637.7. B = W-X-Y: W 50,226.9, X 49,230.1, Y 50,446.2 (17:58 UTC Dec 27). C: 1 of C 49,338.8 ((i) 50,020, (ii) 50,296.3, (iii) 49,434.1, (iv) 49,913.2, (v) 49,338.8), 2 of C 49,636.9, 3 running (i of 3 48,887.8, ii of 3 49,434.9, iii 48,400.7, iv 48,621.4, v running); C ends 47,866–47,450 (1.272–1.43×A). Diagonal rules: not below 47,185.7; dies below (2) 46,103.3."
+     "Done, 47,656.7 (08:05 UTC Dec 28)",
+     "A = 50,666.5 to 48,637.7. B = W-X-Y to 50,446.2. C: 1 49,338.8, 2 49,636.9, 3 48,089.4, 4 48,479.5, 5 47,656.7. Confirmed by the 13:45 UTC 15m close 48,842.4."
     ],
     [
      "(5)",
-     "Next",
-     "51,075–51,993; must be shorter than (3), so max about 51,993 if (4) ends at 47,430. MCO’s 53,087 only works if this is not a diagonal."
+     "Running: a 48,945, b 48,181.2 done, c running",
+     "Zigzag a-b-c. a 48,945, b 48,181.2 (done), c confirmed 23:30 UTC Dec 28, to 51,075–51,993. Inside c: i 49,156.8; ii W-X-Y (W 48,673.5, X 49,280, Y 48,250, likely done); iii next to ~49,828.5, then iv-v."
     ]
    ],
    "paths": [
     {
-     "name": "Alt: top in · 25%",
+     "name": "Alt 25% (red): top in at 50,666.5; this rise is only a bounce",
      "style": "dashed",
      "tfs": [
       "1D",
@@ -1979,13 +2269,13 @@
      ],
      "pts": [
       {
-       "t": 1798406400000,
-       "p": 47366,
+       "t": 1798480800000,
+       "p": 47656.7,
        "label": "",
        "pos": "below"
       },
       {
-       "t": 1798467600000,
+       "t": 1798560000000,
        "p": 46103.3,
        "label": "",
        "pos": "below"
@@ -2038,7 +2328,7 @@
     [
      "C",
      "Running",
-     "Running as an ending diagonal: (1) 49,584.1, (2) 46,103.3, (3) 50,666.5, (4) running; (5) 51,075–51,993."
+     "Ending diagonal: (1) 49,584.1, (2) 46,103.3, (3) 50,666.5, (4) 47,656.7, (5) running to 51,075–51,993 (max 52,219.9)."
     ]
    ],
    "tfs": [
@@ -2052,7 +2342,7 @@
    ],
    "fit_from": "(2)",
    "ltf": {
-    "note": "1m/5m read: C of (4). 1 of C 49,338.8, 2 of C 49,636.9. 3 of C: i 48,887.8, ii 49,434.9, iii 48,400.7 (done), iv 48,621.4 (03:58 UTC, done), v of 3 running (48,205 so far). v targets 48,158.4 (0.618×i), 47,872.2 (v = i), 47,845.1 (3 of C). Then 4 bounce (can't pass 49,338.8) and 5 = end of C 47,866–47,450. iv can't overlap 48,887.8; 3 wrong above 49,636.9; (4) can't go below 47,185.7.",
+    "note": "1m/5m read: (4) ended 47,656.7. a of (5) 48,945.0, b of (5) done 48,181.2, c of (5) confirmed 23:30 UTC Dec 28. i of c 49,156.8. ii of c is a W-X-Y: W 48,673.5 (flat: (a) 48,800.1, (b) 49,290.4, (c) 48,673.5), X 49,280 (04:16 UTC), Y 48,250 (08:07 UTC; the 07:30 UTC 15m closed 48,603.5 under 48,673.5). ii likely done above 48,181.2. iii starts on a 15m close above 48,720, firm above 49,290.4; target ~49,828.5; wrong below 48,181.2.",
     "fit_from": "all",
     "waves": [
      {
@@ -2459,49 +2749,132 @@
       "deg": "small"
      },
      {
-      "t": 1798436100000,
-      "p": 48205,
-      "label": "v of 3 so far",
+      "t": 1798440180000,
+      "p": 48089.4,
+      "label": "3 of C (done)",
       "pos": "below",
       "deg": "small"
+     },
+     {
+      "t": 1798441380000,
+      "p": 48479.5,
+      "label": "4 of C (done)",
+      "pos": "above",
+      "deg": "small"
+     },
+     {
+      "t": 1798443900000,
+      "p": 47656.7,
+      "label": "5 of C = (4) done",
+      "pos": "below",
+      "deg": "small"
+     },
+     {
+      "t": 1798465020000,
+      "p": 48945.0,
+      "label": "a of (5) (done)",
+      "deg": "small",
+      "pos": "above"
+     },
+     {
+      "t": 1798475160000,
+      "p": 48181.2,
+      "label": "b of (5) done",
+      "deg": "small",
+      "pos": "below"
+     },
+     {
+      "t": 1798501680000,
+      "p": 49156.8,
+      "label": "i of c (done)",
+      "deg": "small",
+      "pos": "above"
+     },
+     {
+      "t": 1798506180000,
+      "p": 48800.1,
+      "label": "(a) of W",
+      "deg": "small",
+      "pos": "below"
+     },
+     {
+      "t": 1798506660000,
+      "p": 49290.4,
+      "label": "(b) of W",
+      "deg": "small",
+      "pos": "above"
+     },
+     {
+      "t": 1798510380000,
+      "p": 48673.5,
+      "label": "(c) of W = W of ii",
+      "deg": "small",
+      "pos": "below"
+     },
+     {
+      "t": 1798517760000,
+      "p": 49280.0,
+      "label": "X of ii",
+      "deg": "small",
+      "pos": "above"
+     },
+     {
+      "t": 1798531620000,
+      "p": 48250.0,
+      "label": "Y = ii of c (likely done)",
+      "deg": "small",
+      "pos": "below"
      }
     ],
     "projection": [
      {
-      "t": 1798436100000,
-      "p": 48205,
-      "label": "v of 3 so far"
+      "t": 1798475160000,
+      "p": 48181.2,
+      "label": "b of (5) done"
      },
      {
-      "t": 1798434000000,
-      "p": 47845.1,
-      "label": "v = 3"
+      "t": 1798501680000,
+      "p": 49156.8,
+      "label": "i of c done"
      },
      {
-      "t": 1798438000000,
-      "p": 48420,
-      "label": "4"
+      "t": 1798510380000,
+      "p": 48673.5,
+      "label": "W of ii"
      },
      {
-      "t": 1798443600000,
-      "p": 47500,
-      "label": "5 = C"
+      "t": 1798517760000,
+      "p": 49280,
+      "label": "X of ii"
+     },
+     {
+      "t": 1798531620000,
+      "p": 48250,
+      "label": "ii of c (likely done)"
+     },
+     {
+      "t": 1798567200000,
+      "p": 49828.5,
+      "label": "iii of c (1.618×i)"
+     },
+     {
+      "t": 1798592400000,
+      "p": 49450,
+      "label": "iv of c"
+     },
+     {
+      "t": 1798634000000,
+      "p": 51800,
+      "label": "v of c = (5)"
      }
     ],
     "proj_zones": [
      {
-      "from": 47825.1,
-      "to": 48158.4,
-      "t1": 1798426000000,
-      "t2": 1798433000000,
-      "label": "3 of C ends 47,872.2–47,845.1"
-     },
-     {
-      "from": 47450.0,
-      "to": 47865.5,
-      "t1": 1798438000000,
-      "t2": 1798448000000,
-      "label": "C target 47,866–47,450"
+      "from": 49765,
+      "to": 49828.5,
+      "t1": 1798545600000,
+      "t2": 1798578000000,
+      "label": "iii of c ~49,828.5 (1.618×i from the ii low 48,250; wrong below 48,181.2)"
      }
     ],
     "levels": [
@@ -2725,28 +3098,48 @@
     "scalp_lines": [
      {
       "kind": "entry",
-      "p": 50154.7,
-      "label": "15m short T21 open 50,154.7 (B-top rejection close)"
+      "p": 48530.1,
+      "label": "T40 b of (5) long open 48,530.1 (14:45 UTC 15m close back above 48,400)",
+      "tfs": [
+       "15m",
+       "5m",
+       "1m"
+      ]
      },
      {
       "kind": "stop",
-      "p": 51250,
-      "label": "Stop 51,250 (past the B max 51,145)"
+      "p": 47600,
+      "label": "T40 stop 47,600.0 (past the (4) low 47,656.7)",
+      "tfs": [
+       "15m",
+       "5m",
+       "1m"
+      ]
      },
      {
       "kind": "tp",
-      "p": 49000,
-      "label": "TP1 49,000 (1.1R)"
+      "p": 48945,
+      "label": "T40 TP1 48,945.0 (hit 23:30 UTC)",
+      "tfs": [
+       "15m",
+       "5m",
+       "1m"
+      ]
      },
      {
       "kind": "tp",
-      "p": 48153,
-      "label": "TP2 48,153 (1.8R)"
+      "p": 50666.5,
+      "label": "T40 TP2 50,666.5",
+      "tfs": [
+       "15m",
+       "5m",
+       "1m"
+      ]
      },
      {
       "kind": "entry",
-      "p": 49860,
-      "label": "(iv) rejection short: tag 49,879–50,010, 15m close < 49,860 (T36)",
+      "p": 48990.4,
+      "label": "T46 long open 48,990.4 (02:15 UTC 15m close back over 48,800.1)",
       "tfs": [
        "15m",
        "5m",
@@ -2755,8 +3148,8 @@
      },
      {
       "kind": "stop",
-      "p": 50040,
-      "label": "Stop 50,040 (past the (i) low 50,020 = (iv) max)",
+      "p": 48150,
+      "label": "T46 stop 48,150 (past the b low 48,181.2)",
       "tfs": [
        "15m",
        "5m",
@@ -2765,8 +3158,8 @@
      },
      {
       "kind": "tp",
-      "p": 49192.4,
-      "label": "TP1 49,192 (C = 0.618×A, 3.7R)",
+      "p": 49290.4,
+      "label": "T46 TP1 49,290.4 ((b) of ii high)",
       "tfs": [
        "15m",
        "5m",
@@ -2775,8 +3168,48 @@
      },
      {
       "kind": "tp",
-      "p": 48851.6,
-      "label": "TP2 48,852 (C = 0.786×A, 5.6R)",
+      "p": 50252,
+      "label": "T46 TP2 50,252 (old iii target; iii now ~49,828.5)",
+      "tfs": [
+       "15m",
+       "5m",
+       "1m"
+      ]
+     },
+     {
+      "kind": "entry",
+      "p": 48720,
+      "label": "T48 trigger: 15m close above 48,720 (iii of c starts)",
+      "tfs": [
+       "15m",
+       "5m",
+       "1m"
+      ]
+     },
+     {
+      "kind": "stop",
+      "p": 48100,
+      "label": "T48 stop 48,100 (past the b low 48,181.2)",
+      "tfs": [
+       "15m",
+       "5m",
+       "1m"
+      ]
+     },
+     {
+      "kind": "tp",
+      "p": 49290.4,
+      "label": "T48 TP1 49,290.4",
+      "tfs": [
+       "15m",
+       "5m",
+       "1m"
+      ]
+     },
+     {
+      "kind": "tp",
+      "p": 49828.5,
+      "label": "T48 TP2 49,828.5 (iii = 1.618×i)",
       "tfs": [
        "15m",
        "5m",
@@ -2784,17 +3217,10 @@
       ]
      }
     ],
-    "scalp_zones": [
-     {
-      "from": 50232,
-      "to": 51145,
-      "side": "short",
-      "label": "B-top rejection short 50,232–51,145: triggered 18:00 UTC at 50,154.7, SL 51,250, TP 49,000 / 48,153 (T21)"
-     }
-    ],
+    "scalp_zones": [],
     "paths": [
      {
-      "name": "Alt 25% (red): top in at 50,666.5",
+      "name": "Alt 25% (red): top in at 50,666.5; this rise is only a bounce",
       "style": "dashed",
       "tfs": [
        "5m",
@@ -2802,13 +3228,13 @@
       ],
       "pts": [
        {
-        "t": 1798437600000,
-        "p": 47366,
+        "t": 1798470000000,
+        "p": 47656.7,
         "label": "",
         "pos": "below"
        },
        {
-        "t": 1798470000000,
+        "t": 1798490000000,
         "p": 46103.3,
         "label": "",
         "pos": "below"
@@ -2988,74 +3414,39 @@
       "pos": "above"
      },
      {
-      "t": 1798436100000,
-      "p": 48205,
-      "label": "C of (4) so far",
+      "t": 1798443900000,
+      "p": 47656.7,
+      "label": "(4) done",
       "deg": "mid",
       "pos": "below"
+     },
+     {
+      "t": 1798465020000,
+      "p": 48945.0,
+      "label": "a of (5)",
+      "deg": "small",
+      "pos": "above"
      }
     ],
     "projection": [
      {
-      "t": 1798434000000,
-      "p": 50450,
-      "label": "b"
-     },
-     {
-      "t": 1798563600000,
-      "p": 47430,
-      "label": "(4)",
-      "pos": "below"
-     },
-     {
       "t": 1798779600000,
-      "p": 53087,
+      "p": 51800,
       "label": "(5)"
      }
     ],
     "proj_zones": [
      {
-      "from": 46703,
-      "to": 48153,
-      "t1": 1798520400000,
-      "t2": 1798650000000,
-      "label": "(4) 48,153–46,703"
-     },
-     {
       "from": 51075.5,
-      "to": 53087,
+      "to": 51993.2,
       "t1": 1798693200000,
       "t2": 1798909200000,
-      "label": "(5) 51,075–53,087"
+      "label": "(5) 51,075.5–51,993.2"
      }
     ],
     "paths": [
      {
-      "name": "Alt: (5) now · 25%",
-      "style": "dashed",
-      "color": "fib",
-      "tfs": [
-       "1W",
-       "1D",
-       "4H"
-      ],
-      "pts": [
-       {
-        "t": 1798520400000,
-        "p": 50666.5,
-        "label": "",
-        "pos": "above"
-       },
-       {
-        "t": 1798693200000,
-        "p": 53087,
-        "label": "",
-        "pos": "above"
-       }
-      ]
-     },
-     {
-      "name": "Alt: top in · 25%",
+      "name": "Alt 25% (red): top in at 50,666.5; this rise is only a bounce",
       "style": "dashed",
       "tfs": [
        "1W",
@@ -3065,7 +3456,7 @@
       "pts": [
        {
         "t": 1798520400000,
-        "p": 47366,
+        "p": 47656.7,
         "label": "",
         "pos": "below"
        },
@@ -3130,8 +3521,9 @@
      {
       "kind": "inv",
       "p": 47185.7,
-      "label": "(4) limit: shorter than (2) (diagonal)",
-      "deg": "mid"
+      "label": "(4) limit: shorter than (2) (diagonal) (held: (4) ended above it)",
+      "deg": "mid",
+      "dead": true
      },
      {
       "kind": "inv",
@@ -3141,8 +3533,21 @@
      },
      {
       "kind": "inv",
-      "p": 51993.2,
-      "label": "(5) max: shorter than (3), if (4) ends 47,430",
+      "p": 52219.9,
+      "label": "(5) max: shorter than (3) (diagonal)",
+      "deg": "mid"
+     },
+     {
+      "kind": "inv",
+      "p": 47656.7,
+      "label": "(5) wrong below the (4) low 47,656.7",
+      "deg": "mid"
+     },
+     {
+      "kind": "sup",
+      "p": 47656.7,
+      "label": "(4) low",
+      "major": true,
       "deg": "mid"
      }
     ],
@@ -3164,29 +3569,23 @@
    "sc": {
     "proj": [
      {
-      "k": 0.5,
-      "p": 47845.1,
-      "label": "v = 3",
+      "k": 0.6,
+      "p": 48181.2,
+      "label": "b of (5) done 48,181.2",
       "pos": "below",
-      "sub": true
+      "deg": "small"
      },
      {
       "k": 0.8,
-      "p": 48420,
-      "label": "4",
-      "pos": "above",
-      "sub": true
-     },
-     {
-      "k": 1.1,
-      "p": 47500,
-      "label": "5 = C = end of (4)",
-      "pos": "below"
+      "p": 48250,
+      "label": "ii of c (likely done) 48,250",
+      "pos": "below",
+      "deg": "small"
      },
      {
       "k": 4,
       "p": 51800,
-      "label": "(5)",
+      "label": "c = (5)",
       "pos": "above",
       "also": "big",
       "blabel": "C top = (5)"
@@ -3208,18 +3607,19 @@
     ],
     "zones": [
      {
-      "k1": 1.5,
-      "k2": 2.2,
-      "from": 47450.0,
-      "to": 47865.5,
-      "label": "C 47,866–47,450 (limit 47,186)"
+      "k1": 1.0,
+      "k2": 2.0,
+      "from": 49765,
+      "to": 49828.5,
+      "label": "iii of c ~49,828.5 (1.618×i from the ii low 48,250; wrong below 48,181.2)",
+      "deg": "small"
      },
      {
       "k1": 3.4,
       "k2": 4.6,
       "from": 51075.5,
       "to": 51993.2,
-      "label": "(5) 51,075–51,993 (diagonal max)",
+      "label": "(5) 51,075.5–51,993.2 (max 52,219.9)",
       "also": "big"
      },
      {
@@ -3241,100 +3641,202 @@
     ],
     "alts": [
      {
-      "name": "Alt 25% (red): top in at 50,666.5",
+      "name": "Alt 25% (red): top in at 50,666.5; this rise is only a bounce",
       "style": "dashed",
       "pts": [
        {
-        "k": 1.5,
-        "p": 47366
+        "k": 1.0,
+        "p": 47656.7
        },
        {
-        "k": 3,
+        "k": 3.0,
         "p": 46103.3
        }
       ]
      }
     ],
     "fib": {
-     "wave": "C of (4)",
+     "wave": "(5)",
      "deg": "mid",
      "levels": [
       {
-       "r": "C = 0.786×A: 48,851.6 (traded)",
-       "p": 48851.6
+       "r": "(5) = 0.786×(3): 51,243.4",
+       "p": 51243.4
       },
       {
-       "r": "C = A: 48,417.4",
-       "p": 48417.4
+       "r": "(5) zone 51,075.5–51,993.2",
+       "p": 51075.5
       },
       {
-       "r": "C = 1.272×A",
-       "p": 47865.5
+       "r": "max: (5) shorter than (3) 52,219.9 (diagonal)",
+       "p": 52219.9
       },
       {
-       "r": "C = 1.427×A",
-       "p": 47551.0
-      },
-      {
-       "r": "max: (4) can't pass 47,185.7 (diagonal)",
-       "p": 47185.7
-      },
-      {
-       "r": "C not started above B top 50,446.2",
-       "p": 50446.2
+       "r": "(5) wrong below the (4) low 47,656.7",
+       "p": 47656.7
       }
      ]
     },
     "fib_tf": {
      "5m": {
-      "wave": "3 of C",
+      "wave": "ii-iii of c of (5)",
       "deg": "small",
       "levels": [
        {
-        "r": "max: 2 top 49,636.9 (3 wrong above)",
-        "p": 49636.9
+        "r": "(5) = 51,075.5–51,993.2 (max 52,219.9)",
+        "p": 51075.5
        },
        {
-        "r": "1 of C low 49,338.8 (4 can't pass it)",
-        "p": 49338.8
+        "r": "(3) top 50,666.5",
+        "p": 50666.5
        },
        {
-        "r": "3 = 1: 48,529.5",
-        "p": 48529.5
+        "r": "iii of c = 1.618×i: ~49,828.5 (from the ii low 48,250)",
+        "p": 49828.5
        },
        {
-        "r": "3 = 1.618×1: 47,845.1",
-        "p": 47845.1
+        "r": "49,434.9 resistance (POC 49,425)",
+        "p": 49434.9
        },
        {
-        "r": "(4) limit 47,185.7",
-        "p": 47185.7
+        "r": "49,290.4 high: 15m close above firms up iii",
+        "p": 49290.4
+       },
+       {
+        "r": "iii of c = 1.0×i: 49,225.6",
+        "p": 49225.6
+       },
+       {
+        "r": "i of c top 49,156.8",
+        "p": 49156.8
+       },
+       {
+        "r": "48,720: 07:45 UTC high, start of the Y drop: 15m close above starts iii",
+        "p": 48720.0
+       },
+       {
+        "r": "48,673.5 old W low: broken on the 07:30 UTC 15m close; now resistance",
+        "p": 48673.5
+       },
+       {
+        "r": "ii low so far 48,250 (08:07 UTC; 0.93 of i)",
+        "p": 48250.0
+       },
+       {
+        "r": "max: ii can't pass the start of i, the b low 48,181.2 (c dies)",
+        "p": 48181.2
+       },
+       {
+        "r": "Red alt: b of (5) to 47,932 (0.786 of a)",
+        "p": 47932.0
        }
       ]
      },
      "1m": {
-      "wave": "v of 3 of C",
+      "wave": "ii-iii of c of (5)",
       "deg": "small",
       "levels": [
        {
-        "r": "max: i of 3 low 48,887.8 (iv can't overlap it)",
-        "p": 48887.8
+        "r": "(5) = 51,075.5–51,993.2 (max 52,219.9)",
+        "p": 51075.5
        },
        {
-        "r": "iv of 3 top 48,621.4 (v fails above it)",
-        "p": 48621.4
+        "r": "(3) top 50,666.5",
+        "p": 50666.5
        },
        {
-        "r": "v = 0.618×i: 48,158.4",
-        "p": 48158.4
+        "r": "iii of c = 1.618×i: ~49,828.5 (from the ii low 48,250)",
+        "p": 49828.5
        },
        {
-        "r": "v = i: 47,872.2",
-        "p": 47872.2
+        "r": "49,434.9 resistance (POC 49,425)",
+        "p": 49434.9
        },
        {
-        "r": "3 of C = 1.618×1: 47,845.1",
-        "p": 47845.1
+        "r": "49,290.4 high: 15m close above firms up iii",
+        "p": 49290.4
+       },
+       {
+        "r": "iii of c = 1.0×i: 49,225.6",
+        "p": 49225.6
+       },
+       {
+        "r": "i of c top 49,156.8",
+        "p": 49156.8
+       },
+       {
+        "r": "48,720: 07:45 UTC high, start of the Y drop: 15m close above starts iii",
+        "p": 48720.0
+       },
+       {
+        "r": "48,673.5 old W low: broken on the 07:30 UTC 15m close; now resistance",
+        "p": 48673.5
+       },
+       {
+        "r": "ii low so far 48,250 (08:07 UTC; 0.93 of i)",
+        "p": 48250.0
+       },
+       {
+        "r": "max: ii can't pass the start of i, the b low 48,181.2 (c dies)",
+        "p": 48181.2
+       },
+       {
+        "r": "Red alt: b of (5) to 47,932 (0.786 of a)",
+        "p": 47932.0
+       }
+      ]
+     },
+     "15m": {
+      "wave": "ii-iii of c of (5)",
+      "deg": "small",
+      "levels": [
+       {
+        "r": "(5) = 51,075.5–51,993.2 (max 52,219.9)",
+        "p": 51075.5
+       },
+       {
+        "r": "(3) top 50,666.5",
+        "p": 50666.5
+       },
+       {
+        "r": "iii of c = 1.618×i: ~49,828.5 (from the ii low 48,250)",
+        "p": 49828.5
+       },
+       {
+        "r": "49,434.9 resistance (POC 49,425)",
+        "p": 49434.9
+       },
+       {
+        "r": "49,290.4 high: 15m close above firms up iii",
+        "p": 49290.4
+       },
+       {
+        "r": "iii of c = 1.0×i: 49,225.6",
+        "p": 49225.6
+       },
+       {
+        "r": "i of c top 49,156.8",
+        "p": 49156.8
+       },
+       {
+        "r": "48,720: 07:45 UTC high, start of the Y drop: 15m close above starts iii",
+        "p": 48720.0
+       },
+       {
+        "r": "48,673.5 old W low: broken on the 07:30 UTC 15m close; now resistance",
+        "p": 48673.5
+       },
+       {
+        "r": "ii low so far 48,250 (08:07 UTC; 0.93 of i)",
+        "p": 48250.0
+       },
+       {
+        "r": "max: ii can't pass the start of i, the b low 48,181.2 (c dies)",
+        "p": 48181.2
+       },
+       {
+        "r": "Red alt: b of (5) to 47,932 (0.786 of a)",
+        "p": 47932.0
        }
       ]
      }
@@ -3344,24 +3846,24 @@
   "ETHUSDT": {
    "name": "ETH",
    "dp": 2,
-   "headline": "ETH: violet C up is an ending diagonal, now in (4) (A-B-C). B of (4) topped at 1,617.79 (W-X-Y). C of (4) is falling in 5 waves: 1 of C 1,576.28, 2 of C 1,587.78, 3 of C running: i 1,566.47, ii 1,583.00, iii 1,554.91, iv 1,565.68 (03:58 UTC), v of 3 running (1,551.13 so far). v targets 1,552.5 (0.618 × i, traded) / 1,546.27 (3 = 1) / 1,544.37 (v = i); then 4 bounce ~1,557 and 5 = end of C 1,544–1,524. 3 is wrong above 1,587.78; (4) can't go below 1,480.39. Alt (red, 20%): top in at 1,624.76.",
-   "bias": "C of (4) running, v of 3 of C now 80 / top in at 1,624.76 (red) 20. iv of 3 can't pass 1,566.47; 3 is wrong above 1,587.78; C is wrong above 1,617.79; (4) can't go below 1,480.4.",
+   "headline": "ETH: violet C up is an ending diagonal. (4) ended at 1,520.42. a of (5) 1,552.56, b of (5) done at 1,530.74. c of (5) is running: (i) of c 1,584.75. (ii) of c went deeper than read: it is an expanded flat, (a) 1,563.93, (b) 1,587.18, (c) 1,543.33 (08:07 UTC; 0.77 of (i)), likely done while 1,530.74 holds. (iii) of c starts on a 15m close above 1,561.71, firm above 1,587.18, and targets ~1,630.7 (1.618×(i)), then c of (5) 1,662–1,700. c dies below the b low 1,530.74.",
+   "bias": "(5) up, primary 55 / b of (5) not done (red) 35 / top in at 1,624.76 (red) 25. c of (5): (i) 1,584.75; (ii) expanded flat to 1,543.33 (08:07 UTC), likely done. (iii) starts on a 15m close above 1,561.71 (firm above 1,587.18), targets ~1,630.7, then (5) 1,662–1,700. (ii)/c wrong below 1,530.74; (5) dies below 1,520.42.",
    "keys": [
     {
      "label": "Bias",
-     "value": "C of (4) running, v of 3 of C now 80 / top in at 1,624.76 (red) 20. iv of 3 can't pass 1,566.47; 3 is wrong above 1,587.78; C is wrong above 1,617.79; (4) can't go below 1,480.4."
+     "value": "(5) up, primary 55 / b of (5) not done (red) 35 / top in at 1,624.76 (red) 25. c of (5): (i) 1,584.75; (ii) expanded flat to 1,543.33 (08:07 UTC), likely done. (iii) starts on a 15m close above 1,561.71 (firm above 1,587.18), targets ~1,630.7, then (5) 1,662–1,700. (ii)/c wrong below 1,530.74; (5) dies below 1,520.42."
     },
     {
      "label": "Now",
-     "value": "1,555.59 at 06:20 UTC Dec 28. 3 of C: i 1,566.47, ii 1,583.00, iii 1,554.91, iv 1,565.68 (done), v of 3 running (1,551.13 so far at 05:34 UTC). Resistance 1,558.3, 1,565.68 (iv top), 1,566.47 (iv max), 1,587.78 (2 top: 3 wrong above); support 1,551 (A low), 1,546.27 (3 = 1), 1,544.37 (v = i), 1,525.2, 1,480.4 ((4) limit)."
+     "value": "1,555.73 at 08:20 UTC Dec 29. (4) done 1,520.42; a 1,552.56; b done 1,530.74. c of (5): (i) 1,584.75; (ii) = (a) 1,563.93, (b) 1,587.18, (c) 1,543.33 (08:07 UTC, likely done). Resistance 1,561.71, 1,563.93, 1,584.75, 1,587.18; support 1,543.33, 1,538.46, 1,530.74, 1,520.42."
     },
     {
      "label": "Paper",
-     "value": "T37 wave-3 short open from 1,588.23 (TP1 1,572.2 hit; stop moved to 1,584 above the ii top; TP2 1,560); T22 B-top short open from 1,608.51 (TP1 1,566 hit 01:45 UTC; SL 1,645, TP2 1,549); T15 short open from 1,589.25."
+     "value": "T41 long open from 1,540.73 (TP1 hit, SL 1,515); T39 long open from 1,548.83 (SL 1,478); T15 short open from 1,589.25 (TP1 hit). T45 ((ii) reclaim, 15m close above 1,560) pending."
     },
     {
      "label": "Wrong below",
-     "value": "1,480.4 ((4) diagonal limit); 1,445.01 ((2) low, diagonal dies); hard 1,303.65"
+     "value": "1,520.42 ((4) low: (5) dies under it); 1,445.01 ((2) low, diagonal dies); hard 1,303.65"
     },
     {
      "label": "Big picture",
@@ -3645,11 +4147,32 @@
      "deg": "small"
     },
     {
-     "t": 1798436040000,
-     "p": 1551.13,
-     "label": "v of 3 so far",
+     "t": 1798440180000,
+     "p": 1540.51,
+     "label": "3 of C (done)",
      "pos": "below",
      "deg": "small"
+    },
+    {
+     "t": 1798441200000,
+     "p": 1550.96,
+     "label": "4 of C (done)",
+     "pos": "above",
+     "deg": "small"
+    },
+    {
+     "t": 1798443900000,
+     "p": 1520.42,
+     "label": "5 of C = (4) likely done",
+     "pos": "below",
+     "deg": "small"
+    },
+    {
+     "t": 1798465020000,
+     "p": 1552.56,
+     "label": "a of (5)",
+     "deg": "small",
+     "pos": "above"
     }
    ],
    "levels": [
@@ -3949,7 +4472,8 @@
      "kind": "inv",
      "p": 1480.39,
      "label": "(4) limit: shorter than (2) (diagonal)",
-     "deg": "mid"
+     "deg": "mid",
+     "dead": true
     },
     {
      "kind": "inv",
@@ -3983,7 +4507,8 @@
      "p": 1617.79,
      "kind": "inv",
      "label": "C hasn't started above 1,617.79; B can stretch to the max 1,642.00",
-     "deg": "mid"
+     "deg": "mid",
+     "dead": true
     },
     {
      "p": 1591.02,
@@ -3997,49 +4522,133 @@
      "kind": "inv",
      "p": 1587.78,
      "label": "2 of C top 1,587.78: wave 3 of C wrong above",
-     "deg": "small"
+     "deg": "small",
+     "dead": true
     },
     {
      "kind": "fib",
      "p": 1546.27,
      "label": "3 of C = 1: 1,546.27",
-     "deg": "small"
+     "deg": "small",
+     "dead": true
     },
     {
      "kind": "fib",
      "p": 1520.6,
      "label": "3 of C = 1.618×1: 1,520.60",
+     "deg": "small",
+     "dead": true
+    },
+    {
+     "p": 1520.42,
+     "kind": "sup",
+     "label": "(4) low 1,520.42: (5) wrong below",
+     "major": true,
+     "deg": "mid"
+    },
+    {
+     "p": 1552.56,
+     "kind": "sup",
+     "label": "a of (5) top 1,552.56: closed above 20:15 UTC, now support",
      "deg": "small"
+    },
+    {
+     "p": 1550.96,
+     "kind": "sup",
+     "label": "4-of-C top 1,550.96: closed above (C of (4) done)",
+     "deg": "small"
+    },
+    {
+     "p": 1700.17,
+     "kind": "inv",
+     "label": "(5) max: shorter than (3)",
+     "deg": "mid"
     }
    ],
    "plan_lines": [],
    "scenarios": [
     {
-     "name": "Primary: C of (4), v of 3 running, C ends 1,544–1,524",
-     "prob": 80,
-     "path": "B = W 1,604.35, X 1,565.95, Y 1,617.79. C from 1,617.79: 1 of C 1,576.28, 2 of C 1,587.78; 3 of C: i 1,566.47, ii 1,583.00, iii 1,554.91, iv 1,565.68, v running (1,551.13 so far) to 1,546–1,544; 4 ~1,557; 5 = end of C and (4) 1,544–1,524.",
-     "targets": "1,551 · 1,546 · 1,544 · 1,524",
-     "invalid": "1,566.47 / 1,587.78 / 1,480.39",
-     "rule": "iv of 3 can't overlap the i of 3 low 1,566.47; wave 3 is wrong above the 2 top 1,587.78; (4) of a diagonal can't go below 1,480.39."
+     "name": "Primary: (4) done at 1,520.42, (5) up running",
+     "prob": 55,
+     "path": "a 1,552.56, b 1,530.74 (done), c of (5) running to 1,662–1,700. Inside c: (i) 1,584.75; (ii) expanded flat (a) 1,563.93, (b) 1,587.18, (c) 1,543.33, likely done; (iii) to ~1,630.7, then (iv), (v).",
+     "targets": "1,561.71 · 1,587.18 · 1,597.3 · 1,630.7 ((iii)) · 1,661.7–1,700.17",
+     "invalid": "1,530.74",
+     "rule": "(ii) can't pass the start of (i), the b low 1,530.74; (5) dies under 1,520.42; (5) must be shorter than (3), so max 1,700.17."
+    },
+    {
+     "name": "Alt inside (5) (red): b of (5) not done",
+     "prob": 35,
+     "path": "The rise from 1,530.74 to 1,587.18 was only (b) of a bigger flat b; b drops under 1,530.74 to ~1,524 before c. A 1H close under 1,530.74 makes it primary.",
+     "targets": "1,530.74 · 1,524",
+     "invalid": "1,520.42",
+     "rule": "b can't break the (4) low 1,520.42; a 15m close above 1,587.18 ends this case."
     },
     {
      "name": "Alt (red): top in at 1,624.76",
-     "prob": 20,
-     "path": "The (3) top 1,624.76 was the end of the larger B; a 1H close under 1,480.4, then a break of 1,445.01, confirms it.",
-     "targets": "1,480.4 · 1,445.01",
+     "prob": 25,
+     "path": "The rise from 1,520.42 is only a bounce; the larger B topped at 1,624.76. A break of 1,520.42, then 1,445.01, confirms it.",
+     "targets": "1,520.42 · 1,445.01",
      "invalid": "1,642",
-     "rule": "A 1H close above 1,642 (B max) ends this case."
+     "rule": "A 1H close above 1,642 ends this case."
     },
     {
-     "name": "Dead alt: (5) from 1,565.95",
+     "name": "Dead alt: 3 of C still extending",
      "prob": 0,
-     "path": "Died 02:00 UTC Dec 28: 15m closed 1,564.52 under the 1,565.95 low it needed to hold (low 1,560.83).",
+     "path": "Out on BTC's 13:45 UTC confirmation; ETH spiked over its 4 top 1,550.96 to 1,552.56.",
      "targets": "—",
-     "invalid": "1,565.95 (broken)",
-     "rule": "Wave ii of (5) can't go below the (4) low 1,565.95."
+     "invalid": "1,550.96",
+     "rule": "5 of C can't run once price is back over the 4 top."
     }
    ],
    "plan": [
+    [
+     "Plan (08:20 UTC Dec 29)",
+     "(ii) is an expanded flat: (a) 1,563.93, (b) 1,587.18, (c) 1,543.33, likely done while 1,530.74 holds. T45 stays pending: 15m close back above 1,560, SL 1,528, TP1 1,584.75 (~0.8R), TP2 1,642 (~2.5R). (iii) firms up on a 15m close above 1,587.18; a 1H close under 1,530.74 makes the red b-not-done case (~1,524) primary. No shorts."
+    ],
+    [
+     "Plan (03:20 UTC Dec 29)",
+     "(ii) of c dipped to 1,563.93 (02:13 UTC; the 02:00 UTC 15m closed 1,565.95, under 1,566.38) and bounced to 1,587.18 (03:43 UTC wick; the 15m closed 1,583.92, under 1,584.75). Read: (ii) likely done shallow (0.39 of (i)). New T47: long on a 15m close above 1,584.75, SL 1,562, TP1 1,614.9, TP2 1,651.3. T45 stays pending only for the red deeper-(ii) case (1,557.8–1,551.4). (iii) wrong below 1,563.93; c wrong below 1,530.74."
+    ],
+    [
+     "Plan (02:20 UTC Dec 29)",
+     "(ii) of c is underway: 1,563.93 at 02:13 UTC, under the 1,566.38 low, but no 15m close under it yet (02:00 UTC closed 1,567.52). (ii) zone 1,557.8–1,551.4 unchanged; T45 waits there (15m close back above 1,560, SL 1,528). (ii) wrong below the b low 1,530.74."
+    ],
+    [
+     "Plan (01:20 UTC Dec 29)",
+     "v of c spiked to 1,584.75 (01:11 UTC), inside the 1,582.74–1,587.78 test zone, and faded to 1,575. I read the five from 1,530.74 as (i) of c. (ii) should dip to 1,557.8–1,551.4: buy there on a 15m close back above 1,560 (T45), SL 1,528, targets 1,584.75 and ~1,642. A 15m close under 1,566.38 confirms (ii); a 15m close above 1,587.78 means v is still extending. T43 opened at 1,578.13. No shorts while c runs to 1,662–1,700."
+    ],
+    [
+     "Plan (00:20 UTC Dec 29)",
+     "v of c passed the v = i target 1,569.15 and reached 1,579.35 (23:46 UTC); the 15m closes hold 1,571–1,574. Next is the 1,582.74–1,587.78 rejection test (1.618×a to the 2 top). v is wrong below the iv low 1,551.69. Longs T41/T39 hold; no shorts while c runs to 1,614.88, then 1,662–1,700. Dips to 1,567–1,560 are buys on a 15m close back above 1,570; c wrong under 1,530.74."
+    ],
+    [
+     "Plan (22:20 UTC Dec 28)",
+     "iii of c topped at 1,567.03 (hit the 1.618×i 1,566.71 target) and iv ended at 1,551.69 (just past the 0.5 of iii); the 23:00 UTC 15m close 1,560.65 started v. v is wrong below the iv low 1,551.69 (then iv still running, max 1,548.20). v of c targets 1,569.2 (v = i), then 1,582.74. Longs T41/T39 hold; no shorts. Dips to 1,554–1,549 are buys on a 15m close back above 1,556; c wrong under 1,530.74."
+    ],
+    [
+     "Plan (20:20 UTC Dec 28)",
+     "c of (5) pushed to 1,556.02 at 20:04 UTC, over the a top 1,552.56, but the 20:00 UTC 15m closed 1,552.30. Not confirmed yet: wait for a 15m close above 1,552.56. T41 took half at TP1 1,552.56. Longs hold; (5) wrong under 1,520.42."
+    ],
+    [
+     "Plan (17:20 UTC Dec 28)",
+     "b of (5) went deeper: low 1,530.74 at 16:46 UTC (0.68 of a), then the 17:00 UTC 15m closed 1,547.39. Read: b done at 1,530.74, c of (5) starting. Confirm on a 15m close above 1,552.56. T41/T39 longs hold. If b breaks 1,530.74, 1,527.3 (0.786) is last; (5) dies under 1,520.42."
+    ],
+    [
+     "Plan (15:20 UTC Dec 28)",
+     "b of (5) reached its zone: low 1,532.11 at 14:36 UTC (just past 0.618 of a), and the 15:00 UTC 15m closed 1,540.73 over 1,540, so T41 opened at 1,540.73 (SL 1,515, TP1 1,552.56, TP2 1,587.78). c of (5) is confirmed on a 15m close above 1,552.56. No shorts. Deeper b: 1,527.3 (0.786); b dies under 1,520.42."
+    ],
+    [
+     "Plan (14:20 UTC Dec 28)",
+     "(4) likely done at 1,520.42; spike to 1,552.56 but no 15m close above 1,550.96 yet. a of (5) 1,552.56; b of (5) now. No shorts. T39 long holds. T41: dip into 1,532.7–1,536.5, then a 15m close back above 1,540; SL 1,515 (past the (4) low); TP1 1,552.56 (0.5R), TP2 1,587.78 (1.9R). Cancel on a 1H close under 1,520.42."
+    ],
+    [
+     "Plan (08:20 UTC Dec 28)",
+     "5 of C dipped into the C zone at 1,520.42 (08:05 UTC), swept the 1,525.2 equal lows and reclaimed them (15m close 1,530.12). C may be done; confirmed on a 15m close above 1,550.96. (4) dies under 1,480.39. No shorts. T39 long holds (SL 1,478). Shorts: take profit into 1,524–1,509 (reached)."
+    ],
+    [
+     "Plan (07:20 UTC Dec 28)",
+     "3 of C ended 1,540.51 (06:43 UTC), 4 bounced to 1,550.96, and 5 of C is inside the C zone (1,520.42 so far). No shorts here: this is the end of (4). Longs: confirm on a 15m close above 1,550.96; stop under 1,480.39. Shorts: take profit into 1,524–1,509."
+    ],
     [
      "Plan (04:20 UTC Dec 28)",
      "iii of 3 of C ended 1,554.91; iv bounced to 1,565.68 (03:58 UTC, under the 1,566.47 i low); v of 3 now running, 1,551.13 so far. Next 1,546–1,544. No new short mid-leg. Longs (T39): wait for 5 of C at 1,544–1,524 and a 15m close back above 1,548; stop 1,478. Shorts: stop above 1,566.5 or 1,587.78."
@@ -4154,7 +4763,7 @@
     ]
    ],
    "scalp": {
-    "asof": "2026-12-28T06:20:00Z",
+    "asof": "2026-12-29T08:20Z",
     "levels": [
      {
       "p": 1602.59,
@@ -4188,37 +4797,19 @@
      {
       "p": 1551,
       "kind": "liq",
-      "label": "A of (4) low 1,551 (04:30 UTC Dec 26); sell stops under"
+      "label": "A of (4) low 1,551 (04:30 UTC Dec 26); sell stops under · swept 08:07 UTC (1,543.33)",
+      "dead": true
      },
      {
       "p": 1525.2,
       "kind": "liq",
-      "label": "Equal lows 1,525.2 (sell stops under)"
+      "label": "Equal lows 1,525.2: swept 08:05 UTC (1,520.42), reclaimed on the 07:45 UTC 15m close 1,530.12: support for the 5-of-C low",
+      "dead": true
      },
      {
       "p": 1513.92,
       "kind": "liq",
-      "label": "Equal lows 1,513.92 (4 touches) and 1,511.16: big sell-stop pool"
-     },
-     {
-      "p": 1577,
-      "kind": "vp",
-      "label": "4-day POC 1,577; 24h POC 1,577.5 (price above both: support)"
-     },
-     {
-      "p": 1547,
-      "kind": "vp",
-      "label": "4-day HVNs 1,547 and 1,523"
-     },
-     {
-      "p": 1516,
-      "kind": "vp",
-      "label": "4-day VAL 1,516"
-     },
-     {
-      "p": 1557.5,
-      "kind": "vp",
-      "label": "24h LVN 1,557.5 (thin)"
+      "label": "Equal lows 1,513.92: not reached; sell stops under the (4) low"
      },
      {
       "p": 1593.8,
@@ -4241,11 +4832,6 @@
       "p": 1588.28,
       "kind": "liq",
       "label": "10:00 UTC low 1,588.28 (i of C); sell stops under"
-     },
-     {
-      "p": 1577.5,
-      "kind": "vp",
-      "label": "24h POC 1,577.5, 4-day POC 1,577 (magnet below)"
      },
      {
       "p": 1596.4,
@@ -4287,11 +4873,6 @@
       "p": 1593.22,
       "kind": "liq",
       "label": "17:00 UTC low 1,593.22: sell stops under, then 1,591.02 · swept 20:45–21:07 UTC (15m close 1,589.19 under 1,591.02)"
-     },
-     {
-      "p": 1612.5,
-      "kind": "vp",
-      "label": "24h LVN 1,612.5 (thin); 4-day LVN 1,621"
      },
      {
       "p": 1603.0,
@@ -4346,27 +4927,127 @@
       "label": "Equal lows 1,555.1 (3 touches): sell stops; next magnet · swept 02:51 UTC Dec 28 (1,554.91), not reclaimed"
      },
      {
-      "p": 1558,
-      "kind": "vp",
-      "label": "4-day VAL 1,558, POC 1,577 (price below value: resistance)"
-     },
-     {
       "p": 1565.68,
       "kind": "liq",
-      "label": "iv of 3 top 1,565.68 (03:58 UTC): buy stops above, with 1,566.47; a 15m close above means 3 of C is done"
+      "label": "iv of 3 top 1,565.68 (03: not retaken; 3 of C ended at the 06:43 UTC low instead"
      },
      {
       "p": 1554.91,
       "kind": "liq",
-      "label": "iii of 3 low 1,554.91 (02:51 UTC): swept 04:06 UTC by v of 3 (low 1,551.13 at 05:34 UTC), not reclaimed"
+      "label": "iii of 3 low 1,554.91 (02: swept, now resistance"
+     },
+     {
+      "p": 1540.51,
+      "kind": "liq",
+      "label": "3 of C low 1,540.51: inside b of (5); pivot"
+     },
+     {
+      "p": 1550.96,
+      "kind": "liq",
+      "label": "4 of C top 1,550.96: closed above, now support"
+     },
+     {
+      "p": 1525.2,
+      "kind": "liq",
+      "label": "Equal lows 1,525.2: swept 08:05 UTC (1,520.42), reclaimed on the 07:45 UTC 15m close 1,530.12: support for the 5-of-C low",
+      "dead": true
+     },
+     {
+      "p": 1513.92,
+      "kind": "liq",
+      "label": "Equal lows 1,513.92: not reached; sell stops under the (4) low"
+     },
+     {
+      "p": 1552.56,
+      "kind": "liq",
+      "label": "a of (5) high 1,552.56: swept and closed above 20:15 UTC (1,554.41); c of (5) confirmed, now support"
+     },
+     {
+      "p": 1532.11,
+      "kind": "liq",
+      "label": "Old b of (5) low 1,532.11 (14:36 UTC): swept 16:46 UTC (1,530.74) and reclaimed"
+     },
+     {
+      "p": 1535.5,
+      "kind": "vp",
+      "label": "24h POC 1,535.5: support inside the b zone"
+     },
+     {
+      "p": 1526,
+      "kind": "vp",
+      "label": "24h VAL 1,526: last support above the 1,520.42 (4) low"
+     },
+     {
+      "p": 1558,
+      "kind": "vp",
+      "label": "4-day VAL 1,558: resistance over the a top"
+     },
+     {
+      "p": 1530.74,
+      "kind": "liq",
+      "label": "b of (5) low 1,530.74 (done): c of (5) is wrong if it breaks"
+     },
+     {
+      "p": 1556.02,
+      "kind": "liq",
+      "label": "c of (5) high 1,556.02 (20:04 UTC): swept 20:25 UTC and taken; now support"
+     },
+     {
+      "p": 1538.46,
+      "kind": "liq",
+      "label": "ii of c low 1,538.46: sell stops under; a 15m close under it breaks the c count"
+     },
+     {
+      "p": 1567.03,
+      "kind": "liq",
+      "label": "iii of (i) top 1,567.03 (21:31 UTC): now support inside (ii)"
+     },
+     {
+      "p": 1551.69,
+      "kind": "liq",
+      "label": "iv of (i) low 1,551.69 (22:31 UTC): sell stops under; inside the (ii) zone · swept 07:56 UTC, broken",
+      "dead": true
+     },
+     {
+      "kind": "res",
+      "p": 1579.35,
+      "label": "v of (i) early high 1,579.35 (23:46 UTC): taken",
+      "major": true,
+      "dead": true
+     },
+     {
+      "p": 1584.75,
+      "kind": "liq",
+      "label": "(i) of c top 1,584.75 (01:11 UTC spike): swept the 1,583 equal highs, back below; buy stops now above 1,587.78"
+     },
+     {
+      "p": 1566.38,
+      "kind": "liq",
+      "label": "01:03 UTC low 1,566.38: swept 02:13 UTC (1,563.93), 15m closed under at 02:00, reclaimed 02:15"
+     },
+     {
+      "p": 1563.93,
+      "kind": "liq",
+      "label": "(a) of (ii) low 1,563.93: broken 07:30 UTC (15m close 1,558.51); now resistance",
+      "dead": true
+     },
+     {
+      "p": 1561.71,
+      "kind": "liq",
+      "label": "Drop start 1,561.71 (07:45 UTC high): buy stops above; a 15m close above starts (iii) of c"
+     },
+     {
+      "p": 1543.33,
+      "kind": "liq",
+      "label": "(ii) of c low 1,543.33 (08:07 UTC): sell stops under, then 1,538.46 and the b low 1,530.74"
      }
     ],
     "zones": [
      {
-      "from": 1490,
-      "to": 1516,
+      "from": 1532.7,
+      "to": 1536.5,
       "side": "long",
-      "label": "c-leg end long (T17): pending, 15m close > 1,525, SL 1,440"
+      "label": "b of (5) zone 1,532.7–1,536.5 (done; T41 long open 1,540.73)"
      },
      {
       "from": 1603,
@@ -4375,54 +5056,42 @@
       "label": "1,603–1,620 rejection short (T15): open from 1,589.25, TP1 1,562 hit"
      },
      {
-      "from": 1609,
-      "to": 1625,
-      "side": "short",
-      "label": "B-top rejection short (T22): triggered 18:15 UTC at 1,608.51, SL 1,645"
-     },
-     {
       "from": 1524,
       "to": 1544,
       "side": "long",
-      "label": "Wave 5 of C end long (T39): pending, 15m close > 1,548, SL 1,478"
+      "label": "Wave 5 of C end long (T39): open from 1,548.83 (06:45 UTC 15m close), SL 1,478"
+     },
+     {
+      "from": 1543.33,
+      "to": 1557.8,
+      "side": "long",
+      "label": "(ii) of c low zone 1,543.33–1,557.8 (T45: 15m close back above 1,560)"
      }
     ],
     "plan": [
      [
       "Status",
-      "Price 1,556 at 06:20 UTC Dec 28. v of 3 of C running: iv topped 1,565.68 (03:58 UTC), then a new low 1,551.13 (05:34 UTC) under the iii low 1,554.91; the 1,551 A low held, bounce to 1,558.45, no 15m turn. 4-day POC 1,577, VAL 1,558 (lost). Overhead 1,558.3, 1,565.68 (iv top), 1,566.47 (iv max). Support 1,551 (A low), 1,546.27, 1,544.37, 1,525.2."
+      "Price 1,555.73 at 08:20 UTC Dec 29. (ii) of c dipped to 1,543.33 (08:07 UTC), under 1,563.93 and the 1,551.4 zone floor. Overhead 1,560, 1,561.71, 1,563.93, 1,587.18. Support 1,543.33, 1,538.46, 1,530.74 (VAL 1,530)."
      ],
      [
-      "5m count",
-      "C from 1,617.79: 1 of C 1,576.28, 2 of C 1,587.78 (done); 3: i 1,566.47, ii 1,583.00, iii 1,554.91, iv 1,565.68 (done), v running; 3 ends ~1,546–1,544; 4 ~1,557; 5 = C 1,544–1,524; wrong above 1,587.78."
+      "15m count",
+      "(4) low 1,520.42. (5): a 1,552.56; b 1,530.74 (done); c: (i) 1,584.75, (ii) 1,543.33 (likely done), (iii) to ~1,630.7, then to 1,662–1,700. c can't pass 1,530.74."
      ],
      [
-      "1m count",
-      "v of 3 of C running from 1,565.68: 1,551.13 so far, next 1,551 (A low), then 1,546.27–1,544.37. A 15m close above 1,565.68 says 3 ended early and 4 has started."
+      "5m/1m count",
+      "(ii) of c expanded flat: (a) 1,563.93, (b) 1,587.18 (03:43 UTC), (c) 1,543.33 (08:07 UTC). (iii) starts on a 15m close above 1,561.71, target ~1,630.7; wrong below 1,530.74. Red alt: b of (5) to ~1,524."
+     ],
+     [
+      "15m long ((ii) of c reclaim, T45 pending)",
+      "15m close back above 1,560. SL 1,528 (past the b low 1,530.74). TP1 1,584.75 (~0.8R), TP2 1,642 (~2.5R). Cancel on a 1H close under 1,530.74."
+     ],
+     [
+      "15m long (b of (5) dip, T41 open)",
+      "Open from 1,540.73 (15:00 UTC 15m close). TP1 1,552.56 hit 20:04 UTC (half closed, +0.23R). SL 1,515 (past the (4) low), TP2 1,587.78. Close on a 1H close under 1,520.42."
      ],
      [
       "15m long (wave 5 of C end, T39)",
-      "Dip into 1,524–1,544, then a 15m close back above 1,548. SL 1,478 (under the (4) limit 1,480.4). TP1 1,587.78 (0.6R), TP2 1,667 (1.7R). Off on a 1H close under 1,480.4 or above 1,587.78 first."
-     ],
-     [
-      "T37 (closed)",
-      "(iv)-of-C short from 1,588.23: TP1 1,572.2 and TP2 1,560 hit. +1.50R, +137.02 USDT."
-     ],
-     [
-      "15m short ((ii) fails, T35)",
-      "Closed 21:00 UTC: TP1 1,593.3 and TP2 1,589.3 hit. +27.71 USDT (+0.37R)."
-     ],
-     [
-      "15m short (B-top rejection, T22)",
-      "Open from 1,608.51 (18:00 UTC 15m close back under 1,609). SL 1,645 (past the 1,642 not-B line). TP1 1,566 (1.2R), TP2 1,549 (1.6R). Close on a 1H close above 1,645."
-     ],
-     [
-      "Long (c-leg end, T17)",
-      "Pending: dip into 1,490–1,516, then a 15m close back above 1,525. SL 1,440. TP1 1,604, TP2 1,667. Off on a 1H close under 1,445."
-     ],
-     [
-      "15m short (C wave, T33)",
-      "Closed 18:00 UTC at the 1,606 stop: −1R (−106.67). Y of B ran to 1,617.79 first."
+      "Open from 1,548.83 (06:45 UTC 15m close above 1,548). SL 1,478. TP1 1,587.78, TP2 1,667. Close on a 1H close under 1,480.4."
      ],
      [
       "Short (1,603–1,620 rejection, T15)",
@@ -4432,35 +5101,55 @@
    },
    "projection": [
     {
-     "t": 1798394280000,
-     "p": 1617.79,
-     "label": "B so far"
+     "t": 1798443900000,
+     "p": 1520.42,
+     "label": "(4) done"
     },
     {
-     "t": 1798443600000,
-     "p": 1532,
-     "label": "(4)"
+     "t": 1798475160000,
+     "p": 1530.74,
+     "label": "b of (5) done"
     },
     {
-     "t": 1798520000000,
-     "p": 1705,
-     "label": "(5)"
+     "t": 1798506660000,
+     "p": 1584.75,
+     "label": "(i) of c done"
+    },
+    {
+     "t": 1798531620000,
+     "p": 1543.33,
+     "label": "(ii) of c (likely done)"
+    },
+    {
+     "t": 1798567200000,
+     "p": 1630.7,
+     "label": "(iii) of c"
+    },
+    {
+     "t": 1798592400000,
+     "p": 1612,
+     "label": "(iv) of c"
+    },
+    {
+     "t": 1798634000000,
+     "p": 1690,
+     "label": "(v) = (5)"
     }
    ],
    "proj_zones": [
     {
-     "from": 1524.0,
-     "to": 1544.0,
-     "t1": 1798410000000,
-     "t2": 1798450000000,
-     "label": "(4) target 1,544–1,524"
+     "from": 1624.76,
+     "to": 1630.7,
+     "t1": 1798545600000,
+     "t2": 1798578000000,
+     "label": "(iii) of c ~1,630.7 (1.618×(i) from the (ii) low 1,543.33; wrong below 1,530.74)"
     },
     {
-     "from": 1667,
-     "to": 1705,
-     "t1": 1798470000000,
-     "t2": 1798560000000,
-     "label": "(5) target 1,667–1,705"
+     "from": 1661.7,
+     "to": 1700.17,
+     "t1": 1798519800000,
+     "t2": 1798692600000,
+     "label": "(5) target 1,661.70–1,700.17"
     }
    ],
    "count": [
@@ -4486,18 +5175,18 @@
     ],
     [
      "(4)",
-     "Running: A 1,551, B 1,617.79, C down (v of 3 of C running)",
-     "A = 1,624.76 to 1,551. B = W-X-Y: W 1,604.35, X 1,565.95, Y 1,617.79 (17:58 UTC Dec 27). C: 1 of C 1,576.28 ((i) 1,602.02, (ii) 1,609.39, (iii) 1,580.34, (iv) 1,595.44, (v) 1,576.28), 2 of C 1,587.78, 3 running (i of 3 1,566.47, ii of 3 1,583.00, iii 1,554.91, iv 1,565.68, v running); C ends 1,544–1,524 (C = A, 1.272×A). Diagonal rules: not below 1,480.4; dies below (2) 1,445.01."
+     "Likely done, 1,520.42 (08:05 UTC Dec 28)",
+     "A = 1,624.76 to 1,551. B = W-X-Y to 1,617.79. C: 1 1,576.28, 2 1,587.78, 3 1,540.51, 4 1,550.96, 5 1,520.42. Done: the 15m closed above 1,550.96 and 1,552.56."
     ],
     [
      "(5)",
-     "Next",
-     "1,667–1,705; must be shorter than (3), so max about 1,729 if (4) ends at 1,549."
+     "Running: a 1,552.56, b 1,530.74 done, c running",
+     "Zigzag a-b-c. a 1,552.56, b 1,530.74 (done), c confirmed 20:15 UTC Dec 28, to 1,662–1,700. Inside c: (i) = i 1,548.20, ii 1,538.46, iii 1,567.03, iv 1,551.69, v 1,584.75; (ii) expanded flat (a) 1,563.93, (b) 1,587.18, (c) 1,543.33, likely done; (iii) next to ~1,630.7, then (iv), (v)."
     ]
    ],
    "paths": [
     {
-     "name": "Alt: top in · 20%",
+     "name": "Alt 25% (red): top in at 1,624.76; this rise is only a bounce",
      "style": "dashed",
      "tfs": [
       "1D",
@@ -4507,13 +5196,13 @@
      ],
      "pts": [
       {
-       "t": 1798437600000,
-       "p": 1480.4,
+       "t": 1798480800000,
+       "p": 1520.42,
        "label": "",
        "pos": "below"
       },
       {
-       "t": 1798498800000,
+       "t": 1798560000000,
        "p": 1445.01,
        "label": "",
        "pos": "below"
@@ -4566,7 +5255,7 @@
     [
      "C",
      "Running",
-     "Running as an ending diagonal: (1) 1,589.38, (2) 1,445.01, (3) 1,624.76, (4) running; (5) 1,667–1,705, max ~1,729."
+     "Ending diagonal: (1) 1,589.38, (2) 1,445.01, (3) 1,624.76, (4) 1,520.42, (5) running to 1,662–1,700 (max 1,700.17)."
     ]
    ],
    "tfs": [
@@ -4580,7 +5269,7 @@
    ],
    "fit_from": "(2)",
    "ltf": {
-    "note": "1m/5m read: C of (4). 1 of C 1,576.28, 2 of C 1,587.78. 3 of C: i 1,566.47, ii 1,583.00, iii 1,554.91 (done), iv 1,565.68 (03:58 UTC, done), v of 3 running (1,551.13 so far). v targets 1,552.51 (0.618×i), 1,544.37 (v = i), 1,546.27 (3 of C). Then 4 bounce (can't pass 1,576.28) and 5 = end of C 1,544–1,524. iv can't overlap 1,566.47; 3 wrong above 1,587.78; (4) can't go below 1,480.39.",
+    "note": "1m/5m read: (4) ended 1,520.42. a of (5) 1,552.56, b of (5) done 1,530.74, c of (5) confirmed 20:15 UTC Dec 28. (i) of c: i 1,548.20, ii 1,538.46, iii 1,567.03, iv 1,551.69, v 1,584.75. (ii) of c is an expanded flat: (a) 1,563.93, (b) 1,587.18 (03:43 UTC), (c) 1,543.33 (08:07 UTC), likely done above 1,530.74. (iii) starts on a 15m close above 1,561.71, firm above 1,587.18; target ~1,630.7; wrong below 1,530.74.",
     "fit_from": "all",
     "waves": [
      {
@@ -5061,49 +5750,146 @@
       "deg": "small"
      },
      {
-      "t": 1798436040000,
-      "p": 1551.13,
-      "label": "v of 3 so far",
+      "t": 1798440180000,
+      "p": 1540.51,
+      "label": "3 of C (done)",
       "pos": "below",
       "deg": "small"
+     },
+     {
+      "t": 1798441200000,
+      "p": 1550.96,
+      "label": "4 of C (done)",
+      "pos": "above",
+      "deg": "small"
+     },
+     {
+      "t": 1798443900000,
+      "p": 1520.42,
+      "label": "5 of C = (4) likely done",
+      "pos": "below",
+      "deg": "small"
+     },
+     {
+      "t": 1798465020000,
+      "p": 1552.56,
+      "label": "a of (5)",
+      "deg": "small",
+      "pos": "above"
+     },
+     {
+      "t": 1798475160000,
+      "p": 1530.74,
+      "label": "b of (5) done",
+      "deg": "small",
+      "pos": "below"
+     },
+     {
+      "t": 1798477200000,
+      "p": 1548.2,
+      "label": "i of (i)",
+      "deg": "small",
+      "pos": "above"
+     },
+     {
+      "t": 1798483800000,
+      "p": 1538.46,
+      "label": "ii of (i)",
+      "deg": "small",
+      "pos": "below"
+     },
+     {
+      "t": 1798492860000,
+      "p": 1567.03,
+      "label": "iii of (i) (done)",
+      "deg": "small",
+      "pos": "above"
+     },
+     {
+      "t": 1798497060000,
+      "p": 1551.69,
+      "label": "iv of (i) (done)",
+      "deg": "small",
+      "pos": "below"
+     },
+     {
+      "t": 1798506660000,
+      "p": 1584.75,
+      "label": "v = (i) of c (done)",
+      "deg": "small",
+      "pos": "above"
+     },
+     {
+      "t": 1798510380000,
+      "p": 1563.93,
+      "label": "(a) of (ii)",
+      "deg": "small",
+      "pos": "below"
+     },
+     {
+      "t": 1798515780000,
+      "p": 1587.18,
+      "label": "(b) of (ii)",
+      "deg": "small",
+      "pos": "above"
+     },
+     {
+      "t": 1798531620000,
+      "p": 1543.33,
+      "label": "(c) = (ii) of c (likely done)",
+      "deg": "small",
+      "pos": "below"
      }
     ],
     "projection": [
      {
-      "t": 1798436040000,
-      "p": 1551.13,
-      "label": "v of 3 so far"
+      "t": 1798475160000,
+      "p": 1530.74,
+      "label": "b of (5) done"
      },
      {
-      "t": 1798434000000,
-      "p": 1546.27,
-      "label": "v = 3"
+      "t": 1798506660000,
+      "p": 1584.75,
+      "label": "(i) of c done"
      },
      {
-      "t": 1798438000000,
-      "p": 1557,
-      "label": "4"
+      "t": 1798510380000,
+      "p": 1563.93,
+      "label": "(a) of (ii)"
      },
      {
-      "t": 1798443600000,
-      "p": 1530,
-      "label": "5 = C"
+      "t": 1798515780000,
+      "p": 1587.18,
+      "label": "(b) of (ii)"
+     },
+     {
+      "t": 1798531620000,
+      "p": 1543.33,
+      "label": "(ii) of c (likely done)"
+     },
+     {
+      "t": 1798567200000,
+      "p": 1630.7,
+      "label": "(iii) of c"
+     },
+     {
+      "t": 1798592400000,
+      "p": 1612,
+      "label": "(iv) of c"
+     },
+     {
+      "t": 1798634000000,
+      "p": 1690,
+      "label": "c = (5)"
      }
     ],
     "proj_zones": [
      {
-      "from": 1543.37,
-      "to": 1552.51,
-      "t1": 1798426000000,
-      "t2": 1798433000000,
-      "label": "3 of C ends 1,544.37–1,546.27"
-     },
-     {
-      "from": 1524.0,
-      "to": 1544.0,
-      "t1": 1798438000000,
-      "t2": 1798448000000,
-      "label": "C target 1,544–1,524"
+      "from": 1624.76,
+      "to": 1630.7,
+      "t1": 1798545600000,
+      "t2": 1798578000000,
+      "label": "(iii) of c ~1,630.7 (1.618×(i) from the (ii) low 1,543.33; wrong below 1,530.74)"
      }
     ],
     "levels": [
@@ -5324,58 +6110,78 @@
     "scalp_lines": [
      {
       "kind": "entry",
-      "p": 1608.51,
-      "label": "15m short T22 open 1,608.51 (B-top rejection close)"
+      "p": 1540.73,
+      "label": "T41 b of (5) long open 1,540.73 (15:00 UTC 15m close back above 1,540)",
+      "tfs": [
+       "15m",
+       "5m",
+       "1m"
+      ]
      },
      {
       "kind": "stop",
-      "p": 1645,
-      "label": "Stop 1,645 (past the 1,642 not-B line)"
+      "p": 1515,
+      "label": "T41 stop 1,515.00 (past the (4) low 1,520.42)",
+      "tfs": [
+       "15m",
+       "5m",
+       "1m"
+      ]
      },
      {
       "kind": "tp",
-      "p": 1566,
-      "label": "TP1 1,566 (1.2R)"
+      "p": 1552.56,
+      "label": "T41 TP1 1,552.56 (a top)",
+      "tfs": [
+       "15m",
+       "5m",
+       "1m"
+      ]
      },
      {
       "kind": "tp",
-      "p": 1549,
-      "label": "TP2 1,549 (1.6R)"
+      "p": 1587.78,
+      "label": "T41 TP2 1,587.78",
+      "tfs": [
+       "15m",
+       "5m",
+       "1m"
+      ]
+     },
+     {
+      "kind": "stop",
+      "p": 1528,
+      "label": "T45 stop 1,528 (past the b low 1,530.74)",
+      "tfs": [
+       "15m",
+       "5m",
+       "1m"
+      ]
      },
      {
       "kind": "entry",
-      "p": 1591,
-      "label": "(iv) rejection short: tag 1,592.4–1,601.5, 15m close < 1,591 (T37)",
-      "tfs": [
-       "15m",
-       "5m",
-       "1m"
-      ]
-     },
-     {
-      "kind": "stop",
-      "p": 1603,
-      "label": "Stop 1,603 (past the (i) low 1,602.02 = (iv) max)",
-      "tfs": [
-       "15m",
-       "5m",
-       "1m"
-      ]
-     },
-     {
-      "kind": "tp",
-      "p": 1572.2,
-      "label": "TP1 1,572.2 (C = 0.618×A, 1.6R)",
-      "tfs": [
-       "15m",
-       "5m",
-       "1m"
-      ]
-     },
-     {
-      "kind": "tp",
       "p": 1560,
-      "label": "TP2 1,560 (2.6R)",
+      "label": "T45 trigger: 15m close back above 1,560 ((ii) done)",
+      "tfs": [
+       "15m",
+       "5m",
+       "1m"
+      ]
+     },
+     {
+      "kind": "tp",
+      "p": 1584.75,
+      "label": "T45 TP1 1,584.75",
+      "tfs": [
+       "15m",
+       "5m",
+       "1m"
+      ]
+     },
+     {
+      "kind": "tp",
+      "p": 1642,
+      "label": "T45 TP2 1,642",
       "tfs": [
        "15m",
        "5m",
@@ -5385,15 +6191,15 @@
     ],
     "scalp_zones": [
      {
-      "from": 1609,
-      "to": 1625,
-      "side": "short",
-      "label": "B-top rejection short 1,609–1,625: triggered 18:15 UTC at 1,608.51, SL 1,645, TP 1,566 / 1,549 (T22)"
+      "from": 1551.4,
+      "to": 1557.8,
+      "side": "long",
+      "label": "T45 (ii) of c dip zone 1,551.4–1,557.8 (buy on a 15m close back above 1,560)"
      }
     ],
     "paths": [
      {
-      "name": "Alt 20% (red): top in at 1,624.76",
+      "name": "Alt 25% (red): top in at 1,624.76; this rise is only a bounce",
       "style": "dashed",
       "tfs": [
        "5m",
@@ -5401,13 +6207,13 @@
       ],
       "pts": [
        {
-        "t": 1798437600000,
-        "p": 1480.4,
+        "t": 1798470000000,
+        "p": 1520.42,
         "label": "",
         "pos": "below"
        },
        {
-        "t": 1798470000000,
+        "t": 1798490000000,
         "p": 1445.01,
         "label": "",
         "pos": "below"
@@ -5587,50 +6393,46 @@
       "pos": "above"
      },
      {
-      "t": 1798436040000,
-      "p": 1551.13,
-      "label": "C of (4) so far",
+      "t": 1798443900000,
+      "p": 1520.42,
+      "label": "(4) likely done",
       "deg": "mid",
+      "pos": "below"
+     },
+     {
+      "t": 1798465020000,
+      "p": 1552.56,
+      "label": "a of (5)",
+      "deg": "small",
+      "pos": "above"
+     },
+     {
+      "t": 1798475160000,
+      "p": 1530.74,
+      "label": "b of (5) done",
+      "deg": "small",
       "pos": "below"
      }
     ],
     "projection": [
      {
-      "t": 1798434000000,
-      "p": 1602,
-      "label": "b"
-     },
-     {
-      "t": 1798563600000,
-      "p": 1549,
-      "label": "(4)",
-      "pos": "below"
-     },
-     {
       "t": 1798779600000,
-      "p": 1705,
+      "p": 1690,
       "label": "(5)"
      }
     ],
     "proj_zones": [
      {
-      "from": 1535,
-      "to": 1563,
-      "t1": 1798520400000,
-      "t2": 1798650000000,
-      "label": "(4) 1,563–1,535"
-     },
-     {
-      "from": 1667,
-      "to": 1705,
+      "from": 1661.7,
+      "to": 1700.17,
       "t1": 1798693200000,
       "t2": 1798909200000,
-      "label": "(5) 1,667–1,705"
+      "label": "(5) 1,661.70–1,700.17"
      }
     ],
     "paths": [
      {
-      "name": "Alt: c down now · 30%",
+      "name": "Alt 25% (red): top in at 1,624.76; this rise is only a bounce",
       "style": "dashed",
       "tfs": [
        "1W",
@@ -5639,8 +6441,14 @@
       ],
       "pts": [
        {
-        "t": 1798563600000,
-        "p": 1516,
+        "t": 1798520400000,
+        "p": 1520.42,
+        "label": "",
+        "pos": "below"
+       },
+       {
+        "t": 1798693200000,
+        "p": 1445.01,
         "label": "",
         "pos": "below"
        }
@@ -5699,8 +6507,9 @@
      {
       "kind": "inv",
       "p": 1480.39,
-      "label": "(4) limit: shorter than (2) (diagonal)",
-      "deg": "mid"
+      "label": "(4) limit: shorter than (2) (diagonal) (held: (4) ended above it)",
+      "deg": "mid",
+      "dead": true
      },
      {
       "kind": "inv",
@@ -5710,8 +6519,21 @@
      },
      {
       "kind": "inv",
-      "p": 1728.75,
-      "label": "(5) max: shorter than (3), if (4) ends 1,549",
+      "p": 1700.17,
+      "label": "(5) max: shorter than (3) (diagonal)",
+      "deg": "mid"
+     },
+     {
+      "kind": "inv",
+      "p": 1520.42,
+      "label": "(5) wrong below the (4) low 1,520.42",
+      "deg": "mid"
+     },
+     {
+      "kind": "sup",
+      "p": 1520.42,
+      "label": "(4) low",
+      "major": true,
       "deg": "mid"
      }
     ],
@@ -5733,29 +6555,23 @@
    "sc": {
     "proj": [
      {
-      "k": 0.5,
-      "p": 1546.27,
-      "label": "v = 3",
+      "k": 0.6,
+      "p": 1530.74,
+      "label": "b of (5) done 1,530.74",
       "pos": "below",
-      "sub": true
+      "deg": "small"
      },
      {
       "k": 0.8,
-      "p": 1557,
-      "label": "4",
-      "pos": "above",
-      "sub": true
-     },
-     {
-      "k": 1.1,
-      "p": 1530,
-      "label": "5 = C = end of (4)",
-      "pos": "below"
+      "p": 1543.33,
+      "label": "(ii) of c (likely done) 1,543.33",
+      "pos": "below",
+      "deg": "small"
      },
      {
       "k": 4,
-      "p": 1705,
-      "label": "(5)",
+      "p": 1690,
+      "label": "c = (5)",
       "pos": "above",
       "also": "big",
       "blabel": "C top = (5)"
@@ -5770,117 +6586,208 @@
     ],
     "zones": [
      {
-      "k1": 1.3,
+      "k1": 1.0,
       "k2": 2.0,
-      "from": 1524.0,
-      "to": 1544.0,
-      "label": "C 1,544–1,524"
+      "from": 1624.76,
+      "to": 1630.7,
+      "label": "(iii) of c ~1,630.7 (1.618×(i) from the (ii) low 1,543.33; wrong below 1,530.74)",
+      "deg": "small"
      },
      {
       "k1": 3.4,
       "k2": 4.6,
-      "from": 1667,
-      "to": 1705,
-      "label": "(5) 1,667–1,705 (max 1,729)",
+      "from": 1661.7,
+      "to": 1700.17,
+      "label": "(5) 1,661.70–1,700.17 (max 1,700.17)",
       "also": "big"
      }
     ],
     "alts": [
      {
-      "name": "Alt 20% (red): top in at 1,624.76",
+      "name": "Alt 25% (red): top in at 1,624.76; this rise is only a bounce",
       "style": "dashed",
       "pts": [
        {
-        "k": 1.5,
-        "p": 1480.4
+        "k": 1.0,
+        "p": 1520.42
        },
        {
-        "k": 3,
+        "k": 3.0,
         "p": 1445.01
        }
       ]
      }
     ],
     "fib": {
-     "wave": "C of (4)",
+     "wave": "(5)",
      "deg": "mid",
      "levels": [
       {
-       "r": "C = 0.786×A: 1,559.8",
-       "p": 1559.8
+       "r": "(5) = 0.786×(3): 1,661.70",
+       "p": 1661.7
       },
       {
-       "r": "C = A",
-       "p": 1544.0
+       "r": "(5) zone 1,661.70–1,700.17",
+       "p": 1661.7
       },
       {
-       "r": "C = 1.272×A",
-       "p": 1524.0
+       "r": "max: (5) shorter than (3) 1,700.17 (diagonal)",
+       "p": 1700.17
       },
       {
-       "r": "C = 1.618×A",
-       "p": 1498.4
-      },
-      {
-       "r": "max: (4) can't pass 1,480.39 (diagonal)",
-       "p": 1480.39
-      },
-      {
-       "r": "C not started above B top 1,617.79",
-       "p": 1617.79
+       "r": "(5) wrong below the (4) low 1,520.42",
+       "p": 1520.42
       }
      ]
     },
     "fib_tf": {
      "5m": {
-      "wave": "3 of C",
+      "wave": "(ii)-(iii) of c of (5)",
       "deg": "small",
       "levels": [
        {
-        "r": "max: 2 top 1,587.78 (3 wrong above)",
-        "p": 1587.78
+        "r": "(iii) of c = 1.618×(i): ~1,630.7",
+        "p": 1630.7
        },
        {
-        "r": "1 of C low 1,576.28 (4 can't pass it)",
-        "p": 1576.28
+        "r": "(3) top area 1,624.76",
+        "p": 1624.76
        },
        {
-        "r": "3 = 1: 1,546.27",
-        "p": 1546.27
+        "r": "(iii) of c = 1.0×(i): 1,597.3",
+        "p": 1597.34
        },
        {
-        "r": "3 = 1.618×1: 1,520.60",
-        "p": 1520.6
+        "r": "(b) of (ii) high 1,587.18: 15m close above firms up (iii)",
+        "p": 1587.18
        },
        {
-        "r": "(4) limit 1,480.39",
-        "p": 1480.39
+        "r": "(i) of c top 1,584.75",
+        "p": 1584.75
+       },
+       {
+        "r": "(a) of (ii) low 1,563.93: now resistance",
+        "p": 1563.93
+       },
+       {
+        "r": "1,561.71: 07:45 UTC high: 15m close above starts (iii)",
+        "p": 1561.71
+       },
+       {
+        "r": "(ii) low so far 1,543.33 (08:07 UTC; 0.77 of (i))",
+        "p": 1543.33
+       },
+       {
+        "r": "max: (ii) can't pass the start of (i), the b low 1,530.74",
+        "p": 1530.74
+       },
+       {
+        "r": "Red alt: b of (5) to ~1,524",
+        "p": 1524.0
+       },
+       {
+        "r": "(5) dies below the (4) low 1,520.42",
+        "p": 1520.42
        }
       ]
      },
      "1m": {
-      "wave": "v of 3 of C",
+      "wave": "(ii)-(iii) of c of (5)",
       "deg": "small",
       "levels": [
        {
-        "r": "max: i of 3 low 1,566.47 (iv can't overlap it)",
-        "p": 1566.47
+        "r": "(iii) of c = 1.618×(i): ~1,630.7",
+        "p": 1630.7
        },
        {
-        "r": "iv of 3 top 1,565.68 (v fails above it)",
-        "p": 1565.68
+        "r": "(3) top area 1,624.76",
+        "p": 1624.76
        },
        {
-        "r": "v = 0.618×i: 1,552.51",
-        "p": 1552.51
+        "r": "(iii) of c = 1.0×(i): 1,597.3",
+        "p": 1597.34
        },
        {
-        "r": "v = i: 1,544.37",
-        "p": 1544.37
+        "r": "(b) of (ii) high 1,587.18: 15m close above firms up (iii)",
+        "p": 1587.18
        },
        {
-        "r": "3 of C = 1: 1,546.27",
-        "p": 1546.27
+        "r": "(i) of c top 1,584.75",
+        "p": 1584.75
+       },
+       {
+        "r": "(a) of (ii) low 1,563.93: now resistance",
+        "p": 1563.93
+       },
+       {
+        "r": "1,561.71: 07:45 UTC high: 15m close above starts (iii)",
+        "p": 1561.71
+       },
+       {
+        "r": "(ii) low so far 1,543.33 (08:07 UTC; 0.77 of (i))",
+        "p": 1543.33
+       },
+       {
+        "r": "max: (ii) can't pass the start of (i), the b low 1,530.74",
+        "p": 1530.74
+       },
+       {
+        "r": "Red alt: b of (5) to ~1,524",
+        "p": 1524.0
+       },
+       {
+        "r": "(5) dies below the (4) low 1,520.42",
+        "p": 1520.42
+       }
+      ]
+     },
+     "15m": {
+      "wave": "(ii)-(iii) of c of (5)",
+      "deg": "small",
+      "levels": [
+       {
+        "r": "(iii) of c = 1.618×(i): ~1,630.7",
+        "p": 1630.7
+       },
+       {
+        "r": "(3) top area 1,624.76",
+        "p": 1624.76
+       },
+       {
+        "r": "(iii) of c = 1.0×(i): 1,597.3",
+        "p": 1597.34
+       },
+       {
+        "r": "(b) of (ii) high 1,587.18: 15m close above firms up (iii)",
+        "p": 1587.18
+       },
+       {
+        "r": "(i) of c top 1,584.75",
+        "p": 1584.75
+       },
+       {
+        "r": "(a) of (ii) low 1,563.93: now resistance",
+        "p": 1563.93
+       },
+       {
+        "r": "1,561.71: 07:45 UTC high: 15m close above starts (iii)",
+        "p": 1561.71
+       },
+       {
+        "r": "(ii) low so far 1,543.33 (08:07 UTC; 0.77 of (i))",
+        "p": 1543.33
+       },
+       {
+        "r": "max: (ii) can't pass the start of (i), the b low 1,530.74",
+        "p": 1530.74
+       },
+       {
+        "r": "Red alt: b of (5) to ~1,524",
+        "p": 1524.0
+       },
+       {
+        "r": "(5) dies below the (4) low 1,520.42",
+        "p": 1520.42
        }
       ]
      }
@@ -5902,7 +6809,7 @@
    "keys": [
     {
      "label": "Now",
-     "value": "Price 59.108 at 06:20 UTC Dec 28, low 58.849. The 00:00 UTC 4H closed 59.349, under 59.55, so the bear alt is now level with the primary (40/40). A break of 57.884 kills the (iii) read and confirms it (then 54.636). Resistance 59.55, 60.552; support 57.884."
+     "value": "Price 59.80 at 02:20 UTC Dec 29 (day range 58.519–60.196). 1H closes hold above 59.55 (low 59.597 at 01:0x UTC; 59.692 at 02:00 UTC). A 4H close above 59.55 keeps the primary (iii) of 3 in play (40/40 now). A break of 57.884 kills the (iii) read (then 54.636). Resistance 60.196, 60.552; support 59.55, 57.884."
     },
     {
      "label": "Count dies below",
@@ -6209,6 +7116,14 @@
    ],
    "plan": [
     [
+     "Plan (08:20 UTC Dec 28)",
+     "Low 58.011 so far (08:05 UTC), still above 57.884; now 58.43. Count and levels unchanged."
+    ],
+    [
+     "Plan (07:20 UTC Dec 28)",
+     "Low 58.058 so far (07:15 UTC), still above 57.884. Bear alt stays 40/40; a break of 57.884 confirms it (next 54.636). No long until a 4H close back above 60.55."
+    ],
+    [
      "Plan (04:20 UTC Dec 28)",
      "The 00:00 UTC 4H closed 59.349 under 59.55: the 59.6–60.0 dip-buy is off and the bear alt is now 40/40 with the primary. No long until a 4H close back above 60.55. A break of 57.884 confirms the bear case (next 54.636); no setup there yet."
     ],
@@ -6230,7 +7145,7 @@
     ]
    ],
    "scalp": {
-    "asof": "2026-12-28T06:20:00Z",
+    "asof": "2026-12-29T07:20Z",
     "levels": [],
     "zones": [
      {
@@ -6661,7 +7576,7 @@
    "keys": [
     {
      "label": "Now",
-     "value": "Price 0.7796 at 06:20 UTC Dec 28, low 0.7769. B-not-finished leads: down to 0.7528–0.7349. Support 0.7528, 0.7349, 0.7147; resistance 0.8013, 0.8341."
+     "value": "Price 0.7669 at 02:20 UTC Dec 29 (day range 0.7552–0.7748). B-not-finished leads: down to 0.7528–0.7349. Support 0.7528, 0.7349, 0.7147; resistance 0.7748, 0.8013, 0.8341."
     },
     {
      "label": "Bull count dies below",
@@ -6984,6 +7899,22 @@
    ],
    "plan": [
     [
+     "Plan (17:20 UTC Dec 28)",
+     "B-not-finished leads (50): new low 0.7552 (16:45 UTC), close to the 0.7528 target; now 0.7609. A 4H close under 0.7528 kills the diagonal alt. Levels unchanged."
+    ],
+    [
+     "Plan (15:20 UTC Dec 28)",
+     "B-not-finished leads (50): new low 0.7596 (15:00 UTC hour), heading for 0.7528; now 0.7630. Levels unchanged."
+    ],
+    [
+     "Plan (08:20 UTC Dec 28)",
+     "B-not-finished leads (50): low 0.7630 so far (08:05 UTC), heading for 0.7528; now 0.7665. Levels unchanged."
+    ],
+    [
+     "Plan (07:20 UTC Dec 28)",
+     "B-not-finished leads (50): low 0.7636 so far (07:15 UTC), heading for 0.7528. No long until 0.7528–0.7349 holds on a 4H close; SL under 0.7147. A 4H close above 0.8341 ends this case."
+    ],
+    [
      "Plan (03:20 UTC Dec 28)",
      "B-not-finished leads (50): low 0.7781 so far. No long until 0.7528–0.7349 holds on a 4H close; SL under 0.7147. A 4H close above 0.8341 ends this case."
     ],
@@ -7017,7 +7948,7 @@
     ]
    ],
    "scalp": {
-    "asof": "2026-12-28T06:20:00Z",
+    "asof": "2026-12-29T07:20Z",
     "levels": [],
     "zones": [
      {
@@ -7433,7 +8364,7 @@
    "keys": [
     {
      "label": "Now",
-     "value": "3,612.0 at 06:20 UTC Dec 28 (Monday open, dip-and-bounce; v of (5) running, 3,590.25 so far; iv high 3,667 on Dec 24). v targets 3,536.6, max 3,489.6; wrong above 3,751.39."
+     "value": "3,605.0 at 02:20 UTC Dec 29 (v of (5) running, 3,587.33 low so far; bounce to 3,620.62; iv high 3,667 on Dec 24). v targets 3,536.6, max 3,489.6; wrong above 3,751.39."
     },
     {
      "label": "Bear count dies above",
