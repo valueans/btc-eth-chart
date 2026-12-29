@@ -240,7 +240,7 @@ chart.applyOptions({timeScale:{timeVisible:!hiTF(),secondsVisible:false}});
  }
  // levels as price lines (labels on the right axis, like TradingView)
  const rc=refClose();srRef=rc;
- const lpx=b[b.length-1].c;for(const l0 of activeLines(a)){if(LTF()&&l0.kind!=='inv'&&Math.abs(l0.p/lpx-1)>0.02)continue;const d=l0.deg||'mid',l1=isSR(l0.kind)?{...l0,label:srLabel(l0.label)}:l0,l={...l1,label:TG[d]+' · '+l1.label};const k=srKind(l,rc),dc=['inv','fib','stop','tp','entry'].includes(l.kind),c=dc?DC(d):(col[k]||col.mute);
+ const lpx=b[b.length-1].c;for(const l0 of activeLines(a)){if(LTF()&&l0.kind!=='inv'&&Math.abs(l0.p/lpx-1)>0.02)continue;const d=l0.deg||'mid',l1=isSR(l0.kind)?{...l0,label:srLabel(l0.label)}:l0,l={...l1,label:TG[d]+' · '+(SCTF()?String(l1.label).split(/: |; /)[0]:l1.label)};const k=srKind(l,rc),dc=['inv','fib','stop','tp','entry'].includes(l.kind),c=dc?DC(d):(col[k]||col.mute);
   const pl=cs.createPriceLine({price:l.p,color:c,lineWidth:(l.kind==='inv'||l.kind==='stop')?2:1,lineStyle:lineStyle(l.kind),axisLabelVisible:true,title:l.label,axisLabelColor:c,axisLabelTextColor:'#fff'});
   plines.push({pl,l,shown:true,sk:k,dc})}
  if(resetView)fit();
