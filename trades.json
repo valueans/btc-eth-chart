@@ -20,19 +20,19 @@
   "The stop moves only when the map publishes a move, and the move is logged. A pending setup is cancelled when the map replaces it, when its cancel rule prints, or when it expires.",
   "One position per setup. Several setups on one coin can be open at once, each with its own 100 USDT risk."
  ],
- "asof": "2026-12-29T19:52Z",
+ "asof": "2026-12-30T01:17Z",
  "marks": {
   "BTCUSDT": {
-   "p": 47749.8,
-   "t": "2026-12-29T19:52Z"
+   "p": 48029.4,
+   "t": "2026-12-30T01:17Z"
   },
   "ETHUSDT": {
-   "p": 1527.25,
-   "t": "2026-12-29T19:52Z"
+   "p": 1536.69,
+   "t": "2026-12-30T01:17Z"
   },
   "XRPUSDT": {
-   "p": 0.7453,
-   "t": "2026-12-29T19:52Z"
+   "p": 0.7492,
+   "t": "2026-12-30T01:17Z"
   }
  },
  "trades": [
@@ -711,7 +711,7 @@
    "expires": "2026-12-26T12:00Z",
    "id": "T15",
    "status": "open",
-   "checked": "2026-12-29T19:45Z",
+   "checked": "2026-12-30T01:15Z",
    "touched_t": "2026-12-25T22:30Z",
    "entry": 1589.25,
    "entry_t": "2026-12-25T22:30Z",
@@ -864,7 +864,7 @@
    },
    "id": "T18",
    "status": "open",
-   "checked": "2026-12-29T19:45Z",
+   "checked": "2026-12-30T01:15Z",
    "touched_t": "2026-12-28T06:45Z",
    "entry": 48240.0,
    "entry_t": "2026-12-28T06:45Z",
@@ -1923,7 +1923,7 @@
    "expires": null,
    "id": "T38",
    "status": "open",
-   "checked": "2026-12-29T19:45Z",
+   "checked": "2026-12-30T01:15Z",
    "touched_t": "2026-12-28T07:15Z",
    "entry": 47965.0,
    "entry_t": "2026-12-28T07:15Z",
@@ -1970,7 +1970,7 @@
    "expires": null,
    "id": "T39",
    "status": "open",
-   "checked": "2026-12-29T19:45Z",
+   "checked": "2026-12-30T01:15Z",
    "touched_t": "2026-12-28T06:45Z",
    "entry": 1548.83,
    "entry_t": "2026-12-28T07:00Z",
@@ -2017,7 +2017,7 @@
    "expires": "2026-12-29T14:00Z",
    "id": "T40",
    "status": "open",
-   "checked": "2026-12-29T19:45Z",
+   "checked": "2026-12-30T01:15Z",
    "touched_t": "2026-12-28T14:45Z",
    "entry": 48530.1,
    "entry_t": "2026-12-28T14:45Z",
@@ -2071,7 +2071,7 @@
    "expires": "2026-12-29T14:00Z",
    "id": "T41",
    "status": "open",
-   "checked": "2026-12-29T19:45Z",
+   "checked": "2026-12-30T01:15Z",
    "touched_t": "2026-12-28T14:30Z",
    "entry": 1540.73,
    "entry_t": "2026-12-28T15:15Z",
