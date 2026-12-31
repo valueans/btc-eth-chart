@@ -1915,7 +1915,7 @@
     {
      "p": 49480.5,
      "kind": "sup",
-     "label": "iv of c low 49,480.5 (1H): v wrong below",
+     "label": "iv of 3 low 49,480.5 (1H): support",
      "major": true,
      "deg": "mid"
     },
@@ -3497,14 +3497,6 @@
       "to": 35000,
       "label": "Next-degree C 35,000–31,500",
       "big": true
-     },
-     {
-      "k1": 1.0,
-      "k2": 2.0,
-      "from": 55966,
-      "to": 57800,
-      "label": "Stretch B top 55,966–57,800",
-      "big": true
      }
     ],
     "alts": [
@@ -3623,12 +3615,12 @@
      {
       "p": 50014.0,
       "kind": "liq",
-      "label": "iii of c top 50,014.0: support"
+      "label": "iii of 3 top 50,014.0: support"
      },
      {
       "p": 49480.5,
       "kind": "liq",
-      "label": "iv of c low 49,480.5: v wrong below"
+      "label": "iv of 3 low 49,480.5: support"
      },
      {
       "p": 52204.3,
@@ -3638,7 +3630,7 @@
      {
       "p": 49229.9,
       "kind": "liq",
-      "label": "i of c top 49,229.9: taken 22:10 UTC, now support"
+      "label": "wave 1 top 49,229.9: taken 22:10 UTC, now support"
      },
      {
       "p": 48938.4,
@@ -3648,7 +3640,7 @@
      {
       "p": 48164.6,
       "kind": "liq",
-      "label": "ii of c low 48,164.6: iii wrong below"
+      "label": "wave 2 low 48,164.6: start of wave 3"
      },
      {
       "p": 50446.2,
@@ -4446,7 +4438,8 @@
      "p": 1667,
      "kind": "fib",
      "label": "(5) target (low end)",
-     "deg": "mid"
+     "deg": "mid",
+     "dead": true
     },
     {
      "p": 1624.76,
@@ -4823,7 +4816,7 @@
     {
      "p": 1579.0,
      "kind": "sup",
-     "label": "iv of c low 1,579.00 (1H): v wrong below",
+     "label": "iv of 3 low 1,579.00 (1H): support",
      "major": true,
      "deg": "mid"
     },
@@ -6849,12 +6842,12 @@
      {
       "p": 1598.0,
       "kind": "liq",
-      "label": "iii of c top 1,598.00: support"
+      "label": "iii of 3 top 1,598.00: support"
      },
      {
       "p": 1579.0,
       "kind": "liq",
-      "label": "iv of c low 1,579.00: v wrong below"
+      "label": "iv of 3 low 1,579.00: support"
      },
      {
       "p": 1701.76,
@@ -6864,7 +6857,7 @@
      {
       "p": 1597.73,
       "kind": "liq",
-      "label": "i of c top 1,597.73: swept by 0.27 at 22:11 UTC"
+      "label": "wave 1 top 1,597.73: swept by 0.27 at 22:11 UTC"
      },
      {
       "p": 1578.98,
@@ -6874,7 +6867,7 @@
      {
       "p": 1548.88,
       "kind": "liq",
-      "label": "ii of c low 1,548.88: iii wrong below"
+      "label": "wave 2 low 1,548.88: start of wave 3"
      },
      {
       "p": 1617.79,
