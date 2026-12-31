@@ -20,19 +20,19 @@
   "The stop moves only when the map publishes a move, and the move is logged. A pending setup is cancelled when the map replaces it, when its cancel rule prints, or when it expires.",
   "One position per setup. Several setups on one coin can be open at once, each with its own 100 USDT risk."
  ],
- "asof": "2026-12-31T10:21Z",
+ "asof": "2026-12-31T10:27Z",
  "marks": {
   "BTCUSDT": {
-   "p": 50857.7,
-   "t": "2026-12-31T10:21Z"
+   "p": 50780.1,
+   "t": "2026-12-31T10:27Z"
   },
   "ETHUSDT": {
-   "p": 1633.44,
-   "t": "2026-12-31T10:21Z"
+   "p": 1630.34,
+   "t": "2026-12-31T10:27Z"
   },
   "XRPUSDT": {
-   "p": 0.7585,
-   "t": "2026-12-31T10:21Z"
+   "p": 0.7572,
+   "t": "2026-12-31T10:27Z"
   }
  },
  "trades": [
