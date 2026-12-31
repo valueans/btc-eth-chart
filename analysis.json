@@ -1361,20 +1361,6 @@
      "sub": true
     },
     {
-     "t": 1798667100000,
-     "p": 49062.7,
-     "label": "(iii) of iii",
-     "deg": "small",
-     "pos": "above"
-    },
-    {
-     "t": 1798667700000,
-     "p": 48661.3,
-     "label": "(iv) of iii",
-     "deg": "small",
-     "pos": "below"
-    },
-    {
      "t": 1798668660000,
      "p": 50014.0,
      "label": "iii of 3",
@@ -1389,20 +1375,6 @@
      "deg": "small",
      "pos": "below",
      "sub": true
-    },
-    {
-     "t": 1798674960000,
-     "p": 50081.6,
-     "label": "(i) of v",
-     "deg": "small",
-     "pos": "above"
-    },
-    {
-     "t": 1798676100000,
-     "p": 49916.6,
-     "label": "(ii) of v",
-     "deg": "small",
-     "pos": "below"
     },
     {
      "t": 1798678800000,
@@ -2802,20 +2774,6 @@
       "sub": true
      },
      {
-      "t": 1798667100000,
-      "p": 49062.7,
-      "label": "(iii) of iii",
-      "deg": "small",
-      "pos": "above"
-     },
-     {
-      "t": 1798667700000,
-      "p": 48661.3,
-      "label": "(iv) of iii",
-      "deg": "small",
-      "pos": "below"
-     },
-     {
       "t": 1798668660000,
       "p": 50014.0,
       "label": "iii of 3",
@@ -2830,20 +2788,6 @@
       "deg": "small",
       "pos": "below",
       "sub": true
-     },
-     {
-      "t": 1798674960000,
-      "p": 50081.6,
-      "label": "(i) of v",
-      "deg": "small",
-      "pos": "above"
-     },
-     {
-      "t": 1798676100000,
-      "p": 49916.6,
-      "label": "(ii) of v",
-      "deg": "small",
-      "pos": "below"
      },
      {
       "t": 1798678800000,
@@ -3528,12 +3472,11 @@
     ],
     "zones": [
      {
-      "k1": 0.2,
+      "k1": 0.35,
       "k2": 1.6,
-      "from": 51075.5,
-      "to": 51993.2,
-      "label": "(5) 51,075.5-51,993.2 (max 52,219.9)",
-      "also": "big"
+      "from": 52204.3,
+      "to": 53166.09,
+      "label": "5 = (5) 52,204.3–53,166.1"
      },
      {
       "k1": 7.5,
@@ -3554,7 +3497,7 @@
     ],
     "alts": [
      {
-      "name": "Alt 25% (red): diagonal fails above 52,219.9; B stretches to 52,766.0 then 55,966-57,800",
+      "name": "Alt 25% (red): top already in at wave 3; confirmed under the wave 1 top 49,229.9",
       "style": "dashed",
       "pts": [
        {
@@ -3562,12 +3505,12 @@
         "p": 51714.2
        },
        {
-        "k": 1.5,
-        "p": 52766
+        "k": 1.0,
+        "p": 49229.9
        },
        {
-        "k": 3.0,
-        "p": 55966
+        "k": 2.2,
+        "p": 47656.7
        }
       ]
      }
@@ -4443,20 +4386,6 @@
      "sub": true
     },
     {
-     "t": 1798667100000,
-     "p": 1576.28,
-     "label": "(iii) of iii",
-     "deg": "small",
-     "pos": "above"
-    },
-    {
-     "t": 1798667700000,
-     "p": 1564.74,
-     "label": "(iv) of iii",
-     "deg": "small",
-     "pos": "below"
-    },
-    {
      "t": 1798668660000,
      "p": 1598.0,
      "label": "iii of 3",
@@ -4471,20 +4400,6 @@
      "deg": "small",
      "pos": "below",
      "sub": true
-    },
-    {
-     "t": 1798674900000,
-     "p": 1602.41,
-     "label": "(i) of v",
-     "deg": "small",
-     "pos": "above"
-    },
-    {
-     "t": 1798676100000,
-     "p": 1595.45,
-     "label": "(ii) of v",
-     "deg": "small",
-     "pos": "below"
     },
     {
      "t": 1798680240000,
@@ -5796,20 +5711,6 @@
       "sub": true
      },
      {
-      "t": 1798667100000,
-      "p": 1576.28,
-      "label": "(iii) of iii",
-      "deg": "small",
-      "pos": "above"
-     },
-     {
-      "t": 1798667700000,
-      "p": 1564.74,
-      "label": "(iv) of iii",
-      "deg": "small",
-      "pos": "below"
-     },
-     {
       "t": 1798668660000,
       "p": 1598.0,
       "label": "iii of 3",
@@ -5824,20 +5725,6 @@
       "deg": "small",
       "pos": "below",
       "sub": true
-     },
-     {
-      "t": 1798674900000,
-      "p": 1602.41,
-      "label": "(i) of v",
-      "deg": "small",
-      "pos": "above"
-     },
-     {
-      "t": 1798676100000,
-      "p": 1595.45,
-      "label": "(ii) of v",
-      "deg": "small",
-      "pos": "below"
      },
      {
       "t": 1798680240000,
@@ -6544,17 +6431,16 @@
     ],
     "zones": [
      {
-      "k1": 0.2,
+      "k1": 0.35,
       "k2": 1.6,
-      "from": 1661.7,
-      "to": 1700.17,
-      "label": "(5) 1,661.70-1,700.17 (max 1,700.17)",
-      "also": "big"
+      "from": 1701.76,
+      "to": 1747.71,
+      "label": "5 = (5) 1,701.76–1,747.71"
      }
     ],
     "alts": [
      {
-      "name": "Alt 25% (red): diagonal fails above 1,700.17; B stretches to 1,788.00",
+      "name": "Alt 25% (red): top already in at wave 3; confirmed under the wave 1 top 1,597.73",
       "style": "dashed",
       "pts": [
        {
@@ -6562,12 +6448,12 @@
         "p": 1659.63
        },
        {
-        "k": 1.5,
-        "p": 1788
+        "k": 1.0,
+        "p": 1597.73
        },
        {
-        "k": 3.0,
-        "p": 1788
+        "k": 2.2,
+        "p": 1520.42
        }
       ]
      }
