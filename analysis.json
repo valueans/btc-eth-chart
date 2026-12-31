@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-31T11:20:00Z",
- "updatedNote": "10:20 UTC Dec 31: BTC dipped to 50,657.2 and ETH to 1,627.40, both above 50,648.0 / 1,618.41 with no 15m close under, so the top of (5) is still unconfirmed. T69/T70 pending. Gold dipped to 3,559.75, at the bottom of the 3,560-3,574 retest zone; ii of (1) target 3,550, wrong below 3,515.09.",
+ "updated": "2026-12-31T11:30:00Z",
+ "updatedNote": "11:30 UTC Dec 31: recount. (5) is a 5-wave impulse: BTC 1 49,229.9 · 2 48,164.6 · 3 51,714.2, ETH 1 1,597.73 · 2 1,548.88 · 3 1,659.63. Wave 4 running, measured over all of wave 3 (BTC 50,876.5 / 50,358.3 / 49,939.4 max; ETH 1,633.49 / 1,617.32 / 1,604.26 max). Wrong below the wave 1 tops 49,229.9 / 1,597.73. Wave 5 then 52,204–53,166 / 1,702–1,748.",
  "changelog": [
   {
    "t": "2026-12-31T11:20:00Z",
@@ -978,27 +978,27 @@
    "keys": [
     {
      "label": "Now",
-     "value": "51,235.3 at 05:20 UTC Dec 31. High 51,714.2 at 01:00 UTC (inside the (5) zone 51,075.5-51,993.2); pullback held 50,648.0 (02:03 UTC), bounce to 51,429.5 (04:39 UTC), range since 51,429.5-51,061.1. No 15m close under 50,648.0, so the top is unconfirmed."
+     "value": "Wave 4 pullback after the wave 3 high 51,714.2. Low so far 50,648.0 (02:03 UTC), between the 23.6% (50,876.5) and 38.2% (50,358.3) lines."
     },
     {
-     "label": "Bias",
-     "value": "(5) topping, primary 75 / diagonal fails, B stretches to 52,766.0 (red) 25. Next: top in the zone, then the next-degree C down."
+     "label": "Count",
+     "value": "(5) = 5-wave impulse from the (4) retest low 47,673.6: 1 49,229.9, 2 48,164.6, 3 51,714.2, 4 now, 5 next."
     },
     {
-     "label": "Top signs",
-     "value": "15m close under 50,648.0 ((iv) of v); then 49,480.5 (iv of c: v wrong below); 47,656.7 ((4) low: next C confirmed)."
+     "label": "Wave 4 levels",
+     "value": "Measured over all of wave 3 (48,164.6 to 51,714.2): 23.6% 50,876.5, 38.2% 50,358.3, 50% max 49,939.4."
     },
     {
-     "label": "Wrong above",
-     "value": "52,219.9 ((5) must be shorter than (3) in the diagonal); then 52,766.0 is next."
+     "label": "Wrong below",
+     "value": "49,229.9: wave 4 can't overlap the wave 1 top in an impulse. Under it the red alt (top in at 51,714.2) takes over."
     },
     {
-     "label": "Paper",
-     "value": "T69 short pending (1H close under 50,648.0, SL 52,320, TP 48,164.6 / 47,656.7). Open: T18 (SL 46,600). Closed this hour: T38 (+2.65R), T40 (+1.37R), T49 (+2.36R), T53 (+1.82R)."
+     "label": "Wave 5",
+     "value": "From the wave 4 low: 5 = wave 1 to 1.618 x wave 1, about 52,204.3–53,166.1 from today's low."
     },
     {
      "label": "Big picture",
-     "value": "1W/1D big picture: the rally from 40,791.6 is the larger B, drawn as violet A-B-C up (A 51,075.5, B 42,482.4, C up as an ending diagonal, now in (4)). After (5) tops at 51,075–51,993 (diagonal max), the next-degree C down (the 5 down was its A, this A-B-C up is its B) should break 40,791.6 and head toward ~35,000 (MCO: 31.5k–26.4k, reference only). Swing short only after the (5) top rejection."
+     "value": "Larger B up from the Dec 4–5 low is still running as A-B-C; C's (5) is the last leg. After (5) tops, the next-degree C down is expected (swing short only after a clear top rejection). Below 47,656.7 that comes early."
     }
    ],
    "waves": [
@@ -1766,7 +1766,8 @@
      "kind": "inv",
      "p": 51145.0,
      "label": "Alt: B max 51,145 (1H close above = not a B; wave (5) running)",
-     "deg": "mid"
+     "deg": "mid",
+     "dead": true
     },
     {
      "kind": "inv",
@@ -2024,11 +2025,11 @@
    ],
    "proj_zones": [
     {
-     "from": 51075.5,
-     "to": 51993.2,
-     "t1": 1798675200000,
-     "t2": 1798700000000,
-     "label": "(5) target 51,075.5-51,993.2 (max 52,219.9)"
+     "from": 52204.3,
+     "to": 53166.1,
+     "t1": 1798722000000,
+     "t2": 1798790000000,
+     "label": "5 = (5) target 52,204.3–53,166.1"
     }
    ],
    "count": [
@@ -2065,7 +2066,7 @@
    ],
    "paths": [
     {
-     "name": "Alt 25% (red): diagonal fails above 52,219.9; B stretches to 52,766.0 then 55,966-57,800",
+     "name": "Alt 25% (red): (5) already topped at 51,714.2; confirmed under the wave 1 top 49,229.9",
      "style": "dashed",
      "tfs": [
       "1D",
@@ -2076,21 +2077,15 @@
      "pts": [
       {
        "t": 1798678800000,
-       "p": 51714.2,
-       "label": "",
-       "pos": "above"
+       "p": 51714.2
       },
       {
-       "t": 1798700000000,
-       "p": 52766,
-       "label": "",
-       "pos": "above"
+       "t": 1798700400000,
+       "p": 49229.9
       },
       {
-       "t": 1798740000000,
-       "p": 55966,
-       "label": "",
-       "pos": "above"
+       "t": 1798743600000,
+       "p": 47656.7
       }
      ]
     }
@@ -2140,7 +2135,7 @@
     [
      "C",
      "Running",
-     "Ending diagonal: (1) 49,584.1, (2) 46,103.3, (3) 50,666.5, (4) 47,656.7, (5) running to 51,075–51,993 (max 52,219.9)."
+     "C running: (1) 49,584.1, (2) 46,103.3, (3) 50,666.5, (4) 47,656.7, (5) running as a 5-wave impulse (1 49,229.9 · 2 48,164.6 · 3 51,714.2 · 4 now) to 52,204–53,166. The old diagonal cap 52,219.9 is dropped from the count."
     ]
    ],
    "tfs": [
@@ -2154,7 +2149,7 @@
    ],
    "fit_from": "(2)",
    "ltf": {
-    "note": "1m/5m read: c of (5): i 49,229.9, ii 48,164.6, iii 50,014.0 done ((i) 48,477.7, (ii) 48,180.0, (iii) 49,062.7, (iv) 48,661.3, (v) 50,014.0), iv 49,480.5 done. v of c = (5) running: (i) 50,081.6, (ii) 49,916.6, (iii) 51,200.3, (iv) 50,648.0, (v) 51,714.2 so far. Target 51,075.5-51,993.2, max 52,219.9. A 15m close under 50,648.0 says (5) topped; v wrong below 49,480.5; above 52,219.9 the diagonal is wrong.",
+    "note": "1m/5m read: (5) impulse from 47,673.6: 1 49,229.9, 2 48,164.6, 3 51,714.2 done. Wave 4 running (low so far 50,648.0); levels 50,876.5 / 50,358.3 / 49,939.4 max; wrong below 49,229.9. Wave 5 then 52,204.3–53,166.1.",
     "fit_from": "all",
     "waves": [
      {
@@ -2816,11 +2811,11 @@
     ],
     "proj_zones": [
      {
-      "from": 51075.5,
-      "to": 51993.2,
-      "t1": 1798675200000,
-      "t2": 1798700000000,
-      "label": "(5) target 51,075.5-51,993.2 (max 52,219.9)"
+      "from": 52204.3,
+      "to": 53166.1,
+      "t1": 1798722000000,
+      "t2": 1798790000000,
+      "label": "5 = (5) target 52,204.3–53,166.1"
      }
     ],
     "levels": [
@@ -2879,13 +2874,15 @@
       "p": 51145.0,
       "label": "B top zone high",
       "major": true,
-      "deg": "small"
+      "deg": "small",
+      "dead": true
      },
      {
       "kind": "inv",
       "p": 51145.0,
       "label": "B max / invalidation (1H hold above)",
-      "deg": "mid"
+      "deg": "mid",
+      "dead": true
      },
      {
       "kind": "inv",
@@ -2903,7 +2900,8 @@
       "kind": "inv",
       "p": 51993.2,
       "label": "(5) max: shorter than (3), if (4) ends 47,430",
-      "deg": "mid"
+      "deg": "mid",
+      "dead": true
      },
      {
       "kind": "sup",
@@ -3050,7 +3048,7 @@
      {
       "p": 52320,
       "kind": "stop",
-      "label": "T69 stop 52,320 (past the (5) max 52,219.9)"
+      "label": "T69 stop 52,320 (old top-count setup)"
      },
      {
       "p": 48164.6,
@@ -3066,7 +3064,7 @@
     "scalp_zones": [],
     "paths": [
      {
-      "name": "Alt 25% (red): diagonal fails above 52,219.9; B stretches to 52,766.0 then 55,966-57,800",
+      "name": "Alt 25% (red): (5) already topped at 51,714.2; confirmed under the wave 1 top 49,229.9",
       "style": "dashed",
       "tfs": [
        "5m",
@@ -3075,21 +3073,15 @@
       "pts": [
        {
         "t": 1798678800000,
-        "p": 51714.2,
-        "label": "",
-        "pos": "above"
+        "p": 51714.2
        },
        {
-        "t": 1798700000000,
-        "p": 52766,
-        "label": "",
-        "pos": "above"
+        "t": 1798700400000,
+        "p": 49229.9
        },
        {
-        "t": 1798740000000,
-        "p": 55966,
-        "label": "",
-        "pos": "above"
+        "t": 1798743600000,
+        "p": 47656.7
        }
       ]
      }
@@ -3306,7 +3298,7 @@
     ],
     "paths": [
      {
-      "name": "Alt 25% (red): diagonal fails above 52,219.9; B stretches to 52,766.0 then 55,966-57,800",
+      "name": "Alt 25% (red): (5) already topped at 51,714.2; confirmed under the wave 1 top 49,229.9",
       "style": "dashed",
       "tfs": [
        "1W",
@@ -3316,21 +3308,15 @@
       "pts": [
        {
         "t": 1798678800000,
-        "p": 51714.2,
-        "label": "",
-        "pos": "above"
+        "p": 51714.2
        },
        {
-        "t": 1798700000000,
-        "p": 52766,
-        "label": "",
-        "pos": "above"
+        "t": 1798700400000,
+        "p": 49229.9
        },
        {
-        "t": 1798740000000,
-        "p": 55966,
-        "label": "",
-        "pos": "above"
+        "t": 1798743600000,
+        "p": 47656.7
        }
       ]
      }
@@ -3369,7 +3355,8 @@
       "kind": "inv",
       "p": 51145,
       "label": "B max / invalidation (1H hold above)",
-      "deg": "mid"
+      "deg": "mid",
+      "dead": true
      },
      {
       "kind": "inv",
@@ -3401,7 +3388,8 @@
       "kind": "inv",
       "p": 52219.9,
       "label": "(5) max: shorter than (3) (diagonal)",
-      "deg": "mid"
+      "deg": "mid",
+      "dead": true
      },
      {
       "kind": "inv",
@@ -3619,9 +3607,9 @@
       "label": "iv of c low 49,480.5: v wrong below"
      },
      {
-      "p": 52219.9,
+      "p": 52204.3,
       "kind": "liq",
-      "label": "(5) max 52,219.9: buy stops above"
+      "label": "5 = wave 1 target 52,204.3 (from the wave 4 low so far)"
      },
      {
       "p": 49229.9,
@@ -4020,27 +4008,27 @@
    "keys": [
     {
      "label": "Now",
-     "value": "1,644.79 at 05:20 UTC Dec 31. High 1,659.63 at 01:24 UTC, just under the (5) zone 1,661.70-1,700.17; range since 1,651.76-1,638.50. v of c = (5) in its (v) subwave; top unconfirmed above 1,618.41."
+     "value": "Wave 4 pullback after the wave 3 high 1,659.63. Low so far 1,627.40 (09:31 UTC), between the 23.6% (1,633.49) and 38.2% (1,617.32) lines."
     },
     {
-     "label": "Bias",
-     "value": "(5) topping, primary 75 / diagonal fails, B stretches to 1,788.00 (red) 25. Next: top in the zone, then the next-degree C down."
+     "label": "Count",
+     "value": "(5) = 5-wave impulse from the (4) retest low 1,523.37: 1 1,597.73, 2 1,548.88, 3 1,659.63, 4 now, 5 next."
     },
     {
-     "label": "Top signs",
-     "value": "15m close under 1,618.41 ((iv) of v); then 1,579.00 (iv of c: v wrong below); 1,520.42 ((4) low: next C confirmed)."
+     "label": "Wave 4 levels",
+     "value": "Measured over all of wave 3 (1,548.88 to 1,659.63): 23.6% 1,633.49, 38.2% 1,617.32, 50% max 1,604.26."
     },
     {
-     "label": "Wrong above",
-     "value": "1,700.17 ((5) must be shorter than (3) in the diagonal); then 1,788.00 is next."
+     "label": "Wrong below",
+     "value": "1,597.73: wave 4 can't overlap the wave 1 top in an impulse. Under it the red alt (top in at 1,659.63) takes over."
     },
     {
-     "label": "Paper",
-     "value": "T70 short pending (push into 1,661.70-1,700.17, then 15m close under 1,661.70; SL 1,705, TP 1,618.41 / 1,579). Open: T39. Closed this hour: T68 (+1.62R), T50 (+1.54R), T54 (+1.17R); T15 short stopped (-0.43R)."
+     "label": "Wave 5",
+     "value": "From the wave 4 low: 5 = wave 1 to 1.618 x wave 1, about 1,701.76–1,747.71 from today's low."
     },
     {
      "label": "Big picture",
-     "value": "1W/1D big picture: the rally from 1,242.12 is the larger B, drawn as violet A-B-C up (A 1,541.38, B 1,303.65, C up as an ending diagonal, now in (4)). After (5) tops at 1,667–1,705, the next-degree C down (the 5 down was its A, this A-B-C up is its B) should break 1,242.12. Swing short only after the (5) top rejection."
+     "value": "Larger B up from the Dec 4–5 low is still running as A-B-C; C's (5) is the last leg. After (5) tops, the next-degree C down is expected (swing short only after a clear top rejection). Below 1,520.42 that comes early."
     }
    ],
    "waves": [
@@ -4693,7 +4681,8 @@
      "kind": "inv",
      "p": 1642.0,
      "label": "Alt: B max 1,642 (1H close above = not a B; wave (5) running)",
-     "deg": "mid"
+     "deg": "mid",
+     "dead": true
     },
     {
      "kind": "sup",
@@ -4904,11 +4893,11 @@
    ],
    "proj_zones": [
     {
-     "from": 1661.7,
-     "to": 1700.17,
-     "t1": 1798675200000,
-     "t2": 1798700000000,
-     "label": "(5) target 1,661.70-1,700.17 (max 1,700.17)"
+     "from": 1701.76,
+     "to": 1747.71,
+     "t1": 1798722000000,
+     "t2": 1798790000000,
+     "label": "5 = (5) target 1,701.76–1,747.71"
     }
    ],
    "count": [
@@ -4945,7 +4934,7 @@
    ],
    "paths": [
     {
-     "name": "Alt 25% (red): diagonal fails above 1,700.17; B stretches to 1,788.00",
+     "name": "Alt 25% (red): (5) already topped at 1,659.63; confirmed under the wave 1 top 1,597.73",
      "style": "dashed",
      "tfs": [
       "1D",
@@ -4956,21 +4945,15 @@
      "pts": [
       {
        "t": 1798680240000,
-       "p": 1659.63,
-       "label": "",
-       "pos": "above"
+       "p": 1659.63
       },
       {
-       "t": 1798700000000,
-       "p": 1788,
-       "label": "",
-       "pos": "above"
+       "t": 1798701840000,
+       "p": 1597.73
       },
       {
-       "t": 1798740000000,
-       "p": 1788,
-       "label": "",
-       "pos": "above"
+       "t": 1798745040000,
+       "p": 1520.42
       }
      ]
     }
@@ -5020,7 +5003,7 @@
     [
      "C",
      "Running",
-     "Ending diagonal: (1) 1,589.38, (2) 1,445.01, (3) 1,624.76, (4) 1,520.42, (5) running to 1,662–1,700 (max 1,700.17)."
+     "C running: (1) 1,589.38, (2) 1,445.01, (3) 1,624.76, (4) 1,520.42, (5) running as a 5-wave impulse (1 1,597.73 · 2 1,548.88 · 3 1,659.63 · 4 now) to 1,702–1,748. The old diagonal cap 1,700.17 is dropped from the count."
     ]
    ],
    "tfs": [
@@ -5034,7 +5017,7 @@
    ],
    "fit_from": "(2)",
    "ltf": {
-    "note": "1m/5m read: c of (5): i 1,597.73, ii 1,548.88, iii 1,598.00 done ((i) 1,564.82, (ii) 1,550.39, (iii) 1,576.28, (iv) 1,564.74, (v) 1,598.00), iv 1,579.00 done. v of c = (5) running: (i) 1,602.41, (ii) 1,595.45, (iii) 1,633.68, (iv) 1,618.41, (v) 1,659.63 so far. Target 1,661.70-1,700.17, max 1,700.17. A 15m close under 1,618.41 says (5) topped; v wrong below 1,579.00; above 1,700.17 the diagonal is wrong.",
+    "note": "1m/5m read: (5) impulse from 1,523.37: 1 1,597.73, 2 1,548.88, 3 1,659.63 done. Wave 4 running (low so far 1,627.40); levels 1,633.49 / 1,617.32 / 1,604.26 max; wrong below 1,597.73. Wave 5 then 1,701.76–1,747.71.",
     "fit_from": "all",
     "waves": [
      {
@@ -5748,11 +5731,11 @@
     ],
     "proj_zones": [
      {
-      "from": 1661.7,
-      "to": 1700.17,
-      "t1": 1798675200000,
-      "t2": 1798700000000,
-      "label": "(5) target 1,661.70-1,700.17 (max 1,700.17)"
+      "from": 1701.76,
+      "to": 1747.71,
+      "t1": 1798722000000,
+      "t2": 1798790000000,
+      "label": "5 = (5) target 1,701.76–1,747.71"
      }
     ],
     "levels": [
@@ -5816,7 +5799,8 @@
       "kind": "inv",
       "p": 1642.0,
       "label": "B max / invalidation (1H close above)",
-      "deg": "mid"
+      "deg": "mid",
+      "dead": true
      },
      {
       "kind": "inv",
@@ -5834,7 +5818,8 @@
       "kind": "inv",
       "p": 1728.75,
       "label": "(5) max: shorter than (3), if (4) ends 1,549",
-      "deg": "mid"
+      "deg": "mid",
+      "dead": true
      },
      {
       "kind": "sup",
@@ -6039,7 +6024,7 @@
     "scalp_zones": [],
     "paths": [
      {
-      "name": "Alt 25% (red): diagonal fails above 1,700.17; B stretches to 1,788.00",
+      "name": "Alt 25% (red): (5) already topped at 1,659.63; confirmed under the wave 1 top 1,597.73",
       "style": "dashed",
       "tfs": [
        "5m",
@@ -6048,21 +6033,15 @@
       "pts": [
        {
         "t": 1798680240000,
-        "p": 1659.63,
-        "label": "",
-        "pos": "above"
+        "p": 1659.63
        },
        {
-        "t": 1798700000000,
-        "p": 1788,
-        "label": "",
-        "pos": "above"
+        "t": 1798701840000,
+        "p": 1597.73
        },
        {
-        "t": 1798740000000,
-        "p": 1788,
-        "label": "",
-        "pos": "above"
+        "t": 1798745040000,
+        "p": 1520.42
        }
       ]
      }
@@ -6272,7 +6251,7 @@
     ],
     "paths": [
      {
-      "name": "Alt 25% (red): diagonal fails above 1,700.17; B stretches to 1,788.00",
+      "name": "Alt 25% (red): (5) already topped at 1,659.63; confirmed under the wave 1 top 1,597.73",
       "style": "dashed",
       "tfs": [
        "1W",
@@ -6282,21 +6261,15 @@
       "pts": [
        {
         "t": 1798680240000,
-        "p": 1659.63,
-        "label": "",
-        "pos": "above"
+        "p": 1659.63
        },
        {
-        "t": 1798700000000,
-        "p": 1788,
-        "label": "",
-        "pos": "above"
+        "t": 1798701840000,
+        "p": 1597.73
        },
        {
-        "t": 1798740000000,
-        "p": 1788,
-        "label": "",
-        "pos": "above"
+        "t": 1798745040000,
+        "p": 1520.42
        }
       ]
      }
@@ -6335,7 +6308,8 @@
       "kind": "inv",
       "p": 1642,
       "label": "B max / invalidation (1H close above)",
-      "deg": "mid"
+      "deg": "mid",
+      "dead": true
      },
      {
       "kind": "inv",
@@ -6367,7 +6341,8 @@
       "kind": "inv",
       "p": 1700.17,
       "label": "(5) max: shorter than (3) (diagonal)",
-      "deg": "mid"
+      "deg": "mid",
+      "dead": true
      },
      {
       "kind": "inv",
@@ -6828,9 +6803,9 @@
       "label": "iv of c low 1,579.00: v wrong below"
      },
      {
-      "p": 1700.17,
+      "p": 1701.76,
       "kind": "liq",
-      "label": "(5) max 1,700.17: buy stops above"
+      "label": "5 = wave 1 target 1,701.76 (from the wave 4 low so far)"
      },
      {
       "p": 1597.73,
