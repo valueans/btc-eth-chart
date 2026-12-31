@@ -20,19 +20,19 @@
   "The stop moves only when the map publishes a move, and the move is logged. A pending setup is cancelled when the map replaces it, when its cancel rule prints, or when it expires.",
   "One position per setup. Several setups on one coin can be open at once, each with its own 100 USDT risk."
  ],
- "asof": "2026-12-31T10:36Z",
+ "asof": "2026-12-31T11:21Z",
  "marks": {
   "BTCUSDT": {
-   "p": 50791.6,
-   "t": "2026-12-31T10:36Z"
+   "p": 51067.5,
+   "t": "2026-12-31T11:21Z"
   },
   "ETHUSDT": {
-   "p": 1630.95,
-   "t": "2026-12-31T10:36Z"
+   "p": 1639.55,
+   "t": "2026-12-31T11:21Z"
   },
   "XRPUSDT": {
-   "p": 0.7566,
-   "t": "2026-12-31T10:36Z"
+   "p": 0.7591,
+   "t": "2026-12-31T11:21Z"
   }
  },
  "trades": [
@@ -871,7 +871,7 @@
    },
    "id": "T18",
    "status": "open",
-   "checked": "2026-12-31T10:30Z",
+   "checked": "2026-12-31T11:15Z",
    "touched_t": "2026-12-28T06:45Z",
    "entry": 48240.0,
    "entry_t": "2026-12-28T06:45Z",
@@ -2004,7 +2004,7 @@
    "expires": null,
    "id": "T39",
    "status": "open",
-   "checked": "2026-12-31T10:30Z",
+   "checked": "2026-12-31T11:15Z",
    "touched_t": "2026-12-28T06:45Z",
    "entry": 1548.83,
    "entry_t": "2026-12-28T07:00Z",
@@ -3441,8 +3441,10 @@
    },
    "expires": null,
    "id": "T69",
-   "status": "pending",
-   "checked": "2026-12-31T10:30Z"
+   "status": "cancelled",
+   "checked": "2026-12-31T11:15Z",
+   "cancel_why": "Plan replaced: count reset to a 5-wave (5); wave 4 pullback then wave 5 up, no shorts while 4 holds above 49,229.9",
+   "cancel_t": "2026-12-31T11:20Z"
   },
   {
    "coin": "ETHUSDT",
@@ -3478,8 +3480,82 @@
    },
    "expires": null,
    "id": "T70",
-   "status": "pending",
-   "checked": "2026-12-31T10:30Z"
+   "status": "cancelled",
+   "checked": "2026-12-31T11:15Z",
+   "cancel_why": "Plan replaced: count reset; 1,661.70-1,700.17 is no longer the (5) top zone, wave 5 targets 1,701.76-1,747.71",
+   "cancel_t": "2026-12-31T11:20Z"
+  },
+  {
+   "coin": "BTCUSDT",
+   "side": "long",
+   "setup": "Wave 4 end dip-reclaim long (wave 5 = (5))",
+   "published": "2026-12-31T11:20Z",
+   "stop": 49180,
+   "targets": [
+    51714.2,
+    52204.3
+   ],
+   "trigger": {
+    "text": "Dip into 49,939.4-50,358.3 (wave 4: 38.2-50% of wave 3), then a 15m close back above 50,450",
+    "tf": "15m",
+    "op": ">",
+    "level": 50450,
+    "touch": [
+     49939.4,
+     50358.3
+    ]
+   },
+   "close_rule": {
+    "text": "1H close under 49,229.9 (wave 1 top: wave 4 can't overlap)",
+    "tf": "1H",
+    "op": "<",
+    "level": 49229.9
+   },
+   "cancel": {
+    "text": "15m close above 51,714.2 before it triggers (wave 5 running without the dip)",
+    "tf": "15m",
+    "op": ">",
+    "level": 51714.2
+   },
+   "expires": null,
+   "id": "T71",
+   "status": "pending"
+  },
+  {
+   "coin": "ETHUSDT",
+   "side": "long",
+   "setup": "Wave 4 end dip-reclaim long (wave 5 = (5), scalp)",
+   "published": "2026-12-31T11:20Z",
+   "stop": 1594,
+   "targets": [
+    1659.63,
+    1701.76
+   ],
+   "trigger": {
+    "text": "Dip into 1,604.26-1,617.32 (wave 4: 38.2-50% of wave 3), then a 15m close back above 1,621",
+    "tf": "15m",
+    "op": ">",
+    "level": 1621,
+    "touch": [
+     1604.26,
+     1617.32
+    ]
+   },
+   "close_rule": {
+    "text": "1H close under 1,597.73 (wave 1 top: wave 4 can't overlap)",
+    "tf": "1H",
+    "op": "<",
+    "level": 1597.73
+   },
+   "cancel": {
+    "text": "15m close above 1,659.63 before it triggers (wave 5 running without the dip)",
+    "tf": "15m",
+    "op": ">",
+    "level": 1659.63
+   },
+   "expires": null,
+   "id": "T72",
+   "status": "pending"
   }
  ]
 }
