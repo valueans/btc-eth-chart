@@ -20,19 +20,19 @@
   "The stop moves only when the map publishes a move, and the move is logged. A pending setup is cancelled when the map replaces it, when its cancel rule prints, or when it expires.",
   "One position per setup. Several setups on one coin can be open at once, each with its own 100 USDT risk."
  ],
- "asof": "2026-12-31T03:00Z",
+ "asof": "2026-12-31T10:21Z",
  "marks": {
   "BTCUSDT": {
-   "p": 51001.4,
-   "t": "2026-12-31T03:00Z"
+   "p": 50857.7,
+   "t": "2026-12-31T10:21Z"
   },
   "ETHUSDT": {
-   "p": 1648.8,
-   "t": "2026-12-31T03:00Z"
+   "p": 1633.44,
+   "t": "2026-12-31T10:21Z"
   },
   "XRPUSDT": {
-   "p": 0.77,
-   "t": "2026-12-31T03:00Z"
+   "p": 0.7585,
+   "t": "2026-12-31T10:21Z"
   }
  },
  "trades": [
@@ -871,7 +871,7 @@
    },
    "id": "T18",
    "status": "open",
-   "checked": "2026-12-31T03:00Z",
+   "checked": "2026-12-31T10:15Z",
    "touched_t": "2026-12-28T06:45Z",
    "entry": 48240.0,
    "entry_t": "2026-12-28T06:45Z",
@@ -2004,7 +2004,7 @@
    "expires": null,
    "id": "T39",
    "status": "open",
-   "checked": "2026-12-31T03:00Z",
+   "checked": "2026-12-31T10:15Z",
    "touched_t": "2026-12-28T06:45Z",
    "entry": 1548.83,
    "entry_t": "2026-12-28T07:00Z",
@@ -2481,6 +2481,1005 @@
     false
    ],
    "exit_t": "2026-12-29T13:45Z"
+  },
+  {
+   "coin": "BTCUSDT",
+   "side": "long",
+   "setup": "b of (5) end ((c) of the flat) reclaim long",
+   "published": "2026-12-29T11:20Z",
+   "stop": 47600,
+   "targets": [
+    48945,
+    50666.5
+   ],
+   "trigger": {
+    "text": "Dip into 47,932-48,055 ((c) of b = 1.618x(a) to 0.786 of a), then a 15m close back above 48,250",
+    "tf": "15m",
+    "op": ">",
+    "level": 48250,
+    "touch": [
+     47932,
+     48055
+    ]
+   },
+   "close_rule": {
+    "text": "1H close under 47,656.7 ((4) low)",
+    "tf": "1H",
+    "op": "<",
+    "level": 47656.7
+   },
+   "cancel": {
+    "text": "1H close under 47,656.7 before it triggers",
+    "tf": "1H",
+    "op": "<",
+    "level": 47656.7
+   },
+   "expires": null,
+   "id": "T49",
+   "status": "closed",
+   "checked": "2026-12-31T00:30Z",
+   "touched_t": "2026-12-29T15:30Z",
+   "entry": 48256.1,
+   "entry_t": "2026-12-29T16:00Z",
+   "stop0": 47600,
+   "qty": 0.152416,
+   "fills": [
+    {
+     "t": "2026-12-30T09:15Z",
+     "p": 48945,
+     "frac": 0.5,
+     "why": "TP1"
+    },
+    {
+     "t": "2026-12-31T00:30Z",
+     "p": 50666.5,
+     "frac": 0.5,
+     "why": "TP2"
+    }
+   ],
+   "hit": [
+    true,
+    true
+   ],
+   "exit_t": "2026-12-31T00:30Z"
+  },
+  {
+   "coin": "ETHUSDT",
+   "side": "long",
+   "setup": "b of (5) end ((c) of the flat) reclaim long",
+   "published": "2026-12-29T14:20Z",
+   "stop": 1518,
+   "targets": [
+    1565.71,
+    1624.76
+   ],
+   "trigger": {
+    "text": "Dip into 1,527.3-1,530.7 ((c) of b: (a) low to 0.786 of a), then a 15m close back above 1,543.33",
+    "tf": "15m",
+    "op": ">",
+    "level": 1543.33,
+    "touch": [
+     1527.3,
+     1530.7
+    ]
+   },
+   "close_rule": {
+    "text": "1H close under 1,520.42 ((4) low)",
+    "tf": "1H",
+    "op": "<",
+    "level": 1520.42
+   },
+   "cancel": {
+    "text": "1H close under 1,520.42 before it triggers",
+    "tf": "1H",
+    "op": "<",
+    "level": 1520.42
+   },
+   "expires": null,
+   "id": "T50",
+   "status": "closed",
+   "checked": "2026-12-31T00:45Z",
+   "touched_t": "2026-12-29T18:15Z",
+   "entry": 1548.39,
+   "entry_t": "2026-12-30T02:30Z",
+   "stop0": 1518,
+   "qty": 3.290556,
+   "fills": [
+    {
+     "t": "2026-12-30T05:30Z",
+     "p": 1565.71,
+     "frac": 0.5,
+     "why": "TP1"
+    },
+    {
+     "t": "2026-12-31T00:45Z",
+     "p": 1624.76,
+     "frac": 0.5,
+     "why": "TP2"
+    }
+   ],
+   "hit": [
+    true,
+    true
+   ],
+   "exit_t": "2026-12-31T00:45Z"
+  },
+  {
+   "coin": "BTCUSDT",
+   "side": "long",
+   "setup": "iii of c breakout long",
+   "published": "2026-12-30T03:20Z",
+   "stop": 47850,
+   "targets": [
+    49075.6,
+    49791.8
+   ],
+   "trigger": {
+    "text": "15m close above the i-of-c top 48,429 (iii of c confirmed)",
+    "tf": "15m",
+    "op": ">",
+    "level": 48429,
+    "touch": null
+   },
+   "close_rule": {
+    "text": "1H close under 47,712.8 (b low)",
+    "tf": "1H",
+    "op": "<",
+    "level": 47712.8
+   },
+   "cancel": {
+    "text": "15m close under the ii low 47,916.8 before it triggers",
+    "tf": "15m",
+    "op": "<",
+    "level": 47916.8
+   },
+   "id": "T51",
+   "status": "cancelled",
+   "checked": "2026-12-30T04:00Z",
+   "cancel_why": "15m close under the ii low 47,916.8 before it triggers",
+   "cancel_t": "2026-12-30T04:00Z"
+  },
+  {
+   "coin": "ETHUSDT",
+   "side": "long",
+   "setup": "iii of c breakout long",
+   "published": "2026-12-30T03:20Z",
+   "stop": 1534,
+   "targets": [
+    1579.0,
+    1605.5
+   ],
+   "trigger": {
+    "text": "15m close above the a-of-(5) top 1,552.56 (iii of c confirmed)",
+    "tf": "15m",
+    "op": ">",
+    "level": 1552.56,
+    "touch": null
+   },
+   "close_rule": {
+    "text": "1H close under 1,523.37 (b low)",
+    "tf": "1H",
+    "op": "<",
+    "level": 1523.37
+   },
+   "cancel": {
+    "text": "15m close under the ii low 1,536.15 before it triggers",
+    "tf": "15m",
+    "op": "<",
+    "level": 1536.15
+   },
+   "id": "T52",
+   "status": "cancelled",
+   "checked": "2026-12-30T04:15Z",
+   "cancel_why": "ii of c ran deeper to 1,533.15 (04:04 UTC), under the 1,534 stop; replaced by a setup with the stop past the new low",
+   "cancel_t": "2026-12-30T04:15Z"
+  },
+  {
+   "coin": "BTCUSDT",
+   "side": "long",
+   "setup": "c of (5) start long (b done 47,673.6)",
+   "published": "2026-12-30T04:20Z",
+   "stop": 47600,
+   "targets": [
+    48945,
+    50666.5
+   ],
+   "trigger": {
+    "text": "15m close above 48,349.1 (start of the drop to the b low): c of (5) confirmed",
+    "tf": "15m",
+    "op": ">",
+    "level": 48349.1,
+    "touch": null
+   },
+   "close_rule": {
+    "text": "1H close under 47,656.7 ((4) low: (5) dies)",
+    "tf": "1H",
+    "op": "<",
+    "level": 47656.7
+   },
+   "cancel": {
+    "text": "15m close under the b low 47,673.6 before it triggers",
+    "tf": "15m",
+    "op": "<",
+    "level": 47673.6
+   },
+   "expires": null,
+   "id": "T53",
+   "status": "closed",
+   "checked": "2026-12-31T00:30Z",
+   "entry": 48382.6,
+   "entry_t": "2026-12-30T05:15Z",
+   "stop0": 47600,
+   "qty": 0.127779,
+   "fills": [
+    {
+     "t": "2026-12-30T09:15Z",
+     "p": 48945,
+     "frac": 0.5,
+     "why": "TP1"
+    },
+    {
+     "t": "2026-12-31T00:30Z",
+     "p": 50666.5,
+     "frac": 0.5,
+     "why": "TP2"
+    }
+   ],
+   "hit": [
+    true,
+    true
+   ],
+   "exit_t": "2026-12-31T00:30Z"
+  },
+  {
+   "coin": "ETHUSDT",
+   "side": "long",
+   "setup": "iii of c breakout long (ii done 1,533.15)",
+   "published": "2026-12-30T04:20Z",
+   "stop": 1530,
+   "targets": [
+    1577.9,
+    1605.5
+   ],
+   "trigger": {
+    "text": "15m close above the a-of-(5) top 1,552.56 (iii of c confirmed)",
+    "tf": "15m",
+    "op": ">",
+    "level": 1552.56,
+    "touch": null
+   },
+   "close_rule": {
+    "text": "1H close under 1,523.37 (b low)",
+    "tf": "1H",
+    "op": "<",
+    "level": 1523.37
+   },
+   "cancel": {
+    "text": "15m close under the ii low 1,533.15 before it triggers",
+    "tf": "15m",
+    "op": "<",
+    "level": 1533.15
+   },
+   "expires": null,
+   "id": "T54",
+   "status": "closed",
+   "checked": "2026-12-31T00:30Z",
+   "entry": 1558.42,
+   "entry_t": "2026-12-30T05:15Z",
+   "stop0": 1530,
+   "qty": 3.518649,
+   "fills": [
+    {
+     "t": "2026-12-30T05:45Z",
+     "p": 1577.9,
+     "frac": 0.5,
+     "why": "TP1"
+    },
+    {
+     "t": "2026-12-31T00:30Z",
+     "p": 1605.5,
+     "frac": 0.5,
+     "why": "TP2"
+    }
+   ],
+   "hit": [
+    true,
+    true
+   ],
+   "exit_t": "2026-12-31T00:30Z"
+  },
+  {
+   "coin": "ETHUSDT",
+   "side": "long",
+   "setup": "iii of c dip-reclaim long (scalp)",
+   "published": "2026-12-30T05:20Z",
+   "stop": 1530,
+   "targets": [
+    1577.9,
+    1605.5
+   ],
+   "trigger": {
+    "text": "Dip into 1,552.56-1,558, then a 15m close back above 1,561",
+    "tf": "15m",
+    "op": ">",
+    "level": 1561,
+    "touch": [
+     1552.56,
+     1558
+    ]
+   },
+   "close_rule": {
+    "text": "1H close under 1,523.37 (b low)",
+    "tf": "1H",
+    "op": "<",
+    "level": 1523.37
+   },
+   "cancel": {
+    "text": "15m close under the ii low 1,533.15 before it triggers",
+    "tf": "15m",
+    "op": "<",
+    "level": 1533.15
+   },
+   "expires": null,
+   "id": "T55",
+   "status": "cancelled",
+   "checked": "2026-12-30T12:15Z",
+   "cancel_why": "iii of c finished at 1,580.62; the dip zone no longer fits the count",
+   "cancel_t": "2026-12-30T12:20Z"
+  },
+  {
+   "coin": "BTCUSDT",
+   "side": "long",
+   "setup": "ii of c dip-reclaim long",
+   "published": "2026-12-30T05:20Z",
+   "stop": 47600,
+   "targets": [
+    48945,
+    49758
+   ],
+   "trigger": {
+    "text": "Dip into ii of c 48,098-48,360, then a 15m close back above 48,430",
+    "tf": "15m",
+    "op": ">",
+    "level": 48430,
+    "touch": [
+     48098,
+     48360
+    ]
+   },
+   "close_rule": {
+    "text": "1H close under 47,656.7 ((4) low)",
+    "tf": "1H",
+    "op": "<",
+    "level": 47656.7
+   },
+   "cancel": {
+    "text": "15m close under the b low 47,673.6 before it triggers",
+    "tf": "15m",
+    "op": "<",
+    "level": 47673.6
+   },
+   "expires": null,
+   "id": "T56",
+   "status": "cancelled",
+   "checked": "2026-12-30T12:15Z",
+   "cancel_why": "ii of c finished at 48,516.1 and iii is under way; zone no longer fits",
+   "cancel_t": "2026-12-30T12:20Z"
+  },
+  {
+   "coin": "BTCUSDT",
+   "side": "long",
+   "setup": "iii of c breakout long (shallow ii 48,472.7)",
+   "published": "2026-12-30T06:20Z",
+   "stop": 48440,
+   "targets": [
+    49290.4,
+    49758
+   ],
+   "trigger": {
+    "text": "15m close above the i-of-c high 48,848.1 (shallow ii done at 48,472.7)",
+    "tf": "15m",
+    "op": ">",
+    "level": 48848.1,
+    "touch": null
+   },
+   "close_rule": {
+    "text": "1H close under 47,673.6 (b low)",
+    "tf": "1H",
+    "op": "<",
+    "level": 47673.6
+   },
+   "cancel": {
+    "text": "15m close under 48,472.7 before it triggers",
+    "tf": "15m",
+    "op": "<",
+    "level": 48472.7
+   },
+   "id": "T57",
+   "status": "closed",
+   "checked": "2026-12-30T18:00Z",
+   "entry": 48891.6,
+   "entry_t": "2026-12-30T11:30Z",
+   "stop0": 48440,
+   "qty": 0.221435,
+   "fills": [
+    {
+     "t": "2026-12-30T18:00Z",
+     "p": 48440,
+     "frac": 1,
+     "why": "stop"
+    }
+   ],
+   "hit": [
+    false,
+    false
+   ],
+   "exit_t": "2026-12-30T18:00Z"
+  },
+  {
+   "coin": "ETHUSDT",
+   "side": "long",
+   "setup": "v of c breakout long (iv flat (b) 1,583.91)",
+   "published": "2026-12-30T09:20Z",
+   "stop": 1562,
+   "targets": [
+    1605.5,
+    1624.76
+   ],
+   "trigger": {
+    "text": "15m close above the (b)-of-iv high 1,583.91 (v of c confirmed)",
+    "tf": "15m",
+    "op": ">",
+    "level": 1583.91,
+    "touch": null
+   },
+   "close_rule": null,
+   "cancel": {
+    "text": "15m close under the iv (a) low 1,564.48 before it triggers",
+    "tf": "15m",
+    "op": "<",
+    "level": 1564.48
+   },
+   "id": "T58",
+   "status": "closed",
+   "checked": "2026-12-30T18:00Z",
+   "entry": 1585.08,
+   "entry_t": "2026-12-30T11:30Z",
+   "stop0": 1562,
+   "qty": 4.332756,
+   "fills": [
+    {
+     "t": "2026-12-30T18:00Z",
+     "p": 1562,
+     "frac": 1,
+     "why": "stop"
+    }
+   ],
+   "hit": [
+    false,
+    false
+   ],
+   "exit_t": "2026-12-30T18:00Z"
+  },
+  {
+   "coin": "BTCUSDT",
+   "side": "long",
+   "setup": "(iii) of iii of c breakout long",
+   "published": "2026-12-30T12:20Z",
+   "stop": 48500,
+   "targets": [
+    49290.4,
+    49758
+   ],
+   "trigger": {
+    "text": "15m close above the (i)-of-iii high 48,936.6 ((ii) of iii done above 48,516.1)",
+    "tf": "15m",
+    "op": ">",
+    "level": 48936.6,
+    "touch": null
+   },
+   "close_rule": {
+    "text": "15m close under 48,516.1 (ii of c low: iii wrong)",
+    "tf": "15m",
+    "op": "<",
+    "level": 48516.1
+   },
+   "cancel": {
+    "text": "15m close under 48,516.1 before it triggers",
+    "tf": "15m",
+    "op": "<",
+    "level": 48516.1
+   },
+   "id": "T59",
+   "status": "closed",
+   "checked": "2026-12-30T18:00Z",
+   "entry": 48951.9,
+   "entry_t": "2026-12-30T14:30Z",
+   "stop0": 48500,
+   "qty": 0.221288,
+   "fills": [
+    {
+     "t": "2026-12-30T18:00Z",
+     "p": 48500,
+     "frac": 1,
+     "why": "stop"
+    }
+   ],
+   "hit": [
+    false,
+    false
+   ],
+   "exit_t": "2026-12-30T18:00Z"
+  },
+  {
+   "coin": "ETHUSDT",
+   "side": "long",
+   "setup": "(iii) of v of c breakout long",
+   "published": "2026-12-30T12:20Z",
+   "stop": 1567,
+   "targets": [
+    1605.5,
+    1624.76
+   ],
+   "trigger": {
+    "text": "15m close above the (i)-of-v high 1,590.97 ((ii) of v done above 1,569.42)",
+    "tf": "15m",
+    "op": ">",
+    "level": 1590.97,
+    "touch": null
+   },
+   "close_rule": {
+    "text": "15m close under 1,569.42 (iv of c low: v wrong)",
+    "tf": "15m",
+    "op": "<",
+    "level": 1569.42
+   },
+   "cancel": {
+    "text": "15m close under 1,569.42 before it triggers",
+    "tf": "15m",
+    "op": "<",
+    "level": 1569.42
+   },
+   "id": "T60",
+   "status": "cancelled",
+   "checked": "2026-12-30T16:15Z",
+   "cancel_why": "ETH broke 1,569.42 (low 1,565.05 at 15:23 UTC): (ii) of v count wrong; v relabelled as iv still running",
+   "cancel_t": "2026-12-30T16:20Z"
+  },
+  {
+   "coin": "ETHUSDT",
+   "side": "long",
+   "setup": "iv of c (Y leg) dip-reclaim long",
+   "published": "2026-12-30T16:20Z",
+   "stop": 1549,
+   "targets": [
+    1597.73,
+    1605.5
+   ],
+   "trigger": {
+    "text": "Dip into 1,556.9-1,564.5 (Y of iv: 0.382-0.5 of iii, (a) low sweep), then a 15m close back above 1,571.5",
+    "tf": "15m",
+    "op": ">",
+    "level": 1571.5,
+    "touch": [
+     1556.9,
+     1564.5
+    ]
+   },
+   "close_rule": {
+    "text": "15m close under 1,551.02 (i top: iv can't overlap)",
+    "tf": "15m",
+    "op": "<",
+    "level": 1551.02
+   },
+   "cancel": {
+    "text": "15m close under 1,551.02 before it triggers",
+    "tf": "15m",
+    "op": "<",
+    "level": 1551.02
+   },
+   "id": "T61",
+   "status": "cancelled",
+   "checked": "2026-12-30T18:15Z",
+   "touched_t": "2026-12-30T17:15Z",
+   "cancel_why": "15m close under 1,551.02 before it triggers",
+   "cancel_t": "2026-12-30T18:15Z"
+  },
+  {
+   "coin": "BTCUSDT",
+   "side": "long",
+   "setup": "(iii) of iii breakout long ((ii) of iii above 48,516.1)",
+   "published": "2026-12-30T16:20Z",
+   "stop": 48480,
+   "targets": [
+    49789,
+    50416
+   ],
+   "trigger": {
+    "text": "15m close above the (i)-of-iii high 49,229.9",
+    "tf": "15m",
+    "op": ">",
+    "level": 49229.9,
+    "touch": null
+   },
+   "close_rule": {
+    "text": "15m close under 48,516.1 (ii of c low: iii wrong)",
+    "tf": "15m",
+    "op": "<",
+    "level": 48516.1
+   },
+   "cancel": {
+    "text": "15m close under 48,516.1 before it triggers",
+    "tf": "15m",
+    "op": "<",
+    "level": 48516.1
+   },
+   "id": "T62",
+   "status": "cancelled",
+   "checked": "2026-12-30T18:00Z",
+   "cancel_why": "15m close under 48,516.1 before it triggers",
+   "cancel_t": "2026-12-30T18:00Z"
+  },
+  {
+   "coin": "BTCUSDT",
+   "side": "long",
+   "setup": "ii of c dip-reclaim long",
+   "published": "2026-12-30T18:20Z",
+   "stop": 47600,
+   "targets": [
+    48938.4,
+    49720
+   ],
+   "trigger": {
+    "text": "Dip into 47,975-48,165 ((c) of ii = 1.618x (a) to 0.786 of i), then a 15m close back above 48,425.1",
+    "tf": "15m",
+    "op": ">",
+    "level": 48425.1,
+    "touch": [
+     47975,
+     48165
+    ]
+   },
+   "close_rule": {
+    "text": "1H close under 47,673.6 (b low: c wrong)",
+    "tf": "1H",
+    "op": "<",
+    "level": 47673.6
+   },
+   "cancel": {
+    "text": "15m close under 47,673.6 before it triggers",
+    "tf": "15m",
+    "op": "<",
+    "level": 47673.6
+   },
+   "id": "T63",
+   "status": "cancelled",
+   "checked": "2026-12-30T19:15Z",
+   "cancel_why": "ii of c ended at 48,164.6 above the zone; iii of c confirmed on the 18:30 UTC 15m close 48,436.8",
+   "cancel_t": "2026-12-30T19:20Z"
+  },
+  {
+   "coin": "ETHUSDT",
+   "side": "long",
+   "setup": "ii of c dip-reclaim long (scalp)",
+   "published": "2026-12-30T18:20Z",
+   "stop": 1520,
+   "targets": [
+    1578.98,
+    1605.5
+   ],
+   "trigger": {
+    "text": "Dip into 1,530-1,549 ((c) of ii: 0.786 of i 1,539.3), then a 15m close back above 1,558",
+    "tf": "15m",
+    "op": ">",
+    "level": 1558,
+    "touch": [
+     1530,
+     1549
+    ]
+   },
+   "close_rule": {
+    "text": "1H close under 1,523.37 (b low: c wrong)",
+    "tf": "1H",
+    "op": "<",
+    "level": 1523.37
+   },
+   "cancel": {
+    "text": "15m close under 1,523.37 before it triggers",
+    "tf": "15m",
+    "op": "<",
+    "level": 1523.37
+   },
+   "id": "T64",
+   "status": "cancelled",
+   "checked": "2026-12-30T19:15Z",
+   "cancel_why": "ii of c ended at 1,548.88 above the zone; iii of c confirmed on the 18:15 UTC 15m close 1,561.78",
+   "cancel_t": "2026-12-30T19:20Z"
+  },
+  {
+   "coin": "BTCUSDT",
+   "side": "long",
+   "setup": "iii of c continuation long ((i) of iii break)",
+   "published": "2026-12-30T19:20Z",
+   "stop": 48100,
+   "targets": [
+    48938.4,
+    49720
+   ],
+   "trigger": {
+    "text": "15m close above the (i) of iii high 48,477.7",
+    "tf": "15m",
+    "op": ">",
+    "level": 48477.7,
+    "touch": null
+   },
+   "close_rule": {
+    "text": "1H close under 48,164.6 (ii low: iii wrong)",
+    "tf": "1H",
+    "op": "<",
+    "level": 48164.6
+   },
+   "cancel": {
+    "text": "15m close under 48,164.6 before it triggers",
+    "tf": "15m",
+    "op": "<",
+    "level": 48164.6
+   },
+   "expires": null,
+   "id": "T65",
+   "status": "closed",
+   "checked": "2026-12-30T22:15Z",
+   "entry": 48692.9,
+   "entry_t": "2026-12-30T21:30Z",
+   "stop0": 48100,
+   "qty": 0.168663,
+   "fills": [
+    {
+     "t": "2026-12-30T21:45Z",
+     "p": 48938.4,
+     "frac": 0.5,
+     "why": "TP1"
+    },
+    {
+     "t": "2026-12-30T22:15Z",
+     "p": 49720,
+     "frac": 0.5,
+     "why": "TP2"
+    }
+   ],
+   "hit": [
+    true,
+    true
+   ],
+   "exit_t": "2026-12-30T22:15Z"
+  },
+  {
+   "coin": "ETHUSDT",
+   "side": "long",
+   "setup": "iii of c continuation long ((i) of iii break, scalp)",
+   "published": "2026-12-30T19:20Z",
+   "stop": 1546,
+   "targets": [
+    1578.98,
+    1597.73
+   ],
+   "trigger": {
+    "text": "15m close above the (i) of iii high 1,564.82",
+    "tf": "15m",
+    "op": ">",
+    "level": 1564.82,
+    "touch": null
+   },
+   "close_rule": {
+    "text": "1H close under 1,548.88 (ii low: iii wrong)",
+    "tf": "1H",
+    "op": "<",
+    "level": 1548.88
+   },
+   "cancel": {
+    "text": "15m close under 1,548.88 before it triggers",
+    "tf": "15m",
+    "op": "<",
+    "level": 1548.88
+   },
+   "expires": null,
+   "id": "T66",
+   "status": "closed",
+   "checked": "2026-12-30T22:15Z",
+   "entry": 1575.17,
+   "entry_t": "2026-12-30T21:45Z",
+   "stop0": 1546,
+   "qty": 3.42818,
+   "fills": [
+    {
+     "t": "2026-12-30T22:15Z",
+     "p": 1578.98,
+     "frac": 0.5,
+     "why": "TP1"
+    },
+    {
+     "t": "2026-12-30T22:15Z",
+     "p": 1597.73,
+     "frac": 0.5,
+     "why": "TP2"
+    }
+   ],
+   "hit": [
+    true,
+    true
+   ],
+   "exit_t": "2026-12-30T22:15Z"
+  },
+  {
+   "coin": "BTCUSDT",
+   "side": "long",
+   "setup": "(iv) of iii dip-reclaim long",
+   "published": "2026-12-30T22:20Z",
+   "stop": 48450,
+   "targets": [
+    50500,
+    51075.5
+   ],
+   "trigger": {
+    "text": "Dip into 49,097-49,400 ((iv) of iii: 0.382-0.5 of (iii)), then a 15m close back above 49,500",
+    "tf": "15m",
+    "op": ">",
+    "level": 49500,
+    "touch": [
+     49097,
+     49400
+    ]
+   },
+   "close_rule": {
+    "text": "1H close under 48,477.7 ((i) of iii top: (iv) can't overlap)",
+    "tf": "1H",
+    "op": "<",
+    "level": 48477.7
+   },
+   "cancel": {
+    "text": "15m close under 48,477.7 before it triggers",
+    "tf": "15m",
+    "op": "<",
+    "level": 48477.7
+   },
+   "expires": null,
+   "id": "T67",
+   "status": "cancelled",
+   "checked": "2026-12-31T00:15Z",
+   "cancel_why": "(iv) of iii ended at 49,480.5 above the dip zone; price broke 50,014 without the dip",
+   "cancel_t": "2026-12-31T00:20Z"
+  },
+  {
+   "coin": "ETHUSDT",
+   "side": "long",
+   "setup": "(iv) of iii dip-reclaim long (scalp)",
+   "published": "2026-12-30T22:20Z",
+   "stop": 1563,
+   "targets": [
+    1598,
+    1655
+   ],
+   "trigger": {
+    "text": "Dip into 1,574.2-1,580 ((iv) of iii: 0.382-0.5 of (iii)), then a 15m close back above 1,583",
+    "tf": "15m",
+    "op": ">",
+    "level": 1583,
+    "touch": [
+     1574.2,
+     1580
+    ]
+   },
+   "close_rule": {
+    "text": "1H close under 1,564.82 ((i) of iii top: (iv) can't overlap)",
+    "tf": "1H",
+    "op": "<",
+    "level": 1564.82
+   },
+   "cancel": {
+    "text": "15m close under 1,564.82 before it triggers",
+    "tf": "15m",
+    "op": "<",
+    "level": 1564.82
+   },
+   "expires": null,
+   "id": "T68",
+   "status": "closed",
+   "checked": "2026-12-31T01:15Z",
+   "touched_t": "2026-12-30T23:00Z",
+   "entry": 1587.24,
+   "entry_t": "2026-12-30T23:45Z",
+   "stop0": 1563,
+   "qty": 4.125413,
+   "fills": [
+    {
+     "t": "2026-12-31T00:00Z",
+     "p": 1598,
+     "frac": 0.5,
+     "why": "TP1"
+    },
+    {
+     "t": "2026-12-31T01:15Z",
+     "p": 1655,
+     "frac": 0.5,
+     "why": "TP2"
+    }
+   ],
+   "hit": [
+    true,
+    true
+   ],
+   "exit_t": "2026-12-31T01:15Z"
+  },
+  {
+   "coin": "BTCUSDT",
+   "side": "short",
+   "setup": "(5) top rejection short",
+   "published": "2026-12-31T01:20Z",
+   "stop": 52320,
+   "targets": [
+    48164.6,
+    47656.7
+   ],
+   "trigger": {
+    "text": "1H close under 50,648.0 ((iv) of v low): v of c = (5) has topped",
+    "tf": "1H",
+    "op": "<",
+    "level": 50648.0,
+    "touch": null
+   },
+   "close_rule": {
+    "text": "1H close above 52,219.9 ((5) max: the diagonal is wrong)",
+    "tf": "1H",
+    "op": ">",
+    "level": 52219.9
+   },
+   "cancel": {
+    "text": "15m close above 52,219.9 before it triggers",
+    "tf": "15m",
+    "op": ">",
+    "level": 52219.9
+   },
+   "expires": null,
+   "id": "T69",
+   "status": "pending",
+   "checked": "2026-12-31T10:15Z"
+  },
+  {
+   "coin": "ETHUSDT",
+   "side": "short",
+   "setup": "(5) zone rejection short",
+   "published": "2026-12-31T01:20Z",
+   "stop": 1705,
+   "targets": [
+    1618.41,
+    1579.0
+   ],
+   "trigger": {
+    "text": "Push into the (5) zone 1,661.70-1,700.17, then a 15m close back under 1,661.70",
+    "tf": "15m",
+    "op": "<",
+    "level": 1661.7,
+    "touch": [
+     1661.7,
+     1700.17
+    ]
+   },
+   "close_rule": {
+    "text": "1H close above 1,700.17 ((5) max: the diagonal is wrong)",
+    "tf": "1H",
+    "op": ">",
+    "level": 1700.17
+   },
+   "cancel": {
+    "text": "15m close above 1,700.17 before it triggers",
+    "tf": "15m",
+    "op": ">",
+    "level": 1700.17
+   },
+   "expires": null,
+   "id": "T70",
+   "status": "pending",
+   "checked": "2026-12-31T10:15Z"
   }
  ]
 }

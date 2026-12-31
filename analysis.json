@@ -1,7 +1,15 @@
 {
- "updated": "2026-12-31T09:20Z",
- "updatedNote": "09:20 UTC Dec 31: BTC dipped to 50,835.0 and ETH to 1,627.95 in the last minutes, still above 50,648.0 / 1,618.41, so the top of (5) is unconfirmed; judge on the 15m/1H close. T69/T70 pending. Gold 3,560.95-3,575.29 inside the 3,560-3,574 retest zone; ii of (1), wrong below 3,515.09.",
+ "updated": "2026-12-31T10:30:00Z",
+ "updatedNote": "10:20 UTC Dec 31: BTC dipped to 50,657.2 and ETH to 1,627.40, both above 50,648.0 / 1,618.41 with no 15m close under, so the top of (5) is still unconfirmed. T69/T70 pending. Gold dipped to 3,559.75, at the bottom of the 3,560-3,574 retest zone; ii of (1) target 3,550, wrong below 3,515.09.",
  "changelog": [
+  {
+   "t": "2026-12-31T10:30:00Z",
+   "text": "MCO-style map. Wave lines and dotted paths removed: wave labels only, finished waves on their pivots, waves still to come as plain labels ahead in time (moved as candles build). Yellow trend line, yellow max zone of the running wave, orange box with the 23.6/38.2/50% retracement of the last leg (50% = usual max), blue box with the next leg's targets (61.8–161.8%), one red invalidation line. Count fix: the old (iii)/(iv) of v (ETH 1,633.68/1,618.41, BTC 51,200.3/50,648.0) were wicks in one spike. (iii) of v is the high (ETH 1,659.63, BTC 51,714.2); (iv) of v is the pullback now; (v) = (5) still to come."
+  },
+  {
+   "t": "2026-12-31T10:20Z",
+   "text": "Candles refreshed to 10:20 UTC (BTC/ETH 1m and up; SOL/XRP 15m and up; gold 4H/1D/1W). 10:20 UTC Dec 31: BTC dipped to 50,657.2 and ETH to 1,627.40, both above 50,648.0 / 1,618.41 with no 15m close under, so the top of (5) is still unconfirmed. T69/T70 pending. Gold dipped to 3,559.75, at the bottom of the 3,560-3,574 retest zone; ii of (1) target 3,550, wrong below 3,515.09."
+  },
   {
    "t": "2026-12-31T09:20Z",
    "text": "Candles refreshed to 09:20 UTC (BTC/ETH 1m and up; SOL/XRP 15m and up; gold 4H/1D/1W). 09:20 UTC Dec 31: BTC dipped to 50,835.0 and ETH to 1,627.95 in the last minutes, still above 50,648.0 / 1,618.41, so the top of (5) is unconfirmed; judge on the 15m/1H close. T69/T70 pending. Gold 3,560.95-3,575.29 inside the 3,560-3,574 retest zone; ii of (1), wrong below 3,515.09."
@@ -961,7 +969,7 @@
   "BTCUSDT": {
    "name": "BTC",
    "dp": 1,
-   "headline": "BTC: (5) zigzag, c of (5) in its last wave. iii of c 50,014.0 (22:11 UTC), iv of c 49,480.5. v of c = (5) running: (iii) of v 51,200.3, (iv) of v 50,648.0, (v) of v 51,714.2 so far (01:00 UTC), inside the (5) zone 51,075.5-51,993.2. Max 52,219.9. A 15m close under 50,648.0 says the top is in.",
+   "headline": "BTC: (5) zigzag, c of (5) in its last wave v. v of c: (i) 50,081.6, (ii) 49,916.6, (iii) 51,714.2 (01:00 UTC). (iv) of v is the pullback now (low so far 50,648.0, a bit past its 50% 50,815.4, near 61.8% 50,603.2; 23.6% 51,290.0, 38.2% 51,027.5). (iv) wrong below (i) 50,081.6. Then (v) = (5) to 51,993.2–52,219.9 (max 52,219.9).",
    "bias": "(5) topping, primary 75 / diagonal fails above 52,219.9, B stretches (red) 25. The spike past the old (v) of iii target means the 50,014.0 top was iii of c and the shallow dip was iv of c, so this is v of c = (5). No new longs up here. Swing short only after a top rejection: a 15m close under 50,648.0, then 49,480.5; the next-degree C confirms under 47,656.7.",
    "keys": [
     {
@@ -1388,23 +1396,9 @@
      "pos": "below"
     },
     {
-     "t": 1798677360000,
-     "p": 51200.3,
-     "label": "(iii) of v",
-     "deg": "small",
-     "pos": "above"
-    },
-    {
-     "t": 1798677480000,
-     "p": 50648.0,
-     "label": "(iv) of v",
-     "deg": "small",
-     "pos": "below"
-    },
-    {
      "t": 1798678800000,
      "p": 51714.2,
-     "label": "(v) of v = (5)? 51,714.2 so far",
+     "label": "(iii) of v",
      "deg": "small",
      "pos": "above"
     }
@@ -1928,15 +1922,9 @@
      "deg": "small"
     },
     {
-     "p": 51993.2,
-     "kind": "fib",
-     "label": "(v) of v target 51,993.2 (15m)",
-     "deg": "small"
-    },
-    {
-     "p": 50648.0,
-     "kind": "sup",
-     "label": "(iv) of v low 50,648.0 (15m): close under = top in",
+     "p": 50081.6,
+     "kind": "inv",
+     "label": "(iv) of v wrong below (i) of v 50,081.6 (impulse: 4 can't overlap 1)",
      "major": false,
      "deg": "small"
     },
@@ -2108,19 +2096,9 @@
      "label": "(ii) of v done"
     },
     {
-     "t": 1798677360000,
-     "p": 51200.3,
-     "label": "(iii) of v done"
-    },
-    {
-     "t": 1798677480000,
-     "p": 50648.0,
-     "label": "(iv) of v done"
-    },
-    {
      "t": 1798682400000,
      "p": 51993.2,
-     "label": "(v) of v = (5): 51,714.2 so far, target 51,075.5-51,993.2 (max 52,219.9)"
+     "label": "(v) of v = (5)"
     },
     {
      "t": 1798711200000,
@@ -2165,8 +2143,8 @@
     ],
     [
      "(5)",
-     "Running: a done, b done, c: i, ii, iii, iv done; v running ((v) of v now, 51,714.2 so far)",
-     "Zigzag a-b-c. c of (5): i 49,229.9, ii 48,164.6, iii 50,014.0, iv 49,480.5, v running: (i) 50,081.6, (ii) 49,916.6, (iii) 51,200.3, (iv) 50,648.0, (v) now. Target 51,075.5-51,993.2 (max 52,219.9). Top shows on a 15m close under 50,648.0."
+     "Running: c of (5), v: (iii) done, (iv) now",
+     "Ending diagonal (5) zigzag a-b-c. c of (5): i 49,229.9, ii 48,164.6, iii 50,014.0, iv 49,480.5, v running: (i) 50,081.6, (ii) 49,916.6, (iii) 51,714.2, (iv) pullback now (50% 50,815.4 already passed, low 50,648.0; wrong below 50,081.6), (v) = (5) to 51,993.2–52,219.9 (max 52,219.9)."
     ]
    ],
    "paths": [
@@ -2913,23 +2891,9 @@
       "pos": "below"
      },
      {
-      "t": 1798677360000,
-      "p": 51200.3,
-      "label": "(iii) of v",
-      "deg": "small",
-      "pos": "above"
-     },
-     {
-      "t": 1798677480000,
-      "p": 50648.0,
-      "label": "(iv) of v",
-      "deg": "small",
-      "pos": "below"
-     },
-     {
       "t": 1798678800000,
       "p": 51714.2,
-      "label": "(v) of v = (5)? 51,714.2 so far",
+      "label": "(iii) of v",
       "deg": "small",
       "pos": "above"
      }
@@ -3036,19 +3000,9 @@
       "label": "(ii) of v done"
      },
      {
-      "t": 1798677360000,
-      "p": 51200.3,
-      "label": "(iii) of v done"
-     },
-     {
-      "t": 1798677480000,
-      "p": 50648.0,
-      "label": "(iv) of v done"
-     },
-     {
       "t": 1798682400000,
       "p": 51993.2,
-      "label": "(v) of v = (5): 51,714.2 so far, target 51,075.5-51,993.2 (max 52,219.9)"
+      "label": "(v) of v = (5)"
      },
      {
       "t": 1798711200000,
@@ -3676,13 +3630,18 @@
    "sc": {
     "proj": [
      {
-      "k": 1.0,
+      "k": 0.12,
+      "p": 50921.46,
+      "label": "(iv)",
+      "pos": "below",
+      "deg": "small"
+     },
+     {
+      "k": 0.45,
       "p": 51993.2,
-      "label": "(v) of v = (5): 51,714.2 so far, target 51,075.5-51,993.2 (max 52,219.9)",
+      "label": "(v) = (5)",
       "pos": "above",
-      "deg": "small",
-      "also": "big",
-      "blabel": "C top = (5)"
+      "deg": "small"
      },
      {
       "k": 2.2,
@@ -3753,7 +3712,7 @@
      }
     ],
     "fib": {
-     "wave": "(5)",
+     "wave": "(iv) of v running; (v) = (5) next",
      "deg": "mid",
      "levels": [
       {
@@ -3769,10 +3728,6 @@
        "p": 52219.9
       },
       {
-       "r": "(iv) of v 50,648.0: 15m close under = (5) topped",
-       "p": 50648.0
-      },
-      {
        "r": "iv of c 49,480.5: v wrong below",
        "p": 49480.5
       },
@@ -3784,7 +3739,7 @@
     },
     "fib_tf": {
      "5m": {
-      "wave": "c of (5): i 49,229.9, ii 48,164.6, iii 50,014.0 done ((i) 48,477.7, (ii) 48,180.0, (iii) 49,062.7, (iv) 48,661.3, (v) 50,014.0), iv 49,480.5 done. v of c = (5) running: (i) 50,081.6, (ii) 49,916.6, (iii) 51,200.3, (iv) 50,648.0, (v) 51,714.2 so far. Target 51,075.5-51,993.2, max 52,219.9. A 15m close under 50,648.0 says (5) topped; v wrong below 49,480.5; above 52,219.9 the diagonal is wrong",
+      "wave": "(iv) of v running; (v) = (5) next",
       "deg": "small",
       "levels": [
        {
@@ -3798,22 +3753,6 @@
        {
         "r": "(5) max 52,219.9: diagonal wrong above",
         "p": 52219.9
-       },
-       {
-        "r": "(v) of v high so far 51,714.2",
-        "p": 51714.2
-       },
-       {
-        "r": "(iii) of v top 51,200.3",
-        "p": 51200.3
-       },
-       {
-        "r": "(iv) of v low 50,648.0: 15m close under = (5) topped",
-        "p": 50648.0
-       },
-       {
-        "r": "iii of c top 50,014.0: support",
-        "p": 50014.0
        },
        {
         "r": "iv of c low 49,480.5: v wrong below",
@@ -3822,7 +3761,7 @@
       ]
      },
      "1m": {
-      "wave": "c of (5): i 49,229.9, ii 48,164.6, iii 50,014.0 done ((i) 48,477.7, (ii) 48,180.0, (iii) 49,062.7, (iv) 48,661.3, (v) 50,014.0), iv 49,480.5 done. v of c = (5) running: (i) 50,081.6, (ii) 49,916.6, (iii) 51,200.3, (iv) 50,648.0, (v) 51,714.2 so far. Target 51,075.5-51,993.2, max 52,219.9. A 15m close under 50,648.0 says (5) topped; v wrong below 49,480.5; above 52,219.9 the diagonal is wrong",
+      "wave": "(iv) of v running; (v) = (5) next",
       "deg": "small",
       "levels": [
        {
@@ -3836,22 +3775,6 @@
        {
         "r": "(5) max 52,219.9: diagonal wrong above",
         "p": 52219.9
-       },
-       {
-        "r": "(v) of v high so far 51,714.2",
-        "p": 51714.2
-       },
-       {
-        "r": "(iii) of v top 51,200.3",
-        "p": 51200.3
-       },
-       {
-        "r": "(iv) of v low 50,648.0: 15m close under = (5) topped",
-        "p": 50648.0
-       },
-       {
-        "r": "iii of c top 50,014.0: support",
-        "p": 50014.0
        },
        {
         "r": "iv of c low 49,480.5: v wrong below",
@@ -3860,7 +3783,7 @@
       ]
      },
      "15m": {
-      "wave": "c of (5): i 49,229.9, ii 48,164.6, iii 50,014.0 done ((i) 48,477.7, (ii) 48,180.0, (iii) 49,062.7, (iv) 48,661.3, (v) 50,014.0), iv 49,480.5 done. v of c = (5) running: (i) 50,081.6, (ii) 49,916.6, (iii) 51,200.3, (iv) 50,648.0, (v) 51,714.2 so far. Target 51,075.5-51,993.2, max 52,219.9. A 15m close under 50,648.0 says (5) topped; v wrong below 49,480.5; above 52,219.9 the diagonal is wrong",
+      "wave": "(iv) of v running; (v) = (5) next",
       "deg": "small",
       "levels": [
        {
@@ -3874,22 +3797,6 @@
        {
         "r": "(5) max 52,219.9: diagonal wrong above",
         "p": 52219.9
-       },
-       {
-        "r": "(v) of v high so far 51,714.2",
-        "p": 51714.2
-       },
-       {
-        "r": "(iii) of v top 51,200.3",
-        "p": 51200.3
-       },
-       {
-        "r": "(iv) of v low 50,648.0: 15m close under = (5) topped",
-        "p": 50648.0
-       },
-       {
-        "r": "iii of c top 50,014.0: support",
-        "p": 50014.0
        },
        {
         "r": "iv of c low 49,480.5: v wrong below",
@@ -3900,22 +3807,22 @@
     }
    },
    "scalp": {
-    "asof": "2026-12-31T09:20Z",
+    "asof": "2026-12-31T10:20Z",
     "levels": [
      {
       "p": 51714.2,
       "kind": "liq",
-      "label": "(v) of v high so far 51,714.2: buy stops above"
+      "label": "(iii) of v high 51,714.2: buy stops above"
      },
      {
       "p": 50648.0,
       "kind": "liq",
-      "label": "(iv) of v low 50,648.0: tagged 02:03 UTC and held; close under = top in"
+      "label": "Pullback low so far 50,648.0 (inside (iv) of v)"
      },
      {
       "p": 51200.3,
       "kind": "liq",
-      "label": "(iii) of v top 51,200.3: swept 01:00 UTC, now support"
+      "label": "Old spike high 51,200.3: pivot"
      },
      {
       "p": 50014.0,
@@ -3982,7 +3889,7 @@
     "plan": [
      [
       "Status",
-      "Price 50,838.1 at 09:20 UTC Dec 31. v of c = (5) in (v) of v, high 51,714.2, inside the (5) zone 51,075.5-51,993.2. Range 51,221.5-50,835.0 this hour, under 51,714.2 and above 50,648.0; no 15m close under 50,648.0, so the top is still unconfirmed. Support 50,648.0, 50,014.0, 49,480.5; max 52,219.9."
+      "Price 50,857.7 at 10:20 UTC Dec 31. v of c = (5) in (v) of v, high 51,714.2, inside the (5) zone 51,075.5-51,993.2. Range 51,111.9-50,657.2 since 09:20 UTC; the dip held 50,648.0 by 9.2 and bounced, no 15m close under it, so the top is still unconfirmed. Resistance 51,200.3; support 50,648.0, 50,014.0, 49,480.5; max 52,219.9."
      ],
      [
       "15m count",
@@ -4324,7 +4231,7 @@
   "ETHUSDT": {
    "name": "ETH",
    "dp": 2,
-   "headline": "ETH: (5) zigzag, c of (5) in its last wave. iii of c 1,598.00 (22:11 UTC), iv of c 1,579.00. v of c = (5) running: (iii) of v 1,633.68, (iv) of v 1,618.41, (v) of v 1,659.63 so far (01:24 UTC), just under the (5) zone 1,661.70-1,700.17. Max 1,700.17. A 15m close under 1,618.41 says the top is in.",
+   "headline": "ETH: (5) zigzag, c of (5) in its last wave v. v of c: (i) 1,602.41, (ii) 1,595.45, (iii) 1,659.63 (01:15 UTC). (iv) of v is the pullback now (low so far 1,627.40, right at its 50% max 1,627.54; 23.6% 1,644.48, 38.2% 1,635.11). (iv) wrong below (i) 1,602.41. Then (v) = (5) to 1,661.70–1,700.17 (max 1,700.17).",
    "bias": "(5) topping, primary 75 / diagonal fails above 1,700.17, B stretches (red) 25. The spike past the old (v) of iii target means the 1,598.00 top was iii of c and the shallow dip was iv of c, so this is v of c = (5). No new longs up here. Swing short only after a top rejection: a 15m close under 1,618.41, then 1,579.00; the next-degree C confirms under 1,520.42.",
    "keys": [
     {
@@ -4734,23 +4641,9 @@
      "pos": "below"
     },
     {
-     "t": 1798677360000,
-     "p": 1633.68,
-     "label": "(iii) of v",
-     "deg": "small",
-     "pos": "above"
-    },
-    {
-     "t": 1798678080000,
-     "p": 1618.41,
-     "label": "(iv) of v",
-     "deg": "small",
-     "pos": "below"
-    },
-    {
      "t": 1798680240000,
      "p": 1659.63,
-     "label": "(v) of v = (5)? 1,659.63 so far",
+     "label": "(iii) of v",
      "deg": "small",
      "pos": "above"
     }
@@ -5145,15 +5038,9 @@
      "deg": "mid"
     },
     {
-     "p": 1680.0,
-     "kind": "fib",
-     "label": "(v) of v target 1,680.00 (15m)",
-     "deg": "small"
-    },
-    {
-     "p": 1618.41,
-     "kind": "sup",
-     "label": "(iv) of v low 1,618.41 (15m): close under = top in",
+     "p": 1602.41,
+     "kind": "inv",
+     "label": "(iv) of v wrong below (i) of v 1,602.41 (impulse: 4 can't overlap 1)",
      "major": false,
      "deg": "small"
     },
@@ -5314,19 +5201,9 @@
      "label": "(ii) of v done"
     },
     {
-     "t": 1798677360000,
-     "p": 1633.68,
-     "label": "(iii) of v done"
-    },
-    {
-     "t": 1798678080000,
-     "p": 1618.41,
-     "label": "(iv) of v done"
-    },
-    {
      "t": 1798682400000,
      "p": 1680.0,
-     "label": "(v) of v = (5): 1,659.63 so far, target 1,661.70-1,700.17 (max 1,700.17)"
+     "label": "(v) of v = (5)"
     },
     {
      "t": 1798711200000,
@@ -5371,8 +5248,8 @@
     ],
     [
      "(5)",
-     "Running: a done, b done, c: i, ii, iii, iv done; v running ((v) of v now, 1,659.63 so far)",
-     "Zigzag a-b-c. c of (5): i 1,597.73, ii 1,548.88, iii 1,598.00, iv 1,579.00, v running: (i) 1,602.41, (ii) 1,595.45, (iii) 1,633.68, (iv) 1,618.41, (v) now. Target 1,661.70-1,700.17 (max 1,700.17). Top shows on a 15m close under 1,618.41."
+     "Running: c of (5), v: (iii) done, (iv) now",
+     "Ending diagonal (5) zigzag a-b-c. c of (5): i 1,597.73, ii 1,548.88, iii 1,598.00, iv 1,579.00, v running: (i) 1,602.41, (ii) 1,595.45, (iii) 1,659.63, (iv) pullback now (usual max 50% 1,627.54; wrong below 1,602.41), (v) = (5) to 1,661.70–1,700.17 (max 1,700.17)."
     ]
    ],
    "paths": [
@@ -6173,23 +6050,9 @@
       "pos": "below"
      },
      {
-      "t": 1798677360000,
-      "p": 1633.68,
-      "label": "(iii) of v",
-      "deg": "small",
-      "pos": "above"
-     },
-     {
-      "t": 1798678080000,
-      "p": 1618.41,
-      "label": "(iv) of v",
-      "deg": "small",
-      "pos": "below"
-     },
-     {
       "t": 1798680240000,
       "p": 1659.63,
-      "label": "(v) of v = (5)? 1,659.63 so far",
+      "label": "(iii) of v",
       "deg": "small",
       "pos": "above"
      }
@@ -6296,19 +6159,9 @@
       "label": "(ii) of v done"
      },
      {
-      "t": 1798677360000,
-      "p": 1633.68,
-      "label": "(iii) of v done"
-     },
-     {
-      "t": 1798678080000,
-      "p": 1618.41,
-      "label": "(iv) of v done"
-     },
-     {
       "t": 1798682400000,
       "p": 1680.0,
-      "label": "(v) of v = (5): 1,659.63 so far, target 1,661.70-1,700.17 (max 1,700.17)"
+      "label": "(v) of v = (5)"
      },
      {
       "t": 1798711200000,
@@ -6970,13 +6823,18 @@
    "sc": {
     "proj": [
      {
-      "k": 1.0,
+      "k": 0.12,
+      "p": 1631.33,
+      "label": "(iv)",
+      "pos": "below",
+      "deg": "small"
+     },
+     {
+      "k": 0.45,
       "p": 1680.0,
-      "label": "(v) of v = (5): 1,659.63 so far, target 1,661.70-1,700.17 (max 1,700.17)",
+      "label": "(v) = (5)",
       "pos": "above",
-      "deg": "small",
-      "also": "big",
-      "blabel": "C top = (5)"
+      "deg": "small"
      },
      {
       "k": 2.2,
@@ -7024,7 +6882,7 @@
      }
     ],
     "fib": {
-     "wave": "(5)",
+     "wave": "(iv) of v running; (v) = (5) next",
      "deg": "mid",
      "levels": [
       {
@@ -7040,10 +6898,6 @@
        "p": 1700.17
       },
       {
-       "r": "(iv) of v 1,618.41: 15m close under = (5) topped",
-       "p": 1618.41
-      },
-      {
        "r": "iv of c 1,579.00: v wrong below",
        "p": 1579.0
       },
@@ -7055,7 +6909,7 @@
     },
     "fib_tf": {
      "5m": {
-      "wave": "c of (5): i 1,597.73, ii 1,548.88, iii 1,598.00 done ((i) 1,564.82, (ii) 1,550.39, (iii) 1,576.28, (iv) 1,564.74, (v) 1,598.00), iv 1,579.00 done. v of c = (5) running: (i) 1,602.41, (ii) 1,595.45, (iii) 1,633.68, (iv) 1,618.41, (v) 1,659.63 so far. Target 1,661.70-1,700.17, max 1,700.17. A 15m close under 1,618.41 says (5) topped; v wrong below 1,579.00; above 1,700.17 the diagonal is wrong",
+      "wave": "(iv) of v running; (v) = (5) next",
       "deg": "small",
       "levels": [
        {
@@ -7069,22 +6923,6 @@
        {
         "r": "(5) max 1,700.17: diagonal wrong above",
         "p": 1700.17
-       },
-       {
-        "r": "(v) of v high so far 1,659.63",
-        "p": 1659.63
-       },
-       {
-        "r": "(iii) of v top 1,633.68",
-        "p": 1633.68
-       },
-       {
-        "r": "(iv) of v low 1,618.41: 15m close under = (5) topped",
-        "p": 1618.41
-       },
-       {
-        "r": "iii of c top 1,598.00: support",
-        "p": 1598.0
        },
        {
         "r": "iv of c low 1,579.00: v wrong below",
@@ -7093,7 +6931,7 @@
       ]
      },
      "1m": {
-      "wave": "c of (5): i 1,597.73, ii 1,548.88, iii 1,598.00 done ((i) 1,564.82, (ii) 1,550.39, (iii) 1,576.28, (iv) 1,564.74, (v) 1,598.00), iv 1,579.00 done. v of c = (5) running: (i) 1,602.41, (ii) 1,595.45, (iii) 1,633.68, (iv) 1,618.41, (v) 1,659.63 so far. Target 1,661.70-1,700.17, max 1,700.17. A 15m close under 1,618.41 says (5) topped; v wrong below 1,579.00; above 1,700.17 the diagonal is wrong",
+      "wave": "(iv) of v running; (v) = (5) next",
       "deg": "small",
       "levels": [
        {
@@ -7107,22 +6945,6 @@
        {
         "r": "(5) max 1,700.17: diagonal wrong above",
         "p": 1700.17
-       },
-       {
-        "r": "(v) of v high so far 1,659.63",
-        "p": 1659.63
-       },
-       {
-        "r": "(iii) of v top 1,633.68",
-        "p": 1633.68
-       },
-       {
-        "r": "(iv) of v low 1,618.41: 15m close under = (5) topped",
-        "p": 1618.41
-       },
-       {
-        "r": "iii of c top 1,598.00: support",
-        "p": 1598.0
        },
        {
         "r": "iv of c low 1,579.00: v wrong below",
@@ -7131,7 +6953,7 @@
       ]
      },
      "15m": {
-      "wave": "c of (5): i 1,597.73, ii 1,548.88, iii 1,598.00 done ((i) 1,564.82, (ii) 1,550.39, (iii) 1,576.28, (iv) 1,564.74, (v) 1,598.00), iv 1,579.00 done. v of c = (5) running: (i) 1,602.41, (ii) 1,595.45, (iii) 1,633.68, (iv) 1,618.41, (v) 1,659.63 so far. Target 1,661.70-1,700.17, max 1,700.17. A 15m close under 1,618.41 says (5) topped; v wrong below 1,579.00; above 1,700.17 the diagonal is wrong",
+      "wave": "(iv) of v running; (v) = (5) next",
       "deg": "small",
       "levels": [
        {
@@ -7145,22 +6967,6 @@
        {
         "r": "(5) max 1,700.17: diagonal wrong above",
         "p": 1700.17
-       },
-       {
-        "r": "(v) of v high so far 1,659.63",
-        "p": 1659.63
-       },
-       {
-        "r": "(iii) of v top 1,633.68",
-        "p": 1633.68
-       },
-       {
-        "r": "(iv) of v low 1,618.41: 15m close under = (5) topped",
-        "p": 1618.41
-       },
-       {
-        "r": "iii of c top 1,598.00: support",
-        "p": 1598.0
        },
        {
         "r": "iv of c low 1,579.00: v wrong below",
@@ -7437,22 +7243,22 @@
     ]
    ],
    "scalp": {
-    "asof": "2026-12-31T09:20Z",
+    "asof": "2026-12-31T10:20Z",
     "levels": [
      {
       "p": 1659.63,
       "kind": "liq",
-      "label": "(v) of v high so far 1,659.63: buy stops above"
+      "label": "(iii) of v high 1,659.63: buy stops above"
      },
      {
       "p": 1618.41,
       "kind": "liq",
-      "label": "(iv) of v low 1,618.41: sell stops under; close under = top in"
+      "label": "Pullback low so far 1,627.40 (inside (iv) of v)"
      },
      {
       "p": 1633.68,
       "kind": "liq",
-      "label": "(iii) of v top 1,633.68: support, dipped under at 09:19 UTC (no 15m close yet)"
+      "label": "Old spike high 1,633.68: pivot"
      },
      {
       "p": 1598.0,
@@ -7518,6 +7324,11 @@
       "p": 1520.42,
       "kind": "liq",
       "label": "(4) low 1,520.42: (5) dies below"
+     },
+     {
+      "p": 1627.4,
+      "kind": "liq",
+      "label": "09:31 UTC low 1,627.40: sell stops under"
      }
     ],
     "zones": [
@@ -7537,7 +7348,7 @@
     "plan": [
      [
       "Status",
-      "Price 1,630.11 at 09:20 UTC Dec 31. v of c = (5) in (v) of v, high 1,659.63 (01:24 UTC), just under the (5) zone 1,661.70-1,700.17. Range 1,643.10-1,627.95 this hour (dipped under 1,633.68 at 09:19 UTC, no 15m close yet), above 1,618.41. Support 1,618.41, 1,598.00, 1,579.00; max 1,700.17."
+      "Price 1,633.44 at 10:20 UTC Dec 31. v of c = (5) in (v) of v, high 1,659.63 (01:24 UTC), just under the (5) zone 1,661.70-1,700.17. Range 1,640.52-1,627.40 since 09:20 UTC, above 1,618.41; no 15m close under it, so the top is still unconfirmed. Pivot 1,633.68; support 1,618.41, 1,598.00, 1,579.00; max 1,700.17."
      ],
      [
       "15m count",
@@ -7905,7 +7716,7 @@
     ]
    ],
    "scalp": {
-    "asof": "2026-12-31T09:20Z",
+    "asof": "2026-12-31T10:20Z",
     "levels": [],
     "zones": [
      {
@@ -7918,7 +7729,7 @@
     "plan": [
      [
       "Status",
-      "Price 60.849 at 09:20 UTC Dec 31. Range 61.053-60.400 since 08:00 UTC. Count unchanged; 57.884 untouched."
+      "Price 60.682 at 10:20 UTC Dec 31. Range 61.053-60.272 since 08:00 UTC. Count unchanged; 57.884 untouched."
      ],
      [
       "Short (sweep of 63.23)",
@@ -8708,7 +8519,7 @@
     ]
    ],
    "scalp": {
-    "asof": "2026-12-31T09:20Z",
+    "asof": "2026-12-31T10:20Z",
     "levels": [],
     "zones": [
      {
@@ -8721,7 +8532,7 @@
     "plan": [
      [
       "Status",
-      "Price 0.7640 at 09:20 UTC Dec 31. Range 0.7673-0.7581 since 08:00 UTC. Count unchanged; 0.7528 untouched."
+      "Price 0.7585 at 10:20 UTC Dec 31. Range 0.7673-0.7563 since 08:00 UTC. Count unchanged; 0.7528 untouched."
      ],
      [
       "Short (sweep of 0.8341)",

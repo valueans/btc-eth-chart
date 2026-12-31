@@ -316,14 +316,33 @@ function drawOverlay(W,H){
     if(best&&(up?bs>0:bs<0)){const tEnd=LT+80*grid.step,x1=X(A0.t),y1=Y(A0.p),x2=X(tEnd),y2=Y(A0.p+bs*(tEnd-A0.t)),yNow=A0.p+bs*(LT-A0.t);
      if(x1!==null&&y1!==null&&x2!==null&&y2!==null){c.save();c.strokeStyle=YEL;c.lineWidth=1.6;c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();c.restore();
       const xn=X(LT),yn=Y(yNow);if(xn!==null&&yn!==null&&yn>10&&yn<ph-10)tag('Trend line '+fmt(yNow,dp),Math.min(pw-70,xn+60),yn+(up?14:-14),YEL,'11px Inter,sans-serif')}}
-    // pullback Fibs (23.6 / 38.2 / 50% max) of the swing from the last pivot of this timeframe's degree to the extreme since
-    const TD={'1W':'big','1D':'big','4H':'mid','1H':'mid','15m':'small','5m':'small','1m':'small'},ord=['small','mid','big'];let S=null;
-    for(let i=ord.indexOf(TD[st.tf]||'mid');i<3&&!S;i++)for(let j=pv.length-1;j>=0;j--)if(pv[j].w.deg===ord[i]){S=pv[j];break}
-    if(S){const after=b.filter(k=>k.t>=S.t);const u=lpx>=S.p;let E=null,Et=S.t;for(const k of after){const v=u?k.h:k.l;if(E===null||(u?v>E:v<E)){E=v;Et=k.t}}
-     if(E!==null&&Math.abs(E-S.p)>0&&Et>S.t&&st.layers.fib!==false){const xa=X(floorT(Et)),xb=pw,R=[[0.236,'23.6%'],[0.382,'38.2%'],[0.5,'50.0% max']];
-      if(xa!==null){const ys=R.map(([r])=>Y(E-(E-S.p)*r));if(ys.every(v=>v!==null)){c.save();c.fillStyle=rgba(ORG,.10);c.fillRect(xa,Math.min(ys[0],ys[2]),xb-xa,Math.abs(ys[2]-ys[0]));
-       R.forEach(([r,n],i)=>{const y=ys[i];if(y<0||y>ph)return;c.strokeStyle=ORG;c.lineWidth=i===2?1.6:1;c.beginPath();c.moveTo(xa,y);c.lineTo(xb,y);c.stroke();
-        {const t0=`${n} (${fmt(E-(E-S.p)*r,dp)})`;c.font=(i===2?'600 ':'')+'11px Inter,sans-serif';const tw=c.measureText(t0).width+8,lx=Math.min(pw-tw-4,xa+6);c.fillStyle=rgba(col.bg,.9);c.fillRect(lx-4,y-15,tw,14);c.fillStyle=ORG;c.textAlign='left';c.fillText(t0,lx,y-8);boxes.push({x1:lx-4,x2:lx-4+tw,y1:y-15,y2:y-1})}});c.restore()}}}}
+    // MCO-style Fib boxes from the pivots of this timeframe's degree:
+    //  - last pivot ends an impulse leg (1,3,5,i,iii,v,a,c,A,C) and price is retracing -> correction box 23.6/38.2/50% (50% = usual max) of that leg,
+    //    plus the next leg's targets (61.8-161.8% of that leg) from the correction's extreme so far
+    //  - last pivot ends a correction (2,4,ii,iv,b,B,X) -> pullback box of the running leg, plus its targets (100-161.8% of the previous impulse leg)
+    const TD={'1W':'big','1D':'big','4H':'mid','1H':'mid','15m':'small','5m':'small','1m':'small'},ord=['small','mid','big'];let P=[];
+    for(let i=ord.indexOf(TD[st.tf]||'mid');i<3&&P.length<2;i++)P=pv.filter(x=>x.w.deg===ord[i]);
+    const core=x=>{const m=String(x.w.label).match(/^\(?([ivx]+|\d+|[a-eA-EWXYZ])\)?(?=[\s=?]|$)/);return m?m[1]:''};
+    const isImp=k=>/^(i|iii|v|1|3|5|a|c|A|C|W|Y)$/.test(k),isCor=k=>/^(ii|iv|2|4|b|B|X|d|e)$/.test(k);
+    const PU=ORG,TGT='rgb(110,150,255)',mxl=(a.fibs&&a.fibs.levels||[]).filter(f=>/max/i.test(f.r));
+    const box=(lv,colr,xa,boldIdx)=>{const ys=lv.map(l=>Y(l.p));if(xa===null||ys.some(v=>v===null))return;const t=Math.min(...ys),bt=Math.max(...ys);
+     c.save();c.fillStyle=rgba(colr,.10);c.fillRect(xa,t,pw-xa,Math.max(2,bt-t));
+     lv.forEach((l,i)=>{const y=ys[i];if(y<0||y>ph)return;c.strokeStyle=colr;c.lineWidth=i===boldIdx?1.6:1;c.beginPath();c.moveTo(xa,y);c.lineTo(pw,y);c.stroke();
+      const t0=`${l.n} (${fmt(l.p,dp)})`;c.font=(i===boldIdx?'600 ':'')+'11px Inter,sans-serif';const tw=c.measureText(t0).width+8,lx=Math.min(pw-tw-4,xa+6);
+      c.fillStyle=rgba(col.bg,.9);c.fillRect(lx-4,y-15,tw,14);c.fillStyle=colr;c.textAlign='left';c.fillText(t0,lx,y-8);boxes.push({x1:lx-4,x2:lx-4+tw,y1:y-15,y2:y-1})});c.restore()};
+    if(P.length>=2&&st.layers.fib!==false){const S1=P[P.length-1],S0=P[P.length-2],Sm=P.length>=3?P[P.length-3]:null,k1=core(S1),upLeg=S1.p>S0.p;
+     const after=b.filter(k=>k.t>S1.t),xa0=X(floorT(S1.t));
+     const corr=isImp(k1)||(!isCor(k1)&&(upLeg?lpx<S1.p:lpx>S1.p));
+     const capT=(l,dir)=>{const m=mxl.find(f=>dir?f.p>lpx:f.p<lpx);return !m||(dir?l.p<=m.p+1e-9:l.p>=m.p-1e-9)};
+     if(corr){const L=S1.p-S0.p;let E=null;for(const k of after){const v=upLeg?k.l:k.h;if(E===null||(upLeg?v<E:v>E))E=v}
+      box([[0.236,'23.6%'],[0.382,'38.2%'],[0.5,'50.0% max']].map(([r,n])=>({p:S1.p-L*r,n})),PU,xa0,2);
+      if(E!==null){const dir=upLeg,tg=[[0.618,'61.8%'],[1,'100%'],[1.236,'123.6%'],[1.382,'138.2%'],[1.618,'161.8%']].map(([r,n])=>({p:E+L*r,n:n+' next leg'})).filter(l=>capT(l,dir));
+       if(tg.length)box(tg,TGT,X(LT),-1)}}
+     else{
+      const u=lpx>=S1.p;let Ex=null;for(const k of after){const v=u?k.h:k.l;if(Ex===null||(u?v>Ex:v<Ex))Ex=v}
+      if(Ex!==null&&Math.abs(Ex-S1.p)>0)box([[0.236,'23.6%'],[0.382,'38.2%'],[0.5,'50.0% max']].map(([r,n])=>({p:Ex-(Ex-S1.p)*r,n})),PU,X(LT),2);
+      if(Sm){const L=S0.p-Sm.p,tg=[[1,'100%'],[1.236,'123.6%'],[1.382,'138.2%'],[1.618,'161.8%']].map(([r,n])=>({p:S1.p+L*r,n})).filter(l=>(u?l.p>(Ex??lpx):l.p<(Ex??lpx))&&capT(l,u));
+       if(tg.length)box(tg,TGT,X(LT),-1)}}}
    }}
   // MCO style: yellow max zone of the running wave, from its last target level to the farthest it can go
   {const fb=a.fibs,lpx=b[b.length-1].c,LT=floorT(b[b.length-1].t),YZ='rgb(227,179,65)';
@@ -364,7 +383,7 @@ function drawOverlay(W,H){
    const blk=(u,o)=>u?{x1:xl-lw3/2,x2:xl+lw3/2,y1:y-12-o-24,y2:y-4-o,u,o}:{x1:xl-lw3/2,x2:xl+lw3/2,y1:y+4+o,y2:y+12+o+24,u,o};
    const pc2=[blk(up,0),blk(!up,0),blk(up,30),blk(!up,30),blk(up,60)];const bq=pc2.find(r=>!hit(r))||pc2[0];
    const ty=bq.u?y-12-bq.o:y+12+bq.o;const draw=(txt,yy,f)=>{c.font=f;const tw=c.measureText(txt).width+8;c.fillStyle=rgba(col.bg,.88);c.fillRect(xl-tw/2,yy-8,tw,16);c.fillStyle=qc;c.textAlign='center';c.fillText(txt,xl,yy)};
-   draw(q.label,ty,'600 13px "Space Grotesk",Inter,sans-serif');draw(t2,bq.u?ty-16:ty+16,'11px Inter,sans-serif');boxes.push(bq)}
+   draw(q.label,ty,'600 13px "Space Grotesk",Inter,sans-serif');boxes.push(bq)}
   // running wave: Fib levels where price can turn, coloured by degree
   const fb=a.fibs,fbb=bars(st.sym,st.tf),fLT=fbb.length?floorT(fbb[fbb.length-1].t):null;if(fb&&st.layers.waves&&st.layers.fib!==false&&fLT){const x0=Math.max(0,X(fLT)??0),fc=DC(fb.deg||'mid');
    c.save();c.lineWidth=1;c.strokeStyle=rgba(fc,.75);
