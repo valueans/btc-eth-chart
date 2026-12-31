@@ -329,10 +329,11 @@ function drawOverlay(W,H){
     const PU=ORG,TGT='rgb(110,150,255)',mxl=(a.fibs&&a.fibs.levels||[]).filter(f=>/max/i.test(f.r));
     const box=(lv,colr,xa,boldIdx)=>{const ys=lv.map(l=>{const v=Y(l.p);return v===null?(l.p>lpx?-99:ph+99):v});if(xa===null)return;const t=Math.max(0,Math.min(...ys)),bt=Math.min(ph,Math.max(...ys));
      c.save();c.fillStyle=rgba(colr,.10);c.fillRect(xa,t,pw-xa,Math.max(2,bt-t));
-     const off=lv.filter((l,i)=>ys[i]<14||ys[i]>ph-4);if(off.length){c.font='600 11px Inter,sans-serif';c.textAlign='left';off.forEach((l,j)=>{const up=Y(l.p)<14,t0=`${up?'↑':'↓'} ${l.n} (${fmt(l.p,dp)})`,tw=c.measureText(t0).width+8,lx=Math.min(pw-tw-4,xa+6),yy=up?18+j*15:ph-8-(off.length-1-j)*15;
-      c.fillStyle=rgba(col.bg,.9);c.fillRect(lx-4,yy-11,tw,14);c.fillStyle=colr;c.fillText(t0,lx,yy);boxes.push({x1:lx-4,x2:lx-4+tw,y1:yy-11,y2:yy+3})})}
+     const RA=colr!==PU,off=lv.filter((l,i)=>ys[i]<14||ys[i]>ph-4);if(off.length){c.font='600 11px Inter,sans-serif';c.textAlign='left';const up=ys[lv.indexOf(off[0])]<14;
+      const t0=(up?'↑ ':'↓ ')+off.map(l=>`${l.n} ${fmt(l.p,dp)}`).join(' · '),tw=c.measureText(t0).width+8,lx=RA?Math.min(pw-tw-4,xa+Math.max(6,(pw-xa)*0.3)):Math.min(pw-tw-4,xa+6),yy=up?16:ph-8;
+      c.fillStyle=rgba(col.bg,.92);c.fillRect(lx-4,yy-11,tw,14);c.fillStyle=colr;c.fillText(t0,lx,yy);boxes.push({x1:lx-4,x2:lx-4+tw,y1:yy-11,y2:yy+3})}
      lv.forEach((l,i)=>{const y=ys[i];if(y<14||y>ph-4)return;c.strokeStyle=colr;c.lineWidth=i===boldIdx?1.6:1;c.beginPath();c.moveTo(xa,y);c.lineTo(pw,y);c.stroke();
-      const t0=`${l.n} (${fmt(l.p,dp)})`;c.font=(i===boldIdx?'600 ':'')+'11px Inter,sans-serif';const tw=c.measureText(t0).width+8,lx=Math.min(pw-tw-4,xa+6);
+      const t0=`${l.n} (${fmt(l.p,dp)})`;c.font=(i===boldIdx||RA?'600 ':'')+'11px Inter,sans-serif';const tw=c.measureText(t0).width+8,lx=RA?Math.min(pw-tw-4,xa+Math.max(6,(pw-xa)*0.3)):Math.min(pw-tw-4,xa+6);
       c.fillStyle=rgba(col.bg,.9);c.fillRect(lx-4,y-15,tw,14);c.fillStyle=colr;c.textAlign='left';c.fillText(t0,lx,y-8);boxes.push({x1:lx-4,x2:lx-4+tw,y1:y-15,y2:y-1})});c.restore()};
     if(P.length>=2&&st.layers.fib!==false){const S1=P[P.length-1],S0=P[P.length-2],Sm=P.length>=3?P[P.length-3]:null,k1=core(S1),upLeg=S1.p>S0.p;
      const after=b.filter(k=>k.t>S1.t),xa0=X(floorT(S1.t));
