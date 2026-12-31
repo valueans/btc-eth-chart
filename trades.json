@@ -20,19 +20,19 @@
   "The stop moves only when the map publishes a move, and the move is logged. A pending setup is cancelled when the map replaces it, when its cancel rule prints, or when it expires.",
   "One position per setup. Several setups on one coin can be open at once, each with its own 100 USDT risk."
  ],
- "asof": "2026-12-30T22:25Z",
+ "asof": "2026-12-31T03:00Z",
  "marks": {
   "BTCUSDT": {
-   "p": 49695.2,
-   "t": "2026-12-30T22:25Z"
+   "p": 51001.4,
+   "t": "2026-12-31T03:00Z"
   },
   "ETHUSDT": {
-   "p": 1586.32,
-   "t": "2026-12-30T22:25Z"
+   "p": 1648.8,
+   "t": "2026-12-31T03:00Z"
   },
   "XRPUSDT": {
-   "p": 0.7547,
-   "t": "2026-12-30T22:25Z"
+   "p": 0.77,
+   "t": "2026-12-31T03:00Z"
   }
  },
  "trades": [
@@ -710,8 +710,8 @@
    },
    "expires": "2026-12-26T12:00Z",
    "id": "T15",
-   "status": "open",
-   "checked": "2026-12-30T22:15Z",
+   "status": "closed",
+   "checked": "2026-12-31T00:45Z",
    "touched_t": "2026-12-25T22:30Z",
    "entry": 1589.25,
    "entry_t": "2026-12-25T22:30Z",
@@ -723,13 +723,20 @@
      "p": 1562,
      "frac": 0.333333,
      "why": "TP1"
+    },
+    {
+     "t": "2026-12-31T00:45Z",
+     "p": 1628,
+     "frac": 0.666667,
+     "why": "stop"
     }
    ],
    "hit": [
     true,
     false,
     false
-   ]
+   ],
+   "exit_t": "2026-12-31T00:45Z"
   },
   {
    "coin": "BTCUSDT",
@@ -864,7 +871,7 @@
    },
    "id": "T18",
    "status": "open",
-   "checked": "2026-12-30T22:15Z",
+   "checked": "2026-12-31T03:00Z",
    "touched_t": "2026-12-28T06:45Z",
    "entry": 48240.0,
    "entry_t": "2026-12-28T06:45Z",
@@ -876,11 +883,17 @@
      "p": 49584,
      "frac": 0.333333,
      "why": "TP1"
+    },
+    {
+     "t": "2026-12-31T00:30Z",
+     "p": 50666,
+     "frac": 0.333333,
+     "why": "TP2"
     }
    ],
    "hit": [
     true,
-    false,
+    true,
     false
    ]
   },
@@ -1929,8 +1942,8 @@
    },
    "expires": null,
    "id": "T38",
-   "status": "open",
-   "checked": "2026-12-30T22:15Z",
+   "status": "closed",
+   "checked": "2026-12-31T00:45Z",
    "touched_t": "2026-12-28T07:15Z",
    "entry": 47965.0,
    "entry_t": "2026-12-28T07:15Z",
@@ -1942,12 +1955,19 @@
      "p": 49434.9,
      "frac": 0.5,
      "why": "TP1"
+    },
+    {
+     "t": "2026-12-31T00:45Z",
+     "p": 51075.5,
+     "frac": 0.5,
+     "why": "TP2"
     }
    ],
    "hit": [
     true,
-    false
-   ]
+    true
+   ],
+   "exit_t": "2026-12-31T00:45Z"
   },
   {
    "coin": "ETHUSDT",
@@ -1984,7 +2004,7 @@
    "expires": null,
    "id": "T39",
    "status": "open",
-   "checked": "2026-12-30T22:15Z",
+   "checked": "2026-12-31T03:00Z",
    "touched_t": "2026-12-28T06:45Z",
    "entry": 1548.83,
    "entry_t": "2026-12-28T07:00Z",
@@ -2037,8 +2057,8 @@
    },
    "expires": "2026-12-29T14:00Z",
    "id": "T40",
-   "status": "open",
-   "checked": "2026-12-30T22:15Z",
+   "status": "closed",
+   "checked": "2026-12-31T00:30Z",
    "touched_t": "2026-12-28T14:45Z",
    "entry": 48530.1,
    "entry_t": "2026-12-28T14:45Z",
@@ -2050,12 +2070,19 @@
      "p": 48945,
      "frac": 0.5,
      "why": "TP1"
+    },
+    {
+     "t": "2026-12-31T00:30Z",
+     "p": 50666.5,
+     "frac": 0.5,
+     "why": "TP2"
     }
    ],
    "hit": [
     true,
-    false
-   ]
+    true
+   ],
+   "exit_t": "2026-12-31T00:30Z"
   },
   {
    "coin": "ETHUSDT",
