@@ -324,10 +324,14 @@ function drawOverlay(W,H){
     for(let i=ord.indexOf(TD[st.tf]||'mid');i<3&&P.length<2;i++)P=pv.filter(x=>x.w.deg===ord[i]);
     const core=x=>{const m=String(x.w.label).match(/^\(?([ivx]+|\d+|[a-eA-EWXYZ])\)?(?=[\s=?]|$)/);return m?m[1]:''};
     const isImp=k=>/^(i|iii|v|1|3|5|a|c|A|C|W|Y)$/.test(k),isCor=k=>/^(ii|iv|2|4|b|B|X|d|e)$/.test(k);
+    const NX={'1':'2','2':'3','3':'4','4':'5','i':'ii','ii':'iii','iii':'iv','iv':'v','a':'b','b':'c','A':'B','B':'C','W':'X','X':'Y'};
+    const wn=(x,step)=>{const k=core(x);let n=k;for(let q=0;q<step;q++)n=NX[n]||'';if(!n)return '';const par=/^\(/.test(String(x.w.label));return (par?'('+n+')':n)+' '};
     const PU=ORG,TGT='rgb(110,150,255)',mxl=(a.fibs&&a.fibs.levels||[]).filter(f=>/max/i.test(f.r));
-    const box=(lv,colr,xa,boldIdx)=>{const ys=lv.map(l=>Y(l.p));if(xa===null||ys.some(v=>v===null))return;const t=Math.min(...ys),bt=Math.max(...ys);
+    const box=(lv,colr,xa,boldIdx)=>{const ys=lv.map(l=>{const v=Y(l.p);return v===null?(l.p>lpx?-99:ph+99):v});if(xa===null)return;const t=Math.max(0,Math.min(...ys)),bt=Math.min(ph,Math.max(...ys));
      c.save();c.fillStyle=rgba(colr,.10);c.fillRect(xa,t,pw-xa,Math.max(2,bt-t));
-     lv.forEach((l,i)=>{const y=ys[i];if(y<0||y>ph)return;c.strokeStyle=colr;c.lineWidth=i===boldIdx?1.6:1;c.beginPath();c.moveTo(xa,y);c.lineTo(pw,y);c.stroke();
+     const off=lv.filter((l,i)=>ys[i]<14||ys[i]>ph-4);if(off.length){c.font='600 11px Inter,sans-serif';c.textAlign='left';off.forEach((l,j)=>{const up=Y(l.p)<14,t0=`${up?'↑':'↓'} ${l.n} (${fmt(l.p,dp)})`,tw=c.measureText(t0).width+8,lx=Math.min(pw-tw-4,xa+6),yy=up?18+j*15:ph-8-(off.length-1-j)*15;
+      c.fillStyle=rgba(col.bg,.9);c.fillRect(lx-4,yy-11,tw,14);c.fillStyle=colr;c.fillText(t0,lx,yy);boxes.push({x1:lx-4,x2:lx-4+tw,y1:yy-11,y2:yy+3})})}
+     lv.forEach((l,i)=>{const y=ys[i];if(y<14||y>ph-4)return;c.strokeStyle=colr;c.lineWidth=i===boldIdx?1.6:1;c.beginPath();c.moveTo(xa,y);c.lineTo(pw,y);c.stroke();
       const t0=`${l.n} (${fmt(l.p,dp)})`;c.font=(i===boldIdx?'600 ':'')+'11px Inter,sans-serif';const tw=c.measureText(t0).width+8,lx=Math.min(pw-tw-4,xa+6);
       c.fillStyle=rgba(col.bg,.9);c.fillRect(lx-4,y-15,tw,14);c.fillStyle=colr;c.textAlign='left';c.fillText(t0,lx,y-8);boxes.push({x1:lx-4,x2:lx-4+tw,y1:y-15,y2:y-1})});c.restore()};
     if(P.length>=2&&st.layers.fib!==false){const S1=P[P.length-1],S0=P[P.length-2],Sm=P.length>=3?P[P.length-3]:null,k1=core(S1),upLeg=S1.p>S0.p;
@@ -335,13 +339,13 @@ function drawOverlay(W,H){
      const corr=isImp(k1)||(!isCor(k1)&&(upLeg?lpx<S1.p:lpx>S1.p));
      const capT=(l,dir)=>{const m=mxl.find(f=>dir?f.p>lpx:f.p<lpx);return !m||(dir?l.p<=m.p+1e-9:l.p>=m.p-1e-9)};
      if(corr){const L=S1.p-S0.p;let E=null;for(const k of after){const v=upLeg?k.l:k.h;if(E===null||(upLeg?v<E:v>E))E=v}
-      box([[0.236,'23.6%'],[0.382,'38.2%'],[0.5,'50.0% max']].map(([r,n])=>({p:S1.p-L*r,n})),PU,xa0,2);
-      if(E!==null){const dir=upLeg,tg=[[0.618,'61.8%'],[1,'100%'],[1.236,'123.6%'],[1.382,'138.2%'],[1.618,'161.8%']].map(([r,n])=>({p:E+L*r,n:n+' next leg'})).filter(l=>capT(l,dir));
+      const w1=wn(S1,1),w2=wn(S1,2);box([[0.236,'23.6%'],[0.382,'38.2%'],[0.5,'50.0% max']].map(([r,n])=>({p:S1.p-L*r,n:w1+n})),PU,xa0,2);
+      if(E!==null){const dir=upLeg,tg=[[0.618,'61.8%'],[1,'100%'],[1.236,'123.6%'],[1.382,'138.2%'],[1.618,'161.8%']].map(([r,n])=>({p:E+L*r,n:(w2||'next leg ')+n}));
        if(tg.length)box(tg,TGT,X(LT),-1)}}
      else{
       const u=lpx>=S1.p;let Ex=null;for(const k of after){const v=u?k.h:k.l;if(Ex===null||(u?v>Ex:v<Ex))Ex=v}
-      if(Ex!==null&&Math.abs(Ex-S1.p)>0)box([[0.236,'23.6%'],[0.382,'38.2%'],[0.5,'50.0% max']].map(([r,n])=>({p:Ex-(Ex-S1.p)*r,n})),PU,X(LT),2);
-      if(Sm){const L=S0.p-Sm.p,tg=[[1,'100%'],[1.236,'123.6%'],[1.382,'138.2%'],[1.618,'161.8%']].map(([r,n])=>({p:S1.p+L*r,n})).filter(l=>(u?l.p>(Ex??lpx):l.p<(Ex??lpx))&&capT(l,u));
+      const w1=wn(S1,1);if(Ex!==null&&Math.abs(Ex-S1.p)>0)box([[0.236,'23.6%'],[0.382,'38.2%'],[0.5,'50.0% max']].map(([r,n])=>({p:Ex-(Ex-S1.p)*r,n:'pullback '+n})),PU,X(LT),2);
+      if(Sm){const L=S0.p-Sm.p,tg=[[1,'100%'],[1.236,'123.6%'],[1.382,'138.2%'],[1.618,'161.8%']].map(([r,n])=>({p:S1.p+L*r,n:w1+n}));
        if(tg.length)box(tg,TGT,X(LT),-1)}}}
    }}
   // MCO style: yellow max zone of the running wave, from its last target level to the farthest it can go
