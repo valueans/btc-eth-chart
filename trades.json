@@ -20,19 +20,19 @@
   "The stop moves only when the map publishes a move, and the move is logged. A pending setup is cancelled when the map replaces it, when its cancel rule prints, or when it expires.",
   "One position per setup. Several setups on one coin can be open at once, each with its own 100 USDT risk."
  ],
- "asof": "2026-12-31T11:39Z",
+ "asof": "2026-12-31T18:09Z",
  "marks": {
   "BTCUSDT": {
-   "p": 51132.4,
-   "t": "2026-12-31T11:39Z"
+   "p": 49132.8,
+   "t": "2026-12-31T18:09Z"
   },
   "ETHUSDT": {
-   "p": 1642.86,
-   "t": "2026-12-31T11:39Z"
+   "p": 1582.53,
+   "t": "2026-12-31T18:09Z"
   },
   "XRPUSDT": {
-   "p": 0.7605,
-   "t": "2026-12-31T11:39Z"
+   "p": 0.7384,
+   "t": "2026-12-31T18:09Z"
   }
  },
  "trades": [
@@ -871,7 +871,7 @@
    },
    "id": "T18",
    "status": "open",
-   "checked": "2026-12-31T11:30Z",
+   "checked": "2026-12-31T18:00Z",
    "touched_t": "2026-12-28T06:45Z",
    "entry": 48240.0,
    "entry_t": "2026-12-28T06:45Z",
@@ -2004,7 +2004,7 @@
    "expires": null,
    "id": "T39",
    "status": "open",
-   "checked": "2026-12-31T11:30Z",
+   "checked": "2026-12-31T18:00Z",
    "touched_t": "2026-12-28T06:45Z",
    "entry": 1548.83,
    "entry_t": "2026-12-28T07:00Z",
@@ -3519,8 +3519,26 @@
    },
    "expires": null,
    "id": "T71",
-   "status": "pending",
-   "checked": "2026-12-31T11:30Z"
+   "status": "closed",
+   "checked": "2026-12-31T16:45Z",
+   "touched_t": "2026-12-31T15:30Z",
+   "entry": 50478.2,
+   "entry_t": "2026-12-31T15:30Z",
+   "stop0": 49180,
+   "qty": 0.07703,
+   "fills": [
+    {
+     "t": "2026-12-31T16:45Z",
+     "p": 49180,
+     "frac": 1,
+     "why": "stop"
+    }
+   ],
+   "hit": [
+    false,
+    false
+   ],
+   "exit_t": "2026-12-31T16:45Z"
   },
   {
    "coin": "ETHUSDT",
@@ -3557,7 +3575,8 @@
    "expires": null,
    "id": "T72",
    "status": "pending",
-   "checked": "2026-12-31T11:30Z"
+   "checked": "2026-12-31T18:00Z",
+   "touched_t": "2026-12-31T16:00Z"
   }
  ]
 }
