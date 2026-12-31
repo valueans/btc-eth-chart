@@ -1,7 +1,11 @@
 {
- "updated": "2026-12-31T10:30:00Z",
+ "updated": "2026-12-31T11:20:00Z",
  "updatedNote": "10:20 UTC Dec 31: BTC dipped to 50,657.2 and ETH to 1,627.40, both above 50,648.0 / 1,618.41 with no 15m close under, so the top of (5) is still unconfirmed. T69/T70 pending. Gold dipped to 3,559.75, at the bottom of the 3,560-3,574 retest zone; ii of (1) target 3,550, wrong below 3,515.09.",
  "changelog": [
+  {
+   "t": "2026-12-31T11:20:00Z",
+   "text": "BTC 1 49,229.9, 2 48,164.6, 3 51,714.2; ETH 1 1,597.73, 2 1,548.88, 3 1,659.63. Wave 4 retracements are measured over all of wave 3 (wave 2 low to wave 3 high). 4 wrong below wave 1's top. 5 targets 1 to 1.618 x wave 1 from the 4 low. The 52,219.9 / 1,700.17 diagonal cap no longer limits (5)."
+  },
   {
    "t": "2026-12-31T10:30:00Z",
    "text": "MCO-style map. Wave lines and dotted paths removed: wave labels only, finished waves on their pivots, waves still to come as plain labels ahead in time (moved as candles build). Yellow trend line, yellow max zone of the running wave, orange box with the 23.6/38.2/50% retracement of the last leg (50% = usual max), blue box with the next leg's targets (61.8–161.8%), one red invalidation line. Count fix: the old (iii)/(iv) of v (ETH 1,633.68/1,618.41, BTC 51,200.3/50,648.0) were wicks in one spike. (iii) of v is the high (ETH 1,659.63, BTC 51,714.2); (iv) of v is the pullback now; (v) = (5) still to come."
@@ -969,8 +973,8 @@
   "BTCUSDT": {
    "name": "BTC",
    "dp": 1,
-   "headline": "BTC: (5) zigzag, c of (5) in its last wave v. v of c: (i) 50,081.6, (ii) 49,916.6, (iii) 51,714.2 (01:00 UTC). (iv) of v is the pullback now (low so far 50,648.0, a bit past its 50% 50,815.4, near 61.8% 50,603.2; 23.6% 51,290.0, 38.2% 51,027.5). (iv) wrong below (i) 50,081.6. Then (v) = (5) to 51,993.2–52,219.9 (max 52,219.9).",
-   "bias": "(5) topping, primary 75 / diagonal fails above 52,219.9, B stretches (red) 25. The spike past the old (v) of iii target means the 50,014.0 top was iii of c and the shallow dip was iv of c, so this is v of c = (5). No new longs up here. Swing short only after a top rejection: a 15m close under 50,648.0, then 49,480.5; the next-degree C confirms under 47,656.7.",
+   "headline": "BTC: (5) is a 5-wave impulse. 1 49,229.9, 2 48,164.6, 3 51,714.2. Wave 4 now (low so far 50,648.0): 23.6% 50,876.5, 38.2% 50,358.3, 50% max 49,939.4. 4 wrong below wave 1 top 49,229.9. Then 5 = (5) to 52,204.3–53,166.1 (5 = 1 to 1.618 x 1).",
+   "bias": "(5) impulse: wave 4 pullback now, wave 5 up next. Primary 75 / red alt (top already in) 25. No new shorts while wave 4 holds above 49,229.9.",
    "keys": [
     {
      "label": "Now",
@@ -1314,44 +1318,47 @@
     {
      "t": 1798465020000,
      "p": 48945.0,
-     "label": "a of (5)",
+     "label": "bounce",
      "deg": "small",
-     "pos": "above"
+     "pos": "above",
+     "sub": true
     },
     {
      "t": 1798603440000,
      "p": 47673.6,
-     "label": "b of (5) done",
+     "label": "(4) retest low: (5) starts",
      "pos": "below",
      "deg": "small"
     },
     {
      "t": 1798642620000,
      "p": 49229.9,
-     "label": "i of c (done)",
+     "label": "1 (done)",
      "deg": "small",
      "pos": "above"
     },
     {
      "t": 1798654440000,
      "p": 48164.6,
-     "label": "ii of c done",
+     "label": "2 (done)",
      "deg": "small",
      "pos": "below"
     },
     {
      "t": 1798655820000,
      "p": 48477.7,
-     "label": "(i) of iii",
+     "label": "i of 3",
      "deg": "small",
-     "pos": "above"
+     "pos": "above",
+     "sub": true
     },
     {
      "t": 1798659120000,
      "p": 48180.0,
-     "label": "(ii) of iii",
+     "label": "ii of 3",
      "deg": "small",
-     "pos": "below"
+     "pos": "below",
+     "sub": true
     },
     {
      "t": 1798667100000,
@@ -1370,16 +1377,18 @@
     {
      "t": 1798668660000,
      "p": 50014.0,
-     "label": "(v) of iii = iii of c done",
+     "label": "iii of 3",
      "deg": "small",
-     "pos": "above"
+     "pos": "above",
+     "sub": true
     },
     {
      "t": 1798670100000,
      "p": 49480.5,
-     "label": "iv of c done",
+     "label": "iv of 3",
      "deg": "small",
-     "pos": "below"
+     "pos": "below",
+     "sub": true
     },
     {
      "t": 1798674960000,
@@ -1398,7 +1407,7 @@
     {
      "t": 1798678800000,
      "p": 51714.2,
-     "label": "(iii) of v",
+     "label": "3 (done)",
      "deg": "small",
      "pos": "above"
     }
@@ -1798,7 +1807,8 @@
      "kind": "inv",
      "p": 51993.2,
      "label": "(5) max: shorter than (3), if (4) ends 47,430",
-     "deg": "mid"
+     "deg": "mid",
+     "dead": true
     },
     {
      "p": 50226.9,
@@ -1875,7 +1885,8 @@
      "p": 52219.9,
      "kind": "inv",
      "label": "(5) max: shorter than (3)",
-     "deg": "mid"
+     "deg": "mid",
+     "dead": true
     },
     {
      "p": 48054.6,
@@ -1922,9 +1933,9 @@
      "deg": "small"
     },
     {
-     "p": 50081.6,
+     "p": 49229.9,
      "kind": "inv",
-     "label": "(iv) of v wrong below (i) of v 50,081.6 (impulse: 4 can't overlap 1)",
+     "label": "4 wrong below wave 1 top 49,229.9 (impulse: 4 can't overlap 1)",
      "major": false,
      "deg": "small"
     },
@@ -1939,26 +1950,34 @@
      "p": 52219.9,
      "kind": "inv",
      "label": "(5) max 52,219.9 (4H): diagonal wrong above",
-     "deg": "mid"
+     "deg": "mid",
+     "dead": true
     }
    ],
    "plan_lines": [],
    "scenarios": [
     {
-     "name": "Primary: v of c = (5) topping in its zone",
+     "name": "Primary: (5) impulse, wave 4 now, 5 next",
      "prob": 75,
-     "path": "c of (5): i 49,229.9, ii 48,164.6, iii 50,014.0 ((i) 48,477.7, (ii) 48,180.0, (iii) 49,062.7, (iv) 48,661.3, (v) 50,014.0), iv 49,480.5. v of c: (i) 50,081.6, (ii) 49,916.6, (iii) 51,200.3, (iv) 50,648.0, (v) 51,714.2 so far. (5) tops in 51,075.5-51,993.2; then the next-degree C down.",
-     "targets": "51,075.5 · 51,993.2 · 52,219.9 (max); then down: 50,648.0 · 49,480.5 · 47,656.7",
-     "invalid": "52,219.9",
-     "rule": "(5) must be shorter than (3), so the diagonal dies above 52,219.9; v of c is wrong below the iv low 49,480.5."
+     "path": "(5) from 47,673.6: 1 49,229.9, 2 48,164.6, 3 51,714.2 (i 48,477.7 · iii 50,014.0 · iv 49,480.5). 4 retraces wave 3: 23.6% 50,876.5, 38.2% 50,358.3, 50% max 49,939.4. 5 then targets 52,204.3 (5 = 1) to 53,166.1.",
+     "targets": [
+      52204.3,
+      52571.59,
+      53166.09
+     ],
+     "invalid": "49,229.9",
+     "rule": "Impulse rule: wave 4 can't overlap the wave 1 top 49,229.9. A decisive break of the 50% line means wave 4 is deeper than usual; re-check the count."
     },
     {
-     "name": "Alt (red): diagonal fails above 52,219.9, B stretches",
+     "name": "Alt (red): (5) already topped at 51,714.2",
      "prob": 25,
-     "path": "(5) breaks its 52,219.9 max, so the rise is not an ending diagonal; the B rally stretches to 52,766.0 and maybe 55,966-57,800.",
-     "targets": "52,219.9 · 52,766.0 · 55,966-57,800",
-     "invalid": "49,480.5",
-     "rule": "A 15m close under 49,480.5 ends this case."
+     "path": "Wave 4 breaks the wave 1 top 49,229.9: (5) ended at 51,714.2 and the next-degree C down has started.",
+     "targets": [
+      49229.9,
+      47656.7
+     ],
+     "invalid": "51,714.2",
+     "rule": "A new high above 51,714.2 ends this case."
     },
     {
      "name": "Dead: iii of c from 48,516.1",
@@ -2026,81 +2045,6 @@
      "label": "(a) of b done"
     },
     {
-     "t": 1798506660000,
-     "p": 49290.4,
-     "label": "(b) of b done"
-    },
-    {
-     "t": 1798603440000,
-     "p": 47673.6,
-     "label": "b of (5) done"
-    },
-    {
-     "t": 1798642620000,
-     "p": 49229.9,
-     "label": "i of c done 49,229.9 (leading diagonal)"
-    },
-    {
-     "t": 1798645020000,
-     "p": 48634.5,
-     "label": "(a) of ii 48,634.5"
-    },
-    {
-     "t": 1798646760000,
-     "p": 48938.4,
-     "label": "(b) of ii 48,938.4"
-    },
-    {
-     "t": 1798654440000,
-     "p": 48164.6,
-     "label": "ii of c done 48,164.6"
-    },
-    {
-     "t": 1798655820000,
-     "p": 48477.7,
-     "label": "(i) of iii done 48,477.7"
-    },
-    {
-     "t": 1798659120000,
-     "p": 48180.0,
-     "label": "(ii) of iii done 48,180.0"
-    },
-    {
-     "t": 1798667100000,
-     "p": 49062.7,
-     "label": "(iii) of iii done 49,062.7"
-    },
-    {
-     "t": 1798667700000,
-     "p": 48661.3,
-     "label": "(iv) of iii done 48,661.3"
-    },
-    {
-     "t": 1798668660000,
-     "p": 50014.0,
-     "label": "(v) of iii = iii of c done 50,014.0"
-    },
-    {
-     "t": 1798670100000,
-     "p": 49480.5,
-     "label": "iv of c done 49,480.5"
-    },
-    {
-     "t": 1798674960000,
-     "p": 50081.6,
-     "label": "(i) of v done"
-    },
-    {
-     "t": 1798676100000,
-     "p": 49916.6,
-     "label": "(ii) of v done"
-    },
-    {
-     "t": 1798682400000,
-     "p": 51993.2,
-     "label": "(v) of v = (5)"
-    },
-    {
      "t": 1798711200000,
      "p": 47656.7,
      "label": "Next-degree C: back under the (4) low 47,656.7"
@@ -2143,8 +2087,8 @@
     ],
     [
      "(5)",
-     "Running: c of (5), v: (iii) done, (iv) now",
-     "Ending diagonal (5) zigzag a-b-c. c of (5): i 49,229.9, ii 48,164.6, iii 50,014.0, iv 49,480.5, v running: (i) 50,081.6, (ii) 49,916.6, (iii) 51,714.2, (iv) pullback now (50% 50,815.4 already passed, low 50,648.0; wrong below 50,081.6), (v) = (5) to 51,993.2–52,219.9 (max 52,219.9)."
+     "Running: 1-2-3 done, 4 now",
+     "5-wave impulse from the (4) retest low 47,673.6: 1 49,229.9, 2 48,164.6, 3 51,714.2, 4 running (retrace of all of wave 3: 50% max 49,939.4; wrong below 49,229.9), 5 to 52,204.3–53,166.1."
     ]
    ],
    "paths": [
@@ -2668,9 +2612,10 @@
      {
       "t": 1798465020000,
       "p": 48945.0,
-      "label": "a of (5) (done)",
+      "label": "bounce (done)",
       "deg": "small",
-      "pos": "above"
+      "pos": "above",
+      "sub": true
      },
      {
       "t": 1798475160000,
@@ -2752,16 +2697,17 @@
      {
       "t": 1798603440000,
       "p": 47673.6,
-      "label": "(c) of b = b of (5) done",
+      "label": "(4) retest low: (5) starts",
       "pos": "below",
       "deg": "small"
      },
      {
       "t": 1798610760000,
       "p": 48848.1,
-      "label": "(i) of i 48,848.1",
+      "label": "(i) of 1 48,848.1",
       "deg": "small",
-      "pos": "above"
+      "pos": "above",
+      "sub": true
      },
      {
       "t": 1798615920000,
@@ -2780,73 +2726,80 @@
      {
       "t": 1798627000000,
       "p": 48516.1,
-      "label": "(ii) of i 48,516.1",
+      "label": "(ii) of 1 48,516.1",
       "deg": "small",
-      "pos": "below"
+      "pos": "below",
+      "sub": true
      },
      {
       "t": 1798630560000,
       "p": 48936.6,
-      "label": "(iii) of i",
+      "label": "(iii) of 1",
       "deg": "small",
       "pos": "above",
       "tfs": [
        "5m",
        "1m"
-      ]
+      ],
+      "sub": true
      },
      {
       "t": 1798637100000,
       "p": 48522.1,
-      "label": "(iv) of i",
+      "label": "(iv) of 1",
       "deg": "small",
       "pos": "below",
       "tfs": [
        "5m",
        "1m"
-      ]
+      ],
+      "sub": true
      },
      {
       "t": 1798642620000,
       "p": 49229.9,
-      "label": "(v) of i = i of c done",
+      "label": "1 (done)",
       "deg": "small",
       "pos": "above"
      },
      {
       "t": 1798645020000,
       "p": 48634.5,
-      "label": "(a) of ii",
+      "label": "(a) of 2",
       "deg": "small",
-      "pos": "below"
+      "pos": "below",
+      "sub": true
      },
      {
       "t": 1798646760000,
       "p": 48938.4,
-      "label": "(b) of ii",
+      "label": "(b) of 2",
       "deg": "small",
-      "pos": "above"
+      "pos": "above",
+      "sub": true
      },
      {
       "t": 1798654440000,
       "p": 48164.6,
-      "label": "(c) of ii = ii of c done",
+      "label": "2 (done)",
       "deg": "small",
       "pos": "below"
      },
      {
       "t": 1798655820000,
       "p": 48477.7,
-      "label": "(i) of iii",
+      "label": "i of 3",
       "deg": "small",
-      "pos": "above"
+      "pos": "above",
+      "sub": true
      },
      {
       "t": 1798659120000,
       "p": 48180.0,
-      "label": "(ii) of iii",
+      "label": "ii of 3",
       "deg": "small",
-      "pos": "below"
+      "pos": "below",
+      "sub": true
      },
      {
       "t": 1798667100000,
@@ -2865,16 +2818,18 @@
      {
       "t": 1798668660000,
       "p": 50014.0,
-      "label": "(v) of iii = iii of c done",
+      "label": "iii of 3",
       "deg": "small",
-      "pos": "above"
+      "pos": "above",
+      "sub": true
      },
      {
       "t": 1798670100000,
       "p": 49480.5,
-      "label": "iv of c done",
+      "label": "iv of 3",
       "deg": "small",
-      "pos": "below"
+      "pos": "below",
+      "sub": true
      },
      {
       "t": 1798674960000,
@@ -2893,7 +2848,7 @@
      {
       "t": 1798678800000,
       "p": 51714.2,
-      "label": "(iii) of v",
+      "label": "3 (done)",
       "deg": "small",
       "pos": "above"
      }
@@ -2908,101 +2863,6 @@
       "t": 1798475160000,
       "p": 48181.2,
       "label": "(a) of b done"
-     },
-     {
-      "t": 1798506660000,
-      "p": 49290.4,
-      "label": "(b) of b done"
-     },
-     {
-      "t": 1798510380000,
-      "p": 48673.5,
-      "label": "1 of (c)"
-     },
-     {
-      "t": 1798517760000,
-      "p": 49280,
-      "label": "2 of (c)"
-     },
-     {
-      "t": 1798531620000,
-      "p": 48250,
-      "label": "3 of (c)"
-     },
-     {
-      "t": 1798533780000,
-      "p": 48837.1,
-      "label": "4 of (c)"
-     },
-     {
-      "t": 1798603440000,
-      "p": 47673.6,
-      "label": "b of (5) done"
-     },
-     {
-      "t": 1798642620000,
-      "p": 49229.9,
-      "label": "i of c done 49,229.9 (leading diagonal)"
-     },
-     {
-      "t": 1798645020000,
-      "p": 48634.5,
-      "label": "(a) of ii 48,634.5"
-     },
-     {
-      "t": 1798646760000,
-      "p": 48938.4,
-      "label": "(b) of ii 48,938.4"
-     },
-     {
-      "t": 1798654440000,
-      "p": 48164.6,
-      "label": "ii of c done 48,164.6"
-     },
-     {
-      "t": 1798655820000,
-      "p": 48477.7,
-      "label": "(i) of iii done 48,477.7"
-     },
-     {
-      "t": 1798659120000,
-      "p": 48180.0,
-      "label": "(ii) of iii done 48,180.0"
-     },
-     {
-      "t": 1798667100000,
-      "p": 49062.7,
-      "label": "(iii) of iii done 49,062.7"
-     },
-     {
-      "t": 1798667700000,
-      "p": 48661.3,
-      "label": "(iv) of iii done 48,661.3"
-     },
-     {
-      "t": 1798668660000,
-      "p": 50014.0,
-      "label": "(v) of iii = iii of c done 50,014.0"
-     },
-     {
-      "t": 1798670100000,
-      "p": 49480.5,
-      "label": "iv of c done 49,480.5"
-     },
-     {
-      "t": 1798674960000,
-      "p": 50081.6,
-      "label": "(i) of v done"
-     },
-     {
-      "t": 1798676100000,
-      "p": 49916.6,
-      "label": "(ii) of v done"
-     },
-     {
-      "t": 1798682400000,
-      "p": 51993.2,
-      "label": "(v) of v = (5)"
      },
      {
       "t": 1798711200000,
@@ -3471,14 +3331,15 @@
      {
       "t": 1798465020000,
       "p": 48945.0,
-      "label": "a of (5)",
+      "label": "bounce",
       "deg": "small",
-      "pos": "above"
+      "pos": "above",
+      "sub": true
      },
      {
       "t": 1798603440000,
       "p": 47673.6,
-      "label": "b of (5) done",
+      "label": "(4) retest low: (5) starts",
       "deg": "small",
       "pos": "below"
      }
@@ -3630,16 +3491,16 @@
    "sc": {
     "proj": [
      {
-      "k": 0.12,
-      "p": 50921.46,
-      "label": "(iv)",
+      "k": 0.15,
+      "p": 50358.25,
+      "label": "4",
       "pos": "below",
       "deg": "small"
      },
      {
-      "k": 0.45,
-      "p": 51993.2,
-      "label": "(v) = (5)",
+      "k": 0.5,
+      "p": 52204.3,
+      "label": "5 = (5)",
       "pos": "above",
       "deg": "small"
      },
@@ -3712,95 +3573,75 @@
      }
     ],
     "fib": {
-     "wave": "(iv) of v running; (v) = (5) next",
-     "deg": "mid",
+     "wave": "4 running (retrace of wave 3); 5 = (5) next",
+     "deg": "small",
      "levels": [
       {
-       "r": "(5) zone 51,075.5-51,993.2: price in it",
-       "p": 51075.5
+       "r": "5 = wave 1: 52,204.3",
+       "p": 52204.3
       },
       {
-       "r": "(v) of v target 51,993.2",
-       "p": 51993.2
+       "r": "max 5 = 1.618 x wave 1: 53,166.1",
+       "p": 53166.09
       },
       {
-       "r": "max: (5) shorter than (3) 52,219.9 (diagonal)",
-       "p": 52219.9
-      },
-      {
-       "r": "iv of c 49,480.5: v wrong below",
-       "p": 49480.5
-      },
-      {
-       "r": "(5) wrong below the (4) low 47,656.7",
-       "p": 47656.7
+       "r": "4 wrong below wave 1 top 49,229.9",
+       "p": 49229.9
       }
      ]
     },
     "fib_tf": {
      "5m": {
-      "wave": "(iv) of v running; (v) = (5) next",
+      "wave": "4 running (retrace of wave 3); 5 = (5) next",
       "deg": "small",
       "levels": [
        {
-        "r": "(5) zone 51,075.5-51,993.2",
-        "p": 51075.5
+        "r": "5 = wave 1: 52,204.3",
+        "p": 52204.3
        },
        {
-        "r": "(v) of v target 51,993.2",
-        "p": 51993.2
+        "r": "max 5 = 1.618 x wave 1: 53,166.1",
+        "p": 53166.09
        },
        {
-        "r": "(5) max 52,219.9: diagonal wrong above",
-        "p": 52219.9
-       },
-       {
-        "r": "iv of c low 49,480.5: v wrong below",
-        "p": 49480.5
+        "r": "4 wrong below wave 1 top 49,229.9",
+        "p": 49229.9
        }
       ]
      },
      "1m": {
-      "wave": "(iv) of v running; (v) = (5) next",
+      "wave": "4 running (retrace of wave 3); 5 = (5) next",
       "deg": "small",
       "levels": [
        {
-        "r": "(5) zone 51,075.5-51,993.2",
-        "p": 51075.5
+        "r": "5 = wave 1: 52,204.3",
+        "p": 52204.3
        },
        {
-        "r": "(v) of v target 51,993.2",
-        "p": 51993.2
+        "r": "max 5 = 1.618 x wave 1: 53,166.1",
+        "p": 53166.09
        },
        {
-        "r": "(5) max 52,219.9: diagonal wrong above",
-        "p": 52219.9
-       },
-       {
-        "r": "iv of c low 49,480.5: v wrong below",
-        "p": 49480.5
+        "r": "4 wrong below wave 1 top 49,229.9",
+        "p": 49229.9
        }
       ]
      },
      "15m": {
-      "wave": "(iv) of v running; (v) = (5) next",
+      "wave": "4 running (retrace of wave 3); 5 = (5) next",
       "deg": "small",
       "levels": [
        {
-        "r": "(5) zone 51,075.5-51,993.2",
-        "p": 51075.5
+        "r": "5 = wave 1: 52,204.3",
+        "p": 52204.3
        },
        {
-        "r": "(v) of v target 51,993.2",
-        "p": 51993.2
+        "r": "max 5 = 1.618 x wave 1: 53,166.1",
+        "p": 53166.09
        },
        {
-        "r": "(5) max 52,219.9: diagonal wrong above",
-        "p": 52219.9
-       },
-       {
-        "r": "iv of c low 49,480.5: v wrong below",
-        "p": 49480.5
+        "r": "4 wrong below wave 1 top 49,229.9",
+        "p": 49229.9
        }
       ]
      }
@@ -3812,12 +3653,12 @@
      {
       "p": 51714.2,
       "kind": "liq",
-      "label": "(iii) of v high 51,714.2: buy stops above"
+      "label": "Wave 3 high 51,714.2: buy stops above"
      },
      {
       "p": 50648.0,
       "kind": "liq",
-      "label": "Pullback low so far 50,648.0 (inside (iv) of v)"
+      "label": "Pullback low so far 50,648.0 (inside wave 4)"
      },
      {
       "p": 51200.3,
@@ -4231,8 +4072,8 @@
   "ETHUSDT": {
    "name": "ETH",
    "dp": 2,
-   "headline": "ETH: (5) zigzag, c of (5) in its last wave v. v of c: (i) 1,602.41, (ii) 1,595.45, (iii) 1,659.63 (01:15 UTC). (iv) of v is the pullback now (low so far 1,627.40, right at its 50% max 1,627.54; 23.6% 1,644.48, 38.2% 1,635.11). (iv) wrong below (i) 1,602.41. Then (v) = (5) to 1,661.70–1,700.17 (max 1,700.17).",
-   "bias": "(5) topping, primary 75 / diagonal fails above 1,700.17, B stretches (red) 25. The spike past the old (v) of iii target means the 1,598.00 top was iii of c and the shallow dip was iv of c, so this is v of c = (5). No new longs up here. Swing short only after a top rejection: a 15m close under 1,618.41, then 1,579.00; the next-degree C confirms under 1,520.42.",
+   "headline": "ETH: (5) is a 5-wave impulse. 1 1,597.73, 2 1,548.88, 3 1,659.63. Wave 4 now (low so far 1,627.40): 23.6% 1,633.49, 38.2% 1,617.32, 50% max 1,604.26. 4 wrong below wave 1 top 1,597.73. Then 5 = (5) to 1,701.76–1,747.71 (5 = 1 to 1.618 x 1).",
+   "bias": "(5) impulse: wave 4 pullback now, wave 5 up next. Primary 75 / red alt (top already in) 25. No new shorts while wave 4 holds above 1,597.73.",
    "keys": [
     {
      "label": "Now",
@@ -4559,44 +4400,47 @@
     {
      "t": 1798465020000,
      "p": 1552.56,
-     "label": "a of (5)",
+     "label": "bounce",
      "deg": "small",
-     "pos": "above"
+     "pos": "above",
+     "sub": true
     },
     {
      "t": 1798573140000,
      "p": 1523.37,
-     "label": "b of (5) done",
+     "label": "(4) retest low: (5) starts",
      "pos": "below",
      "deg": "small"
     },
     {
      "t": 1798642680000,
      "p": 1597.73,
-     "label": "i of c (done)",
+     "label": "1 (done)",
      "deg": "small",
      "pos": "above"
     },
     {
      "t": 1798654380000,
      "p": 1548.88,
-     "label": "ii of c done",
+     "label": "2 (done)",
      "deg": "small",
      "pos": "below"
     },
     {
      "t": 1798655820000,
      "p": 1564.82,
-     "label": "(i) of iii",
+     "label": "i of 3",
      "deg": "small",
-     "pos": "above"
+     "pos": "above",
+     "sub": true
     },
     {
      "t": 1798659120000,
      "p": 1550.39,
-     "label": "(ii) of iii",
+     "label": "ii of 3",
      "deg": "small",
-     "pos": "below"
+     "pos": "below",
+     "sub": true
     },
     {
      "t": 1798667100000,
@@ -4615,16 +4459,18 @@
     {
      "t": 1798668660000,
      "p": 1598.0,
-     "label": "(v) of iii = iii of c done",
+     "label": "iii of 3",
      "deg": "small",
-     "pos": "above"
+     "pos": "above",
+     "sub": true
     },
     {
      "t": 1798671840000,
      "p": 1579.0,
-     "label": "iv of c done",
+     "label": "iv of 3",
      "deg": "small",
-     "pos": "below"
+     "pos": "below",
+     "sub": true
     },
     {
      "t": 1798674900000,
@@ -4643,7 +4489,7 @@
     {
      "t": 1798680240000,
      "p": 1659.63,
-     "label": "(iii) of v",
+     "label": "3 (done)",
      "deg": "small",
      "pos": "above"
     }
@@ -4952,7 +4798,8 @@
      "kind": "inv",
      "p": 1728.75,
      "label": "(5) max: shorter than (3), if (4) ends 1,549",
-     "deg": "mid"
+     "deg": "mid",
+     "dead": true
     },
     {
      "p": 1604.35,
@@ -5035,12 +4882,13 @@
      "p": 1700.17,
      "kind": "inv",
      "label": "(5) max: shorter than (3)",
-     "deg": "mid"
+     "deg": "mid",
+     "dead": true
     },
     {
-     "p": 1602.41,
+     "p": 1597.73,
      "kind": "inv",
-     "label": "(iv) of v wrong below (i) of v 1,602.41 (impulse: 4 can't overlap 1)",
+     "label": "4 wrong below wave 1 top 1,597.73 (impulse: 4 can't overlap 1)",
      "major": false,
      "deg": "small"
     },
@@ -5055,26 +4903,34 @@
      "p": 1700.17,
      "kind": "inv",
      "label": "(5) max 1,700.17 (4H): diagonal wrong above",
-     "deg": "mid"
+     "deg": "mid",
+     "dead": true
     }
    ],
    "plan_lines": [],
    "scenarios": [
     {
-     "name": "Primary: v of c = (5) topping in its zone",
+     "name": "Primary: (5) impulse, wave 4 now, 5 next",
      "prob": 75,
-     "path": "c of (5): i 1,597.73, ii 1,548.88, iii 1,598.00 ((i) 1,564.82, (ii) 1,550.39, (iii) 1,576.28, (iv) 1,564.74, (v) 1,598.00), iv 1,579.00. v of c: (i) 1,602.41, (ii) 1,595.45, (iii) 1,633.68, (iv) 1,618.41, (v) 1,659.63 so far. (5) tops in 1,661.70-1,700.17; then the next-degree C down.",
-     "targets": "1,661.70 · 1,680.00 · 1,700.17 (max); then down: 1,618.41 · 1,579.00 · 1,520.42",
-     "invalid": "1,700.17",
-     "rule": "(5) must be shorter than (3), so the diagonal dies above 1,700.17; v of c is wrong below the iv low 1,579.00."
+     "path": "(5) from 1,523.37: 1 1,597.73, 2 1,548.88, 3 1,659.63 (i 1,564.82 · iii 1,598.00 · iv 1,579.00). 4 retraces wave 3: 23.6% 1,633.49, 38.2% 1,617.32, 50% max 1,604.26. 5 then targets 1,701.76 (5 = 1) to 1,747.71.",
+     "targets": [
+      1701.76,
+      1719.31,
+      1747.71
+     ],
+     "invalid": "1,597.73",
+     "rule": "Impulse rule: wave 4 can't overlap the wave 1 top 1,597.73. A decisive break of the 50% line means wave 4 is deeper than usual; re-check the count."
     },
     {
-     "name": "Alt (red): diagonal fails above 1,700.17, B stretches",
+     "name": "Alt (red): (5) already topped at 1,659.63",
      "prob": 25,
-     "path": "(5) breaks its 1,700.17 max, so the rise is not an ending diagonal; the B rally stretches to 1,788.00.",
-     "targets": "1,700.17 · 1,788.00",
-     "invalid": "1,579.00",
-     "rule": "A 15m close under 1,579.00 ends this case."
+     "path": "Wave 4 breaks the wave 1 top 1,597.73: (5) ended at 1,659.63 and the next-degree C down has started.",
+     "targets": [
+      1597.73,
+      1520.42
+     ],
+     "invalid": "1,659.63",
+     "rule": "A new high above 1,659.63 ends this case."
     },
     {
      "name": "Dead: iv of c (double three) running",
@@ -5126,86 +4982,6 @@
      "label": "(a) of b done"
     },
     {
-     "t": 1798515780000,
-     "p": 1587.18,
-     "label": "(b) of b done"
-    },
-    {
-     "t": 1798573140000,
-     "p": 1523.37,
-     "label": "b of (5) done"
-    },
-    {
-     "t": 1798599900000,
-     "p": 1551.02,
-     "label": "i of c done"
-    },
-    {
-     "t": 1798642680000,
-     "p": 1597.73,
-     "label": "i of c done 1,597.73 (leading diagonal)"
-    },
-    {
-     "t": 1798645020000,
-     "p": 1565.05,
-     "label": "(a) of ii 1,565.05"
-    },
-    {
-     "t": 1798646700000,
-     "p": 1578.98,
-     "label": "(b) of ii 1,578.98"
-    },
-    {
-     "t": 1798654380000,
-     "p": 1548.88,
-     "label": "ii of c done 1,548.88"
-    },
-    {
-     "t": 1798655820000,
-     "p": 1564.82,
-     "label": "(i) of iii done 1,564.82"
-    },
-    {
-     "t": 1798659120000,
-     "p": 1550.39,
-     "label": "(ii) of iii done 1,550.39"
-    },
-    {
-     "t": 1798667100000,
-     "p": 1576.28,
-     "label": "(iii) of iii done 1,576.28"
-    },
-    {
-     "t": 1798667700000,
-     "p": 1564.74,
-     "label": "(iv) of iii done 1,564.74"
-    },
-    {
-     "t": 1798668660000,
-     "p": 1598.0,
-     "label": "(v) of iii = iii of c done 1,598.00"
-    },
-    {
-     "t": 1798671840000,
-     "p": 1579.0,
-     "label": "iv of c done 1,579.00"
-    },
-    {
-     "t": 1798674900000,
-     "p": 1602.41,
-     "label": "(i) of v done"
-    },
-    {
-     "t": 1798676100000,
-     "p": 1595.45,
-     "label": "(ii) of v done"
-    },
-    {
-     "t": 1798682400000,
-     "p": 1680.0,
-     "label": "(v) of v = (5)"
-    },
-    {
      "t": 1798711200000,
      "p": 1520.42,
      "label": "Next-degree C: back under the (4) low 1,520.42"
@@ -5248,8 +5024,8 @@
     ],
     [
      "(5)",
-     "Running: c of (5), v: (iii) done, (iv) now",
-     "Ending diagonal (5) zigzag a-b-c. c of (5): i 1,597.73, ii 1,548.88, iii 1,598.00, iv 1,579.00, v running: (i) 1,602.41, (ii) 1,595.45, (iii) 1,659.63, (iv) pullback now (usual max 50% 1,627.54; wrong below 1,602.41), (v) = (5) to 1,661.70–1,700.17 (max 1,700.17)."
+     "Running: 1-2-3 done, 4 now",
+     "5-wave impulse from the (4) retest low 1,523.37: 1 1,597.73, 2 1,548.88, 3 1,659.63, 4 running (retrace of all of wave 3: 50% max 1,604.26; wrong below 1,597.73), 5 to 1,701.76–1,747.71."
     ]
    ],
    "paths": [
@@ -5806,9 +5582,10 @@
      {
       "t": 1798465020000,
       "p": 1552.56,
-      "label": "a of (5)",
+      "label": "bounce",
       "deg": "small",
-      "pos": "above"
+      "pos": "above",
+      "sub": true
      },
      {
       "t": 1798475160000,
@@ -5897,62 +5674,69 @@
      {
       "t": 1798573140000,
       "p": 1523.37,
-      "label": "5 of (c) = b of (5) done",
+      "label": "(4) retest low: (5) starts",
       "deg": "small",
       "pos": "below"
      },
      {
       "t": 1798599900000,
       "p": 1551.02,
-      "label": "(i) of i 1,551.02",
+      "label": "(i) of 1 1,551.02",
       "deg": "small",
-      "pos": "above"
+      "pos": "above",
+      "sub": true
      },
      {
       "t": 1798603440000,
       "p": 1533.15,
-      "label": "(ii) of i 1,533.15",
+      "label": "(ii) of 1 1,533.15",
       "deg": "small",
-      "pos": "below"
+      "pos": "below",
+      "sub": true
      },
      {
       "t": 1798610160000,
       "p": 1580.62,
-      "label": "(iii) of i 1,580.62",
+      "label": "(iii) of 1 1,580.62",
       "deg": "small",
-      "pos": "above"
+      "pos": "above",
+      "sub": true
      },
      {
       "t": 1798615920000,
       "p": 1564.48,
-      "label": "(iv) of i (a)",
+      "label": "(iv) of 1 (a)",
       "deg": "small",
-      "pos": "below"
+      "pos": "below",
+      "sub": true
      },
      {
       "t": 1798621320000,
       "p": 1583.91,
-      "label": "(iv) of i (b)",
+      "label": "(iv) of 1 (b)",
       "deg": "small",
-      "pos": "above"
+      "pos": "above",
+      "sub": true
      },
      {
       "t": 1798627000000,
       "p": 1569.42,
-      "label": "(iv) of i 1,569.42",
+      "label": "(iv) of 1 1,569.42",
       "deg": "small",
-      "pos": "below"
+      "pos": "below",
+      "sub": true
      },
      {
       "t": 1798629660000,
       "p": 1590.97,
-      "label": "(v) of i: 1,590.97",
+      "label": "(v) of 1: 1,590.97",
       "deg": "small",
       "pos": "above",
       "tfs": [
        "5m",
        "1m"
-      ]
+      ],
+      "sub": true
      },
      {
       "t": 1798636860000,
@@ -5968,44 +5752,48 @@
      {
       "t": 1798642680000,
       "p": 1597.73,
-      "label": "(v) of i = i of c done",
+      "label": "1 (done)",
       "deg": "small",
       "pos": "above"
      },
      {
       "t": 1798645020000,
       "p": 1565.05,
-      "label": "(a) of ii",
+      "label": "(a) of 2",
       "deg": "small",
-      "pos": "below"
+      "pos": "below",
+      "sub": true
      },
      {
       "t": 1798646700000,
       "p": 1578.98,
-      "label": "(b) of ii",
+      "label": "(b) of 2",
       "deg": "small",
-      "pos": "above"
+      "pos": "above",
+      "sub": true
      },
      {
       "t": 1798654380000,
       "p": 1548.88,
-      "label": "(c) of ii = ii of c done",
+      "label": "2 (done)",
       "deg": "small",
       "pos": "below"
      },
      {
       "t": 1798655820000,
       "p": 1564.82,
-      "label": "(i) of iii",
+      "label": "i of 3",
       "deg": "small",
-      "pos": "above"
+      "pos": "above",
+      "sub": true
      },
      {
       "t": 1798659120000,
       "p": 1550.39,
-      "label": "(ii) of iii",
+      "label": "ii of 3",
       "deg": "small",
-      "pos": "below"
+      "pos": "below",
+      "sub": true
      },
      {
       "t": 1798667100000,
@@ -6024,16 +5812,18 @@
      {
       "t": 1798668660000,
       "p": 1598.0,
-      "label": "(v) of iii = iii of c done",
+      "label": "iii of 3",
       "deg": "small",
-      "pos": "above"
+      "pos": "above",
+      "sub": true
      },
      {
       "t": 1798671840000,
       "p": 1579.0,
-      "label": "iv of c done",
+      "label": "iv of 3",
       "deg": "small",
-      "pos": "below"
+      "pos": "below",
+      "sub": true
      },
      {
       "t": 1798674900000,
@@ -6052,7 +5842,7 @@
      {
       "t": 1798680240000,
       "p": 1659.63,
-      "label": "(iii) of v",
+      "label": "3 (done)",
       "deg": "small",
       "pos": "above"
      }
@@ -6062,106 +5852,6 @@
       "t": 1798475160000,
       "p": 1530.74,
       "label": "(a) of b done"
-     },
-     {
-      "t": 1798515780000,
-      "p": 1587.18,
-      "label": "(b) of b done"
-     },
-     {
-      "t": 1798531620000,
-      "p": 1543.33,
-      "label": "1 of (c) done"
-     },
-     {
-      "t": 1798533720000,
-      "p": 1565.71,
-      "label": "2 of (c) done"
-     },
-     {
-      "t": 1798557720000,
-      "p": 1533.33,
-      "label": "3 of (c) done"
-     },
-     {
-      "t": 1798558200000,
-      "p": 1549.78,
-      "label": "4 of (c) done"
-     },
-     {
-      "t": 1798573140000,
-      "p": 1523.37,
-      "label": "5 of (c) = b of (5) done"
-     },
-     {
-      "t": 1798599900000,
-      "p": 1551.02,
-      "label": "i of c done"
-     },
-     {
-      "t": 1798642680000,
-      "p": 1597.73,
-      "label": "i of c done 1,597.73 (leading diagonal)"
-     },
-     {
-      "t": 1798645020000,
-      "p": 1565.05,
-      "label": "(a) of ii 1,565.05"
-     },
-     {
-      "t": 1798646700000,
-      "p": 1578.98,
-      "label": "(b) of ii 1,578.98"
-     },
-     {
-      "t": 1798654380000,
-      "p": 1548.88,
-      "label": "ii of c done 1,548.88"
-     },
-     {
-      "t": 1798655820000,
-      "p": 1564.82,
-      "label": "(i) of iii done 1,564.82"
-     },
-     {
-      "t": 1798659120000,
-      "p": 1550.39,
-      "label": "(ii) of iii done 1,550.39"
-     },
-     {
-      "t": 1798667100000,
-      "p": 1576.28,
-      "label": "(iii) of iii done 1,576.28"
-     },
-     {
-      "t": 1798667700000,
-      "p": 1564.74,
-      "label": "(iv) of iii done 1,564.74"
-     },
-     {
-      "t": 1798668660000,
-      "p": 1598.0,
-      "label": "(v) of iii = iii of c done 1,598.00"
-     },
-     {
-      "t": 1798671840000,
-      "p": 1579.0,
-      "label": "iv of c done 1,579.00"
-     },
-     {
-      "t": 1798674900000,
-      "p": 1602.41,
-      "label": "(i) of v done"
-     },
-     {
-      "t": 1798676100000,
-      "p": 1595.45,
-      "label": "(ii) of v done"
-     },
-     {
-      "t": 1798682400000,
-      "p": 1680.0,
-      "label": "(v) of v = (5)"
      },
      {
       "t": 1798711200000,
@@ -6671,9 +6361,10 @@
      {
       "t": 1798465020000,
       "p": 1552.56,
-      "label": "a of (5)",
+      "label": "bounce",
       "deg": "small",
-      "pos": "above"
+      "pos": "above",
+      "sub": true
      }
     ],
     "projection": [
@@ -6823,16 +6514,16 @@
    "sc": {
     "proj": [
      {
-      "k": 0.12,
-      "p": 1631.33,
-      "label": "(iv)",
+      "k": 0.15,
+      "p": 1617.32,
+      "label": "4",
       "pos": "below",
       "deg": "small"
      },
      {
-      "k": 0.45,
-      "p": 1680.0,
-      "label": "(v) = (5)",
+      "k": 0.5,
+      "p": 1701.76,
+      "label": "5 = (5)",
       "pos": "above",
       "deg": "small"
      },
@@ -6882,95 +6573,75 @@
      }
     ],
     "fib": {
-     "wave": "(iv) of v running; (v) = (5) next",
-     "deg": "mid",
+     "wave": "4 running (retrace of wave 3); 5 = (5) next",
+     "deg": "small",
      "levels": [
       {
-       "r": "(5) zone 1,661.70-1,700.17",
-       "p": 1661.7
+       "r": "5 = wave 1: 1,701.76",
+       "p": 1701.76
       },
       {
-       "r": "(v) of v target 1,680.00",
-       "p": 1680.0
+       "r": "max 5 = 1.618 x wave 1: 1,747.71",
+       "p": 1747.71
       },
       {
-       "r": "max: (5) shorter than (3) 1,700.17 (diagonal)",
-       "p": 1700.17
-      },
-      {
-       "r": "iv of c 1,579.00: v wrong below",
-       "p": 1579.0
-      },
-      {
-       "r": "(5) wrong below the (4) low 1,520.42",
-       "p": 1520.42
+       "r": "4 wrong below wave 1 top 1,597.73",
+       "p": 1597.73
       }
      ]
     },
     "fib_tf": {
      "5m": {
-      "wave": "(iv) of v running; (v) = (5) next",
+      "wave": "4 running (retrace of wave 3); 5 = (5) next",
       "deg": "small",
       "levels": [
        {
-        "r": "(5) zone 1,661.70-1,700.17",
-        "p": 1661.7
+        "r": "5 = wave 1: 1,701.76",
+        "p": 1701.76
        },
        {
-        "r": "(v) of v target 1,680.00",
-        "p": 1680.0
+        "r": "max 5 = 1.618 x wave 1: 1,747.71",
+        "p": 1747.71
        },
        {
-        "r": "(5) max 1,700.17: diagonal wrong above",
-        "p": 1700.17
-       },
-       {
-        "r": "iv of c low 1,579.00: v wrong below",
-        "p": 1579.0
+        "r": "4 wrong below wave 1 top 1,597.73",
+        "p": 1597.73
        }
       ]
      },
      "1m": {
-      "wave": "(iv) of v running; (v) = (5) next",
+      "wave": "4 running (retrace of wave 3); 5 = (5) next",
       "deg": "small",
       "levels": [
        {
-        "r": "(5) zone 1,661.70-1,700.17",
-        "p": 1661.7
+        "r": "5 = wave 1: 1,701.76",
+        "p": 1701.76
        },
        {
-        "r": "(v) of v target 1,680.00",
-        "p": 1680.0
+        "r": "max 5 = 1.618 x wave 1: 1,747.71",
+        "p": 1747.71
        },
        {
-        "r": "(5) max 1,700.17: diagonal wrong above",
-        "p": 1700.17
-       },
-       {
-        "r": "iv of c low 1,579.00: v wrong below",
-        "p": 1579.0
+        "r": "4 wrong below wave 1 top 1,597.73",
+        "p": 1597.73
        }
       ]
      },
      "15m": {
-      "wave": "(iv) of v running; (v) = (5) next",
+      "wave": "4 running (retrace of wave 3); 5 = (5) next",
       "deg": "small",
       "levels": [
        {
-        "r": "(5) zone 1,661.70-1,700.17",
-        "p": 1661.7
+        "r": "5 = wave 1: 1,701.76",
+        "p": 1701.76
        },
        {
-        "r": "(v) of v target 1,680.00",
-        "p": 1680.0
+        "r": "max 5 = 1.618 x wave 1: 1,747.71",
+        "p": 1747.71
        },
        {
-        "r": "(5) max 1,700.17: diagonal wrong above",
-        "p": 1700.17
-       },
-       {
-        "r": "iv of c low 1,579.00: v wrong below",
-        "p": 1579.0
+        "r": "4 wrong below wave 1 top 1,597.73",
+        "p": 1597.73
        }
       ]
      }
@@ -7248,12 +6919,12 @@
      {
       "p": 1659.63,
       "kind": "liq",
-      "label": "(iii) of v high 1,659.63: buy stops above"
+      "label": "Wave 3 high 1,659.63: buy stops above"
      },
      {
       "p": 1618.41,
       "kind": "liq",
-      "label": "Pullback low so far 1,627.40 (inside (iv) of v)"
+      "label": "Pullback low so far 1,627.40 (inside wave 4)"
      },
      {
       "p": 1633.68,

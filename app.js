@@ -321,7 +321,9 @@ function drawOverlay(W,H){
     //    plus the next leg's targets (61.8-161.8% of that leg) from the correction's extreme so far
     //  - last pivot ends a correction (2,4,ii,iv,b,B,X) -> pullback box of the running leg, plus its targets (100-161.8% of the previous impulse leg)
     const TD={'1W':'big','1D':'big','4H':'mid','1H':'mid','15m':'small','5m':'small','1m':'small'},ord=['small','mid','big'];let P=[];
-    for(let i=ord.indexOf(TD[st.tf]||'mid');i<3&&P.length<2;i++)P=pv.filter(x=>x.w.deg===ord[i]);
+    const fd=g=>pv.filter(x=>x.w.deg===g&&!x.w.sub);const d0=ord.indexOf(TD[st.tf]||'mid');
+    for(let i=d0;i<3&&P.length<2;i++)P=fd(ord[i]);
+    for(let j=d0-1;j>=0;j--){const Q=fd(ord[j]);if(Q.length>=3&&(!P.length||Q[Q.length-1].t>P[P.length-1].t)){P=Q;break}}
     const core=x=>{const m=String(x.w.label).match(/^\(?([ivx]+|\d+|[a-eA-EWXYZ])\)?(?=[\s=?]|$)/);return m?m[1]:''};
     const isImp=k=>/^(i|iii|v|1|3|5|a|c|A|C|W|Y)$/.test(k),isCor=k=>/^(ii|iv|2|4|b|B|X|d|e)$/.test(k);
     const NX={'1':'2','2':'3','3':'4','4':'5','i':'ii','ii':'iii','iii':'iv','iv':'v','a':'b','b':'c','A':'B','B':'C','W':'X','X':'Y'};
@@ -341,7 +343,7 @@ function drawOverlay(W,H){
      const capT=(l,dir)=>{const m=mxl.find(f=>dir?f.p>lpx:f.p<lpx);return !m||(dir?l.p<=m.p+1e-9:l.p>=m.p-1e-9)};
      if(corr){const L=S1.p-S0.p;let E=null;for(const k of after){const v=upLeg?k.l:k.h;if(E===null||(upLeg?v<E:v>E))E=v}
       const w1=wn(S1,1),w2=wn(S1,2);box([[0.236,'23.6%'],[0.382,'38.2%'],[0.5,'50.0% max']].map(([r,n])=>({p:S1.p-L*r,n:w1+n})),PU,xa0,2);
-      if(E!==null){const dir=upLeg,tg=[[0.618,'61.8%'],[1,'100%'],[1.236,'123.6%'],[1.382,'138.2%'],[1.618,'161.8%']].map(([r,n])=>({p:E+L*r,n:(w2||'next leg ')+n}));
+      if(E!==null){const dir=upLeg,w3=/^(3|iii)$/.test(k1)&&P.length>=4,L1=w3?(P[P.length-3].p-P[P.length-4].p):L,tg=(w3?[[0.618,'61.8%'],[1,'100%'],[1.236,'123.6%'],[1.618,'161.8%']]:[[0.618,'61.8%'],[1,'100%'],[1.236,'123.6%'],[1.382,'138.2%'],[1.618,'161.8%']]).map(([r,n])=>({p:E+L1*r,n:(w2||'next leg ')+n+(w3?' of 1':'')}));
        if(tg.length)box(tg,TGT,X(LT),-1)}}
      else{
       const u=lpx>=S1.p;let Ex=null;for(const k of after){const v=u?k.h:k.l;if(Ex===null||(u?v>Ex:v<Ex))Ex=v}
