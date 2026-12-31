@@ -236,7 +236,7 @@ chart.applyOptions({timeScale:{timeVisible:!hiTF(),secondsVisible:false}});
  }
  // levels as price lines (labels on the right axis, like TradingView)
  const rc=refClose();srRef=rc;
- const lpx=b[b.length-1].c;const invs=activeLines(a).filter(l=>l.kind==='inv');const inv1=invs.length?invs.reduce((m,l)=>Math.abs(l.p-lpx)<Math.abs(m.p-lpx)?l:m):null;
+ const lpx=b[b.length-1].c;const invs=activeLines(a).filter(l=>l.kind==='inv'&&!/\balt|red\)/i.test(l.label||''));const inv1=invs.length?invs.reduce((m,l)=>Math.abs(l.p-lpx)<Math.abs(m.p-lpx)?l:m):null;
  for(const l0 of activeLines(a)){if(l0.kind==='inv'&&l0!==inv1)continue;if(l0.kind==='inv'){const pl=cs.createPriceLine({price:l0.p,color:col.dn,lineWidth:1,lineStyle:0,axisLabelVisible:true,title:'Invalidation · '+String(l0.label).split(/: |; /)[0],axisLabelColor:col.dn,axisLabelTextColor:'#fff'});plines.push({pl,l:{...l0,label:'Invalidation · '+String(l0.label).split(/: |; /)[0]},shown:true,sk:'inv',dc:true});continue}if(LTF()&&l0.kind!=='inv'&&Math.abs(l0.p/lpx-1)>0.02)continue;const d=l0.deg||'mid',l1=isSR(l0.kind)?{...l0,label:srLabel(l0.label)}:l0,l={...l1,label:TG[d]+' · '+(SCTF()?String(l1.label).split(/: |; /)[0]:l1.label)};const k=srKind(l,rc),dc=['inv','fib','stop','tp','entry'].includes(l.kind),c=dc?DC(d):(col[k]||col.mute);
   const pl=cs.createPriceLine({price:l.p,color:c,lineWidth:(l.kind==='inv'||l.kind==='stop')?2:1,lineStyle:lineStyle(l.kind),axisLabelVisible:true,title:l.label,axisLabelColor:c,axisLabelTextColor:'#fff'});
   plines.push({pl,l,shown:true,sk:k,dc})}
