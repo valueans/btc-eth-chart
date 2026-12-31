@@ -2888,13 +2888,15 @@
       "kind": "inv",
       "p": 47185.7,
       "label": "(4) limit: shorter than (2) (diagonal)",
-      "deg": "mid"
+      "deg": "mid",
+      "dead": true
      },
      {
       "kind": "inv",
       "p": 46103.3,
       "label": "Diagonal dies below the (2) low",
-      "deg": "mid"
+      "deg": "mid",
+      "dead": true
      },
      {
       "kind": "inv",
@@ -2988,7 +2990,8 @@
       "kind": "inv",
       "p": 50446.2,
       "label": "(ii) of C can't pass the B top 50,446.2 (above it B is still running)",
-      "deg": "small"
+      "deg": "small",
+      "dead": true
      },
      {
       "kind": "res",
@@ -3022,13 +3025,15 @@
       "kind": "inv",
       "p": 50296.3,
       "label": "(iii) of C wrong above the (ii) top 50,296.3",
-      "deg": "small"
+      "deg": "small",
+      "dead": true
      },
      {
       "kind": "inv",
       "p": 50020.0,
       "label": "(iv) max: can't overlap the (i) low 50,020",
-      "deg": "small"
+      "deg": "small",
+      "dead": true
      },
      {
       "kind": "sup",
@@ -3037,30 +3042,15 @@
       "major": true,
       "deg": "small",
       "dead": true
+     },
+     {
+      "p": 49229.9,
+      "kind": "inv",
+      "deg": "small",
+      "label": "4 wrong below wave 1 top 49,229.9 (impulse: 4 can't overlap 1)"
      }
     ],
-    "scalp_lines": [
-     {
-      "p": 50648.0,
-      "kind": "entry",
-      "label": "T69 short trigger: 1H close under 50,648.0 (pending)"
-     },
-     {
-      "p": 52320,
-      "kind": "stop",
-      "label": "T69 stop 52,320 (old top-count setup)"
-     },
-     {
-      "p": 48164.6,
-      "kind": "tp",
-      "label": "T69 TP1 48,164.6"
-     },
-     {
-      "p": 47656.7,
-      "kind": "tp",
-      "label": "T69 TP2 47,656.7"
-     }
-    ],
+    "scalp_lines": [],
     "scalp_zones": [],
     "paths": [
      {
@@ -5823,13 +5813,15 @@
       "kind": "inv",
       "p": 1480.39,
       "label": "(4) limit: shorter than (2) (diagonal)",
-      "deg": "mid"
+      "deg": "mid",
+      "dead": true
      },
      {
       "kind": "inv",
       "p": 1445.01,
       "label": "Diagonal dies below the (2) low",
-      "deg": "mid"
+      "deg": "mid",
+      "dead": true
      },
      {
       "kind": "inv",
@@ -5965,7 +5957,8 @@
       "kind": "inv",
       "p": 1602.02,
       "label": "(iv) max: can't overlap the (i) low 1,602.02",
-      "deg": "small"
+      "deg": "small",
+      "dead": true
      },
      {
       "kind": "sup",
@@ -5974,70 +5967,15 @@
       "major": true,
       "deg": "small",
       "dead": true
+     },
+     {
+      "p": 1597.73,
+      "kind": "inv",
+      "deg": "small",
+      "label": "4 wrong below wave 1 top 1,597.73 (impulse: 4 can't overlap 1)"
      }
     ],
-    "scalp_lines": [
-     {
-      "kind": "entry",
-      "p": 1540.73,
-      "label": "T41 b of (5) long open 1,540.73 (15:00 UTC 15m close back above 1,540)",
-      "tfs": [
-       "15m",
-       "5m",
-       "1m"
-      ]
-     },
-     {
-      "kind": "stop",
-      "p": 1515,
-      "label": "T41 stop 1,515.00 (past the (4) low 1,520.42)",
-      "tfs": [
-       "15m",
-       "5m",
-       "1m"
-      ]
-     },
-     {
-      "kind": "tp",
-      "p": 1552.56,
-      "label": "T41 TP1 1,552.56 (a top)",
-      "tfs": [
-       "15m",
-       "5m",
-       "1m"
-      ]
-     },
-     {
-      "kind": "tp",
-      "p": 1587.78,
-      "label": "T41 TP2 1,587.78",
-      "tfs": [
-       "15m",
-       "5m",
-       "1m"
-      ]
-     },
-     {
-      "p": 1661.7,
-      "kind": "entry",
-      "label": "T70 short trigger: 15m close back under 1,661.70 after the zone (pending)"
-     },
-     {
-      "p": 1705,
-      "kind": "stop",
-      "label": "T70 stop 1,705 (past the (5) max 1,700.17)"
-     },
-     {
-      "p": 1618.41,
-      "kind": "tp",
-      "label": "T70 TP1 1,618.41"
-     },
-     {
-      "p": 1579.0,
-      "kind": "tp",
-      "label": "T70 TP2 1,579"
-     }
-    ],
+    "scalp_lines": [],
     "scalp_zones": [],
     "paths": [
      {
