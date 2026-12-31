@@ -222,25 +222,22 @@ chart.applyOptions({timeScale:{timeVisible:!hiTF(),secondsVisible:false}});
     if(r1===r0&&!pv.dup){pts.push({t:pv.t,p:w.p,w,dup:true});continue}
     if(r1>r0)pts[pts.length-1]={t:pv.t,p:w.p,w};continue}
    pts.push({t,p:w.p,w})}
+  // MCO style: wave labels as text at each pivot, no lines joining the waves
   wavePos=pts;vStrokes=[];
-  {let seg=[];const flush=()=>{if(seg.length>1){const s=chart.addLineSeries({...base,color:col.wmid,lineWidth:2,lineStyle:0});s.setData(seg.map(x=>({time:sec(x.t),value:x.p,color:DC(x.w.deg)})));extra.push(s)}};
-   for(const x of pts){if(x.dup){const pv=seg[seg.length-1];flush();vStrokes.push({t:x.t,p1:pv.p,p2:x.p,c:DC(x.w.deg)});seg=[x];continue}seg.push(x)}flush()}
-  const big=pts.filter(x=>x.w.deg==='big'&&!x.dup);
-  if(big.length>1){const s=chart.addLineSeries({...base,color:col.wbig,lineWidth:3,lineStyle:0,autoscaleInfoProvider:()=>null});s.setData(big.map(x=>({time:sec(x.t),value:x.p})));extra.push(s)}
   const pr=a.projection||[];
   if(pr.length&&pts.length){const q=[pts[pts.length-1]];
    for(const o of pr){let t=snap(o.t);if(t<=q[q.length-1].t)t=q[q.length-1].t+grid.step;q.push({t,p:o.p,color:DC(PD(o))})}
-   const s=chart.addLineSeries({...base,color:col.wmid,lineWidth:2,lineStyle:2,...(SCTF()?{autoscaleInfoProvider:()=>null}:{})});s.setData(q.map(x=>({time:sec(x.t),value:x.p,...(x.color?{color:x.color}:{})})));extra.push(s)}
+  }
   // larger-degree C paths (1D/4H): primary solid, alternate dashed
   for(const p of pathsOn(a)){if(!pts.length)break;const q=[{t:pts[pts.length-1].t,p:pts[pts.length-1].p}];
    for(const o of p.pts){let t=snap(o.t);if(t<=q[q.length-1].t)t=q[q.length-1].t+grid.step;q.push({t,p:o.p,o})}
    const al=ALT(p),c=al?col.dn:col.wmid;
-   const s=chart.addLineSeries({...base,color:c,lineWidth:al?2:3,lineStyle:al?2:0,...(SCTF()?{autoscaleInfoProvider:()=>null}:{})});s.setData(q.map(x=>({time:sec(x.t),value:x.p})));extra.push(s);
    pathPos.push({p,q,c})}
  }
  // levels as price lines (labels on the right axis, like TradingView)
  const rc=refClose();srRef=rc;
- const lpx=b[b.length-1].c;for(const l0 of activeLines(a)){if(LTF()&&l0.kind!=='inv'&&Math.abs(l0.p/lpx-1)>0.02)continue;const d=l0.deg||'mid',l1=isSR(l0.kind)?{...l0,label:srLabel(l0.label)}:l0,l={...l1,label:TG[d]+' · '+(SCTF()?String(l1.label).split(/: |; /)[0]:l1.label)};const k=srKind(l,rc),dc=['inv','fib','stop','tp','entry'].includes(l.kind),c=dc?DC(d):(col[k]||col.mute);
+ const lpx=b[b.length-1].c;const invs=activeLines(a).filter(l=>l.kind==='inv');const inv1=invs.length?invs.reduce((m,l)=>Math.abs(l.p-lpx)<Math.abs(m.p-lpx)?l:m):null;
+ for(const l0 of activeLines(a)){if(l0.kind==='inv'&&l0!==inv1)continue;if(l0.kind==='inv'){const pl=cs.createPriceLine({price:l0.p,color:col.dn,lineWidth:1,lineStyle:0,axisLabelVisible:true,title:'Invalidation · '+String(srLabel?l0.label:l0.label).split(/: |; /)[0],axisLabelColor:col.dn,axisLabelTextColor:'#fff'});plines.push({pl,l:l0,shown:true,sk:'inv',dc:true});continue}if(LTF()&&l0.kind!=='inv'&&Math.abs(l0.p/lpx-1)>0.02)continue;const d=l0.deg||'mid',l1=isSR(l0.kind)?{...l0,label:srLabel(l0.label)}:l0,l={...l1,label:TG[d]+' · '+(SCTF()?String(l1.label).split(/: |; /)[0]:l1.label)};const k=srKind(l,rc),dc=['inv','fib','stop','tp','entry'].includes(l.kind),c=dc?DC(d):(col[k]||col.mute);
   const pl=cs.createPriceLine({price:l.p,color:c,lineWidth:(l.kind==='inv'||l.kind==='stop')?2:1,lineStyle:lineStyle(l.kind),axisLabelVisible:true,title:l.label,axisLabelColor:c,axisLabelTextColor:'#fff'});
   plines.push({pl,l,shown:true,sk:k,dc})}
  if(resetView)fit();
@@ -305,8 +302,27 @@ function drawOverlay(W,H){
   const zl=[];
   for(const z of liveZones(a)){const x1=X(floorT(z.t1)),x2=X(snap(z.t2)),y1=Y(Math.max(z.from,z.to)),y2=Y(Math.min(z.from,z.to));
    if([x1,x2,y1,y2].some(v=>v===null))continue;const zc=z.alt?col.dn:DC(PD(z));c.fillStyle=rgba(zc,.12);c.fillRect(x1,y1,Math.max(2,x2-x1),Math.max(2,y2-y1));
-   c.strokeStyle=zc;c.setLineDash([3,3]);c.strokeRect(x1,y1,Math.max(2,x2-x1),Math.max(2,y2-y1));c.setLineDash([]);zl.push({z,x1,y1,zc})}
-  for(const v of vStrokes){const x=X(v.t),y1=Y(v.p1),y2=Y(v.p2);if(x===null||y1===null||y2===null)continue;c.strokeStyle=v.c;c.lineWidth=2;c.beginPath();c.moveTo(x,y1);c.lineTo(x,y2);c.stroke()}
+   c.strokeStyle=rgba(zc,.6);c.lineWidth=1;c.strokeRect(x1,y1,Math.max(2,x2-x1),Math.max(2,y2-y1));zl.push({z,x1,y1,zc})}
+  // MCO style: main trend line and the pullback Fibs of the running swing, drawn under the labels
+  {const pv=[...wavePos].filter(x=>!x.w.hide&&!x.dup).sort((p,q)=>p.t-q.t),lpx=b[b.length-1].c,LT=floorT(b[b.length-1].t),YEL='rgb(227,179,65)',ORG='rgb(240,136,62)';
+   if(pv.length>1){
+    // trend line: from the structure's extreme pivot, through the later swing pivot that keeps every later swing on one side
+    let hi=pv[0],lo=pv[0];for(const x of pv){if(x.p>hi.p)hi=x;if(x.p<lo.p)lo=x}
+    const up=lo.t>=hi.t,A0=up?lo:hi,ia=pv.indexOf(A0);
+    const sw=pv.filter((x,i)=>i>ia&&(up?(x.p<(pv[i-1]?.p??Infinity)&&x.p<(pv[i+1]?.p??Infinity)):(x.p>(pv[i-1]?.p??-Infinity)&&x.p>(pv[i+1]?.p??-Infinity))));
+    let best=null,bs=0;for(const x of sw){const sl=(x.p-A0.p)/(x.t-A0.t);if(best===null||(up?sl<bs:sl>bs)){best=x;bs=sl}}
+    if(best&&(up?bs>0:bs<0)){const tEnd=LT+80*grid.step,x1=X(A0.t),y1=Y(A0.p),x2=X(tEnd),y2=Y(A0.p+bs*(tEnd-A0.t)),yNow=A0.p+bs*(LT-A0.t);
+     if(x1!==null&&y1!==null&&x2!==null&&y2!==null){c.save();c.strokeStyle=YEL;c.lineWidth=1.6;c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();c.restore();
+      const xn=X(LT),yn=Y(yNow);if(xn!==null&&yn!==null&&yn>10&&yn<ph-10)tag('Trend line '+fmt(yNow,dp),Math.min(pw-70,xn+60),yn+(up?14:-14),YEL,'11px Inter,sans-serif')}}
+    // pullback Fibs (23.6 / 38.2 / 50% max) of the swing from the last pivot of this timeframe's degree to the extreme since
+    const TD={'1W':'big','1D':'big','4H':'mid','1H':'mid','15m':'small','5m':'small','1m':'small'},ord=['small','mid','big'];let S=null;
+    for(let i=ord.indexOf(TD[st.tf]||'mid');i<3&&!S;i++)for(let j=pv.length-1;j>=0;j--)if(pv[j].w.deg===ord[i]){S=pv[j];break}
+    if(S){const after=b.filter(k=>k.t>=S.t);const u=lpx>=S.p;let E=null,Et=S.t;for(const k of after){const v=u?k.h:k.l;if(E===null||(u?v>E:v<E)){E=v;Et=k.t}}
+     if(E!==null&&Math.abs(E-S.p)>0&&Et>S.t&&st.layers.fib!==false){const xa=X(floorT(Et)),xb=pw,R=[[0.236,'23.6%'],[0.382,'38.2%'],[0.5,'50.0% max']];
+      if(xa!==null){const ys=R.map(([r])=>Y(E-(E-S.p)*r));if(ys.every(v=>v!==null)){c.save();c.fillStyle=rgba(ORG,.10);c.fillRect(xa,Math.min(ys[0],ys[2]),xb-xa,Math.abs(ys[2]-ys[0]));
+       R.forEach(([r,n],i)=>{const y=ys[i];if(y<0||y>ph)return;c.strokeStyle=ORG;c.lineWidth=i===2?1.6:1;c.beginPath();c.moveTo(xa,y);c.lineTo(xb,y);c.stroke();
+        tag(`${n} (${fmt(E-(E-S.p)*r,dp)})`,Math.min(pw-150,xa+6),y,ORG,'11px Inter,sans-serif','left')});c.restore()}}}}
+   }}
   // wave labels, placed on the same candles as the zigzag (bigger degree wins a clash)
   c.textAlign='center';const rk={big:0,mid:1,small:2};
   const lab=[...wavePos].sort((p,q)=>(rk[p.w.deg]??1)-(rk[q.w.deg]??1));
@@ -329,7 +345,6 @@ function drawOverlay(W,H){
    tag(txt,Math.max(40,Math.min(pw-40,x)),top?yy+16:yy-16,colr,'600 12px "Space Grotesk",Inter,sans-serif')};
   for(const q of a.projection||[]){const x=X(snap(q.t)),y=Y(q.p);if(x===null||y===null)continue;const up=q.pos!=='below',t2=q.text||fmt(q.p,dp);
    const qc=DC(PD(q));if(y<0||y>ph){edge(Math.min(x,pw-10),y,qc,q.label+' '+fmt(q.p,dp));continue}
-   c.fillStyle=qc;c.beginPath();c.arc(x,y,3.5,0,7);c.fill();
    c.font='600 13px "Space Grotesk",Inter,sans-serif';const xl=Math.max(40,Math.min(pw-c.measureText(q.label).width/2-6,x)),lw3=c.measureText(q.label).width+8;
    // never drop a projection label: label + price as one block, tried on its side, the other side, then further out, else drawn anyway
    const blk=(u,o)=>u?{x1:xl-lw3/2,x2:xl+lw3/2,y1:y-12-o-24,y2:y-4-o,u,o}:{x1:xl-lw3/2,x2:xl+lw3/2,y1:y+4+o,y2:y+12+o+24,u,o};
@@ -338,16 +353,16 @@ function drawOverlay(W,H){
    draw(q.label,ty,'600 13px "Space Grotesk",Inter,sans-serif');draw(t2,bq.u?ty-16:ty+16,'11px Inter,sans-serif');boxes.push(bq)}
   // running wave: Fib levels where price can turn, coloured by degree
   const fb=a.fibs,fbb=bars(st.sym,st.tf),fLT=fbb.length?floorT(fbb[fbb.length-1].t):null;if(fb&&st.layers.waves&&st.layers.fib!==false&&fLT){const x0=Math.max(0,X(fLT)??0),fc=DC(fb.deg||'mid');
-   c.save();c.setLineDash([2,3]);c.lineWidth=1;c.strokeStyle=rgba(fc,.85);
+   c.save();c.lineWidth=1;c.strokeStyle=rgba(fc,.75);
    for(const f of fb.levels){const y=Y(f.p);if(y===null||y<0||y>ph)continue;c.beginPath();c.moveTo(x0,y);c.lineTo(pw,y);c.stroke();
-    tag(`${TG[fb.deg||'mid']} · ${fb.wave} ${f.r} ${fmt(f.p,dp)}`,x0+6,y-8,fc,'11px Inter,sans-serif','left')}
+    tag(`${String(f.r).split(/: |; /)[0]} (${fmt(f.p,dp)})`,x0+6,y-8,fc,'11px Inter,sans-serif','left')}
    c.restore()}
   // zone labels
   for(const {z,x1,y1,zc} of zl)tag(z.label,Math.max(6,x1+4),y1-10,zc,'11px Inter,sans-serif','left');
-  // alternate paths: dot at each point, short name at the end
+  // alternate counts: red text only (no path lines)
   for(const {p,q,c:pc} of pathPos){
    q.forEach((o,i)=>{if(!i||!o.o)return;const x=X(o.t),y=Y(o.p);if(x===null||y===null)return;const up=o.o.pos!=='below';
-    c.fillStyle=pc;c.beginPath();c.arc(x,y,3,0,7);c.fill();const ty=up?y-12:y+12;
+    const ty=up?y-12:y+12;
     if(o.o.label)tag(o.o.label,x,ty,pc,'600 12px "Space Grotesk",Inter,sans-serif');if(o.o.text)tag(o.o.text,x,up?ty-16:ty+16,pc,'11px Inter,sans-serif')});
    const e=q[q.length-1],x=X(e.t),y=Y(e.p);if(x!==null&&y!==null&&p.name&&(y<0||y>ph)){edge(Math.min(x,pw-10),y,pc,p.name+' '+fmt(e.p,dp))}
    else if(x!==null&&y!==null&&p.name){c.font='600 11px Inter,sans-serif';const tw=c.measureText(p.name).width+8,cx=Math.max(tw/2,Math.min(pw-tw/2,x));
