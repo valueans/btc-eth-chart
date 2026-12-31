@@ -321,7 +321,7 @@ function drawOverlay(W,H){
     //    plus the next leg's targets (61.8-161.8% of that leg) from the correction's extreme so far
     //  - last pivot ends a correction (2,4,ii,iv,b,B,X) -> pullback box of the running leg, plus its targets (100-161.8% of the previous impulse leg)
     const TD={'1W':'big','1D':'big','4H':'mid','1H':'mid','15m':'small','5m':'small','1m':'small'},ord=['small','mid','big'];let P=[];
-    const fd=g=>pv.filter(x=>x.w.deg===g&&!x.w.sub);const d0=ord.indexOf(TD[st.tf]||'mid');
+    const aw=(a.waves||[]).filter(w=>!w.hide&&degOn(w.deg)&&(!w.tfs||w.tfs.includes(st.tf))).map(w=>({t:floorT(w.t),p:w.p,w})).sort((p,q)=>p.t-q.t);const fd=g=>aw.filter(x=>x.w.deg===g&&!x.w.sub);const d0=ord.indexOf(TD[st.tf]||'mid');
     for(let i=d0;i<3&&P.length<2;i++)P=fd(ord[i]);
     for(let j=d0-1;j>=0;j--){const Q=fd(ord[j]);if(Q.length>=3&&(!P.length||Q[Q.length-1].t>P[P.length-1].t)){P=Q;break}}
     const core=x=>{const m=String(x.w.label).match(/^\(?([ivx]+|\d+|[a-eA-EWXYZ])\)?(?=[\s=?]|$)/);return m?m[1]:''};
