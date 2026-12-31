@@ -329,7 +329,7 @@ function drawOverlay(W,H){
     const NX={'1':'2','2':'3','3':'4','4':'5','i':'ii','ii':'iii','iii':'iv','iv':'v','a':'b','b':'c','A':'B','B':'C','W':'X','X':'Y'};
     const wn=(x,step)=>{const k=core(x);let n=k;for(let q=0;q<step;q++)n=NX[n]||'';if(!n)return '';const par=/^\(/.test(String(x.w.label));return (par?'('+n+')':n)+' '};
     const PU=ORG,TGT='rgb(110,150,255)',mxl=(a.fibs&&a.fibs.levels||[]).filter(f=>/max/i.test(f.r));
-    const box=(lv,colr,xa,boldIdx)=>{const ys=lv.map(l=>{const v=Y(l.p);return v===null?(l.p>lpx?-99:ph+99):v});if(xa===null)return;const t=Math.max(0,Math.min(...ys)),bt=Math.min(ph,Math.max(...ys));
+    const box=(lv,colr,xa,boldIdx)=>{const ys=lv.map(l=>{const v=Y(l.p);return v===null?(l.p>lpx?-99:ph+99):v});if(xa===null)return;xa=Math.max(xa,0);const t=Math.max(0,Math.min(...ys)),bt=Math.min(ph,Math.max(...ys));
      c.save();c.fillStyle=rgba(colr,.10);c.fillRect(xa,t,pw-xa,Math.max(2,bt-t));
      const RA=colr!==PU,off=lv.filter((l,i)=>ys[i]<14||ys[i]>ph-4);if(off.length){c.font='600 11px Inter,sans-serif';c.textAlign='left';const up=ys[lv.indexOf(off[0])]<14;
       const t0=(up?'↑ ':'↓ ')+off.map(l=>`${l.n} ${fmt(l.p,dp)}`).join(' · '),tw=c.measureText(t0).width+8,lx=RA?Math.min(pw-tw-4,xa+Math.max(6,(pw-xa)*0.3)):Math.min(pw-tw-4,xa+6),yy=up?16:ph-8;
