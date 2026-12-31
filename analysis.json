@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T11:30:00Z",
+ "updated": "2026-12-31T11:35:00Z",
  "updatedNote": "11:30 UTC Dec 31: recount. (5) is a 5-wave impulse: BTC 1 49,229.9 · 2 48,164.6 · 3 51,714.2, ETH 1 1,597.73 · 2 1,548.88 · 3 1,659.63. Wave 4 running, measured over all of wave 3 (BTC 50,876.5 / 50,358.3 / 49,939.4 max; ETH 1,633.49 / 1,617.32 / 1,604.26 max). Wrong below the wave 1 tops 49,229.9 / 1,597.73. Wave 5 then 52,204–53,166 / 1,702–1,748.",
  "changelog": [
   {
@@ -3278,6 +3278,24 @@
       "label": "(4) retest low: (5) starts",
       "deg": "small",
       "pos": "below"
+     },
+     {
+      "t": 1798642620000,
+      "p": 49229.9,
+      "deg": "small",
+      "label": "1 (done)"
+     },
+     {
+      "t": 1798654440000,
+      "p": 48164.6,
+      "deg": "small",
+      "label": "2 (done)"
+     },
+     {
+      "t": 1798678800000,
+      "p": 51714.2,
+      "deg": "small",
+      "label": "3 (done)"
      }
     ],
     "projection": [
@@ -3289,11 +3307,11 @@
     ],
     "proj_zones": [
      {
-      "from": 51075.5,
-      "to": 51993.2,
-      "t1": 1798693200000,
-      "t2": 1798909200000,
-      "label": "(5) 51,075.5–51,993.2"
+      "from": 52204.3,
+      "to": 53166.1,
+      "t1": 1798722000000,
+      "t2": 1798790000000,
+      "label": "5 = (5) target 52,204.3–53,166.1"
      }
     ],
     "paths": [
@@ -3394,7 +3412,7 @@
      {
       "kind": "inv",
       "p": 47656.7,
-      "label": "(5) wrong below the (4) low 47,656.7",
+      "label": "Red alt confirmed below the (4) low 47,656.7",
       "deg": "mid"
      },
      {
@@ -3403,6 +3421,12 @@
       "label": "(4) low",
       "major": true,
       "deg": "mid"
+     },
+     {
+      "p": 49229.9,
+      "kind": "inv",
+      "deg": "mid",
+      "label": "4 wrong below wave 1 top 49,229.9 (impulse: 4 can't overlap 1)"
      }
     ],
     "big_zones": [],
@@ -6231,6 +6255,30 @@
       "deg": "small",
       "pos": "above",
       "sub": true
+     },
+     {
+      "t": 1798573140000,
+      "p": 1523.37,
+      "deg": "small",
+      "label": "(4) retest low: (5) starts"
+     },
+     {
+      "t": 1798642680000,
+      "p": 1597.73,
+      "deg": "small",
+      "label": "1 (done)"
+     },
+     {
+      "t": 1798654380000,
+      "p": 1548.88,
+      "deg": "small",
+      "label": "2 (done)"
+     },
+     {
+      "t": 1798680240000,
+      "p": 1659.63,
+      "deg": "small",
+      "label": "3 (done)"
      }
     ],
     "projection": [
@@ -6242,11 +6290,11 @@
     ],
     "proj_zones": [
      {
-      "from": 1661.7,
-      "to": 1700.17,
-      "t1": 1798693200000,
-      "t2": 1798909200000,
-      "label": "(5) 1,661.70–1,700.17"
+      "from": 1701.76,
+      "to": 1747.71,
+      "t1": 1798722000000,
+      "t2": 1798790000000,
+      "label": "5 = (5) target 1,701.76–1,747.71"
      }
     ],
     "paths": [
@@ -6347,7 +6395,7 @@
      {
       "kind": "inv",
       "p": 1520.42,
-      "label": "(5) wrong below the (4) low 1,520.42",
+      "label": "Red alt confirmed below the (4) low 1,520.42",
       "deg": "mid"
      },
      {
@@ -6356,6 +6404,12 @@
       "label": "(4) low",
       "major": true,
       "deg": "mid"
+     },
+     {
+      "p": 1597.73,
+      "kind": "inv",
+      "deg": "mid",
+      "label": "4 wrong below wave 1 top 1,597.73 (impulse: 4 can't overlap 1)"
      }
     ],
     "big_zones": [],
