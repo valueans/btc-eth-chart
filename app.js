@@ -237,7 +237,7 @@ chart.applyOptions({timeScale:{timeVisible:!hiTF(),secondsVisible:false}});
  // levels as price lines (labels on the right axis, like TradingView)
  const rc=refClose();srRef=rc;
  const lpx=b[b.length-1].c;const invs=activeLines(a).filter(l=>l.kind==='inv');const inv1=invs.length?invs.reduce((m,l)=>Math.abs(l.p-lpx)<Math.abs(m.p-lpx)?l:m):null;
- for(const l0 of activeLines(a)){if(l0.kind==='inv'&&l0!==inv1)continue;if(l0.kind==='inv'){const pl=cs.createPriceLine({price:l0.p,color:col.dn,lineWidth:1,lineStyle:0,axisLabelVisible:true,title:'Invalidation · '+String(srLabel?l0.label:l0.label).split(/: |; /)[0],axisLabelColor:col.dn,axisLabelTextColor:'#fff'});plines.push({pl,l:l0,shown:true,sk:'inv',dc:true});continue}if(LTF()&&l0.kind!=='inv'&&Math.abs(l0.p/lpx-1)>0.02)continue;const d=l0.deg||'mid',l1=isSR(l0.kind)?{...l0,label:srLabel(l0.label)}:l0,l={...l1,label:TG[d]+' · '+(SCTF()?String(l1.label).split(/: |; /)[0]:l1.label)};const k=srKind(l,rc),dc=['inv','fib','stop','tp','entry'].includes(l.kind),c=dc?DC(d):(col[k]||col.mute);
+ for(const l0 of activeLines(a)){if(l0.kind==='inv'&&l0!==inv1)continue;if(l0.kind==='inv'){const pl=cs.createPriceLine({price:l0.p,color:col.dn,lineWidth:1,lineStyle:0,axisLabelVisible:true,title:'Invalidation · '+String(l0.label).split(/: |; /)[0],axisLabelColor:col.dn,axisLabelTextColor:'#fff'});plines.push({pl,l:{...l0,label:'Invalidation · '+String(l0.label).split(/: |; /)[0]},shown:true,sk:'inv',dc:true});continue}if(LTF()&&l0.kind!=='inv'&&Math.abs(l0.p/lpx-1)>0.02)continue;const d=l0.deg||'mid',l1=isSR(l0.kind)?{...l0,label:srLabel(l0.label)}:l0,l={...l1,label:TG[d]+' · '+(SCTF()?String(l1.label).split(/: |; /)[0]:l1.label)};const k=srKind(l,rc),dc=['inv','fib','stop','tp','entry'].includes(l.kind),c=dc?DC(d):(col[k]||col.mute);
   const pl=cs.createPriceLine({price:l.p,color:c,lineWidth:(l.kind==='inv'||l.kind==='stop')?2:1,lineStyle:lineStyle(l.kind),axisLabelVisible:true,title:l.label,axisLabelColor:c,axisLabelTextColor:'#fff'});
   plines.push({pl,l,shown:true,sk:k,dc})}
  if(resetView)fit();
@@ -321,7 +321,7 @@ function drawOverlay(W,H){
      if(E!==null&&Math.abs(E-S.p)>0&&Et>S.t&&st.layers.fib!==false){const xa=X(floorT(Et)),xb=pw,R=[[0.236,'23.6%'],[0.382,'38.2%'],[0.5,'50.0% max']];
       if(xa!==null){const ys=R.map(([r])=>Y(E-(E-S.p)*r));if(ys.every(v=>v!==null)){c.save();c.fillStyle=rgba(ORG,.10);c.fillRect(xa,Math.min(ys[0],ys[2]),xb-xa,Math.abs(ys[2]-ys[0]));
        R.forEach(([r,n],i)=>{const y=ys[i];if(y<0||y>ph)return;c.strokeStyle=ORG;c.lineWidth=i===2?1.6:1;c.beginPath();c.moveTo(xa,y);c.lineTo(xb,y);c.stroke();
-        tag(`${n} (${fmt(E-(E-S.p)*r,dp)})`,Math.min(pw-150,xa+6),y,ORG,'11px Inter,sans-serif','left')});c.restore()}}}}
+        {const t0=`${n} (${fmt(E-(E-S.p)*r,dp)})`;c.font=(i===2?'600 ':'')+'11px Inter,sans-serif';const tw=c.measureText(t0).width+8,lx=Math.min(pw-tw-4,xa+6);c.fillStyle=rgba(col.bg,.9);c.fillRect(lx-4,y-15,tw,14);c.fillStyle=ORG;c.textAlign='left';c.fillText(t0,lx,y-8);boxes.push({x1:lx-4,x2:lx-4+tw,y1:y-15,y2:y-1})}});c.restore()}}}}
    }}
   // wave labels, placed on the same candles as the zigzag (bigger degree wins a clash)
   c.textAlign='center';const rk={big:0,mid:1,small:2};
