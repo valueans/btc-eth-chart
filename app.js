@@ -251,7 +251,9 @@ function fit(){
  const cap={'1m':180,'5m':144,'15m':100,'1H':240,'4H':400,'1D':520,'1W':400}[st.tf]||400;
  const i5=hiTF()?-1:(a.fit_from||'5')==='all'?-1:a.waves.map(x=>x.label).lastIndexOf(a.fit_from||'5');
  const w=a.waves.filter((x,i)=>x.t>=grid.t0&&i>=i5).map(x=>idx(x.t));const first=w.length?Math.min(...w)-10:n-cap;
- const from=Math.max(-1,SCTF()?n-cap:Math.max(n-cap,first));
+ // scalp views open on the recent bars, but always far enough back to show the last swing-degree pivot (e.g. the (4) low of the running five)
+ let from=Math.max(-1,SCTF()?n-cap:Math.max(n-cap,first));
+ if(SCTF()&&(st.tf==='15m'||st.tf==='1H')){const wv=[...a.waves].filter(x=>(x.deg==='mid'||x.deg==='big')&&!x.hide&&x.t>=grid.t0&&(!x.tfs||x.tfs.includes(st.tf))),w4=wv.filter(x=>/(^|\()4(\)|\b)/.test(String(x.label))),lm=(w4.length?w4:wv).map(x=>idx(x.t)).filter(v=>v>=0&&v<n);if(lm.length){const li=Math.max(...lm);from=Math.max(Math.min(from,li-12),n-420,-1)}}
  e=Math.min(e,n+Math.max(10,Math.round((n-from)*(HTF()?0.45:0.32))));
  chart.priceScale('right').applyOptions({autoScale:true});
  chart.timeScale().setVisibleLogicalRange({from,to:e});dirty=true;
@@ -323,6 +325,18 @@ function drawOverlay(W,H){
        R.forEach(([r,n],i)=>{const y=ys[i];if(y<0||y>ph)return;c.strokeStyle=ORG;c.lineWidth=i===2?1.6:1;c.beginPath();c.moveTo(xa,y);c.lineTo(xb,y);c.stroke();
         {const t0=`${n} (${fmt(E-(E-S.p)*r,dp)})`;c.font=(i===2?'600 ':'')+'11px Inter,sans-serif';const tw=c.measureText(t0).width+8,lx=Math.min(pw-tw-4,xa+6);c.fillStyle=rgba(col.bg,.9);c.fillRect(lx-4,y-15,tw,14);c.fillStyle=ORG;c.textAlign='left';c.fillText(t0,lx,y-8);boxes.push({x1:lx-4,x2:lx-4+tw,y1:y-15,y2:y-1})}});c.restore()}}}}
    }}
+  // MCO style: yellow max zone of the running wave, from its last target level to the farthest it can go
+  {const fb=a.fibs,lpx=b[b.length-1].c,LT=floorT(b[b.length-1].t),YZ='rgb(227,179,65)';
+   if(fb&&fb.levels&&fb.levels.length&&st.layers.fib!==false){
+    const EX=/wrong|dies|close (above|under|below)|so far|support|invalid|stop/i,mx=fb.levels.filter(f=>/max/i.test(f.r)),cand=fb.levels.filter(f=>!/max/i.test(f.r)&&!EX.test(f.r));
+    const upN=cand.filter(f=>f.p>lpx).length,dnN=cand.filter(f=>f.p<lpx).length,up=upN>=dnN&&upN>0||(!cand.length&&mx.length&&mx[0].p>lpx);
+    const side=cand.filter(f=>up?f.p>lpx:f.p<lpx),mxs=mx.filter(f=>up?f.p>lpx:f.p<lpx);
+    const M=mxs.length?mxs.reduce((m,f)=>up?(f.p>m.p?f:m):(f.p<m.p?f:m)):(side.length?side.reduce((m,f)=>up?(f.p>m.p?f:m):(f.p<m.p?f:m)):null);
+    const inner=side.filter(f=>f!==M&&(up?f.p<M?.p:f.p>M?.p));const lo=inner.length?inner.reduce((m,f)=>up?(f.p>m.p?f:m):(f.p<m.p?f:m)):null;
+    if(M&&lo){const x0=Math.max(0,X(LT)??0),y1=Y(M.p),y2=Y(lo.p);if(y1!==null&&y2!==null){const t=Math.min(y1,y2),h=Math.max(2,Math.abs(y2-y1));
+     c.save();c.fillStyle=rgba(YZ,.18);c.fillRect(x0,t,pw-x0,h);c.strokeStyle=rgba(YZ,.8);c.lineWidth=1;c.strokeRect(x0,t,pw-x0,h);c.restore();
+     const txt=`Max zone ${fb.wave&&fb.wave.length<24?fb.wave+' ':''}${fmt(lo.p,dp)}–${fmt(M.p,dp)}`;c.font='600 11px Inter,sans-serif';const tw=c.measureText(txt).width+8,lx=Math.max(4,Math.min(pw-tw-4,x0+6)),ly=up?t+9:t+h-9;
+     if(ly>8&&ly<ph-8){c.fillStyle=rgba(col.bg,.85);c.fillRect(lx-4,ly-7,tw,14);c.fillStyle=YZ;c.textAlign='left';c.fillText(txt,lx,ly);boxes.push({x1:lx-4,x2:lx-4+tw,y1:ly-7,y2:ly+7})}}}}}
   // wave labels, placed on the same candles as the zigzag (bigger degree wins a clash)
   c.textAlign='center';const rk={big:0,mid:1,small:2};
   const lab=[...wavePos].sort((p,q)=>(rk[p.w.deg]??1)-(rk[q.w.deg]??1));
