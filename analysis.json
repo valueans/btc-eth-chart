@@ -2681,14 +2681,16 @@
       "p": 48447.0,
       "label": "(a) of (ii)",
       "deg": "small",
-      "pos": "below"
+      "pos": "below",
+      "sub": true
      },
      {
       "t": 1798621320000,
       "p": 48974.0,
       "label": "(b) of (ii)",
       "deg": "small",
-      "pos": "above"
+      "pos": "above",
+      "sub": true
      },
      {
       "t": 1798627000000,
@@ -5652,7 +5654,8 @@
       "tfs": [
        "5m",
        "1m"
-      ]
+      ],
+      "sub": true
      },
      {
       "t": 1798642680000,
