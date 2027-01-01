@@ -1421,14 +1421,14 @@
     {
      "t": 1798642620000,
      "p": 49229.9,
-     "label": "1 (done)",
+     "label": "1 of (5) (done)",
      "deg": "small",
      "pos": "above"
     },
     {
      "t": 1798654440000,
      "p": 48164.6,
-     "label": "2 (done)",
+     "label": "2 of (5) (done)",
      "deg": "small",
      "pos": "below"
     },
@@ -1438,7 +1438,8 @@
      "label": "i of 3",
      "deg": "small",
      "pos": "above",
-     "sub": true
+     "sub": true,
+     "hide": true
     },
     {
      "t": 1798659120000,
@@ -1446,7 +1447,8 @@
      "label": "ii of 3",
      "deg": "small",
      "pos": "below",
-     "sub": true
+     "sub": true,
+     "hide": true
     },
     {
      "t": 1798668660000,
@@ -1454,7 +1456,8 @@
      "label": "iii of 3",
      "deg": "small",
      "pos": "above",
-     "sub": true
+     "sub": true,
+     "hide": true
     },
     {
      "t": 1798670100000,
@@ -1462,12 +1465,13 @@
      "label": "iv of 3",
      "deg": "small",
      "pos": "below",
-     "sub": true
+     "sub": true,
+     "hide": true
     },
     {
      "t": 1798678800000,
      "p": 51714.2,
-     "label": "3 = (5) top (done)",
+     "label": "(5) = C top (done)",
      "deg": "small",
      "pos": "above"
     },
@@ -2049,7 +2053,7 @@
     {
      "p": 49480.5,
      "kind": "sup",
-     "label": "iv of 3 low 49,480.5: reclaimed on the 22:00 UTC 15m close, now support",
+     "label": "49,480.5 low: support (reclaimed on the 22:00 UTC 15m close)",
      "major": true,
      "deg": "mid",
      "dead": true
@@ -2846,14 +2850,16 @@
       "p": 47712.8,
       "label": "(c) of b first low 47,712.8",
       "deg": "small",
-      "pos": "below"
+      "pos": "below",
+      "hide": true
      },
      {
       "t": 1798597800000,
       "p": 48429.0,
       "label": "bounce 48,429 (inside (c) of b)",
       "deg": "small",
-      "pos": "above"
+      "pos": "above",
+      "hide": true
      },
      {
       "t": 1798603440000,
@@ -2868,7 +2874,8 @@
       "label": "(i) of 1 48,848.1",
       "deg": "small",
       "pos": "above",
-      "sub": true
+      "sub": true,
+      "hide": true
      },
      {
       "t": 1798615920000,
@@ -2876,7 +2883,8 @@
       "label": "(a) of (ii)",
       "deg": "small",
       "pos": "below",
-      "sub": true
+      "sub": true,
+      "hide": true
      },
      {
       "t": 1798621320000,
@@ -2884,7 +2892,8 @@
       "label": "(b) of (ii)",
       "deg": "small",
       "pos": "above",
-      "sub": true
+      "sub": true,
+      "hide": true
      },
      {
       "t": 1798627000000,
@@ -2892,7 +2901,8 @@
       "label": "(ii) of 1 48,516.1",
       "deg": "small",
       "pos": "below",
-      "sub": true
+      "sub": true,
+      "hide": true
      },
      {
       "t": 1798630560000,
@@ -2904,7 +2914,8 @@
        "5m",
        "1m"
       ],
-      "sub": true
+      "sub": true,
+      "hide": true
      },
      {
       "t": 1798637100000,
@@ -2916,12 +2927,13 @@
        "5m",
        "1m"
       ],
-      "sub": true
+      "sub": true,
+      "hide": true
      },
      {
       "t": 1798642620000,
       "p": 49229.9,
-      "label": "1 (done)",
+      "label": "1 of (5) (done)",
       "deg": "small",
       "pos": "above"
      },
@@ -2931,7 +2943,8 @@
       "label": "(a) of 2",
       "deg": "small",
       "pos": "below",
-      "sub": true
+      "sub": true,
+      "hide": true
      },
      {
       "t": 1798646760000,
@@ -2939,12 +2952,13 @@
       "label": "(b) of 2",
       "deg": "small",
       "pos": "above",
-      "sub": true
+      "sub": true,
+      "hide": true
      },
      {
       "t": 1798654440000,
       "p": 48164.6,
-      "label": "2 (done)",
+      "label": "2 of (5) (done)",
       "deg": "small",
       "pos": "below"
      },
@@ -2954,7 +2968,8 @@
       "label": "i of 3",
       "deg": "small",
       "pos": "above",
-      "sub": true
+      "sub": true,
+      "hide": true
      },
      {
       "t": 1798659120000,
@@ -2962,7 +2977,8 @@
       "label": "ii of 3",
       "deg": "small",
       "pos": "below",
-      "sub": true
+      "sub": true,
+      "hide": true
      },
      {
       "t": 1798668660000,
@@ -2970,7 +2986,8 @@
       "label": "iii of 3",
       "deg": "small",
       "pos": "above",
-      "sub": true
+      "sub": true,
+      "hide": true
      },
      {
       "t": 1798670100000,
@@ -2978,12 +2995,13 @@
       "label": "iv of 3",
       "deg": "small",
       "pos": "below",
-      "sub": true
+      "sub": true,
+      "hide": true
      },
      {
       "t": 1798678800000,
       "p": 51714.2,
-      "label": "3 = (5) top (done)",
+      "label": "(5) = C top (done)",
       "deg": "small",
       "pos": "above"
      },
@@ -3523,19 +3541,19 @@
       "t": 1798642620000,
       "p": 49229.9,
       "deg": "small",
-      "label": "1 (done)"
+      "label": "1 of (5) (done)"
      },
      {
       "t": 1798654440000,
       "p": 48164.6,
       "deg": "small",
-      "label": "2 (done)"
+      "label": "2 of (5) (done)"
      },
      {
       "t": 1798678800000,
       "p": 51714.2,
       "deg": "small",
-      "label": "3 = (5) = C top (done)",
+      "label": "(5) = C top (done)",
       "pos": "above"
      },
      {
@@ -4910,14 +4928,14 @@
     {
      "t": 1798642680000,
      "p": 1597.73,
-     "label": "1 (done)",
+     "label": "1 of (5) (done)",
      "deg": "small",
      "pos": "above"
     },
     {
      "t": 1798654380000,
      "p": 1548.88,
-     "label": "2 (done)",
+     "label": "2 of (5) (done)",
      "deg": "small",
      "pos": "below"
     },
@@ -4927,7 +4945,8 @@
      "label": "i of 3",
      "deg": "small",
      "pos": "above",
-     "sub": true
+     "sub": true,
+     "hide": true
     },
     {
      "t": 1798659120000,
@@ -4935,7 +4954,8 @@
      "label": "ii of 3",
      "deg": "small",
      "pos": "below",
-     "sub": true
+     "sub": true,
+     "hide": true
     },
     {
      "t": 1798668660000,
@@ -4943,7 +4963,8 @@
      "label": "iii of 3",
      "deg": "small",
      "pos": "above",
-     "sub": true
+     "sub": true,
+     "hide": true
     },
     {
      "t": 1798671840000,
@@ -4951,12 +4972,13 @@
      "label": "iv of 3",
      "deg": "small",
      "pos": "below",
-     "sub": true
+     "sub": true,
+     "hide": true
     },
     {
      "t": 1798680240000,
      "p": 1659.63,
-     "label": "3 = (5) top (done)",
+     "label": "(5) = C top (done)",
      "deg": "small",
      "pos": "above"
     },
@@ -5405,7 +5427,7 @@
     {
      "p": 1579.0,
      "kind": "sup",
-     "label": "iv of 3 low 1,579.00: wicked to 1,576.34 (17:56 UTC), 15m closes held above",
+     "label": "1,579.00 low: support (15m closes held above)",
      "major": true,
      "deg": "mid"
     },
@@ -6247,7 +6269,8 @@
       "label": "(i) of 1 1,551.02",
       "deg": "small",
       "pos": "above",
-      "sub": true
+      "sub": true,
+      "hide": true
      },
      {
       "t": 1798603440000,
@@ -6255,7 +6278,8 @@
       "label": "(ii) of 1 1,533.15",
       "deg": "small",
       "pos": "below",
-      "sub": true
+      "sub": true,
+      "hide": true
      },
      {
       "t": 1798610160000,
@@ -6263,7 +6287,8 @@
       "label": "(iii) of 1 1,580.62",
       "deg": "small",
       "pos": "above",
-      "sub": true
+      "sub": true,
+      "hide": true
      },
      {
       "t": 1798615920000,
@@ -6271,7 +6296,8 @@
       "label": "(iv) of 1 (a)",
       "deg": "small",
       "pos": "below",
-      "sub": true
+      "sub": true,
+      "hide": true
      },
      {
       "t": 1798621320000,
@@ -6279,7 +6305,8 @@
       "label": "(iv) of 1 (b)",
       "deg": "small",
       "pos": "above",
-      "sub": true
+      "sub": true,
+      "hide": true
      },
      {
       "t": 1798627000000,
@@ -6287,7 +6314,8 @@
       "label": "(iv) of 1 1,569.42",
       "deg": "small",
       "pos": "below",
-      "sub": true
+      "sub": true,
+      "hide": true
      },
      {
       "t": 1798629660000,
@@ -6299,7 +6327,8 @@
        "5m",
        "1m"
       ],
-      "sub": true
+      "sub": true,
+      "hide": true
      },
      {
       "t": 1798636860000,
@@ -6311,12 +6340,13 @@
        "5m",
        "1m"
       ],
-      "sub": true
+      "sub": true,
+      "hide": true
      },
      {
       "t": 1798642680000,
       "p": 1597.73,
-      "label": "1 (done)",
+      "label": "1 of (5) (done)",
       "deg": "small",
       "pos": "above"
      },
@@ -6326,7 +6356,8 @@
       "label": "(a) of 2",
       "deg": "small",
       "pos": "below",
-      "sub": true
+      "sub": true,
+      "hide": true
      },
      {
       "t": 1798646700000,
@@ -6334,12 +6365,13 @@
       "label": "(b) of 2",
       "deg": "small",
       "pos": "above",
-      "sub": true
+      "sub": true,
+      "hide": true
      },
      {
       "t": 1798654380000,
       "p": 1548.88,
-      "label": "2 (done)",
+      "label": "2 of (5) (done)",
       "deg": "small",
       "pos": "below"
      },
@@ -6349,7 +6381,8 @@
       "label": "i of 3",
       "deg": "small",
       "pos": "above",
-      "sub": true
+      "sub": true,
+      "hide": true
      },
      {
       "t": 1798659120000,
@@ -6357,7 +6390,8 @@
       "label": "ii of 3",
       "deg": "small",
       "pos": "below",
-      "sub": true
+      "sub": true,
+      "hide": true
      },
      {
       "t": 1798668660000,
@@ -6365,7 +6399,8 @@
       "label": "iii of 3",
       "deg": "small",
       "pos": "above",
-      "sub": true
+      "sub": true,
+      "hide": true
      },
      {
       "t": 1798671840000,
@@ -6373,12 +6408,13 @@
       "label": "iv of 3",
       "deg": "small",
       "pos": "below",
-      "sub": true
+      "sub": true,
+      "hide": true
      },
      {
       "t": 1798680240000,
       "p": 1659.63,
-      "label": "3 = (5) top (done)",
+      "label": "(5) = C top (done)",
       "deg": "small",
       "pos": "above"
      },
@@ -6911,19 +6947,19 @@
       "t": 1798642680000,
       "p": 1597.73,
       "deg": "small",
-      "label": "1 (done)"
+      "label": "1 of (5) (done)"
      },
      {
       "t": 1798654380000,
       "p": 1548.88,
       "deg": "small",
-      "label": "2 (done)"
+      "label": "2 of (5) (done)"
      },
      {
       "t": 1798680240000,
       "p": 1659.63,
       "deg": "small",
-      "label": "3 = (5) = C top (done)",
+      "label": "(5) = C top (done)",
       "pos": "above"
      },
      {
