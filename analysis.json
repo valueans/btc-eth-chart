@@ -1,7 +1,11 @@
 {
- "updated": "2027-01-01T08:00:00Z",
- "updatedNote": "08:00 UTC Jan 1: remaining path of wave 1 of C drawn on all timeframes (iv, v, 2, 3). Count unchanged: iv running, wrong above 50,648.0 / 1,632.72.",
+ "updated": "2027-01-01T08:20:00Z",
+ "updatedNote": "08:20 UTC Jan 1: count unchanged. c of iv of the flat still rising (BTC high 49,441.7, ETH 1,604.72), under its 49,832.3–50,141.2 / 1,606.53–1,615.86 zone. Wrong above 50,648.0 / 1,632.72.",
  "changelog": [
+  {
+   "t": "2027-01-01T08:20:00Z",
+   "text": "08:20 UTC Jan 1: no count change. 49,229.9 / 1,597.73 held as support on 15m closes; c of iv highs 49,441.7 / 1,604.72 so far. Candles refreshed; SOL 60.13, XRP 0.7434, gold 3,584.9: no count change."
+  },
   {
    "t": "2027-01-01T08:00:00Z",
    "text": "BTC/ETH: the rest of wave 1 of C is drawn on every timeframe: iv ends in 49,832.3–50,141.2 / 1,606.53–1,615.86, v = end of wave 1 at 48,658.5–48,164.6 / 1,575.42–1,548.88, then 2 up (50–61.8% of 1: 50,126.3–50,501.0 / 1,606.08–1,618.72), then 3 down. 4H and 1m/5m now show i, ii, iii of 1. So far the drop is 4 waves; five down needs v under 48,832.5 / 1,576.34."
@@ -1066,7 +1070,7 @@
     },
     {
      "label": "Now",
-     "value": "Price 49,395.2 at 08:00 UTC Jan 1. c of iv still rising, high so far 49,441.7 (07:50 UTC); it has not reached the 49,832.3–50,141.2 zone yet. 49,229.9 is support while 15m closes hold above it."
+     "value": "Price 49,383.0 at 08:20 UTC Jan 1. c of iv still rising, high so far 49,441.7 (07:54 UTC); it has not reached the 49,832.3–50,141.2 zone yet. 49,229.9 is support while 15m closes hold above it."
     },
     {
      "label": "Count",
@@ -4113,7 +4117,7 @@
     }
    },
    "scalp": {
-    "asof": "2027-01-01T07:20Z",
+    "asof": "2027-01-01T08:20Z",
     "levels": [
      {
       "p": 50648.0,
@@ -4146,9 +4150,9 @@
       "label": "Equal highs 49,466.7 (5 touches): next liquidity above"
      },
      {
-      "p": 49436.4,
+      "p": 49441.7,
       "kind": "liq",
-      "label": "c of iv high so far 49,436.4 (06:35 UTC), under the 49,466.7 equal highs"
+      "label": "c of iv high so far 49,441.7 (07:54 UTC), under the 49,466.7 equal highs"
      },
      {
       "p": 49229.9,
@@ -4191,7 +4195,7 @@
     "plan": [
      [
       "Status",
-      "Price 49,307.4 at 07:20 UTC Jan 1. BTC closed above 49,229.9 on 15m (49,322.0) and 1H (49,370.2): support again, c of iv up (high 49,436.4). Next: 49,466.7 equal highs, then the c of iv zone 49,832-50,141 where T78 waits. A 15m close back under 49,229.9 puts b-extension risk back on; under 49,036.9 = b extending. T77 short open at 49,205.5."
+      "Price 49,383.0 at 08:20 UTC Jan 1. 15m closes holding above 49,229.9 (support); c of iv high 49,441.7 so far, still under the 49,466.7 equal highs. Next: those highs, then the c of iv zone 49,832-50,141 where T78 waits. A 15m close back under 49,229.9 puts b-extension risk back on; under 49,036.9 = b extending. T77 short open at 49,205.5."
      ],
      [
       "15m count",
@@ -4590,7 +4594,7 @@
     },
     {
      "label": "Now",
-     "value": "Price 1,600.85 at 08:00 UTC Jan 1. c of iv high so far 1,604.72 (06:32 UTC), under the 1,606.53–1,615.86 zone. ETH is sitting on 1,597.73 (low 1,595.73 at 07:55)."
+     "value": "Price 1,602.4 at 08:20 UTC Jan 1. c of iv high so far 1,604.72 (06:32 UTC; retagged 1,604.0 at 08:19), under the 1,606.53–1,615.86 zone. 1,597.73 held on 15m closes (low 1,595.73 at 07:37)."
     },
     {
      "label": "Count",
@@ -7814,7 +7818,7 @@
     ]
    ],
    "scalp": {
-    "asof": "2027-01-01T07:20Z",
+    "asof": "2027-01-01T08:20Z",
     "levels": [
      {
       "p": 1632.72,
@@ -7882,7 +7886,7 @@
     "plan": [
      [
       "Status",
-      "Price 1,598.06 at 07:20 UTC Jan 1. ETH closed above 1,597.73 (15m 1,600.32), support again; c of iv high 1,604.72 swept the 1,603.62 equal highs and is retesting 1,597.73. Next: 1,606.5-1,615.9 c of iv zone. A 15m close back under 1,597.73 then 1,585.18 = b extending (flat holds above 1,576.34). T76 short open at 1,597.35."
+      "Price 1,602.4 at 08:20 UTC Jan 1. ETH held 1,597.73 on 15m closes (dip to 1,595.73 at 07:37, closed back 1,597.77); pushing back to the 1,604.72 highs. Next: 1,606.5-1,615.9 c of iv zone. A 15m close under 1,595.73 puts 1,597.73 back to resistance. T76 short open at 1,597.35."
      ],
      [
       "15m count",
