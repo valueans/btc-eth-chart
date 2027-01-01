@@ -1,7 +1,11 @@
 {
- "updated": "2027-01-01T08:20:00Z",
- "updatedNote": "08:20 UTC Jan 1: count unchanged. c of iv of the flat still rising (BTC high 49,441.7, ETH 1,604.72), under its 49,832.3–50,141.2 / 1,606.53–1,615.86 zone. Wrong above 50,648.0 / 1,632.72.",
+ "updated": "2027-01-01T09:20:00Z",
+ "updatedNote": "09:20 UTC Jan 1: count unchanged. c of iv of the flat pushed higher: BTC 49,542.5 (swept the 49,466.7 equal highs), ETH 1,608.16 (into its 1,606.53–1,615.86 zone). BTC zone 49,832.3–50,141.2 not tagged yet. Wrong above 50,648.0 / 1,632.72.",
  "changelog": [
+  {
+   "t": "2027-01-01T09:20:00Z",
+   "text": "09:20 UTC Jan 1: no count change. c of iv made new highs: BTC 49,542.5 at 09:09 UTC (49,466.7 equal highs swept; 15m close 49,473.4 held above), ETH 1,608.16 at 09:10 UTC, inside the 1,606.53–1,615.86 c zone (38.2% tagged). c may top anywhere in the zone; BTC still has room to 49,832.3–50,141.2. Candles refreshed; SOL 60.30, XRP 0.7447, gold 3,584.4 (holiday, thin): no count change."
+  },
   {
    "t": "2027-01-01T08:20:00Z",
    "text": "08:20 UTC Jan 1: no count change. 49,229.9 / 1,597.73 held as support on 15m closes; c of iv highs 49,441.7 / 1,604.72 so far. Candles refreshed; SOL 60.13, XRP 0.7434, gold 3,584.9: no count change."
@@ -1061,7 +1065,7 @@
   "BTCUSDT": {
    "name": "BTC",
    "dp": 1,
-   "headline": "BTC: (5) topped at 51,714.2. Next-degree C down, wave 1: i 50,648.0, ii 51,449.8, iii 48,832.5 (done); iv running as a flat: a 49,708.9, b 49,036.9 (done), c now to 49,832.3-50,141.2. Then v to 48,658.5-48,164.6. Wrong above 50,648.0.",
+   "headline": "BTC: (5) topped at 51,714.2. Next-degree C down, wave 1: i 50,648.0, ii 51,449.8, iii 48,832.5 (done); iv running as a flat: a 49,708.9, b 49,036.9 (done), c now (high 49,542.5) to 49,832.3-50,141.2. Then v to 48,658.5-48,164.6. Wrong above 50,648.0.",
    "bias": "Top in at 51,714.2 (60). The bounce to 49,392.0 went above the old (i) low 49,183.8, so v wasn't running: iv is a 3-wave flat, c now toward 49,832.3-50,141.2 (38.2-50% of iii). Red alt 40: wave 2 of (5), holds above 47,673.6. Above 50,648.0 the short read dies.",
    "keys": [
     {
@@ -1070,7 +1074,7 @@
     },
     {
      "label": "Now",
-     "value": "Price 49,383.0 at 08:20 UTC Jan 1. c of iv still rising, high so far 49,441.7 (07:54 UTC); it has not reached the 49,832.3–50,141.2 zone yet. 49,229.9 is support while 15m closes hold above it."
+     "value": "Price 49,468.7 at 09:17 UTC Jan 1. c of iv high so far 49,542.5 (09:09 UTC): it swept the 49,466.7 equal highs and the 15m closed 49,473.4 above them. The 49,832.3–50,141.2 zone is not tagged yet. 49,229.9 stays support while 15m closes hold above it."
     },
     {
      "label": "Count",
@@ -2351,7 +2355,7 @@
    ],
    "fit_from": "(2)",
    "ltf": {
-    "note": "1m/5m read: iv of 1 is a flat: a 49,708.9, b 49,036.9, c up now (high 49,436.4, 49,229.9 reclaimed) toward 49,832.3-50,141.2. Minor alt: v diagonal, wrong above 49,708.9. Whole count wrong above 50,648.0.",
+    "note": "1m/5m read: iv of 1 is a flat: a 49,708.9, b 49,036.9, c up now (high 49,542.5, swept 49,466.7 equal highs) toward 49,832.3-50,141.2. Minor alt: v diagonal, wrong above 49,708.9. Whole count wrong above 50,648.0.",
     "fit_from": "all",
     "waves": [
      {
@@ -4117,7 +4121,7 @@
     }
    },
    "scalp": {
-    "asof": "2027-01-01T08:20Z",
+    "asof": "2027-01-01T09:20Z",
     "levels": [
      {
       "p": 50648.0,
@@ -4142,17 +4146,17 @@
      {
       "p": 49708.9,
       "kind": "liq",
-      "label": "a of iv high 49,708.9: T77 stop above (49,760)"
+      "label": "a of iv high 49,708.9: next liquidity; T77 stop above (49,760)"
+     },
+     {
+      "p": 49542.5,
+      "kind": "liq",
+      "label": "c of iv high so far 49,542.5 (09:09 UTC)"
      },
      {
       "p": 49466.7,
       "kind": "liq",
-      "label": "Equal highs 49,466.7 (5 touches): next liquidity above"
-     },
-     {
-      "p": 49441.7,
-      "kind": "liq",
-      "label": "c of iv high so far 49,441.7 (07:54 UTC), under the 49,466.7 equal highs"
+      "label": "Equal highs 49,466.7: SWEPT 09:09 UTC (49,542.5); 15m closed above (49,473.4), now the pullback line"
      },
      {
       "p": 49229.9,
@@ -4195,11 +4199,11 @@
     "plan": [
      [
       "Status",
-      "Price 49,383.0 at 08:20 UTC Jan 1. 15m closes holding above 49,229.9 (support); c of iv high 49,441.7 so far, still under the 49,466.7 equal highs. Next: those highs, then the c of iv zone 49,832-50,141 where T78 waits. A 15m close back under 49,229.9 puts b-extension risk back on; under 49,036.9 = b extending. T77 short open at 49,205.5."
+      "Price 49,468.7 at 09:17 UTC Jan 1. c of iv swept the 49,466.7 equal highs (high 49,542.5, 09:09 UTC); 15m closed 49,473.4 above them. Next: 49,708.9 (a high, T77 stop at 49,760 just past it), then the c of iv zone 49,832-50,141 where T78 waits. 49,229.9 support; under 49,036.9 = b extending. T77 short open at 49,205.5."
      ],
      [
       "15m count",
-      "Next C, wave 1: i 50,648.0, ii 51,449.8, iii 48,832.5 done; iv is a flat: a 49,708.9, b 49,036.9, c now to 49,832.3-50,141.2. Then v to 48,658.5-48,164.6. Wrong above 50,648.0."
+      "Next C, wave 1: i 50,648.0, ii 51,449.8, iii 48,832.5 done; iv is a flat: a 49,708.9, b 49,036.9, c now (high 49,542.5) to 49,832.3-50,141.2. Then v to 48,658.5-48,164.6. Wrong above 50,648.0."
      ],
      [
       "Short (T77, open)",
@@ -4216,6 +4220,10 @@
     ]
    },
    "plan": [
+    [
+     "Plan (09:20 UTC Jan 1)",
+     "Price 49,468.7 (09:17 UTC Jan 1). c of iv pushed to 49,542.5 and swept the 49,466.7 equal highs; next liquidity 49,708.9 (a high), then the c zone 49,832.3-50,141.2 (c = a 49,913.3) where T78 waits. 49,229.9 support. Wrong above 50,648.0. T77 open (SL 49,760, about 220 above the high)."
+    ],
     [
      "Plan (07:20 UTC Jan 1)",
      "Price 49,307.4 (07:20 UTC Jan 1). BTC reclaimed 49,229.9 on 15m and 1H closes: support again. c of iv started from b 49,036.9, high 49,436.4 so far; target 49,832.3-50,141.2 (c = a 49,913.3). A 15m close back under 49,036.9 = b extending (must hold 48,832.5). Wrong above 50,648.0. T77 open (SL 49,760); T78 waits for the zone tag."
@@ -4585,7 +4593,7 @@
   "ETHUSDT": {
    "name": "ETH",
    "dp": 2,
-   "headline": "ETH: (5) topped at 1,659.63. Next-degree C down, wave 1: i 1,632.72, ii 1,655.37, iii 1,576.34 (done); iv running as a flat: a 1,610.60, b 1,585.18 (done), c now to 1,606.53-1,615.86. Then v to 1,575.42-1,548.88. Wrong above 1,632.72.",
+   "headline": "ETH: (5) topped at 1,659.63. Next-degree C down, wave 1: i 1,632.72, ii 1,655.37, iii 1,576.34 (done); iv running as a flat: a 1,610.60, b 1,585.18 (done), c now (high 1,608.16) to 1,606.53-1,615.86. Then v to 1,575.42-1,548.88. Wrong above 1,632.72.",
    "bias": "Top in at 1,659.63 (55). The bounce to 1,596.46 went above the old (i) low 1,594.10, so v wasn't running: iv is a 3-wave flat, c now toward 1,606.53-1,615.86 (38.2-50% of iii). Red alt 45: wave 2 of (5), holds above 1,523.37. Above 1,632.72 the short read dies.",
    "keys": [
     {
@@ -4594,7 +4602,7 @@
     },
     {
      "label": "Now",
-     "value": "Price 1,602.4 at 08:20 UTC Jan 1. c of iv high so far 1,604.72 (06:32 UTC; retagged 1,604.0 at 08:19), under the 1,606.53–1,615.86 zone. 1,597.73 held on 15m closes (low 1,595.73 at 07:37)."
+     "value": "Price 1,605.3 at 09:17 UTC Jan 1. c of iv high 1,608.16 (09:10 UTC): inside the 1,606.53–1,615.86 zone (38.2% of iii tagged). c can top anywhere in the zone; a 15m close back under 1,597.73 would say c is done and v down has started."
     },
     {
      "label": "Count",
@@ -5708,7 +5716,7 @@
    ],
    "fit_from": "(2)",
    "ltf": {
-    "note": "1m/5m read: iv of 1 is a flat: a 1,610.60, b 1,585.18, c up now (high 1,604.72, 1,597.73 reclaimed) toward 1,606.53-1,615.86. Minor alt: v diagonal, wrong above 1,610.60. Whole count wrong above 1,632.72.",
+    "note": "1m/5m read: iv of 1 is a flat: a 1,610.60, b 1,585.18, c up now (high 1,608.16, inside the 1,606.53-1,615.86 zone). c can end anywhere in the zone; v down starts after a 15m close back under 1,597.73. Minor alt: v diagonal, wrong above 1,610.60. Whole count wrong above 1,632.72.",
     "fit_from": "all",
     "waves": [
      {
@@ -7509,6 +7517,10 @@
    },
    "plan": [
     [
+     "Plan (09:20 UTC Jan 1)",
+     "Price 1,605.3 (09:17 UTC Jan 1). c of iv reached 1,608.16, inside the 1,606.53-1,615.86 zone (38.2% tagged). Watch for a rejection: a 15m close back under 1,597.73 = c done, v to 1,575.42-1,548.88. 1,610.60 (a high) and 1,615.86 are the next caps. Wrong above 1,632.72. T76 open (SL 1,634); no new ETH setup while it runs."
+    ],
+    [
      "Plan (07:20 UTC Jan 1)",
      "Price 1,598.06 (07:20 UTC Jan 1). ETH reclaimed 1,597.73 on 15m closes (support again); c of iv high 1,604.72 swept the 1,603.62 equal highs and pulled back to retest 1,597.73. c target 1,606.53-1,615.86. A 15m close under 1,585.18 = b extending (must hold 1,576.34). Wrong above 1,632.72. T76 open (SL 1,634)."
     ],
@@ -7818,7 +7830,7 @@
     ]
    ],
    "scalp": {
-    "asof": "2027-01-01T08:20Z",
+    "asof": "2027-01-01T09:20Z",
     "levels": [
      {
       "p": 1632.72,
@@ -7841,14 +7853,19 @@
       "label": "a of iv high 1,610.60 (equal highs)"
      },
      {
+      "p": 1608.16,
+      "kind": "liq",
+      "label": "c of iv high so far 1,608.16 (09:10 UTC, volume spike)"
+     },
+     {
       "p": 1606.53,
       "kind": "liq",
-      "label": "38.2% of iii 1,606.53: c of iv zone starts"
+      "label": "38.2% of iii 1,606.53: c of iv zone TAGGED 09:10 UTC (high 1,608.16)"
      },
      {
       "p": 1603.62,
       "kind": "liq",
-      "label": "Equal highs 1,603.62: SWEPT 06:32 UTC (1,604.72), closes back under"
+      "label": "Equal highs 1,603.62 / 1,604.72: swept again 09:05-09:10 UTC; pullback line"
      },
      {
       "p": 1597.73,
@@ -7886,11 +7903,11 @@
     "plan": [
      [
       "Status",
-      "Price 1,602.4 at 08:20 UTC Jan 1. ETH held 1,597.73 on 15m closes (dip to 1,595.73 at 07:37, closed back 1,597.77); pushing back to the 1,604.72 highs. Next: 1,606.5-1,615.9 c of iv zone. A 15m close under 1,595.73 puts 1,597.73 back to resistance. T76 short open at 1,597.35."
+      "Price 1,605.3 at 09:17 UTC Jan 1. c of iv reached 1,608.16 (09:10 UTC) on a volume spike, inside the 1,606.5-1,615.9 zone. A 15m close back under 1,597.73 = c done, v down; above 1,610.60 c runs to 1,615.86. T76 short open at 1,597.35."
      ],
      [
       "15m count",
-      "Next C, wave 1: i 1,632.72, ii 1,655.37, iii 1,576.34 done; iv is a flat: a 1,610.60, b 1,585.18, c now to 1,606.53-1,615.86. Then v to 1,575.42-1,548.88. Wrong above 1,632.72."
+      "Next C, wave 1: i 1,632.72, ii 1,655.37, iii 1,576.34 done; iv is a flat: a 1,610.60, b 1,585.18, c now (high 1,608.16, in zone) to 1,606.53-1,615.86. Then v to 1,575.42-1,548.88. Wrong above 1,632.72."
      ],
      [
       "Short (T76, open)",
