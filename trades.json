@@ -25,19 +25,19 @@
   "The stop moves only when the map publishes a move, and the move is logged. A pending setup is cancelled when the map replaces it, when its cancel rule prints, or when it expires.",
   "One position per setup. Several setups on one coin can be open at once, each with its own 100 USDT risk."
  ],
- "asof": "2027-01-01T09:53Z",
+ "asof": "2027-01-01T15:22Z",
  "marks": {
   "BTCUSDT": {
-   "p": 49511.5,
-   "t": "2027-01-01T09:53Z"
+   "p": 49079.8,
+   "t": "2027-01-01T15:22Z"
   },
   "ETHUSDT": {
-   "p": 1612.9,
-   "t": "2027-01-01T09:53Z"
+   "p": 1616.39,
+   "t": "2027-01-01T15:22Z"
   },
   "XRPUSDT": {
    "p": 0.7471,
-   "t": "2027-01-01T09:53Z"
+   "t": "2027-01-01T15:22Z"
   }
  },
  "trades": [
@@ -876,7 +876,7 @@
    },
    "id": "T18",
    "status": "open",
-   "checked": "2027-01-01T09:45Z",
+   "checked": "2027-01-01T15:15Z",
    "touched_t": "2026-12-28T06:45Z",
    "entry": 48240.0,
    "entry_t": "2026-12-28T06:45Z",
@@ -2017,7 +2017,7 @@
    "expires": null,
    "id": "T39",
    "status": "open",
-   "checked": "2027-01-01T09:45Z",
+   "checked": "2027-01-01T15:15Z",
    "touched_t": "2026-12-28T06:45Z",
    "entry": 1548.83,
    "entry_t": "2026-12-28T07:00Z",
@@ -3768,7 +3768,7 @@
    },
    "id": "T76",
    "status": "open",
-   "checked": "2027-01-01T09:45Z",
+   "checked": "2027-01-01T15:15Z",
    "touched_t": "2026-12-31T22:30Z",
    "entry": 1597.35,
    "entry_t": "2026-12-31T23:15Z",
@@ -3815,15 +3815,22 @@
    "expires": null,
    "id": "T77",
    "status": "open",
-   "checked": "2027-01-01T09:45Z",
+   "checked": "2027-01-01T15:15Z",
    "touched_t": "2027-01-01T00:30Z",
    "entry": 49205.5,
    "entry_t": "2027-01-01T00:45Z",
    "stop0": 49760,
    "qty": 0.180343,
-   "fills": [],
+   "fills": [
+    {
+     "t": "2027-01-01T14:45Z",
+     "p": 48832.5,
+     "frac": 0.5,
+     "why": "TP1"
+    }
+   ],
    "hit": [
-    false,
+    true,
     false
    ]
   },
@@ -3860,8 +3867,10 @@
     "level": 49036.9
    },
    "id": "T78",
-   "status": "pending",
-   "checked": "2027-01-01T09:45Z"
+   "status": "cancelled",
+   "checked": "2027-01-01T14:45Z",
+   "cancel_why": "15m close under 49,036.9 before it triggers (v started without the c leg)",
+   "cancel_t": "2027-01-01T14:45Z"
   }
  ]
 }
