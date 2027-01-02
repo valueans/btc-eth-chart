@@ -25,19 +25,19 @@
   "The stop moves only when the map publishes a move, and the move is logged. A pending setup is cancelled when the map replaces it, when its cancel rule prints, or when it expires.",
   "One position per setup. Several setups on one coin can be open at once, each with its own 100 USDT risk."
  ],
- "asof": "2027-01-01T21:48Z",
+ "asof": "2027-01-02T02:38Z",
  "marks": {
   "BTCUSDT": {
-   "p": 47586.0,
-   "t": "2027-01-01T21:48Z"
+   "p": 47250.3,
+   "t": "2027-01-02T02:38Z"
   },
   "ETHUSDT": {
-   "p": 1563.7,
-   "t": "2027-01-01T21:48Z"
+   "p": 1545.4,
+   "t": "2027-01-02T02:38Z"
   },
   "XRPUSDT": {
-   "p": 0.7353,
-   "t": "2027-01-01T21:48Z"
+   "p": 0.7235,
+   "t": "2027-01-02T02:38Z"
   }
  },
  "trades": [
@@ -2023,8 +2023,8 @@
    },
    "expires": null,
    "id": "T39",
-   "status": "open",
-   "checked": "2027-01-01T21:45Z",
+   "status": "closed",
+   "checked": "2027-01-01T23:30Z",
    "touched_t": "2026-12-28T06:45Z",
    "entry": 1548.83,
    "entry_t": "2026-12-28T07:00Z",
@@ -2036,6 +2036,12 @@
      "p": 1587.78,
      "frac": 0.5,
      "why": "TP1"
+    },
+    {
+     "t": "2027-01-01T23:30Z",
+     "p": 1548.83,
+     "frac": 0.5,
+     "why": "stop"
     }
    ],
    "hit": [
@@ -2049,7 +2055,8 @@
      "to": 1548.83,
      "why": "Top-in count: runner stop to entry; 1,667 no longer a target"
     }
-   ]
+   ],
+   "exit_t": "2027-01-01T23:30Z"
   },
   {
    "coin": "BTCUSDT",
@@ -3774,8 +3781,8 @@
     "level": 1595
    },
    "id": "T76",
-   "status": "open",
-   "checked": "2027-01-01T21:45Z",
+   "status": "closed",
+   "checked": "2027-01-01T22:45Z",
    "touched_t": "2026-12-31T22:30Z",
    "entry": 1597.35,
    "entry_t": "2026-12-31T23:15Z",
@@ -3787,12 +3794,19 @@
      "p": 1576.34,
      "frac": 0.5,
      "why": "TP1"
+    },
+    {
+     "t": "2027-01-01T22:45Z",
+     "p": 1552.53,
+     "frac": 0.5,
+     "why": "TP2"
     }
    ],
    "hit": [
     true,
-    false
-   ]
+    true
+   ],
+   "exit_t": "2027-01-01T22:45Z"
   },
   {
    "coin": "BTCUSDT",
