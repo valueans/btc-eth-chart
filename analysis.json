@@ -1,7 +1,11 @@
 {
- "updated": "2027-01-02T06:20:00Z",
+ "updated": "2027-01-02T07:20:00Z",
  "updatedNote": "06:20 UTC Jan 2: ETH (v) of v flushed to 1,512.43 (05:27 UTC) on the biggest 1m volume of the move, past the 1,520.42 stretch; the 05:15 UTC 15m closed 1,521.47 < 1,523.37, so the red (5) wave 2 alt is dead. Likely wave 1 ended (60%); else one more low toward 1,494.53. Wave 2 up to 1,569-1,603 confirms on a 15m close above 1,577.83. BTC held its 46,371.4 low (dip 46,708.2), wrong above 47,958.2. SOL low 57.107, XRP 0.7153 (> 0.7147). Gold 3,567 (weekend). No new paper setups.",
  "changelog": [
+  {
+   "t": "2027-01-02T07:20:00Z",
+   "text": "07:20 UTC Jan 2: quiet hour. ETH held 1,521.60-1,529.10 above its 1,512.43 low; wave 2 up still needs a 15m close above 1,577.83. BTC 46,852-47,035 inside its range, low 46,371.4 holds, wrong above 47,958.2. SOL low 57.365, XRP 0.7167 (> 0.7147). Gold 3,562 (weekend). No new paper setups."
+  },
   {
    "t": "2027-01-02T06:20:00Z",
    "text": "06:20 UTC Jan 2: ETH (v) of v flushed to 1,512.43 (05:27 UTC) on the biggest 1m volume of the move, past the 1,520.42 stretch; the 05:15 UTC 15m closed 1,521.47 < 1,523.37, so the red (5) wave 2 alt is dead. Likely wave 1 ended (60%); else one more low toward 1,494.53. Wave 2 up to 1,569-1,603 confirms on a 15m close above 1,577.83. BTC held its 46,371.4 low (dip 46,708.2), wrong above 47,958.2. SOL low 57.107, XRP 0.7153 (> 0.7147). Gold 3,567 (weekend). No new paper setups."
@@ -4398,7 +4402,7 @@
     }
    },
    "scalp": {
-    "asof": "2027-01-02T06:20Z",
+    "asof": "2027-01-02T07:20Z",
     "levels": [
      {
       "p": 47958.2,
@@ -7574,7 +7578,7 @@
     }
    },
    "scalp": {
-    "asof": "2027-01-02T06:20Z",
+    "asof": "2027-01-02T07:20Z",
     "levels": [
      {
       "p": 1577.83,
@@ -8075,7 +8079,7 @@
     ]
    ],
    "scalp": {
-    "asof": "2027-01-02T06:20Z",
+    "asof": "2027-01-02T07:20Z",
     "levels": [],
     "zones": [
      {
@@ -8855,7 +8859,7 @@
     ]
    ],
    "scalp": {
-    "asof": "2027-01-02T06:20Z",
+    "asof": "2027-01-02T07:20Z",
     "levels": [],
     "zones": [
      {
