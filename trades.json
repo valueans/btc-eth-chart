@@ -25,19 +25,19 @@
   "The stop moves only when the map publishes a move, and the move is logged. A pending setup is cancelled when the map replaces it, when its cancel rule prints, or when it expires.",
   "One position per setup. Several setups on one coin can be open at once, each with its own 100 USDT risk."
  ],
- "asof": "2027-01-02T02:38Z",
+ "asof": "2027-01-02T06:18Z",
  "marks": {
   "BTCUSDT": {
-   "p": 47250.3,
-   "t": "2027-01-02T02:38Z"
+   "p": 46987.9,
+   "t": "2027-01-02T06:18Z"
   },
   "ETHUSDT": {
-   "p": 1545.4,
-   "t": "2027-01-02T02:38Z"
+   "p": 1528.92,
+   "t": "2027-01-02T06:18Z"
   },
   "XRPUSDT": {
-   "p": 0.7235,
-   "t": "2027-01-02T02:38Z"
+   "p": 0.7187,
+   "t": "2027-01-02T06:18Z"
   }
  },
  "trades": [
@@ -3813,7 +3813,7 @@
    "side": "short",
    "setup": "v of 1 retest short (iv done at 49,708.9, next C)",
    "published": "2026-12-31T23:20Z",
-   "stop": 49760,
+   "stop": 49205.5,
    "targets": [
     48832.5,
     48538.3
@@ -3843,7 +3843,7 @@
    "expires": null,
    "id": "T77",
    "status": "closed",
-   "checked": "2027-01-01T21:15Z",
+   "checked": "2027-01-01T16:30Z",
    "touched_t": "2027-01-01T00:30Z",
    "entry": 49205.5,
    "entry_t": "2027-01-01T00:45Z",
@@ -3857,17 +3857,25 @@
      "why": "TP1"
     },
     {
-     "t": "2027-01-01T21:15Z",
-     "p": 48538.3,
+     "t": "2027-01-01T16:30Z",
+     "p": 49205.5,
      "frac": 0.5,
-     "why": "TP2"
+     "why": "stop"
     }
    ],
    "hit": [
     true,
-    true
+    false
    ],
-   "exit_t": "2027-01-01T21:15Z"
+   "stop_moves": [
+    {
+     "t": "2027-01-01T15:20Z",
+     "from": 49760,
+     "to": 49205.5,
+     "why": "TP1 hit; v of 1 under way, stop to entry"
+    }
+   ],
+   "exit_t": "2027-01-01T16:30Z"
   },
   {
    "coin": "BTCUSDT",
@@ -3906,6 +3914,44 @@
    "checked": "2027-01-01T14:45Z",
    "cancel_why": "15m close under 49,036.9 before it triggers (v started without the c leg)",
    "cancel_t": "2027-01-01T14:45Z"
+  },
+  {
+   "coin": "BTCUSDT",
+   "side": "short",
+   "setup": "(iv) of v rejection short (38.2-50% of (iii), wave 1 of next C)",
+   "published": "2027-01-01T22:20Z",
+   "stop": 48620,
+   "targets": [
+    47407.4,
+    47089
+   ],
+   "trigger": {
+    "text": "Tag of 48,163-48,396 ((iv) zone), then a 15m close under 48,050",
+    "tf": "15m",
+    "op": "<",
+    "level": 48050,
+    "touch": [
+     48163,
+     48396
+    ]
+   },
+   "close_rule": {
+    "text": "1H close above 48,562.4 ((iv) overlaps (i): wave 2 up)",
+    "tf": "1H",
+    "op": ">",
+    "level": 48562.4
+   },
+   "cancel": {
+    "text": "15m close above 48,562.4 or under 47,407.4 before it triggers",
+    "tf": "15m",
+    "op": ">",
+    "level": 48562.4
+   },
+   "id": "T79",
+   "status": "cancelled",
+   "checked": "2027-01-01T23:15Z",
+   "cancel_why": "(iv) of v topped at 47,958.2 below the zone; the 23:00 UTC 15m closed 47,287.0 under 47,407.4 first",
+   "cancel_t": "2027-01-01T23:15Z"
   }
  ]
 }
