@@ -1,7 +1,11 @@
 {
- "updated": "2027-01-02T07:20:00Z",
- "updatedNote": "06:20 UTC Jan 2: ETH (v) of v flushed to 1,512.43 (05:27 UTC) on the biggest 1m volume of the move, past the 1,520.42 stretch; the 05:15 UTC 15m closed 1,521.47 < 1,523.37, so the red (5) wave 2 alt is dead. Likely wave 1 ended (60%); else one more low toward 1,494.53. Wave 2 up to 1,569-1,603 confirms on a 15m close above 1,577.83. BTC held its 46,371.4 low (dip 46,708.2), wrong above 47,958.2. SOL low 57.107, XRP 0.7153 (> 0.7147). Gold 3,567 (weekend). No new paper setups.",
+ "updated": "2027-01-02T08:20:00Z",
+ "updatedNote": "08:20 UTC Jan 2: XRP's 08:00 UTC 15m closed 0.7144 under 0.7147 (low 0.7136), so (2) of C is off: next-degree C down leads (55), wave 2 bounce 0.7591-0.7731 next, wrong above 0.8326; red alt B expanding to 0.69-0.70 (45). The big count flips if the 12:00 UTC 4H closes under 0.7147. BTC low 46,371.4 holds (dip 46,662.2), ETH low 1,512.43 holds (retest 1,515.96); wave 2 up still needs a 15m close above 1,577.83 / 47,958.2. SOL 57.29, gold 3,562 (weekend). No new paper setups.",
  "changelog": [
+  {
+   "t": "2027-01-02T08:20:00Z",
+   "text": "08:20 UTC Jan 2: XRP's 08:00 UTC 15m closed 0.7144 under 0.7147 (low 0.7136), so (2) of C is off: next-degree C down leads (55), wave 2 bounce 0.7591-0.7731 next, wrong above 0.8326; red alt B expanding to 0.69-0.70 (45). The big count flips if the 12:00 UTC 4H closes under 0.7147. BTC low 46,371.4 holds (dip 46,662.2), ETH low 1,512.43 holds (retest 1,515.96); wave 2 up still needs a 15m close above 1,577.83 / 47,958.2. SOL 57.29, gold 3,562 (weekend). No new paper setups."
+  },
   {
    "t": "2027-01-02T07:20:00Z",
    "text": "07:20 UTC Jan 2: quiet hour. ETH held 1,521.60-1,529.10 above its 1,512.43 low; wave 2 up still needs a 15m close above 1,577.83. BTC 46,852-47,035 inside its range, low 46,371.4 holds, wrong above 47,958.2. SOL low 57.365, XRP 0.7167 (> 0.7147). Gold 3,562 (weekend). No new paper setups."
@@ -1162,7 +1166,7 @@
     },
     {
      "label": "Now",
-     "value": "Price 46,988 at 06:18 UTC Jan 2, low 46,371.4 (00:26 UTC). Last hour ranged 46,708.2-47,035.0 (05:48 UTC low); ETH made a new low, BTC didn't. Resistance 47,389.4, 47,958.2; support 46,708.2, 46,371.4, then 46,220.8."
+     "value": "Price 46,871 at 08:18 UTC Jan 2, low 46,371.4 (00:26 UTC) holds. Last hour dipped to 46,662.2 (07:51 UTC), bounce 47,046. Resistance 47,389.4, 47,958.2; support 46,662.2, 46,371.4, then 46,220.8."
     },
     {
      "label": "Count",
@@ -4402,7 +4406,7 @@
     }
    },
    "scalp": {
-    "asof": "2027-01-02T07:20Z",
+    "asof": "2027-01-02T08:20Z",
     "levels": [
      {
       "p": 47958.2,
@@ -4460,7 +4464,7 @@
     "plan": [
      [
       "Status",
-      "Price 47,163 at 04:19 UTC Jan 2. Low 46,371.4 (00:26 UTC) holds; bounce to 47,389.4 (03:10 UTC) stalled under the 47,407.4 reclaim. Nothing swept this run."
+      "Price 46,871 at 08:18 UTC Jan 2. Low 46,371.4 holds; dip 46,662.2 (07:51 UTC), capped under 47,046. Nothing swept this run."
      ],
      [
       "15m count",
@@ -4539,7 +4543,7 @@
     },
     {
      "label": "Now",
-     "value": "Price 1,529 at 06:18 UTC Jan 2. New low 1,512.43 (05:27 UTC), second low 1,519.14 (05:48 UTC), bounce high 1,530.59. Resistance 1,533.15, 1,548.88, 1,577.83; support 1,519.14, 1,512.43, 1,494.53."
+     "value": "Price 1,520 at 08:18 UTC Jan 2. Low 1,512.43 (05:27 UTC) holds; retest 1,515.96 (07:51 UTC), capped at 1,529.73. Resistance 1,529.73, 1,548.88, 1,577.83; support 1,515.96, 1,512.43, 1,494.53."
     },
     {
      "label": "Count",
@@ -7578,7 +7582,7 @@
     }
    },
    "scalp": {
-    "asof": "2027-01-02T07:20Z",
+    "asof": "2027-01-02T08:20Z",
     "levels": [
      {
       "p": 1577.83,
@@ -7646,7 +7650,7 @@
     "plan": [
      [
       "Status",
-      "Price 1,529 at 06:18 UTC Jan 2. (v) swept 1,520.42 to 1,512.43 (05:27 UTC) on ~21,800 ETH in one minute; retest 1,519.14 held, bounce 1,530.59. BTC didn't make a new low."
+      "Price 1,520 at 08:18 UTC Jan 2. Retest 1,515.96 (07:51 UTC) held above 1,512.43; bounce capped at 1,529.73. Nothing swept."
      ],
      [
       "15m count",
@@ -7732,7 +7736,7 @@
    "keys": [
     {
      "label": "Now",
-     "value": "57.50 at 06:18 UTC Jan 2 (Dec 31 high 63.095). New low 57.107 (05:30 UTC). Resistance 57.884, 59.55, 60.552; support 56.45, then 54.636."
+     "value": "57.29 at 08:18 UTC Jan 2 (Dec 31 high 63.095). Low 57.107 (05:30 UTC), retest 57.128. Resistance 57.884, 59.55, 60.552; support 56.45, then 54.636."
     },
     {
      "label": "Count dies below",
@@ -8079,7 +8083,7 @@
     ]
    ],
    "scalp": {
-    "asof": "2027-01-02T07:20Z",
+    "asof": "2027-01-02T08:20Z",
     "levels": [],
     "zones": [
      {
@@ -8092,7 +8096,7 @@
     "plan": [
      [
       "Status",
-      "Price 57.89 at 04:19 UTC Jan 2, low 57.16. The (iii) read is off since the 00:00 UTC 15m close 57.871. Next 56.45. No new setup this hour."
+      "Price 57.29 at 08:18 UTC Jan 2, low 57.107, retest 57.128. Next 56.45. No new setup this hour."
      ],
      [
       "Next",
@@ -8466,16 +8470,16 @@
     "1H",
     "15m"
    ],
-   "headline": "XRP: the 20:00-24:00 UTC Jan 1 4H closed 0.7295 under the 0.7349 (2) low, so the (1)-(2)-(3) count is off. New read inside C: (1) ended 0.8326, (2) is running deep (low 0.7167). It dies below 0.7147, the start of C.",
-   "bias": "(2) of C running deep, holds above 0.7147: 50. C failed, next-degree C down below 0.6453: 50 (a break of 0.7147 confirms). The diagonal-v and the (3) reads are dead.",
+   "headline": "XRP: the 08:00 UTC Jan 2 15m closed 0.7144 under 0.7147, the start of C (low 0.7136). (2) of C is off: C likely failed at 0.8326 and the next-degree C down is running, toward 0.6453 and below. Wrong above 0.8326.",
+   "bias": "Next-degree C down, wave 1 running (low 0.7136): 55. Red alt, B not finished (expanded, c of B to about 0.69-0.70, C up later), dies below 0.6453: 45. (2) of C is dead.",
    "keys": [
     {
      "label": "Now",
-     "value": "0.7187 at 06:18 UTC Jan 2, low 0.7153 (05:30 UTC), still above 0.7147. Resistance 0.7349, 0.7400, 0.7528; support 0.7147 ((2) dies below)."
+     "value": "0.7140 at 08:18 UTC Jan 2, low 0.7136 (08:15 UTC). The 08:00 UTC 15m closed 0.7144 under 0.7147. Resistance 0.7147, 0.7349, 0.7528; support 0.6453."
     },
     {
-     "label": "Bull count dies below",
-     "value": "0.7147 (B low, start of C)"
+     "label": "Down count wrong above",
+     "value": "0.8326 (wave 2 can't pass the start of wave 1). A 4H close back above 0.7349 favours the red alt."
     },
     {
      "label": "Main resistance",
@@ -8626,16 +8630,16 @@
     {
      "t": 1798200000000,
      "p": 0.8326,
-     "label": "(1)",
+     "label": "C",
      "pos": "above",
-     "deg": "mid"
+     "deg": "big"
     },
     {
-     "t": 1798848900000,
-     "p": 0.7167,
-     "label": "(2) so far",
+     "t": 1798877700000,
+     "p": 0.7136,
+     "label": "1 so far",
      "pos": "below",
-     "deg": "mid"
+     "deg": "small"
     }
    ],
    "levels": [
@@ -8682,7 +8686,7 @@
     {
      "p": 0.8326,
      "kind": "res",
-     "label": "iii high so far (Dec 25)",
+     "label": "C top 0.8326 (Dec 25)",
      "major": true,
      "deg": "small"
     },
@@ -8734,9 +8738,10 @@
     },
     {
      "p": 0.7147,
-     "kind": "inv",
-     "label": "(2) of C dies below 0.7147 (B low)",
-     "deg": "big"
+     "kind": "res",
+     "label": "B low 0.7147: broken on the 08:00 UTC Jan 2 15m close, resistance",
+     "deg": "big",
+     "major": true
     },
     {
      "p": 0.6453,
@@ -8747,24 +8752,32 @@
     },
     {
      "p": 0.8013,
-     "kind": "inv",
+     "kind": "res",
      "label": "v invalidation: 4H close below the i top",
+     "deg": "small",
+     "dead": true
+    },
+    {
+     "p": 0.8326,
+     "kind": "inv",
+     "label": "Down count wrong above 0.8326 (wave 2 can't pass the start of wave 1)",
      "deg": "small"
     },
     {
-     "p": 0.7349,
-     "kind": "inv",
-     "label": "Old (2) low 0.7349: lost on the 00:00 UTC Jan 2 4H close, resistance",
-     "deg": "mid"
+     "p": 0.7136,
+     "kind": "sup",
+     "label": "Wave 1 low so far (08:15 UTC Jan 2)",
+     "major": false,
+     "deg": "small"
     }
    ],
    "plan_lines": [],
    "projection": [
     {
      "t": 1798950000000,
-     "p": 0.7528,
-     "label": "(3)",
-     "text": "0.7528 · 0.8341 if 0.7147 holds",
+     "p": 0.7591,
+     "label": "2",
+     "text": "0.7591-0.7731",
      "pos": "above"
     }
    ],
@@ -8772,39 +8785,43 @@
    "fit_from": "5",
    "scenarios": [
     {
-     "name": "Primary: (2) of C running deep",
-     "prob": 50,
-     "path": "The rise from 0.7147 to 0.8326 was (1) of C (overlapping, like a diagonal). (2) is retracing most of it, low 0.7183 so far. Holding 0.7147 keeps C up alive toward 0.8341, then 0.87-0.90.",
-     "targets": "0.7528 · 0.8341 · 0.9035",
-     "invalid": "0.7147",
-     "rule": "(2) can't go below the start of (1) 0.7147."
+     "name": "Primary: next-degree C down, wave 1 running",
+     "prob": 55,
+     "path": "The A-B-C up from 0.6453 ended at 0.8326 (C failed just under the 0.8341 A top). The drop from 0.8326 is wave 1 of the next C; a bounce (2) to 0.7591-0.7731, then 3 below 0.6453.",
+     "targets": "0.6453 · 0.5666",
+     "invalid": "0.8326",
+     "rule": "Wave 2 can't go above the start of wave 1 (0.8326)."
     },
     {
-     "name": "Alt (red): C failed",
-     "prob": 50,
-     "path": "A break of 0.7147 means the bounce from 0.6453 is over; the next-degree C heads below 0.6453.",
-     "targets": "0.7147 · 0.6453",
-     "invalid": "0.8341",
-     "rule": "A new high above 0.8341 ends it."
+     "name": "Alt (red): B still running, expanded",
+     "prob": 45,
+     "path": "B from 0.8341 is an expanded flat; its c leg ends near 0.69-0.70, then C up resumes toward 0.8341 and 0.90.",
+     "targets": "0.70 · 0.69, then 0.8341",
+     "invalid": "0.6453",
+     "rule": "B can't go below the 5 low 0.6453."
+    },
+    {
+     "name": "Dead: (2) of C",
+     "prob": 0,
+     "path": "Died 08:15 UTC Jan 2: the 08:00 UTC 15m closed 0.7144 under the start of C 0.7147.",
+     "targets": "-",
+     "invalid": "0.7147 (broken)",
+     "rule": "(2) can't go below the start of (1)."
     },
     {
      "name": "Dead: (3) of C from 0.7349",
      "prob": 0,
-     "path": "Died 00:00 UTC Jan 2: the 4H closed 0.7295 under the (2) low 0.7349 (low 0.7183).",
+     "path": "Died 00:00 UTC Jan 2: the 4H closed 0.7295 under 0.7349.",
      "targets": "-",
      "invalid": "0.7349 (broken)",
      "rule": "(3) can't go below the (2) low."
-    },
-    {
-     "name": "Dead: wave v as a diagonal",
-     "prob": 0,
-     "path": "Died when 0.7528 broke (Dec 29).",
-     "targets": "-",
-     "invalid": "0.7528 (broken)",
-     "rule": "iv can't go below the ii low."
     }
    ],
    "plan": [
+    [
+     "Plan (08:20 UTC Jan 2)",
+     "The 08:00 UTC 15m closed 0.7144 under 0.7147: (2) of C is off. Next-degree C down leads (55); the red alt has B expanding to 0.69-0.70 (45). No long. No short at the lows: wait for wave 2 to 0.7591-0.7731, then a 15m/1H rejection close. The 4H closes at 12:00 UTC decide the big count."
+    ],
     [
      "Plan (00:20 UTC Jan 2)",
      "The 00:00 UTC 4H closed 0.7295 under 0.7349: the (3) count is off (low 0.7183). Read now: (2) of C deep, dies below 0.7147. No setup."
@@ -8859,7 +8876,7 @@
     ]
    ],
    "scalp": {
-    "asof": "2027-01-02T07:20Z",
+    "asof": "2027-01-02T08:20Z",
     "levels": [],
     "zones": [
      {
@@ -8872,20 +8889,20 @@
     "plan": [
      [
       "Status",
-      "Price 0.7230 at 04:19 UTC Jan 2, low 0.7163, 0.0016 above 0.7147 where (2) dies. No new setup this hour."
+      "Price 0.7140 at 08:18 UTC Jan 2. 0.7147 swept to 0.7136; the 08:00 UTC 15m closed under it. No new setup."
      ],
      [
       "Next",
-      "0.7147 decides: holding it keeps C up ((2) done); a break means C failed, toward 0.6453."
+      "Wave 2 bounce into 0.7349-0.7591 is where a short could set up; below, 0.70 then 0.6453."
      ],
      [
       "Warning",
-      "No long until a 15m/1H reclaim of 0.7349 after 0.7147 holds."
+      "A 1H close back above 0.7147 turns this into a sweep and reclaim: then no short."
      ]
     ]
    },
    "count_big_title": "Larger count (daily)",
-   "count_title": "Wave count (C leg)",
+   "count_title": "Wave count (next C down)",
    "count_big": [
     [
      "Top",
@@ -8936,38 +8953,38 @@
    "count": [
     [
      "B",
-     "0.7147?",
-     "Dec 16. May not be finished (alt now leads)."
+     "0.7147",
+     "Dec 16. Broken on the 08:00 UTC Jan 2 15m close."
     ],
     [
-     "(1)",
-     "0.8025",
-     "Relabel: 0.7922 and 0.7479 sit inside (1), which topped at 0.8025 (Dec 17)."
+     "C (of the B up)",
+     "Done 0.8326?",
+     "0.7147 to 0.8326 overlapped; C stopped just under the 0.8341 A top."
     ],
     [
-     "(2)",
-     "0.7349",
-     "Likely done at 0.7349 (16:00 UTC 4H Dec 22). The 20:00 UTC 4H closed 0.7792 above 0.770. Must hold 0.7147."
-    ],
-    [
-     "(1) of C",
-     "Done 0.8326",
-     "From 0.7147: 0.8025, 0.7349, 0.8013, 0.7528, 0.8326 overlapped, so it reads as (1) (diagonal). The 00:00 UTC Jan 2 4H closed 0.7295 under 0.7349, killing the (3) read."
-    ],
-    [
-     "(2) of C",
+     "1 (next C down)",
      "Running",
-     "Low 0.7183 so far; dies below 0.7147."
+     "Low 0.7136 so far (08:15 UTC Jan 2)."
     ],
     [
-     "(3) of C",
+     "2",
      "Next",
-     "0.8341, then 0.87-0.90, if 0.7147 holds."
+     "Bounce to 0.7591-0.7731 (38.2-50% of wave 1)."
+    ],
+    [
+     "3",
+     "Later",
+     "About 0.5666 (1.618 x wave 1), below 0.6453."
+    ],
+    [
+     "4 / 5",
+     "Later",
+     "4 near 0.64, 5 near 0.52."
     ]
    ],
    "paths": [
     {
-     "name": "Alt 50% (red): C failed below 0.7147",
+     "name": "Alt 45% (red): B expanded to 0.69-0.70, then C up",
      "style": "dashed",
      "tfs": [
       "1W",
@@ -8978,14 +8995,14 @@
      ],
      "pts": [
       {
-       "t": 1798870000000,
-       "p": 0.7147,
+       "t": 1798878000000,
+       "p": 0.7136,
        "label": "",
        "pos": "below"
       },
       {
        "t": 1799100000000,
-       "p": 0.6453,
+       "p": 0.695,
        "label": "",
        "pos": "below"
       }
@@ -9001,19 +9018,39 @@
    "sc": {
     "proj": [
      {
-      "k": 1.0,
-      "p": 0.7528,
-      "label": "(3) of C",
+      "k": 0.4,
+      "p": 0.7136,
+      "label": "1 (0.7136 so far)",
+      "pos": "below",
+      "deg": "small"
+     },
+     {
+      "k": 1.6,
+      "p": 0.7591,
+      "label": "2",
       "pos": "above",
       "deg": "small"
      },
      {
-      "k": 3.4,
-      "p": 0.9035,
-      "label": "C top (C = A)",
+      "k": 2.8,
+      "p": 0.5666,
+      "label": "3",
+      "pos": "below",
+      "deg": "small"
+     },
+     {
+      "k": 3.6,
+      "p": 0.6401,
+      "label": "4",
       "pos": "above",
-      "also": "big",
-      "blabel": "C top"
+      "deg": "small"
+     },
+     {
+      "k": 4.4,
+      "p": 0.5211,
+      "label": "5",
+      "pos": "below",
+      "deg": "small"
      },
      {
       "k": 4.5,
@@ -9025,57 +9062,49 @@
     ],
     "zones": [
      {
-      "k1": 0.2,
-      "k2": 0.8,
-      "from": 0.7183,
-      "to": 0.7147,
-      "label": "(2) floor 0.7183-0.7147 (dies < 0.7147)",
+      "k1": 1.2,
+      "k2": 2.0,
+      "from": 0.7591,
+      "to": 0.7731,
+      "label": "Wave 2 bounce 0.7591-0.7731 (38.2-50%)",
       "deg": "small"
-     },
-     {
-      "k1": 2.9,
-      "k2": 3.7,
-      "from": 0.8716,
-      "to": 0.9035,
-      "label": "C top 0.8716-0.9035",
-      "also": "big"
      }
     ],
     "alts": [
      {
-      "name": "Alt 50% (red): C failed below 0.7147",
+      "name": "Alt 45% (red): B expanded to 0.69-0.70",
       "style": "dashed",
       "pts": [
        {
         "k": 0.5,
-        "p": 0.7147
+        "p": 0.7136
        },
        {
-        "k": 2.5,
-        "p": 0.6453
+        "k": 2.0,
+        "p": 0.695
        }
       ]
      }
     ],
     "fib": {
-     "wave": "(2) of C",
+     "wave": "2 of next C",
      "deg": "small",
      "levels": [
       {
-       "r": "(2) low so far 0.7183",
-       "p": 0.7183
+       "r": "23.6% 0.7417",
+       "p": 0.7417
       },
       {
-       "r": "max: (2) dies below 0.7147 (start of C)",
-       "p": 0.7147
+       "r": "38.2% 0.7591",
+       "p": 0.7591
       },
       {
-       "r": "old (2) low 0.7349: lost on the 00:00 UTC 4H close, resistance",
-       "p": 0.7349
+       "r": "50% 0.7731",
+       "p": 0.7731
       },
       {
-       "r": "0.7528 resistance",
-       "p": 0.7528
+       "r": "max: wrong above 0.8326 (start of wave 1)",
+       "p": 0.8326
       }
      ]
     }
@@ -9249,7 +9278,7 @@
       "rule": "Above 1.618 A (1.0202) it is not a bigger B"
      }
     ],
-    "note": "Big-picture count stays fixed; replace it only when one of these invalidation levels breaks. Jan 2 00:20 UTC: the mid-degree (3) read inside C died on the 00:00 UTC 4H close under 0.7349; C internals relabelled ((1) 0.8326, (2) running). The A-B-C big count holds above 0.7147."
+    "note": "Big-picture count stays fixed; replace it only when one of these invalidation levels breaks. Jan 2 00:20 UTC: the mid-degree (3) read inside C died on the 00:00 UTC 4H close under 0.7349; C internals relabelled ((1) 0.8326, (2) running). The A-B-C big count holds above 0.7147. Jan 2 08:20 UTC: the 08:00 UTC 15m closed 0.7144 under 0.7147; the 1H/15m read flipped to the next-degree C down. The big count is replaced if the 12:00 UTC 4H closes under 0.7147."
    }
   },
   "XAUUSDT": {
